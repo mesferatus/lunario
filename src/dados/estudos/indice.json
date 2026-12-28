@@ -77,6 +77,26 @@
          "id": "ita-1.1:76by63",
          "f": "{∅} é vazio?",
          "v": "não, tem 1 elemento"
+        },
+        {
+         "id": "ita-1.1:103pddr",
+         "f": "Diferença simétrica de A e B?",
+         "v": "quem está em exatamente um dos dois"
+        },
+        {
+         "id": "ita-1.1:dim54e",
+         "f": "Mínimo de |A ∩ B| com |A| = 70, |B| = 80 e universo 100?",
+         "v": "50"
+        },
+        {
+         "id": "ita-1.1:nh89he",
+         "f": "Quantos elementos tem P(P(∅))?",
+         "v": "2"
+        },
+        {
+         "id": "ita-1.1:1xnct2q",
+         "f": "\"A e B\" inclui quem também está em C?",
+         "v": "sim, a não ser que diga \"só A e B\""
         }
        ],
        "exercicios": [
@@ -89,6 +109,31 @@
          "id": "ita-1.1:r65vi4",
          "p": "Quantos subconjuntos tem um conjunto de 5 elementos?",
          "r": "32"
+        },
+        {
+         "id": "ita-1.1:1p9gsfo",
+         "p": "Em 50 pessoas, 35 têm gato e 28 têm cachorro. Qual o menor número possível de pessoas com os dois?",
+         "r": "13. A soma é 63, e só cabem 50 pessoas: sobram 63 − 50 = 13."
+        },
+        {
+         "id": "ita-1.1:124k7i3",
+         "p": "Se A tem 7 elementos, quantos subconjuntos de A têm pelo menos 2 elementos?",
+         "r": "120. São 2⁷ = 128, menos o vazio (1) e os unitários (7)."
+        },
+        {
+         "id": "ita-1.1:ampsoa",
+         "p": "|A| = 12, |B| = 9 e |A Δ B| = 11. Quanto vale |A ∩ B|?",
+         "r": "5. De 12 + 9 − 2x = 11 vem x = 5."
+        },
+        {
+         "id": "ita-1.1:e8nf37",
+         "p": "Entre 200 alunos, 90 estudam A, 80 B, 70 C; 30 A e B, 25 A e C, 20 B e C; 10 os três. Quantos estudam exatamente dois?",
+         "r": "45. São 20 + 15 + 10, tirando o centro de cada interseção."
+        },
+        {
+         "id": "ita-1.1:1yeha69",
+         "p": "Quantos pares (X, Y) de subconjuntos de {1, 2, 3, 4} têm X ⊂ Y?",
+         "r": "81. Cada elemento tem 3 opções: fora dos dois, só em Y ou nos dois. 3⁴ = 81."
         }
        ],
        "fontes": "",
@@ -133,6 +178,26 @@
          "id": "ita-1.2:15egc5n",
          "f": "1 é primo?",
          "v": "não"
+        },
+        {
+         "id": "ita-1.2:1ohlexf",
+         "f": "Quando ax + by = c tem solução inteira?",
+         "v": "quando MDC(a, b) divide c"
+        },
+        {
+         "id": "ita-1.2:1g3st5d",
+         "f": "Zeros no fim de n! dependem de qual primo?",
+         "v": "do 5"
+        },
+        {
+         "id": "ita-1.2:158efmo",
+         "f": "Que números têm quantidade ímpar de divisores?",
+         "v": "os quadrados perfeitos"
+        },
+        {
+         "id": "ita-1.2:8ig6y7",
+         "f": "As potências de 7 terminam em que ciclo?",
+         "v": "7, 9, 3, 1"
         }
        ],
        "exercicios": [
@@ -145,6 +210,312 @@
          "id": "ita-1.2:1xwxe53",
          "p": "Dois ônibus saem juntos e voltam a cada 12 e 18 min. Quando coincidem?",
          "r": "36 min"
+        },
+        {
+         "id": "ita-1.2:1mlvvk7",
+         "p": "Quantos zeros há no fim de 50!?",
+         "r": "12. São 50/5 = 10 mais 50/25 = 2."
+        },
+        {
+         "id": "ita-1.2:18kqbm0",
+         "p": "Quantos divisores positivos tem 360?",
+         "r": "24. 360 = 2³ · 3² · 5, e 4 · 3 · 2 = 24."
+        },
+        {
+         "id": "ita-1.2:1ptg1ph",
+         "p": "Qual o algarismo das unidades de 3¹⁰⁰?",
+         "r": "1. O ciclo é 3, 9, 7, 1 e 100 é múltiplo de 4."
+        },
+        {
+         "id": "ita-1.2:12h3our",
+         "p": "Um terreno de 84 m por 126 m será dividido em quadrados iguais, os maiores possíveis. Quantos quadrados?",
+         "r": "6. O lado é o MDC, 42; ficam 2 por 3 quadrados."
+        },
+        {
+         "id": "ita-1.2:161zi2x",
+         "p": "Qual a soma dos divisores positivos de 28?",
+         "r": "56. (1 + 2 + 4)(1 + 7) = 7 · 8. Tirando o próprio 28, sobra 28: ele é um número perfeito."
+        },
+        {
+         "id": "ita-1.2:1bxn9jg",
+         "p": "Qual o menor número maior que 3 que deixa resto 3 na divisão por 8, 10 e 12?",
+         "r": "123. MMC(8, 10, 12) = 120, mais 3."
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-1.3",
+       "cod": "1.3",
+       "nome": "Razão, porcentagem e taxas",
+       "videos": [
+        {
+         "id": "8Ff4LWwucEU"
+        },
+        {
+         "id": "k9X62d98bgA"
+        },
+        {
+         "id": "Hzngjhx1eRM"
+        },
+        {
+         "id": "rkdI_7yvlI8"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Essencial.** Torneiras, trabalho em conjunto, encontros e porcentagem aparecem em várias provas antigas e são os pontos mais rápidos de garantir.",
+       "checks": [],
+       "frase": "taxa é quanto se faz por unidade de tempo, e taxas se somam; tempos, não.",
+       "cartoes": [
+        {
+         "id": "ita-1.3:n8h0or",
+         "f": "A faz em a horas e B em b horas. Juntas?",
+         "v": "ab/(a + b)"
+        },
+        {
+         "id": "ita-1.3:1lep7nk",
+         "f": "Subiu 20% e caiu 20%: resultado?",
+         "v": "queda de 4%"
+        },
+        {
+         "id": "ita-1.3:1smfg3n",
+         "f": "Ida a 40 e volta a 60: média?",
+         "v": "48 km/h"
+        },
+        {
+         "id": "ita-1.3:102p3y0",
+         "f": "A é 1/4 maior que B; B é quanto menor que A?",
+         "v": "1/5"
+        },
+        {
+         "id": "ita-1.3:127b1qn",
+         "f": "Tempos de trabalho se somam?",
+         "v": "não, as taxas se somam"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-1.3:1ok36zs",
+         "p": "Ana pinta uma sala em 6 h e, com Bia, leva 4 h. Quanto Bia leva sozinha?",
+         "r": "12 h. 1/4 − 1/6 = 1/12."
+        },
+        {
+         "id": "ita-1.3:1dx4gig",
+         "p": "Um preço sobe 25% e depois cai 10%. Qual a variação total?",
+         "r": "Alta de 12,5%. 1,25 · 0,9 = 1,125."
+        },
+        {
+         "id": "ita-1.3:b0hv2m",
+         "p": "5 máquinas fazem 200 peças em 4 h. Quantas máquinas fazem 450 peças em 5 h?",
+         "r": "9. Cada uma faz 10 por hora; 450/(5 · 10)."
+        },
+        {
+         "id": "ita-1.3:3ib6lb",
+         "p": "Duas pessoas a 27 km uma da outra andam ao encontro, a 4 e 5 km/h. Quanto anda a mais rápida?",
+         "r": "15 km. O encontro é em 3 h."
+        },
+        {
+         "id": "ita-1.3:1621ayf",
+         "p": "Em uma votação, X teve 20% a mais que Y, e juntos somam 5.500 votos. Quantos teve X?",
+         "r": "3.000. Y + 1,2Y = 5.500, Y = 2.500."
+        },
+        {
+         "id": "ita-1.3:1ovxz7a",
+         "p": "Quantos litros de água juntar a 6 L de uma solução a 40% para chegar a 15%?",
+         "r": "10 L. Há 2,4 L puros; 2,4/0,15 = 16 L no total."
+        },
+        {
+         "id": "ita-1.3:i7f15p",
+         "p": "Um tanque enche em 3 h pela torneira A e em 5 h pela B. Com as duas e um ralo que o esvazia em 15 h, em quanto tempo enche?",
+         "r": "15/7 h, cerca de 2 h 9 min. 1/3 + 1/5 − 1/15 = 7/15."
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-1.4",
+       "cod": "1.4",
+       "nome": "Congruências e inteiros",
+       "videos": [
+        {
+         "id": "X-Rv344XtX4"
+        },
+        {
+         "id": "eYzxLl9pc-8"
+        },
+        {
+         "id": "6WdFuJn4ENY"
+        },
+        {
+         "id": "HEnCsd2SoVM"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Faça depois do 1.2. Questões de inteiros e dígitos aparecem de vez em quando na prova.",
+       "checks": [],
+       "frase": "para saber o resto de uma conta enorme, faça a conta só com os restos.",
+       "cartoes": [
+        {
+         "id": "ita-1.4:1gzeag1",
+         "f": "a ≡ b (mod m) quer dizer?",
+         "v": "m divide a − b"
+        },
+        {
+         "id": "ita-1.4:qe8vub",
+         "f": "Fermat?",
+         "v": "aᵖ⁻¹ ≡ 1 (mod p), com p primo que não divide a"
+        },
+        {
+         "id": "ita-1.4:bg9lkk",
+         "f": "Restos possíveis de um quadrado por 4?",
+         "v": "0 e 1"
+        },
+        {
+         "id": "ita-1.4:1a2pgkd",
+         "f": "Número ab menos o invertido?",
+         "v": "9(a − b)"
+        },
+        {
+         "id": "ita-1.4:ejxupk",
+         "f": "Produto de 3 inteiros consecutivos é múltiplo de quê?",
+         "v": "6"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-1.4:u7d8o6",
+         "p": "Resto de 2¹⁰⁰ por 5.",
+         "r": "1. 2⁴ ≡ 1 e 100 é múltiplo de 4."
+        },
+        {
+         "id": "ita-1.4:1p2yllc",
+         "p": "Resto de 3¹⁰⁰ por 13.",
+         "r": "3. 3³ = 27 ≡ 1 e 100 = 3 · 33 + 1."
+        },
+        {
+         "id": "ita-1.4:khl0ei",
+         "p": "Quantos pares de inteiros positivos resolvem 1/x + 1/y = 1/4?",
+         "r": "5. (x − 4)(y − 4) = 16."
+        },
+        {
+         "id": "ita-1.4:1p2ttzh",
+         "p": "A soma de um número de dois algarismos com o invertido é 132. Quanto vale a soma dos algarismos?",
+         "r": "12. 11(a + b) = 132."
+        },
+        {
+         "id": "ita-1.4:1b351uo",
+         "p": "(n⁵ − n)/5 é inteiro para todo n natural?",
+         "r": "Sim, por Fermat com p = 5; se 5 divide n, também."
+        },
+        {
+         "id": "ita-1.4:19fy0sw",
+         "p": "Menor inteiro positivo com resto 1 por 4 e resto 5 por 7.",
+         "r": "5. Confere: 5 = 4 + 1 e 5 < 7."
+        },
+        {
+         "id": "ita-1.4:ei1sid",
+         "p": "Se n é ímpar, qual o resto de n² por 8?",
+         "r": "1. n = 2k + 1 dá 4k(k + 1) + 1, e k(k + 1) é par."
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-1.5",
+       "cod": "1.5",
+       "nome": "Suficiência de dados e lógica",
+       "videos": [
+        {
+         "id": "omqeqa8sK2I"
+        },
+        {
+         "id": "BqQOo-YWjus"
+        }
+       ],
+       "extras": [
+        {
+         "id": "YiWuhYILRjk"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Essencial.** Algumas provas antigas trazem questões que perguntam se os dados bastam, e não o resultado. O formato é o mesmo do GMAT.",
+       "checks": [],
+       "frase": "a pergunta não é \"quanto dá?\", e sim \"dá para saber?\".",
+       "cartoes": [
+        {
+         "id": "ita-1.5:ni69un",
+         "f": "Primeira coisa a fazer?",
+         "v": "simplificar a pergunta"
+        },
+        {
+         "id": "ita-1.5:15moykn",
+         "f": "\"Com certeza não\" conta como suficiente?",
+         "v": "sim"
+        },
+        {
+         "id": "ita-1.5:nf7cd6",
+         "f": "Como provar que não basta?",
+         "v": "dois exemplos com respostas diferentes"
+        },
+        {
+         "id": "ita-1.5:1rep9g0",
+         "f": "Negação de \"todos passaram\"?",
+         "v": "alguém não passou"
+        },
+        {
+         "id": "ita-1.5:13q3mc0",
+         "f": "P suficiente para Q: qual seta?",
+         "v": "P → Q"
+        },
+        {
+         "id": "ita-1.5:gzyx1v",
+         "f": "Semelhança sozinha dá comprimento?",
+         "v": "não, só razões"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-1.5:1gzvk6s",
+         "p": "Quanto vale x? I: x² − 5x + 6 = 0. II: x > 2.",
+         "r": "As duas juntas. I dá 2 ou 3; II sozinha não fixa; juntas, 3."
+        },
+        {
+         "id": "ita-1.5:jojw5z",
+         "p": "Quanto vale x/y? I: x = 2y, com y ≠ 0. II: x + y = 9.",
+         "r": "Só I basta. II permite várias razões."
+        },
+        {
+         "id": "ita-1.5:o4xfnf",
+         "p": "O inteiro n é par? I: n² é par. II: 3n é par.",
+         "r": "Cada uma basta. Nos dois casos, se n fosse ímpar, o resultado seria ímpar."
+        },
+        {
+         "id": "ita-1.5:v2acfu",
+         "p": "Qual a área do triângulo ABC? I: AB = 5 e BC = 7. II: o ângulo B mede 30°.",
+         "r": "As duas juntas: (1/2) · 5 · 7 · (1/2) = 35/4."
+        },
+        {
+         "id": "ita-1.5:1ga0wqk",
+         "p": "a > b? I: a² > b². II: a > 0.",
+         "r": "As duas juntas. Com a > 0 e a² > b², a > |b| ≥ b. Sozinhas, não."
+        },
+        {
+         "id": "ita-1.5:49yzdk",
+         "p": "Qual o preço de uma caneta? I: 2 canetas e 3 lápis custam R$ 12. II: 4 canetas e 6 lápis custam R$ 24.",
+         "r": "Nem juntas: é a mesma equação."
+        },
+        {
+         "id": "ita-1.5:j1r8ly",
+         "p": "Escreva a negação de \"se chove, então levo guarda-chuva\".",
+         "r": "Chove e não levo guarda-chuva."
         }
        ],
        "fontes": "",
@@ -200,6 +571,26 @@
          "id": "ita-2.1:hh8046",
          "f": "x² + 1/x², se x + 1/x = k?",
          "v": "k² − 2"
+        },
+        {
+         "id": "ita-2.1:16pdk6f",
+         "f": "Se a + b + c = 0, quanto é a³ + b³ + c³?",
+         "v": "3abc"
+        },
+        {
+         "id": "ita-2.1:hf9j9t",
+         "f": "x³ + y³ em função da soma s e do produto p?",
+         "v": "s³ − 3ps"
+        },
+        {
+         "id": "ita-2.1:1ue0fnk",
+         "f": "Como comparar 2³⁰⁰ e 3²⁰⁰?",
+         "v": "igualar os expoentes: 8¹⁰⁰ e 9¹⁰⁰"
+        },
+        {
+         "id": "ita-2.1:1leigem",
+         "f": "x⁴ + 1/x⁴, se x + 1/x = 3?",
+         "v": "47"
         }
        ],
        "exercicios": [
@@ -212,6 +603,36 @@
          "id": "ita-2.1:1h0skip",
          "p": "Fatore x³ − 8.",
          "r": "(x−2)(x²+2x+4)"
+        },
+        {
+         "id": "ita-2.1:1r5g7jy",
+         "p": "Se x − 1/x = 4, quanto vale x² + 1/x²?",
+         "r": "18. Elevando: x² − 2 + 1/x² = 16."
+        },
+        {
+         "id": "ita-2.1:16k06e4",
+         "p": "x + y = 6 e xy = 4. Quanto vale x³ + y³?",
+         "r": "144. 216 − 3 · 4 · 6 = 216 − 72."
+        },
+        {
+         "id": "ita-2.1:vj6a1",
+         "p": "Racionalize 6/(√7 − √5) e simplifique.",
+         "r": "3(√7 + √5). O denominador vira 7 − 5 = 2."
+        },
+        {
+         "id": "ita-2.1:tt849z",
+         "p": "Calcule 1001² − 999² sem calculadora.",
+         "r": "4000. Diferença de quadrados: 2 · 2000."
+        },
+        {
+         "id": "ita-2.1:v6lx3r",
+         "p": "Fatore x⁴ + x² + 1.",
+         "r": "(x² + x + 1)(x² − x + 1). Some e subtraia x²: (x² + 1)² − x²."
+        },
+        {
+         "id": "ita-2.1:izix5n",
+         "p": "Quantos pares de inteiros positivos (a, b) têm ab − a − b = 5?",
+         "r": "4. (a − 1)(b − 1) = 6, e 6 tem 4 divisores positivos."
         }
        ],
        "fontes": "",
@@ -256,6 +677,26 @@
          "id": "ita-2.2:7iw4ma",
          "f": "Condição para raízes reais iguais?",
          "v": "Δ = 0"
+        },
+        {
+         "id": "ita-2.2:kfqb1l",
+         "f": "1/r + 1/s em função de S e P?",
+         "v": "S/P"
+        },
+        {
+         "id": "ita-2.2:1o57ack",
+         "f": "Produto negativo diz o que sobre as raízes?",
+         "v": "são reais e de sinais opostos"
+        },
+        {
+         "id": "ita-2.2:a0xnv5",
+         "f": "Raízes dobradas: o que muda na soma e no produto?",
+         "v": "soma vira 2S e produto vira 4P"
+        },
+        {
+         "id": "ita-2.2:1ayrejg",
+         "f": "Coeficiente b par: que atalho usar?",
+         "v": "Δ/4 = (b/2)² − ac"
         }
        ],
        "exercicios": [
@@ -268,6 +709,36 @@
          "id": "ita-2.2:1h6b194",
          "p": "x⁴ − 5x² + 4 = 0.",
          "r": "±1 e ±2"
+        },
+        {
+         "id": "ita-2.2:hrifjc",
+         "p": "Se r e s são raízes de x² − 7x + 5 = 0, quanto vale r² + s²?",
+         "r": "39. 49 − 10."
+        },
+        {
+         "id": "ita-2.2:ko42lx",
+         "p": "Escreva uma equação do 2º grau com raízes 1/r e 1/s, sendo r e s raízes de x² − 7x + 5 = 0.",
+         "r": "5x² − 7x + 1 = 0. Soma 7/5 e produto 1/5."
+        },
+        {
+         "id": "ita-2.2:4rj77x",
+         "p": "Para que valores de k a equação x² − kx + 9 = 0 tem raiz dupla?",
+         "r": "k = 6 ou k = −6, de k² − 36 = 0."
+        },
+        {
+         "id": "ita-2.2:1i4vktj",
+         "p": "Resolva √(x + 5) + √x = 5.",
+         "r": "x = 4. Isolando: x + 5 = 25 − 10√x + x, √x = 2. Confere: 3 + 2 = 5."
+        },
+        {
+         "id": "ita-2.2:1twtjnb",
+         "p": "Resolva |x − 1| = 2x.",
+         "r": "x = 1/3. O caso x ≥ 1 daria x = −1, que não serve; o caso x < 1 dá 1 − x = 2x."
+        },
+        {
+         "id": "ita-2.2:19crww5",
+         "p": "Resolva (x² − 4)√(x − 1) = 0 nos reais.",
+         "r": "x = 1 ou x = 2. O −2 está fora do domínio."
         }
        ],
        "fontes": "",
@@ -309,6 +780,26 @@
          "id": "ita-2.3:1o58tqa",
          "f": "O zero do denominador entra?",
          "v": "nunca"
+        },
+        {
+         "id": "ita-2.3:14jlc80",
+         "f": "Condição para ax² + bx + c > 0 em todo x?",
+         "v": "a > 0 e Δ < 0"
+        },
+        {
+         "id": "ita-2.3:1nt75b0",
+         "f": "Mínimo de x + 1/x com x > 0?",
+         "v": "2"
+        },
+        {
+         "id": "ita-2.3:1etrhul",
+         "f": "Solução de 1/x < 2?",
+         "v": "x < 0 ou x > 1/2"
+        },
+        {
+         "id": "ita-2.3:1a0vmbl",
+         "f": "Quando posso elevar uma inequação ao quadrado?",
+         "v": "quando os dois lados são não negativos"
         }
        ],
        "exercicios": [
@@ -321,6 +812,128 @@
          "id": "ita-2.3:1sdcdm3",
          "p": "(x−1)/(x+2) ≥ 0.",
          "r": "x < −2 ou x ≥ 1"
+        },
+        {
+         "id": "ita-2.3:1qnhi1u",
+         "p": "Para que valores de k a expressão x² + kx + 9 é positiva para todo x real?",
+         "r": "−6 < k < 6, de k² − 36 < 0."
+        },
+        {
+         "id": "ita-2.3:13sy308",
+         "p": "Mínimo de x + 16/x para x > 0.",
+         "r": "8, em x = 4."
+        },
+        {
+         "id": "ita-2.3:11c0tes",
+         "p": "Quantos inteiros satisfazem (x − 3)/(x + 4) ≤ 0?",
+         "r": "7. São −3, −2, −1, 0, 1, 2 e 3; o −4 fica fora."
+        },
+        {
+         "id": "ita-2.3:10zp19a",
+         "p": "Resolva √(x − 1) < 3 − x.",
+         "r": "1 ≤ x < 2. Condições x ≥ 1 e x < 3; elevando, x² − 7x + 10 > 0."
+        },
+        {
+         "id": "ita-2.3:uptowo",
+         "p": "Resolva |x − 2| < |x + 4|.",
+         "r": "x > −1: mais perto de 2 que de −4."
+        },
+        {
+         "id": "ita-2.3:1ifilk7",
+         "p": "Resolva (x + 1)(x − 2)² ≤ 0.",
+         "r": "x ≤ −1 ou x = 2. O quadrado zera em 2, e isso também satisfaz."
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-2.4",
+       "cod": "2.4",
+       "nome": "Sistemas não lineares e radicais duplos",
+       "videos": [
+        {
+         "id": "nzRxQ5KDhos"
+        },
+        {
+         "id": "6bnrHTaViwo"
+        },
+        {
+         "id": "f51CDxEAlRg"
+        }
+       ],
+       "extras": [
+        {
+         "id": "paq1ps3QgD0"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Essencial.** Contar soluções reais de um sistema e simplificar raiz dentro de raiz são pedidos frequentes nas provas antigas.",
+       "checks": [],
+       "frase": "em sistema simétrico, troque x e y por soma e produto; em raiz dentro de raiz, procure um quadrado perfeito.",
+       "cartoes": [
+        {
+         "id": "ita-2.4:1itxspj",
+         "f": "x² + y² com s e p?",
+         "v": "s² − 2p"
+        },
+        {
+         "id": "ita-2.4:6er4wo",
+         "f": "Condição para x e y serem reais?",
+         "v": "s² ≥ 4p"
+        },
+        {
+         "id": "ita-2.4:y5k2j8",
+         "f": "√(7 + 2√10)?",
+         "v": "√5 + √2"
+        },
+        {
+         "id": "ita-2.4:1gx12e2",
+         "f": "√(3 − 2√2)?",
+         "v": "√2 − 1"
+        },
+        {
+         "id": "ita-2.4:1jh9hks",
+         "f": "√(2 + √(2 + …))?",
+         "v": "2"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-2.4:1vaeujn",
+         "p": "Quantas soluções reais (pares ordenados) tem x + y = 7 e xy = 12?",
+         "r": "2: (3, 4) e (4, 3)."
+        },
+        {
+         "id": "ita-2.4:1qk4t8a",
+         "p": "Quantas soluções reais tem x² + y² = 10 e xy = 3?",
+         "r": "4: (1, 3), (3, 1) e as duas com sinais trocados."
+        },
+        {
+         "id": "ita-2.4:kjc991",
+         "p": "Simplifique √(9 + 4√5).",
+         "r": "2 + √5. Soma 9 e produto 20: 4 e 5."
+        },
+        {
+         "id": "ita-2.4:1iw4jqp",
+         "p": "Calcule √(8 + 2√15) − √(8 − 2√15).",
+         "r": "2√3. São √5 + √3 e √5 − √3."
+        },
+        {
+         "id": "ita-2.4:11pf4uk",
+         "p": "Quantos pontos em comum têm y = x² e x² + y² = 2?",
+         "r": "2: (1, 1) e (−1, 1). y² + y − 2 = 0 e só y = 1 serve."
+        },
+        {
+         "id": "ita-2.4:11zans",
+         "p": "x³ − y³ = 26 e x − y = 2. Ache xy.",
+         "r": "3. 26 = 2(x² + xy + y²) = 2(4 + 3xy)."
+        },
+        {
+         "id": "ita-2.4:dlbkuy",
+         "p": "Calcule √(6 + √(6 + √(6 + …))).",
+         "r": "3. x² = 6 + x."
         }
        ],
        "fontes": "",
@@ -380,6 +993,26 @@
          "id": "ita-3.1:1cfet20",
          "f": "2ˣ = −4 tem solução real?",
          "v": "não"
+        },
+        {
+         "id": "ita-3.1:afhesf",
+         "f": "Equação com 4ˣ, 6ˣ e 9ˣ: o que fazer?",
+         "v": "dividir tudo por 9ˣ"
+        },
+        {
+         "id": "ita-3.1:1k0hd8l",
+         "f": "(2 + √3)ˣ e (2 − √3)ˣ: qual a relação?",
+         "v": "uma é o inverso da outra"
+        },
+        {
+         "id": "ita-3.1:18hteql",
+         "f": "Três casos de base elevada a expoente dar 1?",
+         "v": "base 1; expoente 0; base −1 com expoente par"
+        },
+        {
+         "id": "ita-3.1:1yem7sa",
+         "f": "Sobrou 1/8: quantas meias-vidas?",
+         "v": "3"
         }
        ],
        "exercicios": [
@@ -392,6 +1025,36 @@
          "id": "ita-3.1:zxpolf",
          "p": "(1/3)ˣ > 9.",
          "r": "x < −2"
+        },
+        {
+         "id": "ita-3.1:71l4a6",
+         "p": "Resolva 2ˣ⁺¹ + 2ˣ⁻¹ = 20.",
+         "r": "x = 3. Em evidência: 2ˣ · (5/2) = 20, 2ˣ = 8."
+        },
+        {
+         "id": "ita-3.1:572y5l",
+         "p": "Resolva 25ˣ − 6 · 5ˣ + 5 = 0.",
+         "r": "0 e 1."
+        },
+        {
+         "id": "ita-3.1:rayyiu",
+         "p": "Se 2ˣ + 2⁻ˣ = 5, quanto vale 4ˣ + 4⁻ˣ?",
+         "r": "23. É k² − 2 com k = 5."
+        },
+        {
+         "id": "ita-3.1:j4vmfl",
+         "p": "Resolva 9ˣ + 15ˣ = 2 · 25ˣ.",
+         "r": "x = 0. Dividindo por 25ˣ, y² + y − 2 = 0 com y = (3/5)ˣ."
+        },
+        {
+         "id": "ita-3.1:9uzm3g",
+         "p": "Uma colônia triplica a cada 4 h. Em quantas horas fica 81 vezes maior?",
+         "r": "16 h. 81 = 3⁴, 4 períodos de 4 h."
+        },
+        {
+         "id": "ita-3.1:1py7jf7",
+         "p": "Quantas soluções reais tem 2ˣ = 3 − x?",
+         "r": "1. Um lado cresce e o outro decresce; a solução é x = 1."
         }
        ],
        "fontes": "",
@@ -447,6 +1110,26 @@
          "id": "ita-3.2:13vfe2u",
          "f": "Primeira coisa a fazer numa equação com log?",
          "v": "condições de existência"
+        },
+        {
+         "id": "ita-3.2:5hesbr",
+         "f": "log₂ 3 · log₃ 8?",
+         "v": "3"
+        },
+        {
+         "id": "ita-3.2:4jjm7y",
+         "f": "log 5 em função de a = log 2?",
+         "v": "1 − a"
+        },
+        {
+         "id": "ita-3.2:14dbozd",
+         "f": "Quantos algarismos tem N?",
+         "v": "parte inteira de log N, mais 1"
+        },
+        {
+         "id": "ita-3.2:3xozrx",
+         "f": "Soluções de log₂ x² = 6?",
+         "v": "8 e −8"
         }
        ],
        "exercicios": [
@@ -459,6 +1142,119 @@
          "id": "ita-3.2:qqdphp",
          "p": "log na base 1/2 de (x−1) > 1.",
          "r": "1 < x < 3/2"
+        },
+        {
+         "id": "ita-3.2:1a36stg",
+         "p": "Calcule log₃ 4 · log₄ 5 · log₅ 9.",
+         "r": "2. A cadeia dá log₃ 9."
+        },
+        {
+         "id": "ita-3.2:1esd32s",
+         "p": "Resolva log₃ x + log₉ x = 3.",
+         "r": "9. (3/2) log₃ x = 3."
+        },
+        {
+         "id": "ita-3.2:1txn68v",
+         "p": "Se log 2 = a e log 3 = b, escreva log 45 em função de a e b.",
+         "r": "2b + 1 − a. 45 = 9 · 5 e log 5 = 1 − a."
+        },
+        {
+         "id": "ita-3.2:121b0sd",
+         "p": "Resolva (log₂ x)² − 3 log₂ x + 2 = 0.",
+         "r": "2 e 4."
+        },
+        {
+         "id": "ita-3.2:13vhrfr",
+         "p": "Resolva log₂(x + 1) + log₂(x − 1) = 3.",
+         "r": "3. x² − 1 = 8, com x > 1."
+        },
+        {
+         "id": "ita-3.2:16329y7",
+         "p": "Quantos algarismos tem 3⁵⁰? Use log 3 = 0,4771.",
+         "r": "24. 50 · 0,4771 = 23,855."
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-3.3",
+       "cod": "3.3",
+       "nome": "Funções hiperbólicas",
+       "videos": [
+        {
+         "id": "znVGKikWlJg"
+        },
+        {
+         "id": "7pEoZRVqTaE"
+        },
+        {
+         "id": "a4qXUOsQd6A"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Caíram em prova antiga como lista de identidades para julgar. Basta saber as definições e testar.",
+       "checks": [],
+       "frase": "são o seno e o cosseno feitos com exponenciais, com quase as mesmas fórmulas e alguns sinais trocados.",
+       "cartoes": [
+        {
+         "id": "ita-3.3:9vk8r3",
+         "f": "cosh²x − senh²x?",
+         "v": "1"
+        },
+        {
+         "id": "ita-3.3:1vwmhbq",
+         "f": "cosh x + senh x?",
+         "v": "eˣ"
+        },
+        {
+         "id": "ita-3.3:1mclecc",
+         "f": "Derivada de cosh x?",
+         "v": "senh x"
+        },
+        {
+         "id": "ita-3.3:1pl4eax",
+         "f": "Menor valor de cosh x?",
+         "v": "1"
+        },
+        {
+         "id": "ita-3.3:sgyo3g",
+         "f": "tgh x fica entre?",
+         "v": "−1 e 1"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-3.3:1aabfui",
+         "p": "Calcule senh(ln 3).",
+         "r": "4/3. (3 − 1/3)/2."
+        },
+        {
+         "id": "ita-3.3:sye7ni",
+         "p": "Se senh x = 3/4, quanto vale cosh x? E x?",
+         "r": "5/4 e ln 2."
+        },
+        {
+         "id": "ita-3.3:19mnqdq",
+         "p": "Derive ln(cosh x).",
+         "r": "tgh x."
+        },
+        {
+         "id": "ita-3.3:1dgjp35",
+         "p": "Escreva cosh²x em função de cosh 2x.",
+         "r": "(cosh 2x + 1)/2."
+        },
+        {
+         "id": "ita-3.3:1pyssyg",
+         "p": "Verdadeiro ou falso: 1 + tgh²x = 1/cosh²x.",
+         "r": "Falso. O certo é 1 − tgh²x."
+        },
+        {
+         "id": "ita-3.3:12lo3ej",
+         "p": "Resolva cosh x = 2.",
+         "r": "x = ln(2 + √3) ou x = −ln(2 + √3), porque cosh é par."
         }
        ],
        "fontes": "",
@@ -515,6 +1311,26 @@
          "id": "ita-4.1:v2krjf",
          "f": "f(x − 4) anda para onde?",
          "v": "4 à direita"
+        },
+        {
+         "id": "ita-4.1:9cqbtj",
+         "f": "Imagem de x/(x² + 1)?",
+         "v": "de −1/2 a 1/2"
+        },
+        {
+         "id": "ita-4.1:15dp0p6",
+         "f": "Produto de duas ímpares?",
+         "v": "par"
+        },
+        {
+         "id": "ita-4.1:uw3tcc",
+         "f": "Parte par de f?",
+         "v": "[f(x) + f(−x)]/2"
+        },
+        {
+         "id": "ita-4.1:1ieh5bv",
+         "f": "Período de f(kx), se f tem período T?",
+         "v": "T/|k|"
         }
        ],
        "exercicios": [
@@ -527,6 +1343,36 @@
          "id": "ita-4.1:1u9gw6p",
          "p": "x³ + x é par ou ímpar?",
          "r": "ímpar"
+        },
+        {
+         "id": "ita-4.1:1qnxcie",
+         "p": "Domínio de log(4 − x²)/√(x + 1).",
+         "r": "−1 < x < 2. De 4 − x² > 0 e x + 1 > 0."
+        },
+        {
+         "id": "ita-4.1:1xvthex",
+         "p": "Imagem de f(x) = 6/(x² + 2).",
+         "r": "0 < y ≤ 3. O denominador vai de 2 a infinito."
+        },
+        {
+         "id": "ita-4.1:9458uh",
+         "p": "f(x) = x³ + ax² + bx + c é ímpar. O que se conclui sobre a e c?",
+         "r": "a = 0 e c = 0; b é livre."
+        },
+        {
+         "id": "ita-4.1:hrrupz",
+         "p": "f(x + y) = f(x) · f(y), f nunca se anula e f(2) = 9. Quanto vale f(4)?",
+         "r": "81. f(4) = f(2)²."
+        },
+        {
+         "id": "ita-4.1:jupi2r",
+         "p": "f(x) + 2f(−x) = x + 3. Ache f(x).",
+         "r": "f(x) = 1 − x. Troque x por −x e resolva o sistema."
+        },
+        {
+         "id": "ita-4.1:1q2m56q",
+         "p": "Domínio de √(x² − 9)/(x − 5).",
+         "r": "x ≤ −3 ou x ≥ 3, com x ≠ 5."
         }
        ],
        "fontes": "",
@@ -581,6 +1427,26 @@
          "id": "ita-4.2:1c55uok",
          "f": "Se f(2) = 7, quanto é f⁻¹(7)?",
          "v": "2"
+        },
+        {
+         "id": "ita-4.2:11x2lai",
+         "f": "Funções de 3 elementos em 5: quantas injetoras?",
+         "v": "60"
+        },
+        {
+         "id": "ita-4.2:1mfylmi",
+         "f": "g ∘ f injetora obriga quem a ser injetora?",
+         "v": "f"
+        },
+        {
+         "id": "ita-4.2:19u8nip",
+         "f": "O que é involução?",
+         "v": "função que é a própria inversa"
+        },
+        {
+         "id": "ita-4.2:1gq5etr",
+         "f": "Quantas funções há de m em n elementos?",
+         "v": "nᵐ"
         }
        ],
        "exercicios": [
@@ -593,6 +1459,36 @@
          "id": "ita-4.2:1c4pi2g",
          "p": "Inversa de (2x+1)/(x−3).",
          "r": "(3x+1)/(x−2)"
+        },
+        {
+         "id": "ita-4.2:n48e0",
+         "p": "Quantas funções existem de um conjunto de 3 elementos em um de 4? E injetoras?",
+         "r": "64 e 24."
+        },
+        {
+         "id": "ita-4.2:330xdr",
+         "p": "Quantas funções sobrejetoras há de um conjunto de 4 elementos em um de 2?",
+         "r": "14. 2⁴ − 2."
+        },
+        {
+         "id": "ita-4.2:7h1vhi",
+         "p": "Se f(2x − 1) = 6x + 1, ache f(x).",
+         "r": "f(x) = 3x + 4. Com t = 2x − 1, x = (t + 1)/2."
+        },
+        {
+         "id": "ita-4.2:1tiif0y",
+         "p": "Inversa de f(x) = 3 + 2^(x − 1).",
+         "r": "f⁻¹(x) = 1 + log₂(x − 3), com x > 3."
+        },
+        {
+         "id": "ita-4.2:10nnaq7",
+         "p": "f(x) = 1/(1 − x). Quanto vale f aplicada 2027 vezes em x = 3?",
+         "r": "2/3. 2027 deixa resto 2 por 3, e f(f(x)) = (x − 1)/x."
+        },
+        {
+         "id": "ita-4.2:1ovxq35",
+         "p": "Em que ponto o gráfico de f(x) = x³ + x − 8 cruza o da inversa?",
+         "r": "(2, 2). f é crescente, então f(x) = x dá x³ = 8."
         }
        ],
        "fontes": "",
@@ -640,6 +1536,26 @@
          "id": "ita-4.3:1yzp68m",
          "f": "|2x + 1| = −3?",
          "v": "sem solução"
+        },
+        {
+         "id": "ita-4.3:1rt1o5b",
+         "f": "k entre as raízes de f(x) = ax² + bx + c: qual condição?",
+         "v": "a · f(k) < 0"
+        },
+        {
+         "id": "ita-4.3:1eiy1e",
+         "f": "Onde |x − a| + |x − b| + |x − c| é mínima?",
+         "v": "na mediana de a, b e c"
+        },
+        {
+         "id": "ita-4.3:fdzjgv",
+         "f": "|x² − 4| = 4 tem quantas soluções?",
+         "v": "3"
+        },
+        {
+         "id": "ita-4.3:1ck2c5m",
+         "f": "Raízes conhecidas: qual forma usar?",
+         "v": "a(x − r)(x − s)"
         }
        ],
        "exercicios": [
@@ -652,6 +1568,36 @@
          "id": "ita-4.3:1na4vo4",
          "p": "Valor mínimo de x² − 6x + 11.",
          "r": "2"
+        },
+        {
+         "id": "ita-4.3:1sc4b4q",
+         "p": "Valor máximo de −2x² + 12x − 10.",
+         "r": "8, em x = 3."
+        },
+        {
+         "id": "ita-4.3:d1vjuw",
+         "p": "Mínimo e máximo de x² − 6x + 5 no intervalo de 0 a 4.",
+         "r": "−4 e 5. O vértice x = 3 dá −4; as pontas dão 5 e −3."
+        },
+        {
+         "id": "ita-4.3:1k9gz3h",
+         "p": "Para que valores de m o número 2 fica entre as raízes de x² − mx + 6?",
+         "r": "m > 5. f(2) = 10 − 2m < 0."
+        },
+        {
+         "id": "ita-4.3:1mkaziw",
+         "p": "Quantas soluções reais tem x² − 3|x| = 0?",
+         "r": "3: 0, 3 e −3."
+        },
+        {
+         "id": "ita-4.3:1coojfr",
+         "p": "Valor mínimo de |x − 2| + |x − 7|.",
+         "r": "5, em qualquer x de 2 a 7."
+        },
+        {
+         "id": "ita-4.3:pehwxh",
+         "p": "Ingressos a R$ 20 vendem 100. Cada R$ 1 a mais perde 4 vendas. Que preço dá a maior receita?",
+         "r": "R$ 22,50. R = (20 + x)(100 − 4x), raízes −20 e 25, vértice 2,5."
         }
        ],
        "fontes": "",
@@ -717,6 +1663,26 @@
          "id": "ita-5.1:184o7wn",
          "f": "Período de sen 2x?",
          "v": "π"
+        },
+        {
+         "id": "ita-5.1:1wqd6gf",
+         "f": "Máximo de 3 sen x + 4 cos x?",
+         "v": "5"
+        },
+        {
+         "id": "ita-5.1:cwv0mv",
+         "f": "Ângulo entre os ponteiros às h horas e m minutos?",
+         "v": "|30h − 5,5m|"
+        },
+        {
+         "id": "ita-5.1:1nqdcl5",
+         "f": "sen(180° + x)?",
+         "v": "−sen x"
+        },
+        {
+         "id": "ita-5.1:1j4pvft",
+         "f": "Deslocamento de sen(2x − π/2)?",
+         "v": "π/4 para a direita"
         }
        ],
        "exercicios": [
@@ -729,6 +1695,36 @@
          "id": "ita-5.1:x3e19",
          "p": "sen x = 3/5 no 2º quadrante. Quanto vale cos x?",
          "r": "−4/5"
+        },
+        {
+         "id": "ita-5.1:1mp9xy7",
+         "p": "Em que quadrante está o arco de 1200°?",
+         "r": "2º. 1200 − 3 · 360 = 120."
+        },
+        {
+         "id": "ita-5.1:13iyemu",
+         "p": "Se tg x = 2 e x está no 3º quadrante, quanto vale cos x?",
+         "r": "−√5/5. sec²x = 1 + 4 = 5."
+        },
+        {
+         "id": "ita-5.1:14ber6d",
+         "p": "Simplifique (sen x + cos x)² + (sen x − cos x)².",
+         "r": "2. Os termos do meio se cancelam."
+        },
+        {
+         "id": "ita-5.1:db685g",
+         "p": "Qual o menor ângulo entre os ponteiros às 2h40?",
+         "r": "160°. |60 − 220| = 160."
+        },
+        {
+         "id": "ita-5.1:10b1efe",
+         "p": "Valor máximo de 5 sen x − 12 cos x + 1.",
+         "r": "14. A parte trigonométrica chega a 13."
+        },
+        {
+         "id": "ita-5.1:scaoo2",
+         "p": "Se sen x + cos x = 7/5, quanto vale sen x · cos x?",
+         "r": "12/25. 49/25 = 1 + 2 sen x cos x."
         }
        ],
        "fontes": "",
@@ -778,6 +1774,26 @@
          "id": "ita-5.2:eclcun",
          "f": "Solução geral de tg x = 1?",
          "v": "π/4 + kπ"
+        },
+        {
+         "id": "ita-5.2:1pvduoo",
+         "f": "sen(3x) = 1/2 tem quantas soluções em uma volta?",
+         "v": "6"
+        },
+        {
+         "id": "ita-5.2:55rmkq",
+         "f": "sen x cos x = sen x: posso dividir por sen x?",
+         "v": "não, fatore"
+        },
+        {
+         "id": "ita-5.2:4phf0n",
+         "f": "Solução de sen x > 1/2 em [0, 2π]?",
+         "v": "π/6 < x < 5π/6"
+        },
+        {
+         "id": "ita-5.2:6opkhc",
+         "f": "Equação só com sen², sen·cos e cos²: o que fazer?",
+         "v": "dividir por cos²x"
         }
        ],
        "exercicios": [
@@ -785,6 +1801,36 @@
          "id": "ita-5.2:9syvq2",
          "p": "2sen²x + sen x − 1 = 0 em [0, 2π).",
          "r": "π/6, 5π/6 e 3π/2"
+        },
+        {
+         "id": "ita-5.2:vn0d1w",
+         "p": "Resolva cos²x − cos x = 0 de 0 a 2π, sem contar 2π.",
+         "r": "0, π/2 e 3π/2."
+        },
+        {
+         "id": "ita-5.2:1pcohcl",
+         "p": "Quantas soluções tem cos 4x = 1/3 em uma volta completa?",
+         "r": "8."
+        },
+        {
+         "id": "ita-5.2:oxqe7x",
+         "p": "Resolva tg²x = 3 em uma volta.",
+         "r": "π/3, 2π/3, 4π/3 e 5π/3."
+        },
+        {
+         "id": "ita-5.2:1als8e8",
+         "p": "Resolva √3 sen x + cos x = 2 em uma volta.",
+         "r": "π/3. Dividindo por 2: sen(x + π/6) = 1."
+        },
+        {
+         "id": "ita-5.2:1j3cyjp",
+         "p": "Resolva cos 2x = cos x em uma volta, sem contar 2π.",
+         "r": "0, 2π/3 e 4π/3. Com y = cos x: 2y² − y − 1 = 0."
+        },
+        {
+         "id": "ita-5.2:41te3r",
+         "p": "Resolva cos x ≥ 1/2 de −π a π.",
+         "r": "−π/3 ≤ x ≤ π/3."
         }
        ],
        "fontes": "",
@@ -839,6 +1885,26 @@
          "id": "ita-5.3:1pmpmte",
          "f": "sen²a em função de cos 2a?",
          "v": "(1 − cos 2a)/2"
+        },
+        {
+         "id": "ita-5.3:1pu2hxz",
+         "f": "cos 3a?",
+         "v": "4cos³a − 3cos a"
+        },
+        {
+         "id": "ita-5.3:d9bva3",
+         "f": "cos 20° · cos 40° · cos 80°?",
+         "v": "1/8"
+        },
+        {
+         "id": "ita-5.3:u58st9",
+         "f": "tg 15°?",
+         "v": "2 − √3"
+        },
+        {
+         "id": "ita-5.3:1skeuaa",
+         "f": "Mínimo de sen⁴x + cos⁴x?",
+         "v": "1/2"
         }
        ],
        "exercicios": [
@@ -851,6 +1917,36 @@
          "id": "ita-5.3:1t5hzyt",
          "p": "sen x + cos x = 1/2. Quanto vale sen 2x?",
          "r": "−3/4"
+        },
+        {
+         "id": "ita-5.3:1tjasmr",
+         "p": "Se tg a = 1/2 e tg b = 1/3, quanto vale tg(a + b)?",
+         "r": "1. (5/6)/(5/6)."
+        },
+        {
+         "id": "ita-5.3:1ugl9ij",
+         "p": "Se sen x = 1/3, quanto vale cos 2x?",
+         "r": "7/9. 1 − 2/9."
+        },
+        {
+         "id": "ita-5.3:1t5tqfe",
+         "p": "Calcule sen 15° · cos 15°.",
+         "r": "1/4. É (sen 30°)/2."
+        },
+        {
+         "id": "ita-5.3:hj5jir",
+         "p": "Se cos x = 3/5 e x está no 4º quadrante, quanto vale sen 2x?",
+         "r": "−24/25. O seno é −4/5."
+        },
+        {
+         "id": "ita-5.3:oov6bs",
+         "p": "Simplifique (sen 3x + sen x)/(cos 3x + cos x).",
+         "r": "tg 2x. Transforme as duas somas em produto."
+        },
+        {
+         "id": "ita-5.3:14yjjdt",
+         "p": "Quanto vale cos²15° − sen²15°?",
+         "r": "√3/2. É cos 30°."
         }
        ],
        "fontes": "",
@@ -889,6 +1985,26 @@
          "id": "ita-5.4:5hzgby",
          "f": "Lados 3, 5 e 7: que tipo?",
          "v": "obtusângulo (49 > 34)"
+        },
+        {
+         "id": "ita-5.4:7ou10s",
+         "f": "Raio da inscrita a partir da área?",
+         "v": "área dividida pelo semiperímetro"
+        },
+        {
+         "id": "ita-5.4:1nk25s6",
+         "f": "Triângulo 3, 5, 7: maior ângulo?",
+         "v": "120°"
+        },
+        {
+         "id": "ita-5.4:lwbvqg",
+         "f": "Mediana relativa ao lado a?",
+         "v": "m² = (2b² + 2c² − a²)/4"
+        },
+        {
+         "id": "ita-5.4:7r20fr",
+         "f": "Área do triângulo 13, 14, 15?",
+         "v": "84"
         }
        ],
        "exercicios": [
@@ -896,6 +2012,128 @@
          "id": "ita-5.4:6pvc31",
          "p": "Lados 5 e 7 com ângulo de 60° entre eles. Terceiro lado?",
          "r": "√39"
+        },
+        {
+         "id": "ita-5.4:1k396ss",
+         "p": "Área do triângulo de lados 5, 6 e 7.",
+         "r": "6√6. p = 9 e √(9 · 4 · 3 · 2) = √216."
+        },
+        {
+         "id": "ita-5.4:1ah0svd",
+         "p": "Num triângulo, b = 4, c = 6 e a área é 6√3. Quais os valores possíveis do ângulo A?",
+         "r": "60° ou 120°. sen A = √3/2."
+        },
+        {
+         "id": "ita-5.4:1odisgd",
+         "p": "Lados 7, 8 e 9. Quanto mede a mediana relativa ao lado 8?",
+         "r": "7. (2 · 49 + 2 · 81 − 64)/4 = 49."
+        },
+        {
+         "id": "ita-5.4:gr8qj7",
+         "p": "Um lado mede 10 e está oposto a 45°. Outro ângulo mede 30°. Quanto mede o lado oposto a ele?",
+         "r": "5√2. 10 · (1/2)/(√2/2)."
+        },
+        {
+         "id": "ita-5.4:1fpbx81",
+         "p": "No triângulo de lados 13, 14 e 15, qual a altura relativa ao lado 14?",
+         "r": "12. 2 · 84/14."
+        },
+        {
+         "id": "ita-5.4:zm1rs9",
+         "p": "O triângulo de lados 6, 8 e 11 é acutângulo, retângulo ou obtusângulo?",
+         "r": "Obtusângulo: 121 > 100."
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-5.5",
+       "cod": "5.5",
+       "nome": "Funções trigonométricas inversas",
+       "videos": [
+        {
+         "id": "TzNt1UaIOoQ"
+        },
+        {
+         "id": "uOin0zvjrPc"
+        },
+        {
+         "id": "BT3pJZ5auLc"
+        }
+       ],
+       "extras": [
+        {
+         "id": "0n7mKZhO0Uw"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Essencial.** Já caíram para julgar qual afirmação é falsa, incluindo derivadas.",
+       "checks": [],
+       "frase": "arcsen responde \"que ângulo tem este seno?\", e, como há infinitos, combinou-se uma faixa única de resposta.",
+       "cartoes": [
+        {
+         "id": "ita-5.5:1im45bd",
+         "f": "Faixa do arccos?",
+         "v": "de 0 a π"
+        },
+        {
+         "id": "ita-5.5:13xz06u",
+         "f": "arcsen x + arccos x?",
+         "v": "π/2"
+        },
+        {
+         "id": "ita-5.5:11ogpnp",
+         "f": "arcsen(sen 2π/3)?",
+         "v": "π/3"
+        },
+        {
+         "id": "ita-5.5:1xy27pw",
+         "f": "cos(arcsen x)?",
+         "v": "√(1 − x²)"
+        },
+        {
+         "id": "ita-5.5:179zi39",
+         "f": "arctg x quando x → ∞?",
+         "v": "π/2"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-5.5:gn64l7",
+         "p": "arccos(−1/2).",
+         "r": "2π/3."
+        },
+        {
+         "id": "ita-5.5:13gywt0",
+         "p": "arcsen(sen 7π/6).",
+         "r": "−π/6."
+        },
+        {
+         "id": "ita-5.5:1ywj6pq",
+         "p": "tg(arccos(3/5)).",
+         "r": "4/3. Triângulo 3-4-5."
+        },
+        {
+         "id": "ita-5.5:qkdco3",
+         "p": "cos(2 arcsen(1/3)).",
+         "r": "7/9. 1 − 2 · (1/9)."
+        },
+        {
+         "id": "ita-5.5:15l1j29",
+         "p": "arctg 2 + arctg 3.",
+         "r": "3π/4. A tangente da soma é −1 e a soma passa de π/2."
+        },
+        {
+         "id": "ita-5.5:1ilzcp6",
+         "p": "Derive arctg(2x).",
+         "r": "2/(1 + 4x²)."
+        },
+        {
+         "id": "ita-5.5:fm07wp",
+         "p": "Domínio de arcsen(2x − 1).",
+         "r": "0 ≤ x ≤ 1."
         }
        ],
        "fontes": "",
@@ -955,6 +2193,26 @@
          "id": "ita-6.1:147x9v",
          "f": "O baricentro divide a mediana em quê?",
          "v": "2:1"
+        },
+        {
+         "id": "ita-6.1:1wdivwe",
+         "f": "Raio da inscrita no triângulo retângulo?",
+         "v": "(b + c − a)/2, com a a hipotenusa"
+        },
+        {
+         "id": "ita-6.1:15ppa3s",
+         "f": "Ângulo BIC no incentro?",
+         "v": "90° + A/2"
+        },
+        {
+         "id": "ita-6.1:1fxkjey",
+         "f": "As três medianas dividem o triângulo em quê?",
+         "v": "6 partes de mesma área"
+        },
+        {
+         "id": "ita-6.1:mk3qe1",
+         "f": "Quadrado inscrito com lado na base b e altura h?",
+         "v": "bh/(b + h)"
         }
        ],
        "exercicios": [
@@ -967,6 +2225,36 @@
          "id": "ita-6.1:vp093x",
          "p": "Área do triângulo equilátero de lado 6.",
          "r": "9√3"
+        },
+        {
+         "id": "ita-6.1:47aru8",
+         "p": "Num triângulo de área 60, D divide BC na razão BD : DC = 1 : 4. Qual a área de ABD?",
+         "r": "12. É 1/5 do total."
+        },
+        {
+         "id": "ita-6.1:10hg1uk",
+         "p": "Raio da circunferência inscrita no triângulo 8, 15 e 17.",
+         "r": "3. (8 + 15 − 17)/2."
+        },
+        {
+         "id": "ita-6.1:dw3kh",
+         "p": "Dois triângulos semelhantes têm áreas 18 e 50. Um lado do menor mede 6. Quanto mede o correspondente?",
+         "r": "10. A razão das áreas é 9/25, a dos lados é 3/5."
+        },
+        {
+         "id": "ita-6.1:1fksn6b",
+         "p": "No triângulo com AB = 6, AC = 9 e BC = 10, a bissetriz de A corta BC em D. Quanto mede BD?",
+         "r": "4. BD/DC = 6/9 e a soma é 10."
+        },
+        {
+         "id": "ita-6.1:3ghh0a",
+         "p": "Num triângulo retângulo, a altura divide a hipotenusa em 4 e 9. Quais a altura e a área?",
+         "r": "6 e 39. h² = 36; área 13 · 6/2."
+        },
+        {
+         "id": "ita-6.1:xc2pk2",
+         "p": "O ângulo A de um triângulo mede 50°. Quanto mede o ângulo entre as bissetrizes de B e C, no incentro?",
+         "r": "115°. 90° + 25°."
         }
        ],
        "fontes": "",
@@ -1018,6 +2306,26 @@
          "id": "ita-6.2:121a4vx",
          "f": "Diagonais do hexágono?",
          "v": "9"
+        },
+        {
+         "id": "ita-6.2:1qm9mcc",
+         "f": "Tangente comum externa a dois círculos tangentes por fora?",
+         "v": "2√(Rr)"
+        },
+        {
+         "id": "ita-6.2:imy7qa",
+         "f": "Lado do triângulo equilátero inscrito num círculo de raio R?",
+         "v": "R√3"
+        },
+        {
+         "id": "ita-6.2:xpequn",
+         "f": "Ptolomeu?",
+         "v": "produto das diagonais = soma dos produtos dos lados opostos"
+        },
+        {
+         "id": "ita-6.2:g69g7",
+         "f": "Ângulo entre corda e tangente?",
+         "v": "metade do arco compreendido"
         }
        ],
        "exercicios": [
@@ -1025,6 +2333,36 @@
          "id": "ita-6.2:fs9w91",
          "p": "Área do setor de raio 6 e ângulo de 60°.",
          "r": "6π"
+        },
+        {
+         "id": "ita-6.2:tyc4kb",
+         "p": "Dois círculos de raios 9 e 4 são tangentes por fora. Quanto mede a tangente comum externa?",
+         "r": "12. 2√36."
+        },
+        {
+         "id": "ita-6.2:trud3a",
+         "p": "Área da região entre um quadrado de lado 2 e o círculo inscrito nele.",
+         "r": "4 − π."
+        },
+        {
+         "id": "ita-6.2:13l2m25",
+         "p": "Um círculo tem raio 10. A que distância do centro está uma corda de 16?",
+         "r": "6. √(100 − 64)."
+        },
+        {
+         "id": "ita-6.2:ew941v",
+         "p": "De um ponto a 13 do centro de um círculo de raio 5, quanto mede a tangente?",
+         "r": "12."
+        },
+        {
+         "id": "ita-6.2:lfh23j",
+         "p": "Qual polígono regular tem ângulo interno de 150°?",
+         "r": "O dodecágono, 12 lados: o externo é 30° e 360/30 = 12."
+        },
+        {
+         "id": "ita-6.2:1s66n4i",
+         "p": "Num quadrilátero inscrito, um ângulo mede o dobro do oposto. Quanto medem?",
+         "r": "60° e 120°."
         }
        ],
        "fontes": "",
@@ -1088,6 +2426,26 @@
          "id": "ita-6.3:1log1od",
          "f": "Pirâmide cortada na metade da altura: fração do volume na ponta?",
          "v": "1/8"
+        },
+        {
+         "id": "ita-6.3:1cymklq",
+         "f": "Raio da esfera inscrita a partir do volume e da área total?",
+         "v": "3V/A"
+        },
+        {
+         "id": "ita-6.3:10m0wgj",
+         "f": "Água até metade da altura de um cone de ponta para baixo: que fração?",
+         "v": "1/8"
+        },
+        {
+         "id": "ita-6.3:13n4q2d",
+         "f": "Volume da calota de altura h?",
+         "v": "πh²(3R − h)/3"
+        },
+        {
+         "id": "ita-6.3:1wee9jt",
+         "f": "Menor caminho pela superfície de uma caixa?",
+         "v": "planificar e somar as duas menores dimensões"
         }
        ],
        "exercicios": [
@@ -1100,6 +2458,128 @@
          "id": "ita-6.3:1xw124z",
          "p": "Volume da esfera inscrita num cubo de aresta 6.",
          "r": "36π"
+        },
+        {
+         "id": "ita-6.3:canafy",
+         "p": "Raio da esfera circunscrita a uma caixa 2 × 3 × 6.",
+         "r": "7/2. A diagonal é √49 = 7."
+        },
+        {
+         "id": "ita-6.3:33o4wb",
+         "p": "Uma esfera de raio 3 é derretida e vira cones de raio 1 e altura 3. Quantos?",
+         "r": "36. 36π dividido por π."
+        },
+        {
+         "id": "ita-6.3:ainjb3",
+         "p": "Um tronco de cone tem raios 2 e 4 e altura 3. Qual o volume?",
+         "r": "28π. π · 3/3 · (16 + 4 + 8)."
+        },
+        {
+         "id": "ita-6.3:1vndoib",
+         "p": "Um setor de 120° e raio 9 vira um cone. Qual o raio da base e a altura?",
+         "r": "3 e 6√2. O arco mede 6π; altura √(81 − 9)."
+        },
+        {
+         "id": "ita-6.3:1qwig4r",
+         "p": "Uma pirâmide quadrada tem todas as arestas iguais a 2. Qual o volume?",
+         "r": "4√2/3. A meia diagonal da base é √2, altura √(4 − 2) = √2."
+        },
+        {
+         "id": "ita-6.3:1wsrqgq",
+         "p": "Um plano corta uma esfera de raio 5 a 3 do centro. Qual a área da seção?",
+         "r": "16π."
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-6.4",
+       "cod": "6.4",
+       "nome": "Poliedros regulares, planificações e cortes",
+       "videos": [
+        {
+         "id": "8E_M85hLVdM"
+        },
+        {
+         "id": "urEUESb2dN0"
+        },
+        {
+         "id": "O8y9VZVBmq0"
+        }
+       ],
+       "extras": [
+        {
+         "id": "0Ek1SjAe5kI"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Essencial.** Diagonais de poliedro, sólidos dentro do cubo e figuras para dobrar são assuntos repetidos na prova.",
+       "checks": [],
+       "frase": "conte faces, arestas e vértices com cuidado, e use o cubo como régua para os outros sólidos.",
+       "cartoes": [
+        {
+         "id": "ita-6.4:17lzzr1",
+         "f": "Diagonais espaciais?",
+         "v": "C(V, 2) − A − diagonais das faces"
+        },
+        {
+         "id": "ita-6.4:exfdw6",
+         "f": "Dual do cubo?",
+         "v": "octaedro"
+        },
+        {
+         "id": "ita-6.4:1fg19zt",
+         "f": "Tetraedro nos vértices alternados do cubo ocupa que fração?",
+         "v": "1/3"
+        },
+        {
+         "id": "ita-6.4:19d2g1p",
+         "f": "V, A e F do dodecaedro?",
+         "v": "20, 30 e 12"
+        },
+        {
+         "id": "ita-6.4:itgm6b",
+         "f": "Cubinhos sem tinta num cubo n × n × n?",
+         "v": "(n − 2)³"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-6.4:xyssn9",
+         "p": "Quantas diagonais espaciais tem um prisma pentagonal?",
+         "r": "10. C(10, 2) − 15 − (2 · 5 + 5 · 2) = 45 − 35."
+        },
+        {
+         "id": "ita-6.4:1ebcn67",
+         "p": "Um poliedro convexo tem 6 faces quadrangulares e 8 triangulares. Quantos vértices tem?",
+         "r": "12. A = 24, F = 14."
+        },
+        {
+         "id": "ita-6.4:sebou3",
+         "p": "Área total de um octaedro regular de aresta 2.",
+         "r": "8√3. Oito triângulos de área √3."
+        },
+        {
+         "id": "ita-6.4:e28uqw",
+         "p": "Volume do octaedro com vértices nos centros das faces de um cubo de aresta 6.",
+         "r": "36. 216/6."
+        },
+        {
+         "id": "ita-6.4:1d6dqn3",
+         "p": "Um cubo pintado é cortado em 125 cubinhos. Quantos têm exatamente uma face pintada?",
+         "r": "54. 6 · 3²."
+        },
+        {
+         "id": "ita-6.4:1ujd24c",
+         "p": "Quantas esferas há numa pilha de base quadrada com 5 por lado?",
+         "r": "55."
+        },
+        {
+         "id": "ita-6.4:1ndoz4z",
+         "p": "Quanto vale a soma dos ângulos de todas as faces de um poliedro convexo de 10 vértices?",
+         "r": "2880°. 8 · 360°."
         }
        ],
        "fontes": "",
@@ -1176,6 +2656,26 @@
          "id": "ita-7.1:1mll6l1",
          "f": "m de 2x − 5y + 1 = 0?",
          "v": "2/5"
+        },
+        {
+         "id": "ita-7.1:15j026s",
+         "f": "Produto escalar zero?",
+         "v": "vetores perpendiculares"
+        },
+        {
+         "id": "ita-7.1:1k5kbuj",
+         "f": "Feixe de retas pela interseção de A = 0 e B = 0?",
+         "v": "A + kB = 0"
+        },
+        {
+         "id": "ita-7.1:zrlauv",
+         "f": "Simétrico de P na reta ax + by + c = 0?",
+         "v": "P − 2f(P)/(a² + b²) · (a, b)"
+        },
+        {
+         "id": "ita-7.1:1ccmgax",
+         "f": "Menor caminho tocando uma reta?",
+         "v": "refletir um dos pontos"
         }
        ],
        "exercicios": [
@@ -1188,6 +2688,36 @@
          "id": "ita-7.1:ipkfet",
          "p": "Reta por (2, 3) perpendicular a y = 2x + 1.",
          "r": "y = −x/2 + 4"
+        },
+        {
+         "id": "ita-7.1:o3zay1",
+         "p": "O triângulo A(1, 1), B(4, 5), C(8, 2) é retângulo? Onde?",
+         "r": "Sim, em B. BA = (−3, −4), BC = (4, −3), produto 0."
+        },
+        {
+         "id": "ita-7.1:1k63uo",
+         "p": "Área do triângulo de vértices (1, 2), (4, 6) e (5, 1).",
+         "r": "19/2."
+        },
+        {
+         "id": "ita-7.1:a344uc",
+         "p": "Simétrico de (1, 2) em relação à reta x − y + 3 = 0.",
+         "r": "(−1, 4). f(P) = 2 e a² + b² = 2."
+        },
+        {
+         "id": "ita-7.1:1krpof5",
+         "p": "Distância entre as paralelas 3x + 4y − 5 = 0 e 3x + 4y + 10 = 0.",
+         "r": "3. |−5 − 10|/5."
+        },
+        {
+         "id": "ita-7.1:14p6p2o",
+         "p": "Reta por (1, 3) que forma com os eixos positivos um triângulo de área 6.",
+         "r": "3x + y = 6. De 1/p + 3/q = 1 e pq = 12 vem p = 2 e q = 6."
+        },
+        {
+         "id": "ita-7.1:nhuf60",
+         "p": "Que ponto do segmento de A(1, 1) a B(7, 10) está a 1/3 do caminho?",
+         "r": "(3, 4)."
         }
        ],
        "fontes": "",
@@ -1232,6 +2762,26 @@
          "id": "ita-7.2:1txxxjp",
          "f": "Corda com r = 5 e d = 3?",
          "v": "8"
+        },
+        {
+         "id": "ita-7.2:1dwe8ha",
+         "f": "Tangente a x² + y² = r² em (x₀, y₀)?",
+         "v": "xx₀ + yy₀ = r²"
+        },
+        {
+         "id": "ita-7.2:1jtri9t",
+         "f": "Comprimento da tangente saindo de P?",
+         "v": "raiz de C(P)"
+        },
+        {
+         "id": "ita-7.2:2mu57i",
+         "f": "Subtrair duas equações de circunferência dá o quê?",
+         "v": "a reta do eixo radical"
+        },
+        {
+         "id": "ita-7.2:1lwflmq",
+         "f": "Tangente aos dois eixos no 1º quadrante: onde é o centro?",
+         "v": "em (r, r)"
         }
        ],
        "exercicios": [
@@ -1239,6 +2789,123 @@
          "id": "ita-7.2:132ulk7",
          "p": "Centro e raio de x² + y² − 4x + 6y − 3 = 0.",
          "r": "(2, −3) e 4"
+        },
+        {
+         "id": "ita-7.2:4pnby6",
+         "p": "Tangente a x² + y² = 13 no ponto (2, 3).",
+         "r": "2x + 3y = 13."
+        },
+        {
+         "id": "ita-7.2:1txn2wa",
+         "p": "Equação da circunferência de diâmetro com extremos (1, 2) e (7, 10).",
+         "r": "(x − 4)² + (y − 6)² = 25."
+        },
+        {
+         "id": "ita-7.2:y7kpbx",
+         "p": "Para que valores de k a reta y = x + k é tangente a x² + y² = 8?",
+         "r": "k = 4 ou k = −4. |k|/√2 = 2√2."
+        },
+        {
+         "id": "ita-7.2:60ityb",
+         "p": "Menor distância de um ponto da circunferência x² + y² = 4 à reta 3x + 4y = 25.",
+         "r": "3. A reta está a 5 do centro, menos o raio 2."
+        },
+        {
+         "id": "ita-7.2:lgudiv",
+         "p": "Comprimento da corda que a reta x + y = 1 determina em x² + y² = 25.",
+         "r": "7√2. d² = 1/2, 2√(25 − 1/2) = 2√(49/2)."
+        },
+        {
+         "id": "ita-7.2:151s8sc",
+         "p": "Para que valores de m a equação x² + y² − 6x + 2y + m = 0 é uma circunferência?",
+         "r": "m < 10. r² = 9 + 1 − m."
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-7.3",
+       "cod": "7.3",
+       "nome": "Cônicas, vetores e pontos notáveis",
+       "videos": [
+        {
+         "id": "ijz4i6UK6Ww"
+        },
+        {
+         "id": "xaz2au3nILI"
+        },
+        {
+         "id": "ZjnILSAttec"
+        }
+       ],
+       "extras": [
+        {
+         "id": "I3jB1v-41vk"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Os pontos notáveis do triângulo com coordenadas já caíram; as cônicas completam o assunto.",
+       "checks": [],
+       "frase": "cada cônica é uma regra sobre distâncias, e completar quadrados mostra qual delas você tem.",
+       "cartoes": [
+        {
+         "id": "ita-7.3:g5ldfq",
+         "f": "c² na elipse e na hipérbole?",
+         "v": "a² − b² e a² + b²"
+        },
+        {
+         "id": "ita-7.3:rbcx94",
+         "f": "Assíntotas de x²/a² − y²/b² = 1?",
+         "v": "y = ±(b/a)x"
+        },
+        {
+         "id": "ita-7.3:1tear4w",
+         "f": "H em função de G e O?",
+         "v": "3G − 2O"
+        },
+        {
+         "id": "ita-7.3:t6rub",
+         "f": "Centro da circunferência dos nove pontos?",
+         "v": "ponto médio de OH"
+        },
+        {
+         "id": "ita-7.3:19ffrzi",
+         "f": "Área da elipse?",
+         "v": "πab"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-7.3:1gykmbo",
+         "p": "Focos de x²/25 + y²/9 = 1.",
+         "r": "(4, 0) e (−4, 0)."
+        },
+        {
+         "id": "ita-7.3:1rvwhlx",
+         "p": "Que curva é x² − 4y² + 2x + 8y − 7 = 0?",
+         "r": "Hipérbole: (x + 1)²/4 − (y − 1)² = 1."
+        },
+        {
+         "id": "ita-7.3:e55ldc",
+         "p": "Foco da parábola y = x²/8.",
+         "r": "(0, 2)."
+        },
+        {
+         "id": "ita-7.3:h1urpc",
+         "p": "Triângulo (0, 0), (6, 0) e (0, 8). Circuncentro, ortocentro e centro dos nove pontos.",
+         "r": "(3, 4), (0, 0) e (3/2, 2). O ângulo reto está na origem."
+        },
+        {
+         "id": "ita-7.3:1dr876y",
+         "p": "Para que valores de n a reta y = x + n é tangente a x²/16 + y²/9 = 1?",
+         "r": "n = 5 ou n = −5. n² = 16 + 9."
+        },
+        {
+         "id": "ita-7.3:ofbs32",
+         "p": "Maior valor de 2x + y sobre x²/4 + y²/9 = 1.",
+         "r": "5. √(4 · 4 + 9)."
         }
        ],
        "fontes": "",
@@ -1294,6 +2961,26 @@
          "id": "ita-8.1:1d53yt3",
          "f": "aₙ em função de Sₙ?",
          "v": "Sₙ − Sₙ₋₁"
+        },
+        {
+         "id": "ita-8.1:z8zpyd",
+         "f": "Quando a soma de uma PA decrescente é máxima?",
+         "v": "no último termo positivo"
+        },
+        {
+         "id": "ita-8.1:au7297",
+         "f": "Σ 1/(√k + √(k + 1)), de 1 a 99?",
+         "v": "9"
+        },
+        {
+         "id": "ita-8.1:rm7rvt",
+         "f": "aₙ₊₁ = 2aₙ + 1 com a₁ = 1?",
+         "v": "2ⁿ − 1"
+        },
+        {
+         "id": "ita-8.1:1hjyhv6",
+         "f": "As duas partes da indução?",
+         "v": "base e passo"
         }
        ],
        "exercicios": [
@@ -1301,6 +2988,36 @@
          "id": "ita-8.1:1njy02g",
          "p": "a₃ = 7 e a₇ = 19. Calcule S₁₀.",
          "r": "145"
+        },
+        {
+         "id": "ita-8.1:zyvi89",
+         "p": "Quantos múltiplos de 6 há entre 100 e 400?",
+         "r": "50. De 102 a 396: 294/6 + 1."
+        },
+        {
+         "id": "ita-8.1:1wrad8g",
+         "p": "Três números em PA somam 15 e têm produto 80. Quais são?",
+         "r": "2, 5 e 8. (5 − x) · 5 · (5 + x) = 80."
+        },
+        {
+         "id": "ita-8.1:5r8m9c",
+         "p": "Calcule 1/(1 · 3) + 1/(3 · 5) + … + 1/(19 · 21).",
+         "r": "10/21. Cada termo é metade de 1/(2k − 1) − 1/(2k + 1)."
+        },
+        {
+         "id": "ita-8.1:6m4lol",
+         "p": "Se Sₙ = 2n² − n, qual é a₁₀?",
+         "r": "37. 190 − 153."
+        },
+        {
+         "id": "ita-8.1:1oqi2uc",
+         "p": "Calcule 1² + 2² + … + 20².",
+         "r": "2870. 20 · 21 · 41/6."
+        },
+        {
+         "id": "ita-8.1:933yxi",
+         "p": "Numa PA, a soma dos 10 primeiros termos é 100 e a dos 20 primeiros é 400. Ache a₁ e r.",
+         "r": "1 e 2. A soma é n²."
         }
        ],
        "fontes": "",
@@ -1345,6 +3062,26 @@
          "id": "ita-8.2:sbyosp",
          "f": "Termo do meio ao quadrado?",
          "v": "produto dos vizinhos"
+        },
+        {
+         "id": "ita-8.2:o1a5v1",
+         "f": "1 + 2x + 3x² + …, com |x| < 1?",
+         "v": "1/(1 − x)²"
+        },
+        {
+         "id": "ita-8.2:e7v0xg",
+         "f": "Quadrados pelos pontos médios: razão das áreas?",
+         "v": "1/2"
+        },
+        {
+         "id": "ita-8.2:19s39kw",
+         "f": "1 − 1/2 + 1/4 − …?",
+         "v": "2/3"
+        },
+        {
+         "id": "ita-8.2:4a2j93",
+         "f": "Produto de n termos de PG, n ímpar?",
+         "v": "termo do meio elevado a n"
         }
        ],
        "exercicios": [
@@ -1357,6 +3094,128 @@
          "id": "ita-8.2:12p2ac",
          "p": "a₁ = 3 e q = 2. Calcule S₆.",
          "r": "189"
+        },
+        {
+         "id": "ita-8.2:13jnrih",
+         "p": "Numa PG, a₂ = 6 e a₅ = 48. Calcule a₈.",
+         "r": "384. q³ = 8."
+        },
+        {
+         "id": "ita-8.2:iz40uo",
+         "p": "Calcule 1/3 + 2/9 + 3/27 + 4/81 + …",
+         "r": "3/4. x/(1 − x)² com x = 1/3."
+        },
+        {
+         "id": "ita-8.2:z5ocyb",
+         "p": "Escreva 0,1666… como fração.",
+         "r": "1/6. 1/10 + (6/100)/(1 − 1/10)."
+        },
+        {
+         "id": "ita-8.2:1bw27at",
+         "p": "Soma infinita 12, razão 1/3. Qual o 1º termo?",
+         "r": "8."
+        },
+        {
+         "id": "ita-8.2:1rz4rqe",
+         "p": "Um triângulo equilátero tem lado 4; ligam-se os pontos médios sem parar. Soma de todas as áreas?",
+         "r": "16√3/3. 4√3/(1 − 1/4)."
+        },
+        {
+         "id": "ita-8.2:1oovg08",
+         "p": "Uma dívida de R$ 1.000 cresce 10% ao mês. Quanto se deve depois de 3 meses sem pagar?",
+         "r": "R$ 1.331."
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-8.3",
+       "cod": "8.3",
+       "nome": "Limites de sequências e séries",
+       "videos": [
+        {
+         "id": "e5Vd3wiM6HI"
+        },
+        {
+         "id": "QnF3nscPtG4"
+        },
+        {
+         "id": "xQF_sawo5Tc"
+        }
+       ],
+       "extras": [
+        {
+         "id": "SLy9FQxHiOI"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Combine com o módulo de limites. A prova já pediu convergência de sequências e soma de séries com sinal alternado e com complexos.",
+       "checks": [],
+       "frase": "sequência converge se os termos se aproximam de um número; série converge se as somas parciais se aproximam.",
+       "cartoes": [
+        {
+         "id": "ita-8.3:imwc51",
+         "f": "Termo vai a 0 garante convergência?",
+         "v": "não"
+        },
+        {
+         "id": "ita-8.3:gi4tge",
+         "f": "(1 + a/n)ⁿ?",
+         "v": "eᵃ"
+        },
+        {
+         "id": "ita-8.3:1di6fag",
+         "f": "Teste da razão com L = 1?",
+         "v": "não decide"
+        },
+        {
+         "id": "ita-8.3:cg7vlz",
+         "f": "Σ 1/n! a partir de n = 0?",
+         "v": "e"
+        },
+        {
+         "id": "ita-8.3:whchz4",
+         "f": "1 − 1/3 + 1/5 − …?",
+         "v": "π/4"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-8.3:bo3cgc",
+         "p": "lim (3n² + n)/(5n² − 1).",
+         "r": "3/5."
+        },
+        {
+         "id": "ita-8.3:agod59",
+         "p": "lim (1 − 2/n)ⁿ.",
+         "r": "e⁻²."
+        },
+        {
+         "id": "ita-8.3:5ew3oe",
+         "p": "Σ 2ⁿ/n!, de n = 0 a infinito.",
+         "r": "e²."
+        },
+        {
+         "id": "ita-8.3:1606ceq",
+         "p": "Para que valores de p a série Σ 1/n^(2p) converge?",
+         "r": "p > 1/2."
+        },
+        {
+         "id": "ita-8.3:12hwkbd",
+         "p": "a₁ = 3 e aₙ₊₁ = √(6 + aₙ). Qual o limite?",
+         "r": "3. É constante, porque √9 = 3."
+        },
+        {
+         "id": "ita-8.3:9nmr12",
+         "p": "Σ 1/(n(n + 1)), de n = 1 a infinito.",
+         "r": "1. Telescópica."
+        },
+        {
+         "id": "ita-8.3:1ibcwxl",
+         "p": "A sequência (−1)ⁿ · n/(n + 1) converge?",
+         "r": "Não. Os pares vão a 1 e os ímpares, a −1."
         }
        ],
        "fontes": "",
@@ -1432,6 +3291,26 @@
          "id": "ita-9.1:1cpirlj",
          "f": "C(n, p) = C(n, ?)",
          "v": "n − p"
+        },
+        {
+         "id": "ita-9.1:4myewi",
+         "f": "6 pessoas em 3 duplas sem nome?",
+         "v": "15"
+        },
+        {
+         "id": "ita-9.1:7ovaan",
+         "f": "x + y + z = 10 com inteiros positivos?",
+         "v": "C(9, 2) = 36"
+        },
+        {
+         "id": "ita-9.1:1vo04dm",
+         "f": "p sinais + e q sinais −, sem dois − juntos?",
+         "v": "C(p + 1, q)"
+        },
+        {
+         "id": "ita-9.1:6epn3z",
+         "f": "Caminhos na grade de (0, 0) a (a, b)?",
+         "v": "C(a + b, a)"
         }
        ],
        "exercicios": [
@@ -1444,6 +3323,36 @@
          "id": "ita-9.1:1nhebge",
          "p": "Comissões de 3, entre 5 mulheres e 4 homens, com ao menos 1 mulher.",
          "r": "80"
+        },
+        {
+         "id": "ita-9.1:jwpcvi",
+         "p": "Anagramas de ARARA.",
+         "r": "10. 5!/(3! · 2!)."
+        },
+        {
+         "id": "ita-9.1:1q64wz9",
+         "p": "De quantas formas 8 pessoas se dividem em 2 equipes de 4, sem nome?",
+         "r": "35. C(8, 4)/2."
+        },
+        {
+         "id": "ita-9.1:ytbnh4",
+         "p": "Quantas soluções em inteiros positivos tem x + y + z + w = 12?",
+         "r": "165. C(11, 3)."
+        },
+        {
+         "id": "ita-9.1:ua392z",
+         "p": "Quantos números de 3 algarismos têm pelo menos um 7?",
+         "r": "252. 900 − 8 · 9 · 9."
+        },
+        {
+         "id": "ita-9.1:xt18vi",
+         "p": "5 casais em roda, cada casal junto. De quantas formas?",
+         "r": "768. 4! · 2⁵."
+        },
+        {
+         "id": "ita-9.1:1mr0f9f",
+         "p": "Quantas sequências de 7 dígitos 0 e 1 não têm dois 1 vizinhos?",
+         "r": "34. Fibonacci: 2, 3, 5, 8, 13, 21, 34."
         }
        ],
        "fontes": "",
@@ -1494,6 +3403,26 @@
          "id": "ita-9.2:xpmzzk",
          "f": "C(7, 2) + C(7, 3)?",
          "v": "C(8, 3) = 56"
+        },
+        {
+         "id": "ita-9.2:nzqeep",
+         "f": "Coeficiente de x²y²z em (x + y + z)⁵?",
+         "v": "30"
+        },
+        {
+         "id": "ita-9.2:yay3ks",
+         "f": "Soma dos quadrados da linha n de Pascal?",
+         "v": "C(2n, n)"
+        },
+        {
+         "id": "ita-9.2:1co29e6",
+         "f": "Σ k · C(n, k)?",
+         "v": "n · 2ⁿ⁻¹"
+        },
+        {
+         "id": "ita-9.2:19irup5",
+         "f": "Quantos termos tem (a + b + c)ⁿ?",
+         "v": "C(n + 2, 2)"
         }
        ],
        "exercicios": [
@@ -1501,6 +3430,36 @@
          "id": "ita-9.2:uimwa2",
          "p": "Coeficiente de x³ em (x+2)⁵.",
          "r": "40"
+        },
+        {
+         "id": "ita-9.2:1xh0beg",
+         "p": "Termo independente de (x² + 1/x)⁶.",
+         "r": "15. Expoente 12 − 3k = 0, k = 4."
+        },
+        {
+         "id": "ita-9.2:g1jnfk",
+         "p": "Coeficiente de x² em (1 + x)(1 − 2x)⁵.",
+         "r": "30. 40 − 10."
+        },
+        {
+         "id": "ita-9.2:177c7xm",
+         "p": "Calcule C(5, 0)² + C(5, 1)² + … + C(5, 5)².",
+         "r": "252. É C(10, 5)."
+        },
+        {
+         "id": "ita-9.2:jxzb32",
+         "p": "Soma dos coeficientes de (3x − y)⁸.",
+         "r": "256. Troque x e y por 1."
+        },
+        {
+         "id": "ita-9.2:uguf7t",
+         "p": "Soma dos coeficientes das potências pares de x em (1 + x)¹⁰.",
+         "r": "512. (2¹⁰ + 0)/2."
+        },
+        {
+         "id": "ita-9.2:1mvb9op",
+         "p": "Resto de 6²⁰ na divisão por 25.",
+         "r": "1. (1 + 5)²⁰ = 1 + 100 + múltiplos de 25."
         }
        ],
        "fontes": "",
@@ -1556,6 +3515,26 @@
          "id": "ita-9.3:1ez3iqj",
          "f": "Excludentes com chance positiva podem ser independentes?",
          "v": "não"
+        },
+        {
+         "id": "ita-9.3:6yjxtv",
+         "f": "Média de lançamentos até sair um 6?",
+         "v": "6"
+        },
+        {
+         "id": "ita-9.3:1pr3yqo",
+         "f": "Variância em função de E(X²)?",
+         "v": "E(X²) − E(X)²"
+        },
+        {
+         "id": "ita-9.3:1j8gz4z",
+         "f": "E(X + Y) = E(X) + E(Y) exige independência?",
+         "v": "não"
+        },
+        {
+         "id": "ita-9.3:6k2vh2",
+         "f": "Quem começa no jogo da primeira cara ganha com que chance?",
+         "v": "2/3"
         }
        ],
        "exercicios": [
@@ -1568,6 +3547,121 @@
          "id": "ita-9.3:8ejecx",
          "p": "Três moedas: exatamente 2 caras.",
          "r": "3/8"
+        },
+        {
+         "id": "ita-9.3:2564ty",
+         "p": "Três dados: qual a chance de saírem três valores diferentes?",
+         "r": "5/9. (6 · 5 · 4)/216."
+        },
+        {
+         "id": "ita-9.3:vf5vf6",
+         "p": "Urna com 4 brancas e 6 pretas; retiram-se 3 sem repor. Chance de exatamente 2 brancas?",
+         "r": "3/10. C(4, 2) · 6/C(10, 3) = 36/120."
+        },
+        {
+         "id": "ita-9.3:11b6djz",
+         "p": "P(A) = 0,5, P(B) = 0,4 e A e B independentes. Quanto vale P(A ∪ B)?",
+         "r": "0,7. 0,9 − 0,2."
+        },
+        {
+         "id": "ita-9.3:tr40qz",
+         "p": "Máquina 1 faz 60% das peças, com 2% de defeito; a 2 faz 40%, com 5%. Uma peça é defeituosa. Chance de ser da 2?",
+         "r": "5/8. 0,020/0,032."
+        },
+        {
+         "id": "ita-9.3:uo09h2",
+         "p": "Um jogo paga R$ 10 se saírem duas caras em duas moedas e custa R$ 3. Qual o ganho médio?",
+         "r": "−R$ 0,50. 10/4 − 3."
+        },
+        {
+         "id": "ita-9.3:1253zgo",
+         "p": "Corta-se um segmento em um ponto ao acaso. Chance de o pedaço maior ter mais que o dobro do menor?",
+         "r": "2/3. O corte precisa cair no primeiro ou no último terço."
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-9.4",
+       "cod": "9.4",
+       "nome": "Contagem com simetria, grafos e estratégia",
+       "videos": [
+        {
+         "id": "cbPRXMl11bw"
+        },
+        {
+         "id": "rtaA-_-0bEw"
+        }
+       ],
+       "extras": [
+        {
+         "id": "6kfbotHL0fs",
+         "nota": "Burnside, em inglês"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Pintar cubos, percorrer arestas e problemas de lógica já apareceram na prova.",
+       "checks": [],
+       "frase": "quando duas configurações contam como a mesma, divida pelas repetições com cuidado, ou use a média de Burnside.",
+       "cartoes": [
+        {
+         "id": "ita-9.4:1onzr3n",
+         "f": "Pintar as 6 faces do cubo com 6 cores?",
+         "v": "30"
+        },
+        {
+         "id": "ita-9.4:107czoz",
+         "f": "Quantas rotações tem o cubo?",
+         "v": "24"
+        },
+        {
+         "id": "ita-9.4:10eg770",
+         "f": "Condição para percorrer todas as arestas uma vez?",
+         "v": "0 ou 2 vértices de grau ímpar"
+        },
+        {
+         "id": "ita-9.4:117rjpp",
+         "f": "Casa dos pombos com kn + 1 objetos em n caixas?",
+         "v": "alguma tem ao menos k + 1"
+        },
+        {
+         "id": "ita-9.4:1rt5ttn",
+         "f": "Subir 5 degraus de 1 ou 2?",
+         "v": "8 formas"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-9.4:6cucuf",
+         "p": "De quantas formas se pintam as 4 faces de um tetraedro regular com 4 cores diferentes, uma por face?",
+         "r": "2. 4!/12."
+        },
+        {
+         "id": "ita-9.4:yp7w9z",
+         "p": "Quantas pessoas garantem 3 nascidas no mesmo mês?",
+         "r": "25. 2 · 12 + 1."
+        },
+        {
+         "id": "ita-9.4:5l36jj",
+         "p": "Quantos colares de 3 contas em 2 cores existem, contando rotações como iguais?",
+         "r": "4. (8 + 2 + 2)/3."
+        },
+        {
+         "id": "ita-9.4:1wm04i2",
+         "p": "O desenho de um quadrado com as duas diagonais, que se cruzam sem formar vértice, pode ser feito sem tirar o lápis nem repetir linha?",
+         "r": "Não. Os 4 vértices têm grau 3."
+        },
+        {
+         "id": "ita-9.4:xupq50",
+         "p": "De quantas formas se cobre uma faixa 2 × 6 com dominós 2 × 1?",
+         "r": "13. É Fibonacci: 1, 2, 3, 5, 8, 13."
+        },
+        {
+         "id": "ita-9.4:118nmdw",
+         "p": "Escolhem-se 6 números de 1 a 10. Prove que dois deles somam 11.",
+         "r": "Os pares 1-10, 2-9, 3-8, 4-7 e 5-6 são 5 caixas para 6 números."
         }
        ],
        "fontes": "",
@@ -1630,6 +3724,26 @@
          "id": "ita-10.1:1e1xv84",
          "f": "3×2 por 2×5 dá?",
          "v": "3×5"
+        },
+        {
+         "id": "ita-10.1:1irl5n7",
+         "f": "Em ABv, quem age primeiro?",
+         "v": "B"
+        },
+        {
+         "id": "ita-10.1:1x40z",
+         "f": "Cayley-Hamilton em ordem 2?",
+         "v": "A² − (tr A)A + (det A)I = 0"
+        },
+        {
+         "id": "ita-10.1:i1era7",
+         "f": "A² − 3A + I = 0: qual é A⁻¹?",
+         "v": "3I − A"
+        },
+        {
+         "id": "ita-10.1:1ekk6kf",
+         "f": "tr(AB) e tr(BA)?",
+         "v": "iguais"
         }
        ],
        "exercicios": [
@@ -1637,6 +3751,36 @@
          "id": "ita-10.1:1340hev",
          "p": "A é 2×3 e B é 3×4. Ordem de AB?",
          "r": "2×4"
+        },
+        {
+         "id": "ita-10.1:vgbxr3",
+         "p": "A = [1 2; 0 1]. Calcule A¹⁰.",
+         "r": "[1 20; 0 1]."
+        },
+        {
+         "id": "ita-10.1:1kawh9d",
+         "p": "A = [0 −1; 1 0]. Calcule A²⁰²⁷.",
+         "r": "[0 1; −1 0]. A⁴ = I e o resto de 2027 por 4 é 3."
+        },
+        {
+         "id": "ita-10.1:1tojyck",
+         "p": "Inversa de [4 7; 2 6].",
+         "r": "(1/10) · [6 −7; −2 4]."
+        },
+        {
+         "id": "ita-10.1:1p7z7pq",
+         "p": "A é idempotente e inversível. Quem é A?",
+         "r": "A identidade: multiplique A² = A por A⁻¹."
+        },
+        {
+         "id": "ita-10.1:tom7nh",
+         "p": "A de ordem 2 tem traço 5 e determinante 6. Escreva A² em função de A.",
+         "r": "A² = 5A − 6I."
+        },
+        {
+         "id": "ita-10.1:teajts",
+         "p": "Se A e B são simétricas, quando AB é simétrica?",
+         "r": "Quando AB = BA, porque (AB)ᵗ = BA."
         }
        ],
        "fontes": "",
@@ -1678,6 +3822,26 @@
          "id": "ita-10.2:1ta59eg",
          "f": "Duas linhas proporcionais?",
          "v": "0"
+        },
+        {
+         "id": "ita-10.2:13xxmpj",
+         "f": "Diagonal a e resto b, ordem n?",
+         "v": "(a − b)ⁿ⁻¹[a + (n − 1)b]"
+        },
+        {
+         "id": "ita-10.2:1vced0z",
+         "f": "det(adj A), ordem n?",
+         "v": "(det A)ⁿ⁻¹"
+        },
+        {
+         "id": "ita-10.2:l57f7h",
+         "f": "Bloco [A B; 0 D]?",
+         "v": "det A · det D"
+        },
+        {
+         "id": "ita-10.2:1c4h4ox",
+         "f": "M muda as áreas por quanto?",
+         "v": "por |det M|"
         }
        ],
        "exercicios": [
@@ -1685,6 +3849,36 @@
          "id": "ita-10.2:1vr7xea",
          "p": "A de ordem 3 com det A = 2. Quanto é det(2A)?",
          "r": "16"
+        },
+        {
+         "id": "ita-10.2:vwyszm",
+         "p": "Determinante da matriz de linhas (2 1 1), (1 2 1), (1 1 2).",
+         "r": "4. (2 − 1)² · (2 + 2)."
+        },
+        {
+         "id": "ita-10.2:yqefta",
+         "p": "A é de ordem 4 e det A = 3. Quanto vale det(−A)?",
+         "r": "3. (−1)⁴ = 1."
+        },
+        {
+         "id": "ita-10.2:fqkwyl",
+         "p": "A é de ordem 3 e det(2A) = 40. Quanto vale det(A⁻¹)?",
+         "r": "1/5. det A = 5."
+        },
+        {
+         "id": "ita-10.2:g4fua9",
+         "p": "Resolva em x: det de [x 1; 4 x − 3] = 0.",
+         "r": "x = 4 ou x = −1."
+        },
+        {
+         "id": "ita-10.2:1sn631f",
+         "p": "Determinante de linhas (1 1 1), (2 3 5), (4 9 25).",
+         "r": "6. Vandermonde: (3 − 2)(5 − 2)(5 − 3)."
+        },
+        {
+         "id": "ita-10.2:1f817rs",
+         "p": "A é de ordem 3 com A · Aᵗ = 4I. Quais os valores de det A?",
+         "r": "8 ou −8. (det A)² = 64."
         }
        ],
        "fontes": "",
@@ -1729,6 +3923,26 @@
          "id": "ita-10.3:vq4nib",
          "f": "0 = 7 no fim?",
          "v": "impossível"
+        },
+        {
+         "id": "ita-10.3:g0hfnt",
+         "f": "Variáveis livres?",
+         "v": "incógnitas menos posto"
+        },
+        {
+         "id": "ita-10.3:17rn9f7",
+         "f": "Diferença entre duas soluções de AX = B resolve o quê?",
+         "v": "AX = 0"
+        },
+        {
+         "id": "ita-10.3:105aik5",
+         "f": "1/x e 1/y no sistema: o que fazer?",
+         "v": "trocar de variável"
+        },
+        {
+         "id": "ita-10.3:164dkpj",
+         "f": "Menos equações que incógnitas garante infinitas?",
+         "v": "não, pode ser impossível"
         }
        ],
        "exercicios": [
@@ -1736,6 +3950,131 @@
          "id": "ita-10.3:ctcgtd",
          "p": "x + y = 2 e 2x + ky = 4. Discuta em k.",
          "r": "k ≠ 2: única, (2, 0); k = 2: infinitas"
+        },
+        {
+         "id": "ita-10.3:1wumh3k",
+         "p": "Resolva x + y = 5, y + z = 7 e x + z = 6.",
+         "r": "x = 2, y = 3 e z = 4. A soma das três dá x + y + z = 9."
+        },
+        {
+         "id": "ita-10.3:1v9dnaj",
+         "p": "Para que valor de k o sistema kx + y = 1 e x + ky = 1 é impossível?",
+         "r": "k = −1. Com k = 1, há infinitas soluções."
+        },
+        {
+         "id": "ita-10.3:1ragv6w",
+         "p": "Para que valores de m o sistema x + my = 0 e mx + 4y = 0 tem solução diferente da nula?",
+         "r": "m = 2 ou m = −2."
+        },
+        {
+         "id": "ita-10.3:1qw99wh",
+         "p": "2x + 3y + 4z = 20 e 4x + 3y + 2z = 16. Quanto vale x + y + z?",
+         "r": "6. Some e divida por 6."
+        },
+        {
+         "id": "ita-10.3:1a2kk2d",
+         "p": "Quantas soluções em inteiros positivos tem 2x + 5y = 40?",
+         "r": "3: (15, 2), (10, 4) e (5, 6)."
+        },
+        {
+         "id": "ita-10.3:a01xi0",
+         "p": "Um sistema tem 5 incógnitas e posto 3, e é possível. Quantos parâmetros livres tem a solução?",
+         "r": "2."
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-10.4",
+       "cod": "10.4",
+       "nome": "Autovalores e autovetores",
+       "videos": [
+        {
+         "id": "XAwWZ1lqpqo"
+        },
+        {
+         "id": "RB_Q3NBaB5o"
+        },
+        {
+         "id": "ZLsseDaCvvE"
+        },
+        {
+         "id": "JrfULWxOTC8"
+        }
+       ],
+       "extras": [
+        {
+         "id": "DMm6z9hHIGY"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Essencial.** Já caiu identificar qual vetor não é autovetor de uma matriz, e o assunto volta em aprendizado de máquina.",
+       "checks": [],
+       "frase": "autovetor é a direção que a matriz só estica, sem girar; o autovalor diz quanto.",
+       "cartoes": [
+        {
+         "id": "ita-10.4:1961425",
+         "f": "Como testar se v é autovetor?",
+         "v": "ver se Av é múltiplo de v"
+        },
+        {
+         "id": "ita-10.4:bch7wv",
+         "f": "Soma e produto dos autovalores?",
+         "v": "traço e determinante"
+        },
+        {
+         "id": "ita-10.4:tw8100",
+         "f": "Autovalores de uma triangular?",
+         "v": "os da diagonal"
+        },
+        {
+         "id": "ita-10.4:fvnalt",
+         "f": "Autovalor de A⁻¹?",
+         "v": "1/λ"
+        },
+        {
+         "id": "ita-10.4:l86gm0",
+         "f": "O vetor nulo pode ser autovetor?",
+         "v": "não"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-10.4:167imzs",
+         "p": "Autovalores de [1 2; 2 1].",
+         "r": "3 e −1. Soma 2, produto −3."
+        },
+        {
+         "id": "ita-10.4:1to7kc0",
+         "p": "(1, 2) é autovetor de [3 1; 2 4]?",
+         "r": "Sim, com λ = 5: o produto é (5, 10)."
+        },
+        {
+         "id": "ita-10.4:vc2a0u",
+         "p": "A é 2 × 2 com traço 7 e determinante 12. Quais os autovalores?",
+         "r": "3 e 4."
+        },
+        {
+         "id": "ita-10.4:2x2hqm",
+         "p": "Os autovalores de A são 2 e 3. Quais os de A² − A?",
+         "r": "2 e 6. λ² − λ."
+        },
+        {
+         "id": "ita-10.4:13qp88e",
+         "p": "Para que k a matriz [2 k; 3 6] tem autovalor 0?",
+         "r": "k = 4. O determinante 12 − 3k zera."
+        },
+        {
+         "id": "ita-10.4:4wjkzi",
+         "p": "Qual destes não é autovetor da matriz de linhas (2 0 0), (0 3 0), (0 0 3): (1, 0, 0), (0, 1, 1) ou (1, 1, 0)?",
+         "r": "(1, 1, 0). O produto é (2, 3, 0)."
+        },
+        {
+         "id": "ita-10.4:1o6wx3f",
+         "p": "Autovalores da matriz 3 × 3 com todas as entradas iguais a 1.",
+         "r": "3, 0 e 0. Toda linha soma 3 e o posto é 1."
         }
        ],
        "fontes": "",
@@ -1794,6 +4133,26 @@
          "id": "ita-11.1:13wc8dp",
          "f": "Grau máximo do resto na divisão por grau 3?",
          "v": "2"
+        },
+        {
+         "id": "ita-11.1:owuaig",
+         "f": "Resto por x² + 1?",
+         "v": "trocar x² por −1"
+        },
+        {
+         "id": "ita-11.1:lqy11d",
+         "f": "Resto de x¹⁰⁰ por x² − 1?",
+         "v": "1"
+        },
+        {
+         "id": "ita-11.1:n9ombh",
+         "f": "(x − a)² divide P: quais as condições?",
+         "v": "P(a) = 0 e P'(a) = 0"
+        },
+        {
+         "id": "ita-11.1:137cpvr",
+         "f": "P(1) = P(2) = 5, grau 2: qual a forma de P?",
+         "v": "a(x − 1)(x − 2) + 5"
         }
        ],
        "exercicios": [
@@ -1801,6 +4160,36 @@
          "id": "ita-11.1:10e4oq5",
          "p": "Resto de x³ − 2x + 5 por x − 2.",
          "r": "9"
+        },
+        {
+         "id": "ita-11.1:fcslvt",
+         "p": "Resto de x²⁰ + x + 1 por x + 1.",
+         "r": "1. P(−1) = 1 − 1 + 1."
+        },
+        {
+         "id": "ita-11.1:14srf93",
+         "p": "Ache a para que x³ + ax² − 4x + 4 seja divisível por x − 2.",
+         "r": "a = −1. 8 + 4a − 8 + 4 = 0."
+        },
+        {
+         "id": "ita-11.1:8e8nfn",
+         "p": "Resto de x¹⁰ por x² − 3x + 2.",
+         "r": "1023x − 1022. O resto vale 1 em x = 1 e 1024 em x = 2."
+        },
+        {
+         "id": "ita-11.1:1mwens8",
+         "p": "Quociente de x⁴ − 1 por x − 1.",
+         "r": "x³ + x² + x + 1."
+        },
+        {
+         "id": "ita-11.1:k3ufsj",
+         "p": "P é de grau 2 com P(0) = 3, P(1) = 3 e P(2) = 7. Quanto vale P(3)?",
+         "r": "15. P(x) = 2x(x − 1) + 3."
+        },
+        {
+         "id": "ita-11.1:17mkrob",
+         "p": "Resto de x⁷ + x⁵ + 1 por x² + 1.",
+         "r": "1. x⁷ vira −x e x⁵ vira x."
         }
        ],
        "fontes": "",
@@ -1848,6 +4237,26 @@
          "id": "ita-11.2:f0rcoc",
          "f": "Candidatas a raiz racional?",
          "v": "divisores de a₀ sobre divisores de aₙ"
+        },
+        {
+         "id": "ita-11.2:1f5bmmp",
+         "f": "1/r + 1/s + 1/t?",
+         "v": "e₂/e₃"
+        },
+        {
+         "id": "ita-11.2:q75h5a",
+         "f": "Equação com raízes 1/r?",
+         "v": "coeficientes na ordem inversa"
+        },
+        {
+         "id": "ita-11.2:151b891",
+         "f": "2 + √3 é raiz e os coeficientes são racionais: que outra?",
+         "v": "2 − √3"
+        },
+        {
+         "id": "ita-11.2:12s1l8x",
+         "f": "Raízes em PA, grau 3: qual é a do meio?",
+         "v": "soma dividida por 3"
         }
        ],
        "exercicios": [
@@ -1860,6 +4269,36 @@
          "id": "ita-11.2:12ihdo5",
          "p": "i é raiz de x³ − x² + x − 1. Quais as outras?",
          "r": "−i e 1"
+        },
+        {
+         "id": "ita-11.2:1gedc3p",
+         "p": "As raízes de x³ − 6x² + 5x + 3 = 0 são r, s e t. Quanto vale 1/r + 1/s + 1/t?",
+         "r": "−5/3. e₂ = 5 e e₃ = −3."
+        },
+        {
+         "id": "ita-11.2:mt3uwp",
+         "p": "Para as mesmas raízes, quanto vale r² + s² + t²?",
+         "r": "26. 36 − 10."
+        },
+        {
+         "id": "ita-11.2:3ylpfi",
+         "p": "1 + 2i é raiz de um polinômio de grau 2 com coeficientes reais e líder 1. Qual é ele?",
+         "r": "x² − 2x + 5."
+        },
+        {
+         "id": "ita-11.2:1wuevow",
+         "p": "Para que valores de k a equação x³ − 12x + k = 0 tem três raízes reais distintas?",
+         "r": "−16 < k < 16."
+        },
+        {
+         "id": "ita-11.2:3hl1i5",
+         "p": "Resolva x³ − 7x + 6 = 0.",
+         "r": "1, 2 e −3."
+        },
+        {
+         "id": "ita-11.2:1stfw8g",
+         "p": "x³ − 7x² + 14x − 8 = 0 tem raízes em PG. Quais são?",
+         "r": "1, 2 e 4. O cubo da do meio é 8."
         }
        ],
        "fontes": "",
@@ -1911,6 +4350,26 @@
          "id": "ita-11.3:1gpca6",
          "f": "Multiplicar por i faz o quê?",
          "v": "gira 90° no sentido anti-horário"
+        },
+        {
+         "id": "ita-11.3:1sxn2vj",
+         "f": "Argumento de −1 + √3 i?",
+         "v": "120°"
+        },
+        {
+         "id": "ita-11.3:16v8aff",
+         "f": "Se |z| = 1, quanto é 1/z?",
+         "v": "z̄"
+        },
+        {
+         "id": "ita-11.3:h8r63s",
+         "f": "Raízes quadradas de 3 + 4i?",
+         "v": "2 + i e −2 − i"
+        },
+        {
+         "id": "ita-11.3:13da6ed",
+         "f": "Girar 60° é multiplicar por quê?",
+         "v": "cos 60° + i sen 60°"
         }
        ],
        "exercicios": [
@@ -1923,6 +4382,119 @@
          "id": "ita-11.3:1li57ru",
          "p": "Módulo de 3 − 4i.",
          "r": "5"
+        },
+        {
+         "id": "ita-11.3:1iipmag",
+         "p": "Calcule (1 − i)¹⁰.",
+         "r": "−32i. Módulo 32 e ângulo −450°, que equivale a −90°."
+        },
+        {
+         "id": "ita-11.3:s9sqtd",
+         "p": "Escreva (3 + 2i)/(1 − i) na forma a + bi.",
+         "r": "1/2 + (5/2)i."
+        },
+        {
+         "id": "ita-11.3:k5m1rf",
+         "p": "Quais as raízes quadradas de −9? E de 2i?",
+         "r": "3i e −3i; 1 + i e −1 − i."
+        },
+        {
+         "id": "ita-11.3:4osc4u",
+         "p": "Quantas soluções tem z⁶ = 64, e quantas são reais?",
+         "r": "6 soluções, 2 reais: 2 e −2."
+        },
+        {
+         "id": "ita-11.3:uy7fdb",
+         "p": "Menor valor de |z| se |z − 6 − 8i| = 4.",
+         "r": "6. O centro está a 10 da origem."
+        },
+        {
+         "id": "ita-11.3:1vtd54n",
+         "p": "Menor n positivo para que (1 + i)ⁿ seja real positivo.",
+         "r": "8. n · 45° precisa ser múltiplo de 360°."
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-11.4",
+       "cod": "11.4",
+       "nome": "Exponencial complexa e cúbicas",
+       "videos": [
+        {
+         "id": "-gwDpmt81iM"
+        },
+        {
+         "id": "6-DeXDvJxqg"
+        },
+        {
+         "id": "Zf0eG8F1cEA"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Expressões como i elevado a i e perguntas sobre raízes de cúbicas já caíram.",
+       "checks": [],
+       "frase": "e^(iθ) é um ponto girando no círculo, e isso dá sentido a potências e logaritmos de números complexos.",
+       "cartoes": [
+        {
+         "id": "ita-11.4:1m3cmbe",
+         "f": "iⁱ, valor principal?",
+         "v": "e^(−π/2)"
+        },
+        {
+         "id": "ita-11.4:1mradfm",
+         "f": "ln(−1), valor principal?",
+         "v": "iπ"
+        },
+        {
+         "id": "ita-11.4:1dxppuj",
+         "f": "z mais o conjugado de z é?",
+         "v": "real, 2 vezes a parte real"
+        },
+        {
+         "id": "ita-11.4:4fbqh",
+         "f": "Δ da cúbica x³ + px + q?",
+         "v": "−4p³ − 27q²"
+        },
+        {
+         "id": "ita-11.4:1l6wlgh",
+         "f": "|e^(a + bi)|?",
+         "v": "eᵃ"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-11.4:111imju",
+         "p": "Escreva e^(ln 2 + iπ/3) na forma algébrica.",
+         "r": "1 + √3 i."
+        },
+        {
+         "id": "ita-11.4:183oohd",
+         "p": "Calcule (−1)ⁱ, valor principal.",
+         "r": "e^(−π)."
+        },
+        {
+         "id": "ita-11.4:r0yiok",
+         "p": "Quantas raízes reais tem x³ − 3x + 5 = 0?",
+         "r": "1. Δ = 108 − 675 < 0."
+        },
+        {
+         "id": "ita-11.4:fk7uhg",
+         "p": "Resolva por Cardano x³ + 6x − 7 = 0 e dê a raiz real.",
+         "r": "1. Confere: 1 + 6 − 7 = 0."
+        },
+        {
+         "id": "ita-11.4:1dei9r8",
+         "p": "Módulo de 3ⁱ.",
+         "r": "1. É e^(i ln 3)."
+        },
+        {
+         "id": "ita-11.4:jim9qv",
+         "p": "Calcule ((1 + i)/√2)¹⁰⁰.",
+         "r": "−1. É e^(i · 25π)."
         }
        ],
        "fontes": "",
@@ -2001,6 +4573,26 @@
          "id": "ita-13.1:1rydlmn",
          "f": "Limitada vezes algo que vai a 0?",
          "v": "0"
+        },
+        {
+         "id": "ita-13.1:1ue5j2v",
+         "f": "lim (2ʰ − 1)/h em h → 0?",
+         "v": "ln 2"
+        },
+        {
+         "id": "ita-13.1:nkzv7o",
+         "f": "Raízes de índices 2 e 3 no mesmo limite: que troca fazer?",
+         "v": "x = t⁶"
+        },
+        {
+         "id": "ita-13.1:1l4ierc",
+         "f": "0/0 com limite finito e denominador indo a 0: o que se sabe do numerador?",
+         "v": "também vai a 0"
+        },
+        {
+         "id": "ita-13.1:1tomzgi",
+         "f": "lim [f(a + h) − f(a)]/h?",
+         "v": "f'(a)"
         }
        ],
        "exercicios": [
@@ -2013,6 +4605,36 @@
          "id": "ita-13.1:y7sh1z",
          "p": "(√(x+4) − 2)/x, x → 0.",
          "r": "1/4"
+        },
+        {
+         "id": "ita-13.1:ep2zz2",
+         "p": "lim (x³ − 1)/(x² − 1) em x → 1.",
+         "r": "3/2."
+        },
+        {
+         "id": "ita-13.1:19zycs",
+         "p": "lim (√(1 + x) − √(1 − x))/x em x → 0.",
+         "r": "1. O conjugado dá 2/(√(1 + x) + √(1 − x))."
+        },
+        {
+         "id": "ita-13.1:6hghq5",
+         "p": "lim (1/x − 1/3)/(x − 3) em x → 3.",
+         "r": "−1/9. É a derivada de 1/x em 3."
+        },
+        {
+         "id": "ita-13.1:twyx1u",
+         "p": "Ache k para que lim (x² + kx − 10)/(x − 2) em x → 2 exista e seja finito. Qual o limite?",
+         "r": "k = 3 e limite 7."
+        },
+        {
+         "id": "ita-13.1:rjxt1x",
+         "p": "lim (x − 8)/(³√x − 2) em x → 8.",
+         "r": "12. Com x = t³: t² + 2t + 4."
+        },
+        {
+         "id": "ita-13.1:l5rn52",
+         "p": "lim x · cos(1/x) em x → 0.",
+         "r": "0. Limitada vezes algo que vai a zero."
         }
        ],
        "fontes": "",
@@ -2054,6 +4676,26 @@
          "id": "ita-13.2:qqs1c2",
          "f": "Três condições da continuidade?",
          "v": "f(a) existe, limite existe, são iguais"
+        },
+        {
+         "id": "ita-13.2:w0cxud",
+         "f": "lim f^g do tipo 1^∞?",
+         "v": "e^(lim g(f − 1))"
+        },
+        {
+         "id": "ita-13.2:s7b85j",
+         "f": "1 − cos u perto de 0 equivale a quê?",
+         "v": "u²/2"
+        },
+        {
+         "id": "ita-13.2:1kw8ei2",
+         "f": "Contínua em intervalo fechado garante o quê?",
+         "v": "máximo e mínimo"
+        },
+        {
+         "id": "ita-13.2:q1u1ue",
+         "f": "lim (2ⁿ + 3ⁿ)^(1/n)?",
+         "v": "3"
         }
        ],
        "exercicios": [
@@ -2066,6 +4708,36 @@
          "id": "ita-13.2:1qi0d2r",
          "p": "(2x² + 1)/(x² − 5), x → ∞.",
          "r": "2"
+        },
+        {
+         "id": "ita-13.2:19b7fk5",
+         "p": "lim (1 − cos 4x)/x² em x → 0.",
+         "r": "8. (4x)²/2 dividido por x²."
+        },
+        {
+         "id": "ita-13.2:111nf4b",
+         "p": "lim ((x + 1)/(x − 1))ˣ em x → ∞.",
+         "r": "e². x · 2/(x − 1) → 2."
+        },
+        {
+         "id": "ita-13.2:edj8qo",
+         "p": "lim (√(x² + 6x) − x) em x → ∞.",
+         "r": "3."
+        },
+        {
+         "id": "ita-13.2:7i27ox",
+         "p": "lim (√(9x² + 1))/(x + 2) em x → −∞.",
+         "r": "−3. √(x²) = −x."
+        },
+        {
+         "id": "ita-13.2:1a1xjub",
+         "p": "lim (tg 3x)/(sen 5x) em x → 0.",
+         "r": "3/5."
+        },
+        {
+         "id": "ita-13.2:ogu90h",
+         "p": "Assíntotas de (2x² + 1)/(x − 3).",
+         "r": "x = 3 e y = 2x + 6. A divisão dá 2x + 6 + 19/(x − 3)."
         }
        ],
        "fontes": "",
@@ -2132,6 +4804,26 @@
          "id": "ita-14.1:1b4opy9",
          "f": "|x| é derivável em 0?",
          "v": "não"
+        },
+        {
+         "id": "ita-14.1:698gvv",
+         "f": "(f⁻¹)'(b)?",
+         "v": "1/f'(a), com f(a) = b"
+        },
+        {
+         "id": "ita-14.1:pa85e5",
+         "f": "4ª derivada de sen x?",
+         "v": "sen x"
+        },
+        {
+         "id": "ita-14.1:138g212",
+         "f": "n-ésima derivada de e^(kx)?",
+         "v": "kⁿe^(kx)"
+        },
+        {
+         "id": "ita-14.1:3uoy4b",
+         "f": "Junta derivável exige o quê?",
+         "v": "mesmo valor e mesma derivada dos dois lados"
         }
        ],
        "exercicios": [
@@ -2149,6 +4841,36 @@
          "id": "ita-14.1:16ag80t",
          "p": "Reta tangente a y = x³ em x = 1.",
          "r": "y = 3x − 2"
+        },
+        {
+         "id": "ita-14.1:ez7i9",
+         "p": "Derive ln(sen x).",
+         "r": "cotg x."
+        },
+        {
+         "id": "ita-14.1:yilpc6",
+         "p": "Derive (x² + 1)/(x − 1).",
+         "r": "(x² − 2x − 1)/(x − 1)²."
+        },
+        {
+         "id": "ita-14.1:1opzxau",
+         "p": "Derive x · arctg x.",
+         "r": "arctg x + x/(1 + x²)."
+        },
+        {
+         "id": "ita-14.1:r0dgw",
+         "p": "Se f(x) = x⁵ + 2x, quanto vale (f⁻¹)'(3)?",
+         "r": "1/7. f(1) = 3 e f'(1) = 7."
+        },
+        {
+         "id": "ita-14.1:4k5yxj",
+         "p": "Inclinação da curva x² + xy + y² = 7 no ponto (1, 2).",
+         "r": "−4/5. y' = −(2x + y)/(x + 2y)."
+        },
+        {
+         "id": "ita-14.1:1avbo9r",
+         "p": "Ache a para que y = ax seja tangente a y = ln x.",
+         "r": "1/e. Em x = t: a = 1/t e at = ln t, então t = e."
         }
        ],
        "fontes": "",
@@ -2197,6 +4919,26 @@
          "id": "ita-14.2:1vwe0g1",
          "f": "Onde testar máximo em [a, b]?",
          "v": "críticos e pontas"
+        },
+        {
+         "id": "ita-14.2:1psdps1",
+         "f": "lim xˣ em x → 0⁺?",
+         "v": "1"
+        },
+        {
+         "id": "ita-14.2:1w40e0u",
+         "f": "Lata de menor área com volume fixo?",
+         "v": "altura igual ao diâmetro"
+        },
+        {
+         "id": "ita-14.2:17n148t",
+         "f": "lim (sen x − x)/x³?",
+         "v": "−1/6"
+        },
+        {
+         "id": "ita-14.2:ggniss",
+         "f": "Entre duas raízes de f há o quê?",
+         "v": "uma raiz de f'"
         }
        ],
        "exercicios": [
@@ -2204,6 +4946,123 @@
          "id": "ita-14.2:14db617",
          "p": "Maior área de um retângulo de perímetro 20.",
          "r": "25"
+        },
+        {
+         "id": "ita-14.2:1m652im",
+         "p": "lim (x − ln(1 + x))/x² em x → 0.",
+         "r": "1/2."
+        },
+        {
+         "id": "ita-14.2:koxq31",
+         "p": "Mínimo de x ln x.",
+         "r": "−1/e, em x = 1/e."
+        },
+        {
+         "id": "ita-14.2:5r60ow",
+         "p": "Máximo de x²e^(−x) para x ≥ 0.",
+         "r": "4/e², em x = 2."
+        },
+        {
+         "id": "ita-14.2:1aq07cx",
+         "p": "Dois números positivos somam 12. Qual o maior valor do produto de um pelo quadrado do outro?",
+         "r": "256: 4 · 8²."
+        },
+        {
+         "id": "ita-14.2:r4vest",
+         "p": "O raio de um círculo cresce 2 cm/s. Com que rapidez cresce a área quando r = 5 cm?",
+         "r": "20π cm²/s."
+        },
+        {
+         "id": "ita-14.2:lkcqgb",
+         "p": "Intervalo em que x³ − 6x² + 9x é decrescente.",
+         "r": "1 < x < 3."
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-14.3",
+       "cod": "14.3",
+       "nome": "Curvas paramétricas, polares e derivadas parciais",
+       "videos": [
+        {
+         "id": "MeHnThg3poQ"
+        },
+        {
+         "id": "qBVsqlkaWMM"
+        },
+        {
+         "id": "lnCSXfCuVJs"
+        }
+       ],
+       "extras": [
+        {
+         "id": "VO4PqbabCpk"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Uma prova recente trouxe derivada em coordenadas polares. As parciais também são a base das redes neurais.",
+       "checks": [],
+       "frase": "quando x e y dependem de uma terceira variável, a inclinação é uma taxa dividida pela outra.",
+       "cartoes": [
+        {
+         "id": "ita-14.3:1l8r3tw",
+         "f": "dy/dx em paramétricas?",
+         "v": "y'(t)/x'(t)"
+        },
+        {
+         "id": "ita-14.3:1dki9o3",
+         "f": "Área em polares?",
+         "v": "(1/2)∫r² dθ"
+        },
+        {
+         "id": "ita-14.3:sbxivv",
+         "f": "r = 2 cos θ é que curva?",
+         "v": "circunferência de centro (1, 0) e raio 1"
+        },
+        {
+         "id": "ita-14.3:1vpkyc1",
+         "f": "Para onde aponta o gradiente?",
+         "v": "para onde a função mais cresce"
+        },
+        {
+         "id": "ita-14.3:pbc27o",
+         "f": "D < 0 no ponto crítico?",
+         "v": "sela"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-14.3:1ytjwae",
+         "p": "x = cos t, y = 2 sen t. Quanto vale dy/dx em t = π/4?",
+         "r": "−2. 2cos t/(−sen t)."
+        },
+        {
+         "id": "ita-14.3:lno7fe",
+         "p": "Escreva x² + y² = 4y em polares.",
+         "r": "r = 4 sen θ."
+        },
+        {
+         "id": "ita-14.3:pgfwp2",
+         "p": "f = x³y² − y. Calcule f_x e f_y em (1, 2).",
+         "r": "12 e 3."
+        },
+        {
+         "id": "ita-14.3:5cvsan",
+         "p": "Classifique o ponto crítico de x² + xy + y² na origem.",
+         "r": "Mínimo: D = 2 · 2 − 1 = 3 > 0 e f_xx = 2."
+        },
+        {
+         "id": "ita-14.3:1qi9a5j",
+         "p": "Área dentro de r = 3.",
+         "r": "9π. (1/2) · 9 · 2π."
+        },
+        {
+         "id": "ita-14.3:1ew3fed",
+         "p": "Distância mínima da origem à reta x + 2y = 5, por Lagrange.",
+         "r": "√5, no ponto (1, 2)."
         }
        ],
        "fontes": "",
@@ -2260,6 +5119,26 @@
          "id": "ita-15.1:ctjygp",
          "f": "∫cos 3x dx?",
          "v": "(sen 3x)/3 + C"
+        },
+        {
+         "id": "ita-15.1:15ju9ro",
+         "f": "√(a² − x²) pede que troca?",
+         "v": "x = a sen θ"
+        },
+        {
+         "id": "ita-15.1:phsk4x",
+         "f": "∫du/(u² + a²)?",
+         "v": "(1/a) arctg(u/a) + C"
+        },
+        {
+         "id": "ita-15.1:1kqstox",
+         "f": "∫sen³x: primeiro passo?",
+         "v": "separar um sen x e usar 1 − cos²x"
+        },
+        {
+         "id": "ita-15.1:1f5syht",
+         "f": "∫x²eˣ dx?",
+         "v": "eˣ(x² − 2x + 2) + C"
         }
        ],
        "exercicios": [
@@ -2272,6 +5151,36 @@
          "id": "ita-15.1:3stybn",
          "p": "∫x cos x dx.",
          "r": "x sen x + cos x + C"
+        },
+        {
+         "id": "ita-15.1:1qy3dlm",
+         "p": "∫x/(x² + 1) dx.",
+         "r": "(1/2) ln(x² + 1) + C."
+        },
+        {
+         "id": "ita-15.1:9yd2g2",
+         "p": "∫x eˣ dx.",
+         "r": "eˣ(x − 1) + C."
+        },
+        {
+         "id": "ita-15.1:1v9d6kp",
+         "p": "∫cos²x dx.",
+         "r": "x/2 + (sen 2x)/4 + C."
+        },
+        {
+         "id": "ita-15.1:w4vscd",
+         "p": "∫(2x + 3)/((x − 1)(x + 4)) dx.",
+         "r": "ln|x − 1| + ln|x + 4| + C. O numerador é a derivada de x² + 3x − 4."
+        },
+        {
+         "id": "ita-15.1:k0xfon",
+         "p": "∫arctg x dx.",
+         "r": "x arctg x − (1/2) ln(1 + x²) + C."
+        },
+        {
+         "id": "ita-15.1:1y8qzow",
+         "p": "∫(ln x)/x dx.",
+         "r": "(ln x)²/2 + C."
         }
        ],
        "fontes": "",
@@ -2313,6 +5222,26 @@
          "id": "ita-15.2:131yjfp",
          "f": "Área entre curvas?",
          "v": "de cima menos a de baixo"
+        },
+        {
+         "id": "ita-15.2:ob1nv1",
+         "f": "lim (1/n) Σ f(k/n)?",
+         "v": "∫ de 0 a 1 de f"
+        },
+        {
+         "id": "ita-15.2:1bd7tgs",
+         "f": "Volume entre duas curvas, em torno de x?",
+         "v": "π∫(f² − g²) dx"
+        },
+        {
+         "id": "ita-15.2:uv74yb",
+         "f": "Comprimento de arco?",
+         "v": "∫√(1 + f'²) dx"
+        },
+        {
+         "id": "ita-15.2:1jbp4el",
+         "f": "Área entre x³ e x, de −1 a 1?",
+         "v": "1/2"
         }
        ],
        "exercicios": [
@@ -2325,6 +5254,128 @@
          "id": "ita-15.2:1ldf38j",
          "p": "Área entre y = x e y = x².",
          "r": "1/6"
+        },
+        {
+         "id": "ita-15.2:16fcmtp",
+         "p": "∫ de 0 a π de sen x dx.",
+         "r": "2."
+        },
+        {
+         "id": "ita-15.2:yxjck2",
+         "p": "∫ de 1 a e de (ln x) dx.",
+         "r": "1."
+        },
+        {
+         "id": "ita-15.2:11gyhe9",
+         "p": "Área entre y = x² e y = 2x.",
+         "r": "4/3."
+        },
+        {
+         "id": "ita-15.2:9d8le6",
+         "p": "Volume da rotação de y = √x, de 0 a 4, em torno do eixo x.",
+         "r": "8π."
+        },
+        {
+         "id": "ita-15.2:e7uk1m",
+         "p": "∫ de −3 a 3 de (x⁵ + 2) dx.",
+         "r": "12. A parte ímpar some."
+        },
+        {
+         "id": "ita-15.2:1fj3cdd",
+         "p": "Valor médio de x² em [0, 3].",
+         "r": "3. (1/3) · 9."
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-15.3",
+       "cod": "15.3",
+       "nome": "Integrais impróprias e casos difíceis",
+       "videos": [
+        {
+         "id": "UqpxSNmyGPI"
+        },
+        {
+         "id": "sQG_rzYCY48"
+        },
+        {
+         "id": "VWatUD4iCvM"
+        }
+       ],
+       "extras": [
+        {
+         "id": "owjoVXMJTFE"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Integral com infinito e com raiz dentro de raiz já caíram; quase sempre há uma troca que resolve em duas linhas.",
+       "checks": [],
+       "frase": "integral imprópria é um limite, e integral assustadora costuma ser uma simples disfarçada.",
+       "cartoes": [
+        {
+         "id": "ita-15.3:12p3566",
+         "f": "∫ de 1 a ∞ de 1/xᵖ converge quando?",
+         "v": "p > 1"
+        },
+        {
+         "id": "ita-15.3:1vrlk6h",
+         "f": "∫ de 0 a ∞ de xⁿe^(−x)?",
+         "v": "n!"
+        },
+        {
+         "id": "ita-15.3:1rhd5pc",
+         "f": "∫ de −∞ a ∞ de e^(−x²)?",
+         "v": "√π"
+        },
+        {
+         "id": "ita-15.3:1khvmc6",
+         "f": "∫ de −1 a 1 de 1/x²?",
+         "v": "diverge"
+        },
+        {
+         "id": "ita-15.3:10omw3d",
+         "f": "y = √(x + √(x + …)) satisfaz?",
+         "v": "y² = x + y"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-15.3:axl22d",
+         "p": "∫ de 2 a ∞ de dx/x³.",
+         "r": "1/8."
+        },
+        {
+         "id": "ita-15.3:132x5gw",
+         "p": "∫ de 0 a ∞ de e^(−3x) dx.",
+         "r": "1/3."
+        },
+        {
+         "id": "ita-15.3:9jjati",
+         "p": "∫ de 0 a 1 de ln x dx.",
+         "r": "−1. O limite de x ln x em 0 é 0."
+        },
+        {
+         "id": "ita-15.3:11g31lx",
+         "p": "∫ de 0 a ∞ de dx/(x² + 9).",
+         "r": "π/6."
+        },
+        {
+         "id": "ita-15.3:g839p5",
+         "p": "∫ de e a ∞ de dx/(x (ln x)²).",
+         "r": "1. Com u = ln x, ∫ de 1 a ∞ de du/u²."
+        },
+        {
+         "id": "ita-15.3:1lc6m6g",
+         "p": "∫ de 0 a ∞ de x³e^(−x) dx.",
+         "r": "6. É 3!."
+        },
+        {
+         "id": "ita-15.3:o0oce8",
+         "p": "Resolva y' = 2xy, com y(0) = 3.",
+         "r": "y = 3e^(x²)."
         }
        ],
        "fontes": "",
@@ -2360,7 +5411,173 @@
       }
      ],
      "notion": [],
-     "topicos": []
+     "topicos": [
+      {
+       "id": "ita-16.1",
+       "cod": "16.1",
+       "nome": "Inglês da prova",
+       "videos": [
+        {
+         "id": "Gugs8yeo_9k"
+        },
+        {
+         "id": "kzMkHxSq_4Q"
+        },
+        {
+         "id": "1I4QRT52mJM"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Essencial.** A prova de inglês do 2º semestre de 2023 tinha 10 questões de múltipla escolha, em inglês: quatro de gramática e seis sobre dois textos da revista Nature. O formato pode mudar: confira no edital.",
+       "checks": [],
+       "frase": "a prova mede leitura precisa: o que o texto diz, o que ele não diz e que palavra muda o sentido.",
+       "cartoes": [
+        {
+         "id": "ita-16.1:1du07up",
+         "f": "\"He is said to have left\" indica o quê?",
+         "v": "que a saída aconteceu antes do relato"
+        },
+        {
+         "id": "ita-16.1:n53hep",
+         "f": "actually?",
+         "v": "na verdade"
+        },
+        {
+         "id": "ita-16.1:552d3y",
+         "f": "few e a few?",
+         "v": "quase nenhum; alguns"
+        },
+        {
+         "id": "ita-16.1:1c6acqj",
+         "f": "Neither of them is ou are, na escrita formal?",
+         "v": "is"
+        },
+        {
+         "id": "ita-16.1:fn0hce",
+         "f": "even e odd em matemática?",
+         "v": "par e ímpar"
+        },
+        {
+         "id": "ita-16.1:d4x4it",
+         "f": "may troca por will na alternativa: qual o problema?",
+         "v": "aumentou a certeza"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-16.1:8n0xb4",
+         "p": "Complete: \"The volcano is believed ___ (erupt) in 1650.\"",
+         "r": "to have erupted. O fato é anterior."
+        },
+        {
+         "id": "ita-16.1:184bfbn",
+         "p": "Complete: \"By the time the police arrived, the thief ___ (leave).\"",
+         "r": "had left. É o mais antigo dos dois passados."
+        },
+        {
+         "id": "ita-16.1:1a2n9hq",
+         "p": "Complete: \"Neither the results nor the method ___ (be) published yet.\"",
+         "r": "has been. O verbo concorda com \"method\", o mais próximo."
+        },
+        {
+         "id": "ita-16.1:1iwfg4",
+         "p": "Reescreva começando com \"Had\": \"If they had tested it, they would have found the error.\"",
+         "r": "Had they tested it, they would have found the error."
+        },
+        {
+         "id": "ita-16.1:1hrmdbd",
+         "p": "O texto diz: \"The policy could cut emissions by 10% if chargers are built in time.\" A opção diz: \"The policy will cut emissions by 10%.\" Está certa?",
+         "r": "Não. Troca \"could\" por \"will\" e apaga a condição."
+        },
+        {
+         "id": "ita-16.1:1v4t5oy",
+         "p": "Traduza: \"Hardly any of the samples were comprehensive enough.\"",
+         "r": "Quase nenhuma das amostras era abrangente o bastante."
+        },
+        {
+         "id": "ita-16.1:wwkns4",
+         "p": "Traduza: \"Find the ratio of the number of odd integers to the number of even integers.\"",
+         "r": "Ache a razão entre a quantidade de inteiros ímpares e a de pares."
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-16.2",
+       "cod": "16.2",
+       "nome": "Estratégia: 16 questões em 90 minutos",
+       "videos": [
+        {
+         "id": "BqQOo-YWjus"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Essencial.** O formato das provas antigas de matemática é de 16 questões de múltipla escolha em 90 minutos. Confirme no edital da sua prova.",
+       "checks": [],
+       "frase": "são cerca de 5 minutos e meio por questão, então ganhar tempo nas fáceis vale mais que brigar com uma difícil.",
+       "cartoes": [
+        {
+         "id": "ita-16.2:asz06x",
+         "f": "Tempo médio por questão, com 16 em 90 min?",
+         "v": "cerca de 5 min 30 s"
+        },
+        {
+         "id": "ita-16.2:1lfr6xs",
+         "f": "Quando pular?",
+         "v": "depois de uns 7 min sem ver o fim"
+        },
+        {
+         "id": "ita-16.2:ga5ztp",
+         "f": "Fórmula nas alternativas: o que testar?",
+         "v": "valores fáceis e casos extremos"
+        },
+        {
+         "id": "ita-16.2:116z7fh",
+         "f": "O que fazer com cada erro do simulado?",
+         "v": "anotar o motivo e refazer em 7 dias"
+        },
+        {
+         "id": "ita-16.2:1ivaddx",
+         "f": "Sem desconto por erro, deixo em branco?",
+         "v": "não"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-16.2:dt9sao",
+         "p": "Qual fórmula pode ser a soma 1 + 3 + … + (2n − 1): n(n + 1)/2, n² ou 2n − 1? Decida testando.",
+         "r": "n². Com n = 2, a soma é 4; as outras dão 3 e 3."
+        },
+        {
+         "id": "ita-16.2:l8mzvi",
+         "p": "Sem calculadora: √50 − √18 está mais perto de 1, 2, 3 ou 4?",
+         "r": "3. É 5√2 − 3√2 = 2√2 ≈ 2,83."
+        },
+        {
+         "id": "ita-16.2:1hwwvn1",
+         "p": "Um cilindro tem o raio aumentado 10% e a altura diminuída 10%. O volume sobe ou desce?",
+         "r": "Sobe 8,9%. 1,21 · 0,9 = 1,089."
+        },
+        {
+         "id": "ita-16.2:1dvyogf",
+         "p": "Uma alternativa diz que a área de um triângulo de lados a, b, c é (a + b + c)/2. Por que ela cai sem conta?",
+         "r": "Dá comprimento, e não área."
+        },
+        {
+         "id": "ita-16.2:t0r5jo",
+         "p": "Você está há 8 min em uma questão, faltam 6 questões e 30 min. O que faz?",
+         "r": "Pula. São 5 min para cada uma das que faltam, e a parada já gastou mais que isso."
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      }
+     ]
     }
    ]
   },

@@ -21,7 +21,7 @@ const FUNDO = /^\W*aprofundamento/i
 const NOTION = 'https://app.notion.com/p/'
 
 export function Nota({ md, parte }: { md: string; parte?: 'essencial' | 'fundo' }) {
-  const bs = useMemo(() => { const xs = blocos(md), i = xs.findIndex(b => FUNDO.test(b.titulo ?? '')); return !parte || i < 0 ? xs : parte === 'fundo' ? xs.slice(i) : xs.slice(0, i) }, [md, parte])
+  const bs = useMemo(() => { const xs = blocos(md), i = xs.findIndex(b => FUNDO.test(b.titulo ?? '')); return !parte || i < 1 ? xs : parte === 'fundo' ? xs.slice(i) : xs.slice(0, i) }, [md, parte])
   return <div className="nota">{bs.map((b, i) => <div key={i} className={`bloco bloco-${b.tipo}`} id={`nota-${i}`}>{b.titulo && <h3>{linha(b.titulo)}</h3>}<Pedacos ps={b.ps} /></div>)}</div>
 }
 
