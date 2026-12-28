@@ -11,7 +11,8 @@ import { feriadosDe } from '../lib/feriados'
 import { FaixaCiclo } from './Ciclo'
 import { Fechamento } from './Fechamento'
 import { continuar, topicoDoIta } from '../lib/conteudo'
-import { cuidadosDe } from '../lib/cuidados'
+import { aulasDe } from '../lib/faculdade'
+import { cuidadosDe, fazer } from '../lib/cuidados'
 import { curta, DIAS, DIAS_CURTOS, diaSemana, duracao, entre, extenso, falaHora, hoje, iso, mais, minutos, relativa, segunda } from '../lib/datas'
 import { mudar, novoId, useEstado } from '../lib/estado'
 import { desenhoLuz, fase, proxima } from '../lib/lua'
@@ -75,6 +76,7 @@ export function Hoje({ criar }: { criar: (c: Criacao) => void }) {
   useEffect(() => { const antes = cheiaAntes.current; cheiaAntes.current = cheia; if (cheia !== 1 || antes === 1) return; tocar('festa'); setFesta(true); const f = setTimeout(() => setFesta(false), 3200); return () => { clearTimeout(f); setFesta(false) } }, [cheia])
   const adiar = (id: string) => { const antes = e.pendencias.find(p => p.id === id)?.data; mudar(x => { x.pendencias.find(p => p.id === id)!.data = mais(h, 1) }); avisar('Ficou para amanhã.', () => mudar(x => { const p = x.pendencias.find(y => y.id === id); if (p) { if (antes) p.data = antes; else delete p.data } })) }
   const eventos = useEventos().filter(x => x.data === h), feriado = feriadosDe(e, +h.slice(0, 4)).find(f => f.data === h), marcados = e.cuidados.filter(c => c.marcado?.data === h), fase4 = [0, 2, 4, 6].indexOf(Math.round(real.giro * 8) % 8), rituais = e.rituais.filter(r => r.fase !== undefined && r.fase === fase4 && (!r.feito || r.feito === h || entre(r.feito, h) > 14))
+  const aulas = e.config.ferias || feriado ? [] : e.materias.flatMap(m => aulasDe(m).filter(a => a.dia === diaSemana(h)).map(a => ({ ...a, m })))
   const linhas = [...blocos.filter(b => inteiro || b.marca).map(b => ({ hora: b.ini, b, p: undefined, v: undefined })), ...doDia.filter(p => p.hora).map(p => ({ hora: p.hora!, p, b: undefined, v: undefined })), ...[...eventos.filter(x => x.ini).map(x => ({ hora: x.ini!, nome: x.nome, sub: x.onde })), ...marcados.filter(c => c.marcado!.hora).map(c => ({ hora: c.marcado!.hora!, nome: c.nome, sub: c.marcado!.onde ?? 'horário marcado' }))].map(v => ({ hora: v.hora, v, b: undefined, p: undefined }))].sort((a, b) => a.hora.localeCompare(b.hora))
   const linhaPend = (p: (typeof pend)[number]) => <Desliza key={p.id} className={p.feita ? 'feito' : undefined} aoFazer={() => { tocar(p.feita ? 'desfeito' : 'feito'); concluirPend(p.id) }} aoAdiar={p.feita ? undefined : () => adiar(p.id)}><Marca nome={p.texto} feito={!!p.feita} aoMudar={() => concluirPend(p.id)} /><button type="button" className="item-texto" onClick={() => setEd(p.id)}>{p.texto}<Detalhe p={p} /></button></Desliza>
 
@@ -92,7 +94,7 @@ export function Hoje({ criar }: { criar: (c: Criacao) => void }) {
         : <li key={b!.id} className={`${feitos.includes(b!.id) ? 'feito' : ''}${b!.marca ? '' : ' fundo'}${b === agoraB ? ' agora' : ''}`}><time>{falaHora(b!.ini)}</time>
           {destino(e, b!, h) ? <button type="button" className="item-texto" onClick={() => ir(destino(e, b!, h)!)}>{b!.nome}{b!.opcional && <small>se quiser</small>}{b!.solto && <small>até {falaHora(b!.fim)}</small>}</button> : <span className="item-texto">{b!.nome}</span>}
           {b!.marca && <Marca nome={b!.nome} feito={feitos.includes(b!.id)} aoMudar={() => marcarBloco(b!.id)} />}</li>)}</ul>}
-      <button type="button" className="texto-botao" aria-expanded={inteiro} onClick={() => setInteiro(v => !v)}>{inteiro ? 'Mostrar só o que é para marcar' : 'Ver o dia inteiro, com trabalho e fretado'}</button>
+      {blocos.length > 0 && <button type="button" className="texto-botao" aria-expanded={inteiro} onClick={() => setInteiro(v => !v)}>{inteiro ? 'Mostrar só o que é para marcar' : 'Ver o dia inteiro, com trabalho e fretado'}</button>}
       {corrido && <ul className="itens curto">{CURTOS.map(c => <li key={c.id} className={feitos.includes(c.id) ? 'feito' : undefined}><Marca nome={c.nome} feito={feitos.includes(c.id)} aoMudar={() => marcarBloco(c.id)} /><button type="button" className="item-texto" onClick={() => ir(c.tipo === 'treino' ? 'treino/curto' : destino(e, { tipo: 'ita', id: '1:x', dia: 1 }, h)!)}>{c.nome}</button></li>)}<li className="nota-p">Um dos dois basta.</li></ul>}
       {doDia.filter(p => !p.hora).length > 0 && <ul className="itens">{doDia.filter(p => !p.hora).map(linhaPend)}</ul>}
       {h >= e.config.inicio && <button type="button" className="texto-botao" onClick={() => mudar(x => { const d = (x.dias[h] ??= { feitos: [] }); d.corrido = !d.corrido })}><CloudMoon size={19} />{corrido ? 'Voltar ao dia completo' : 'Dia corrido: ficar só com o mínimo'}</button>}
@@ -112,11 +114,12 @@ export function Hoje({ criar }: { criar: (c: Criacao) => void }) {
       <div className="atalhos"><button type="button" onClick={() => criar('pendencia')}><i><ListPlus size={19} /></i>Pendência</button><button type="button" onClick={() => criar('foco')}><i><Timer size={19} /></i>Foco</button><button type="button" onClick={() => criar('revisar')}><i><Sparkles size={19} /></i>Cartões{fila.length > 0 && <em aria-label={`${fila.length} para hoje`}>{fila.length}</em>}</button></div>
       <FaixaCiclo />
       <section className="cartaz toques"><Um qual="sono" titulo="Como dormi" /><Um qual="humor" titulo="Como estou" /></section>
-    {(cuidados.length > 0 || prazos.length > 0 || erros.length > 0 || rituais.length > 0) && <Secao titulo="Também hoje"><ul className="itens">
+    {(aulas.length > 0 || cuidados.length > 0 || prazos.length > 0 || erros.length > 0 || rituais.length > 0) && <Secao titulo="Também hoje"><ul className="itens">
+      {aulas.map((a, i) => <li key={`${a.m.id}${i}`}><button type="button" className="item-texto" onClick={() => ir('faculdade')}>Aula de {a.m.nome}<small>{[a.hora && falaHora(a.hora), a.local && !/^https?:/.test(a.local) && a.local].filter(Boolean).join(', ')}</small></button></li>)}
       {rituais.map(r => <li key={r.id} className={r.feito === h ? 'feito' : undefined}><Marca nome={r.nome} feito={r.feito === h} aoMudar={() => mudar(x => { const y = x.rituais.find(z => z.id === r.id)!; if (y.feito === h) delete y.feito; else y.feito = h })} /><button type="button" className="item-texto" onClick={() => ir('espirito')}>{r.nome}<small>{real.nome}</small></button></li>)}
       {prazos.map(p => <li key={p.id}><Marca nome={p.nome} feito={false} aoMudar={() => mudar(x => { for (const m of x.materias) for (const y of m.prazos) if (y.id === p.id) y.feito = h })} /><button type="button" className="item-texto" onClick={() => ir('faculdade')}>{p.nome}<small>{p.m.nome}, {relativa(p.data)}</small></button></li>)}
       {erros.map(x => <li key={x.id}><Marca nome={`Refazer: ${x.questao}`} feito={false} aoMudar={() => mudar(y => { y.erros.find(z => z.id === x.id)!.refeito = h })} /><button type="button" className="item-texto" onClick={() => ir('ita/erros')}>Refazer: {linha(x.questao)}<small>{x.tema}</small></button></li>)}
-      {cuidados.map(c => <li key={c.id}><Marca nome={c.nome} feito={false} aoMudar={() => { const antes = c.ultima; mudar(x => { const y = x.cuidados.find(z => z.id === c.id)!; (y.historico ??= antes ? [antes] : []).push(h); y.ultima = h }); avisar('Feito! Já marquei a próxima vez.', () => mudar(x => { const y = x.cuidados.find(z => z.id === c.id)!; if (antes) y.ultima = antes; else delete y.ultima; y.historico?.pop() })) }} /><button type="button" className="item-texto" onClick={() => ir('cuidados')}>{c.nome}</button></li>)}
+      {cuidados.map(c => <li key={c.id}><Marca nome={c.nome} feito={false} aoMudar={() => { mudar(x => { fazer(x.cuidados.find(z => z.id === c.id)!, h) }); avisar('Feito! Já marquei a próxima vez.', () => mudar(x => { x.cuidados[x.cuidados.findIndex(z => z.id === c.id)] = c })) }} /><button type="button" className="item-texto" onClick={() => ir('cuidados')}>{c.nome}</button></li>)}
     </ul></Secao>}
 
     {diaSemana(h) === 0 && h >= e.config.inicio && <section className="revisao-chamada"><CloudMoon size={24} /><div><h2>Fechar a semana</h2><p>O que andou e o que ajustar, em 2 minutos.</p></div><button type="button" className="botao" onClick={() => setFecho(true)}>{e.fechos[seg] ? 'Rever' : 'Fechar'}</button></section>}

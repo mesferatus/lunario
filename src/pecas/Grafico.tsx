@@ -17,6 +17,12 @@ export function Linha({ pontos, fundo, unidade, nome }: { pontos: Ponto[]; fundo
       <path d={pontos.map((q, i) => `${i ? 'L' : 'M'}${x(q.data).toFixed(1)} ${y(q.v).toFixed(1)}`).join('')} className="risco" /><circle cx={x(p.data)} cy={y(p.v)} r="4.5" className="ponto" />
     </svg></figure>
 }
+/** horas por semana, divididas por matéria; o número escrito dispensa adivinhar a cor */
+export function Semanas({ itens, partes, nome }: { itens: { data: string; v: number[] }[]; partes: string[]; nome: string }) {
+  const max = Math.max(...itens.map(i => i.v.reduce((a, b) => a + b, 0)), 1), h = (min: number) => `${(min / 60).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}h`
+  return <><ul className="barras semanas" aria-label={nome}>{itens.map(i => { const t = i.v.reduce((a, b) => a + b, 0); return <li key={i.data} title={partes.map((p, k) => `${p}: ${h(i.v[k])}`).join(', ')}><span>{curta(i.data)}</span><div style={{ width: `${t / max * 100}%` }}>{i.v.map((x, k) => x > 0 && <i key={k} className={`p${k}`} style={{ flexGrow: x }} />)}</div><b>{h(t)}</b></li> })}</ul>
+    <ul className="legenda">{partes.map((p, k) => <li key={p}><i className={`p${k}`} />{p}: {h(itens.at(-1)!.v[k])} nesta semana</li>)}</ul></>
+}
 export function Barras({ itens, nome }: { itens: [string, number][]; nome: string }) {
   const max = Math.max(...itens.map(i => i[1]), 1)
   return <ul className="barras" aria-label={nome}>{itens.map(([n, v]) => <li key={n}><span>{n}</span><i style={{ width: `${v / max * 100}%` }} /><b>{v}</b></li>)}</ul>

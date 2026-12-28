@@ -17,3 +17,13 @@ export function sortear(quantas = 1) {
   for (let i = 0; i < quantas; i++) r.push({ carta: m.splice(Math.floor(n() * m.length), 1)[0].nome, virada: n() < .5 })
   return r
 }
+/** tiragens conhecidas e o que cada casa pergunta */
+export const TIRAGENS: { id: string; nome: string; casas: string[] }[] = [
+  { id: 'tempo', nome: 'Passado, presente e futuro', casas: ['Passado', 'Presente', 'Futuro'] },
+  { id: 'cma', nome: 'Corpo, mente e espírito', casas: ['Corpo', 'Mente', 'Espírito'] },
+  { id: 'caminhos', nome: 'Dois caminhos', casas: ['Onde estou', 'Se eu for por aqui', 'Se eu for por ali', 'O que não vejo', 'Conselho'] },
+  { id: 'cruz', nome: 'Cruz simples', casas: ['A questão', 'O que atrapalha', 'O que ajuda', 'Conselho', 'Para onde vai'] },
+  { id: 'lua', nome: 'Ciclo da lua', casas: ['Nova: o que plantar', 'Crescente: o que nutrir', 'Cheia: o que aparece', 'Minguante: o que soltar'] },
+  { id: 'ferradura', nome: 'Ferradura', casas: ['Passado', 'Presente', 'O que vem', 'Conselho', 'Quem está em volta', 'Obstáculo', 'Resultado'] },
+  { id: 'celta', nome: 'Cruz celta', casas: ['Situação', 'O que cruza', 'Base', 'Passado recente', 'O que coroa', 'Futuro próximo', 'Eu', 'Ambiente', 'Esperanças e medos', 'Resultado'] },
+]

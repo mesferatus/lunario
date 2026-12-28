@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import indice from '../dados/estudos/indice.json'
 import titulos from '../dados/estudos/titulos.json'
 import type { Estado } from './tipos'
-import { hoje, mais } from './datas'
+import { entre, hoje, mais, segunda } from './datas'
 
 export interface Video { id: string; nota?: string }
 export interface Cartao { id: string; f: string; v: string }
@@ -38,7 +38,17 @@ export function useNotas(parte: string) {
 export const feito = (e: Estado, t: Topico) => !!e.checks[`topico:${t.id}`]
 export const itensDe = (m: Modulo) => [...m.topicos.map(t => `topico:${t.id}`), ...m.checks.map(c => `item:${m.id}:${c.id}`)]
 export const progresso = (e: Estado, m: Modulo) => { const xs = itensDe(m); return { feitos: xs.filter(x => e.checks[x]).length, total: xs.length } }
-export const moduloDaSemana = (h = hoje()) => [...ITA.modulos].reverse().find(m => m.data && m.data <= h) ?? ITA.modulos[0]
+type Plano = Record<string, string>
+/** a semana do módulo: a do plano refeito, ou a que veio pronta */
+export const semanaDoModulo = (m: Modulo, plano: Plano) => plano[m.id] ?? m.data
+export const moduloDaSemana = (h = hoje(), plano: Plano = {}) => ITA.modulos.map(m => ({ m, d: semanaDoModulo(m, plano) })).filter(x => x.d && x.d <= h).sort((a, b) => a.d!.localeCompare(b.d!)).at(-1)?.m ?? ITA.modulos[0]
+/** Espalha o que falta do ITA, pelas horas de cada módulo, desta semana até 14 dias antes da prova; o fim fica para os simulados. */
+export function replanejar(e: Estado, prova: string, h = hoje()): Plano {
+  const seg = segunda(h), fim = mais(prova, -14), semanas = Math.max(1, Math.floor(entre(seg, fim) / 7)), xs = ITA.modulos.filter(m => { const p = progresso(e, m); return m.data && p.feitos < p.total }), peso = (m: Modulo) => m.horas || 1, total = xs.reduce((s, m) => s + peso(m), 0)
+  let antes = 0; const r: Plano = {}
+  for (const m of xs) { r[m.id] = mais(seg, Math.floor(antes / total * semanas) * 7); antes += peso(m) }
+  return r
+}
 export const partesNaOrdem = (e: Estado) => [...ESTUDOS].sort((a, b) => e.config.ordem.indexOf(a.id) - e.config.ordem.indexOf(b.id))
 
 /** próximo tópico aberto: segue de onde parou, senão o primeiro que falta */
@@ -48,7 +58,7 @@ export function seguinte(e: Estado, partes: Parte[], depoisDe?: string): Onde | 
   return [...xs.slice(i + 1), ...xs.slice(0, i + 1)].find(x => !feito(e, x.t))
 }
 export function topicoDoIta(e: Estado, h = hoje()): Onde | undefined {
-  const m = moduloDaSemana(h), t = m.topicos.find(t => !feito(e, t))
+  const m = moduloDaSemana(h, e.planoIta), t = m.topicos.find(t => !feito(e, t))
   return t ? { t, m, p: ITA } : seguinte(e, [ITA])
 }
 export function continuar(e: Estado): Onde | undefined {

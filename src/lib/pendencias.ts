@@ -29,5 +29,6 @@ export function alternar(e: Estado, id: string, hoje: string, novoId: () => stri
     }
   }
   const feito = p.feita
+  if (p.passo) { const [m, q] = p.passo.split(':'), passo = e.metas.find(x => x.id === m)?.passos.find(x => x.id === q); if (passo) { if (feito) passo.feito = feito; else delete passo.feito } }
   if (id === 'p-roupa') { if (feito) e.prontoTreino.roupa = feito } else if (id === 'p-academia') { if (feito) e.prontoTreino.academia = feito }
 }

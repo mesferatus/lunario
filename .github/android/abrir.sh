@@ -11,6 +11,10 @@ ligar() {
 quem() { echo "processo: $(adb shell pidof $P)"; adb logcat -d | grep "$P" | grep -E "ActivityManager|died|Killing|ANR|crash|lowmemory" | tail -15; }
 # O emulador novo atualiza os serviços do Google durante o teste, e o Android fecha junto quem está usando algo deles.
 # Só nesse caso, escrito pelo próprio Android, abre de novo uma vez e avisa; qualquer outra queda continua sendo falha.
+sair_e_voltar() {
+  [ -n "$s" ] && return; echo "portas abertas:"; adb shell cat /proc/net/unix | tr -d '\r' | grep devtools
+  adb shell input keyevent KEYCODE_BACK; sleep 2; timeout 60 adb shell am start -W -n $P/.MainActivity; sleep "$1"; ligar
+}
 abrir() {
   adb shell am force-stop $P; timeout 60 adb shell am start -W -n $P/.MainActivity; local pid; pid=$(adb shell pidof $P | tr -d '\r'); sleep "${1:-10}"
   if [ -z "$(adb shell pidof $P | tr -d '\r')" ] && [ -n "$pid" ] && adb logcat -d | grep "Killing $pid:$P" | grep -q "depends on provider com.google.android.gms/"; then
@@ -20,7 +24,7 @@ abrir() {
   # às vezes o app abre inteiro, mas o emulador não cria a porta de inspeção do WebView: sem ela não há como conferir
   if [ -z "$s" ] && [ -n "$(adb shell pidof $P | tr -d '\r')" ]; then echo "AVISO: app aberto sem porta de inspeção; abrindo de novo"; adb shell am force-stop $P; timeout 60 adb shell am start -W -n $P/.MainActivity; sleep "${1:-10}"; ligar; fi
   # terceira chance: sair e voltar, que recria a tela sem matar o processo
-  if [ -z "$s" ]; then echo "portas abertas:"; adb shell cat /proc/net/unix | tr -d '\r' | grep devtools; adb shell input keyevent KEYCODE_BACK; sleep 2; timeout 60 adb shell am start -W -n $P/.MainActivity; sleep "${1:-10}"; ligar; fi
+  sair_e_voltar "${1:-10}"
 }
 conferir() { timeout 90 node .github/android/conferir.mjs "$@" || { echo "FALHOU: $*"; quem; R=1; }; }
 servir() { [ -n "${S:-}" ] && kill "$S"; (cd "teste/$1" && exec python3 -m http.server 8123 >/dev/null 2>&1) & S=$!; sleep 1; }
@@ -34,7 +38,7 @@ adb shell dumpsys appwidget | grep -q WidgetHoje || { echo "FALHOU: widget não 
 echo "== atualização sozinha: baixa com o app aberto e troca quando ele sai da tela"
 servir boa; abrir; conferir pronta 9000001
 timeout 40 adb exec-out screencap -p > saida/android-versao-pronta.png
-adb shell input keyevent KEYCODE_HOME; sleep 28; adb shell am start -W -n $P/.MainActivity; sleep 8; ligar; conferir versao 9.0.1
+adb shell input keyevent KEYCODE_HOME; sleep 28; adb shell am start -W -n $P/.MainActivity; sleep 8; ligar; sair_e_voltar 10; conferir versao 9.0.1
 abrir; conferir versao 9.0.1
 echo "== versão que não abre"
 servir quebrada; abrir; conferir pronta 9000002

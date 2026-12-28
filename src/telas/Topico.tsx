@@ -1,7 +1,7 @@
 import { ALargeSmall, BookOpen, Timer } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { Luma } from '../pecas/Luma'
-import { Anotar } from '../pecas/Anotar'
+import { Anotar, limpar } from '../pecas/Anotar'
 import { Cartoes } from '../pecas/Cartoes'
 import { Constelacao } from '../pecas/Constelacao'
 import { Exercicios } from '../pecas/Exercicios'
@@ -12,6 +12,7 @@ import { feito, ITA, NOMES, partesNaOrdem, seguinte, TOPICOS, useNotas, type Ond
 import { blocos, linha, Pedacos, Texto } from '../lib/texto'
 import { hoje } from '../lib/datas'
 import { mudar, marcar, useEstado } from '../lib/estado'
+import { imprimir } from '../lib/nativo'
 import { ir, trocar } from '../lib/rota'
 import { useTema } from '../lib/tema'
 
@@ -38,7 +39,7 @@ function Tela({ o, aba: pedida }: { o: Onde; aba?: string }) {
   const letra = () => mudar(x => { x.config.letra = LETRAS[(LETRAS.indexOf(x.config.letra) + 1) % LETRAS.length] ?? 1 })
   const concluir = () => { if (pronto) { marcar(`topico:${t.id}`, hoje()); avisar('Tópico reaberto.'); return } marcar(`topico:${t.id}`, hoje()); setF(true) }
   const nota = md !== undefined ? <Nota md={md} parte={!leitura && temFundo ? parte : undefined} /> : <p className="nota-p">Abrindo a anotação…</p>
-  if (leitura) return <div className="leitura" style={{ ['--letra' as string]: e.config.letra }}><div className="leitura-topo"><button type="button" className="botao-2" onClick={() => setL(false)}>Sair da leitura</button><button type="button" className="icone" onClick={letra} aria-label="Mudar o tamanho da letra"><ALargeSmall size={24} /></button></div><h1>{t.nome}</h1><p className="frase">{linha(t.frase)}</p>{nota}</div>
+  if (leitura) return <div className="leitura" style={{ ['--letra' as string]: e.config.letra }}><div className="leitura-topo"><button type="button" className="botao-2" onClick={() => setL(false)}>Sair da leitura</button><button type="button" className="icone" onClick={letra} aria-label="Mudar o tamanho da letra"><ALargeSmall size={24} /></button><button type="button" className="botao-2" onClick={() => imprimir(t.nome)}>PDF</button></div><h1>{t.nome}</h1><p className="frase">{linha(t.frase)}</p>{nota}{e.notas[t.id]?.html && <section className="nota"><h2>Minhas anotações</h2><div className="anotar-texto" dangerouslySetInnerHTML={{ __html: limpar(e.notas[t.id].html) }} /></section>}</div>
   return <article className="topico" style={{ ['--letra' as string]: e.config.letra }}>
     <Titulo volta={p.id === 'ita' ? 'ita' : 'estudos'} sub={`${NOMES[p.id]} · ${m.cod}. ${m.nome}`} acao={<button type="button" className="icone" aria-label="Começar 25 min de foco" onClick={() => comecarFoco(p.id === 'ita' ? 'ita' : 'estudos', t.nome, 25)}><Timer size={22} /></button>}>{t.nome}</Titulo>
     <p className="frase">{linha(t.frase)}</p>

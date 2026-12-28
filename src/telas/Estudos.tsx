@@ -2,7 +2,8 @@ import { ArrowUp } from 'lucide-react'
 import { useState } from 'react'
 import { Abas, AbasEstudo, avisar, Secao, Titulo } from '../pecas/Ui'
 import { AVULSO, continuar, ESTUDOS, NOMES, partesNaOrdem, previsao } from '../lib/conteudo'
-import { mesAno } from '../lib/datas'
+import { Semanas } from '../pecas/Grafico'
+import { hoje, mais, mesAno, segunda } from '../lib/datas'
 import { mudar, useEstado } from '../lib/estado'
 import { ir } from '../lib/rota'
 import { nomeLink, Texto } from '../lib/texto'
@@ -11,6 +12,10 @@ import { CartaoModulo } from './Ita'
 const LIVROS = AVULSO.biblioteca.split('\n').flatMap(l => { const m = l.match(/^- \*\*(.+?):\*\* (.+)$/); return m ? m[2].split(' · ').map(x => { const i = x.lastIndexOf('http'); return { grupo: m[1], nome: x.slice(0, i).trim(), link: x.slice(i).trim() } }) : [] })
 const limpo = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
+function Horas() {
+  const e = useEstado(), seg = segunda(hoje()), areas = ['ita', 'estudos', 'facul'] as const, itens = Array.from({ length: 8 }, (_, i) => mais(seg, (i - 7) * 7)).map(d => ({ data: d, v: areas.map(a => e.tempo.filter(t => t.area === a && segunda(t.data) === d).reduce((s, t) => s + t.min, 0)) }))
+  return <Secao titulo="Horas por semana">{itens.some(i => i.v.some(Boolean)) ? <Semanas nome="Horas de estudo por semana" itens={itens} partes={['ITA', 'Cursos', 'Faculdade']} /> : <p className="nota-p">Cada foco que você termina entra neste gráfico. Comece pelo + ou pelo relógio de uma aula.</p>}</Secao>
+}
 export function Estudos() {
   const e = useEstado(), [filtro, setF] = useState('tudo'), [q, setQ] = useState(''), c = continuar(e), p = previsao(e), ps = partesNaOrdem(e).filter(x => filtro === 'tudo' || x.id === filtro), achados = LIVROS.filter(l => !q.trim() || limpo(`${l.nome} ${l.grupo}`).includes(limpo(q.trim())))
   const subir = (id: string) => { mudar(x => { const o = partesNaOrdem(e).map(y => y.id), i = o.indexOf(id); [o[i - 1], o[i]] = [o[i], o[i - 1]]; x.config.ordem = o }); avisar('Ordem trocada.') }
@@ -20,6 +25,7 @@ export function Estudos() {
     <Abas nome="Filtrar por parte" atual={filtro} aoMudar={setF} itens={[['tudo', 'Tudo'], ...partesNaOrdem(e).map(x => [x.id, NOMES[x.id]] as [string, string])]} />
     {ps.map((x, i) => <Secao key={x.id} titulo={NOMES[x.id]} acao={filtro === 'tudo' && i > 0 ? <button type="button" className="icone" aria-label={`Estudar ${NOMES[x.id]} antes`} onClick={() => subir(x.id)}><ArrowUp size={20} /></button> : undefined}>
       {x.id === 'blue' && <p className="aviso-uso">Pratique só em máquinas suas, laboratórios e ambientes autorizados.</p>}{x.intro && <div className="guias"><Texto md={x.intro} /></div>}{x.modulos.map(m => <CartaoModulo key={m.id} m={m} />)}</Secao>)}
+    <Horas />
     <details className="dobra"><summary>Biblioteca, para consulta</summary><input type="search" className="busca" placeholder="Buscar na biblioteca" aria-label="Buscar na biblioteca" value={q} onChange={x => setQ(x.target.value)} />
       <ul className="livros">{achados.map(l => <li key={l.link}><a href={l.link} target="_blank" rel="noopener noreferrer">{l.nome}</a><small>{l.grupo} · {nomeLink(l.link)}</small></li>)}</ul></details>
     <details className="dobra"><summary>Sobre esta seleção</summary><Texto md={AVULSO.estudos} /></details></>

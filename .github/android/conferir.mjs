@@ -18,7 +18,7 @@ if (fase === 'pronta') {
   certo(await tocar('Fazer um check-up'), 'marcar uma pendência'); await dorme(1200)
 } else {
   certo(await js(guardado), 'a pendência continua marcada depois de fechar')
-  await js(`location.hash='#/topico/ita-1.1'`); await dorme(2500); certo((await js(`document.querySelector('.nota')?.textContent.length??0`)) > 500, 'anotação aberta sem internet do app')
+  await js(`location.hash='#/topico/ita-1.1'`); await dorme(1500); await js(`[...document.querySelectorAll('[role=tab],.abas button')].find(b=>/^Anota/.test(b.textContent.trim()))?.click()`); await dorme(1500); certo((await js(`document.querySelector('.nota')?.textContent.length??0`)) > 500, 'anotação aberta sem internet do app')
   await js(`location.hash='#/treino'`); await dorme(1500); certo(await js(`document.querySelectorAll('.previa,.preparo').length`) > 0, 'treino')
 }
 certo(await js('document.documentElement.scrollWidth<=innerWidth'), 'nada vaza para o lado')
