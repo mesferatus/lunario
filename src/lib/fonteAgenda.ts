@@ -15,7 +15,7 @@ export const useAgenda = () => useSyncExternalStore(f => { fs.add(f); return () 
 export const useEventos = () => useAgenda()?.eventos ?? VAZIO
 export const eventosAgora = () => g?.eventos ?? VAZIO
 async function baixar(url: string): Promise<string> {
-  if (pc?.agenda) return pc.agenda(url)
+  if (pc?.agenda) return pc.agenda(url).catch(() => { throw new Error('O Google não respondeu ou o endereço mudou. Copie de novo o endereço secreto.') })
   const { CapacitorHttp } = await import('@capacitor/core'), r = await CapacitorHttp.get({ url, responseType: 'text', connectTimeout: 15_000, readTimeout: 30_000 })
   if (r.status !== 200) throw new Error(r.status === 404 ? 'O Google não achou esse endereço. Copie de novo o endereço secreto.' : 'O Google não respondeu agora.')
   return String(r.data)

@@ -82,6 +82,13 @@ test('a busca também anota uma pendência', async ({ page }) => {
   await page.getByLabel('Buscar em tudo').fill('Levar o casaco'); await page.getByRole('dialog').getByRole('button', { name: /pendência|Anotar|Guardar/ }).first().click()
   await page.goto('/#/hoje'); await expect(page.getByRole('checkbox', { name: 'Levar o casaco' })).toBeVisible()
 })
+test('a senha tranca o ciclo e o corpo, abre com ela e deixa o resto livre', async ({ page }) => {
+  await abrir(page, 'ajustes'); await page.getByRole('button', { name: 'Criar senha' }).click(); const f = page.getByRole('dialog')
+  await f.getByLabel('Senha, de 4 a 8 números').fill('4821'); await f.getByLabel('De novo').fill('4821'); await f.locator('button.cheio').click(); await expect(page.getByTestId('codigo')).toBeVisible(); await page.getByRole('button', { name: 'Já guardei' }).click()
+  await recarregar(page); for (const t of ['ciclo', 'treino/corpo']) { await page.goto(`/#/${t}`); await expect(page.getByText('Esta parte está trancada')).toBeVisible() }
+  await page.getByLabel('Senha', { exact: true }).fill('0000'); await page.getByRole('button', { name: 'Abrir', exact: true }).click(); await expect(page.getByText('Não é essa')).toBeVisible()
+  await page.getByLabel('Senha', { exact: true }).fill('4821'); await page.getByRole('button', { name: 'Abrir', exact: true }).click(); await expect(page.getByText('Esta parte está trancada')).toHaveCount(0)
+})
 const TELAS = ['hoje', 'semana', 'ita', 'ita/provas', 'ita/erros', 'ita/formulas', 'ita/tese', 'estudos', 'topico/ita-4.1', 'topico/B5.1/anotacoes', 'topico/J1.1/cartoes', 'topico/J1.1/exercicios', 'treino', 'treino/cargas', 'treino/corpo', 'faculdade', 'cuidados', 'ciclo', 'espirito', 'metas', 'ceu', 'ajustes']
 for (const colorScheme of ['dark', 'light'] as const) test.describe(colorScheme, () => {
   test.use({ colorScheme })

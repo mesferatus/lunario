@@ -14,7 +14,7 @@ if (fase === 'pronta') {
   await js(`location.hash='#/hoje'`); await dorme(800); certo(await js(guardado), 'os dados continuam')
 } else if (fase === 'primeira') {
   certo(await tocar('Começar'), 'boas-vindas'); await dorme(600); certo(await tocar('Pular'), 'pular os números'); await dorme(1200)
-  certo(await js(`!!document.querySelector('.ceu .luma')`), 'Hoje com a Luma')
+  certo(await js(`!!document.querySelector('.topo .luma')`), 'Hoje com a Luma')
   certo(await tocar('Fazer um check-up'), 'marcar uma pendência'); await dorme(1200)
 } else {
   certo(await js(guardado), 'a pendência continua marcada depois de fechar')

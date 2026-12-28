@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { lerAgenda, enderecoValido } from '../lib/agenda'
+import { planejar } from '../lib/avisos'
+import { hoje, ler, mais } from '../lib/datas'
 import { alternarDia, arrumar, comecou, lerDatas, resumir, terminou, tipoDoDiaCiclo } from '../lib/ciclo'
 import { novo, normalizar } from '../lib/estado'
 import { notasDaMateria } from '../lib/faculdade'
@@ -82,3 +84,11 @@ describe('juntar celular e PC', () => {
   })
 })
 test('nota que falta para passar', () => { const p = (valor?: number, peso?: number) => ({ id: id(), nome: '', data: H, tipo: 'prova' as const, valor, peso }), m = { id: 'm', nome: '', faltas: 0, prazos: [p(5, 4), p(undefined, 6)] }; expect(notasDaMateria(m)).toMatchObject({ media: 5, faltam: 1 }); expect(notasDaMateria(m)!.precisa).toBeCloseTo(6.667, 2); expect(notasDaMateria({ ...m, prazos: [p()] })).toBeNull() })
+
+test('pendência com hora, horário marcado e ciclo viram aviso; o do ciclo não diz o assunto', () => {
+  const e = novo(), h = hoje(), agora = ler(h); e.config.lembretes = { ...e.config.lembretes, ligado: true, manha: false, noite: false, preparar: false, dormir: false }
+  e.pendencias = [{ id: 'a', texto: 'Ligar', data: mais(h, 1), hora: '14:00', avisar: 10 }, { id: 'b', texto: 'Sem aviso', data: mais(h, 1), hora: '15:00', avisar: -1 }, { id: 'c', texto: 'Feita', data: mais(h, 1), hora: '16:00', feita: h }]
+  e.cuidados[0].marcado = { data: mais(h, 2), hora: '10:00' }; e.ciclo.periodos = [{ ini: mais(h, -20) }]
+  const xs = planejar(e, agora); expect(xs.map(x => x.titulo)).toEqual(['Ligar', e.cuidados[0].nome, `Um recado da ${e.config.nomeLuma}`])
+  expect([xs[0].quando.getHours(), xs[0].quando.getMinutes(), xs[1].quando.getHours()]).toEqual([13, 50, 9]); expect(xs[2].texto).not.toMatch(/ciclo|menstru/i); expect(new Set(xs.map(x => x.id)).size).toBe(3)
+})
