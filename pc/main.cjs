@@ -129,7 +129,7 @@ function testar() {
       await dorme(4000); const texto = await js('document.body.innerText.slice(0, 120)'); confere(/Lunário/.test(texto) && !erros.length, JSON.stringify({ texto, erros }))
       await js(`[...document.querySelectorAll('button')].find(b => b.innerText === 'Começar').click()`); await dorme(500); await js(`[...document.querySelectorAll('button')].find(b => b.innerText === 'Pular').click()`); await dorme(1500)
       // o par abre a porta, recusa quem não tem a chave e a cópia do dia vai para a pasta
-      await js(`location.hash = '#/ajustes'`); await dorme(1200); await js(`[...document.querySelectorAll('button')].find(b => b.innerText === 'Ligar ao celular').click()`); await dorme(2500)
+      await js(`location.hash = '#/ajustes/sincronizar'`); await dorme(1200); await js(`[...document.querySelectorAll('button')].find(b => b.innerText === 'Ligar ao celular').click()`); await dorme(2500)
       const par = await js(`document.querySelector('[data-testid=codigo-par]')?.innerText ?? document.querySelector('dialog')?.innerText`); confere(/^([0-9A-Z]{4}-){9}[0-9A-Z]$/.test(par) && servico, `código do par: ${par}`)
       const [desafio, resto] = await new Promise(ok => { const c = require('node:net').connect(servico.porta, '127.0.0.1'), t = []; c.on('data', d => { if (!t.length) c.write(Buffer.concat([Buffer.from([0, 0, 0, 40]), Buffer.alloc(40)])); t.push(d) }); c.on('error', () => { /* derrubado */ }); c.on('close', () => ok([t[0]?.length, t.length])) })
       confere(desafio === 16 && resto === 1, `sem a chave: ${desafio} ${resto}`)
