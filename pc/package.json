@@ -1,7 +1,7 @@
 {
   "name": "lunario-pc",
   "productName": "Lunario",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Lunário para Windows",
   "author": "Lunário",
@@ -17,10 +17,39 @@
   "build": {
     "appId": "com.lunario.app",
     "productName": "Lunario",
-    "directories": { "output": "saida" },
-    "files": ["main.cjs", "icon.png", "app/**"],
-    "electronLanguages": ["pt-BR", "en-US"],
-    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "icon.png", "artifactName": "Lunario-Setup-${version}.${ext}" },
-    "nsis": { "oneClick": true, "perMachine": false, "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "Lunário", "deleteAppDataOnUninstall": false }
+    "directories": {
+      "output": "saida"
+    },
+    "files": [
+      "main.cjs",
+      "atualiza.cjs",
+      "preload.cjs",
+      "icon.png",
+      "app/**"
+    ],
+    "electronLanguages": [
+      "pt-BR",
+      "en-US"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.png",
+      "artifactName": "Lunario-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Lunário",
+      "deleteAppDataOnUninstall": false
+    }
   }
 }

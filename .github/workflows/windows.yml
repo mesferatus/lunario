@@ -3,7 +3,7 @@ name: App de Windows
 on:
   workflow_dispatch:
   pull_request:
-    paths: ['pc/**', '.github/workflows/windows.yml']
+    paths: ['pc/**', 'src/lib/versao.ts', 'scripts/pacote.mjs', '.github/workflows/windows.yml']
 permissions:
   contents: write
 concurrency:
@@ -22,12 +22,17 @@ jobs:
       - run: npm ci && npm run build && cp -r dist pc/app
       - run: npm ci && npm version "$(node -p "require('../package.json').version")" --no-git-tag-version --allow-same-version && npm run dist
         working-directory: pc
-      - name: Abrir o .exe e conferir a tela
+      - name: Versões de teste, com chave descartável
+        run: bash .github/pacotes-teste.sh teste
+      - name: Abrir o .exe, atualizar e voltar da versão que não abre
         shell: pwsh
         run: |
+          $env:LUNARIO_TESTE = (Resolve-Path 'teste\teste.json').Path
+          $servidor = Start-Process python -ArgumentList '-m', 'http.server', '8123', '--bind', '127.0.0.1', '--directory', 'teste' -PassThru
           $out = Join-Path $env:RUNNER_TEMP 'fumaca.txt'
           $p = Start-Process -FilePath 'pc\saida\win-unpacked\Lunario.exe' -ArgumentList "--teste-fumaca=$out" -PassThru -Wait
           if (Test-Path $out) { Get-Content $out } else { Write-Output 'sem resultado' }
+          Stop-Process $servidor
           exit $p.ExitCode
       - name: Guardar o instalador num rascunho de release
         env:

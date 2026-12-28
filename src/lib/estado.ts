@@ -10,7 +10,7 @@ export const novo = (): Estado => ({
   v: 1,
   config: {
     nomeLuma: 'Luma', esconderLuma: false, pouco: false,
-    temaModo: 'sistema', temaEscuro: 'bosque', temaClaro: 'herbario', tema: 'bosque',
+    temaModo: 'sistema', temaEscuro: 'bosque', temaClaro: 'herbario', tema: 'bosque', ar: 'ceu', sons: false, vibra: true,
     letra: 1, roupa: 'tema',
     noites: [], ferias: false, inicio: '2027-01-04',
     horas: { acordar: '06:00', skincare: '22:00', dormir: '22:30' },

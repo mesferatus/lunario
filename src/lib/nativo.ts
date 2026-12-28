@@ -1,4 +1,5 @@
 import { Capacitor, registerPlugin } from '@capacitor/core'
+import { estado } from './estado'
 
 export const nativo = Capacitor.isNativePlatform()
 interface Aparelho { widget(o: { dias: string }): Promise<void>; telaAcesa(o: { ligado: boolean }): Promise<void> }
@@ -13,7 +14,7 @@ export function telaAcesa(ligado: boolean) {
   if (ligado) w?.request('screen').then(t => { trava = t }, () => { /* sem suporte */ })
   else { quieto(trava?.release() ?? Promise.resolve()); trava = undefined }
 }
-export const vibrar = (p: number | number[] = 12) => { try { navigator.vibrate?.(p) } catch { /* sem motor */ } }
+export const vibrar = (p: number | number[] = 12) => { if (estado().config.vibra) try { navigator.vibrate?.(p) } catch { /* sem motor */ } }
 
 export async function entregarArquivo(nome: string, texto: string) {
   if (nativo) {

@@ -29,7 +29,7 @@ export function FaixaFoco() {
   useEffect(() => { if (acabou) vibrar([200, 100, 200]) }, [acabou])
   if (!r) return null
   const s = Math.abs(resta)
-  return <div className="faixa-foco"><span><b>{acabou ? '+' : ''}{Math.floor(s / 60)}:{String(s % 60).padStart(2, '0')}</b> {r.nome}</span>
+  return <div className="faixa-foco faixa-tempo"><span><b>{acabou ? '+' : ''}{Math.floor(s / 60)}:{String(s % 60).padStart(2, '0')}</b> {r.nome}</span>
     <button type="button" className="icone" aria-label={r.desde ? 'Pausar' : 'Continuar'} onClick={() => por(r.desde ? { ...r, corrido: passou(r), desde: undefined } : { ...r, desde: Date.now() })}>{r.desde ? <Pause size={19} /> : <Play size={19} />}</button>
     <button type="button" className="icone" aria-label="Terminar e guardar" onClick={pararFoco}><Square size={18} /></button></div>
 }

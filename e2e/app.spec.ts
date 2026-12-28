@@ -54,6 +54,28 @@ test('backup leva tudo e volta em um aparelho novo', async ({ page, browser }) =
   await outro.locator('input[type=file]').setInputFiles(arq); await expect(outro.getByText('Backup restaurado.')).toBeVisible()
   await outro.goto('/#/topico/B1.1'); await expect(outro.getByRole('textbox', { name: 'Minhas anotações' })).toHaveText('nota do backup')
 })
+test('temas: abrir a pasta, escolher, montar o meu e continuar depois de fechar', async ({ page }) => {
+  const tema = () => page.evaluate(() => document.documentElement.dataset.tema)
+  await abrir(page, 'ajustes'); const pasta = page.locator('.pasta-topo', { hasText: 'Fantasias da Luma' })
+  if (await pasta.getAttribute('aria-expanded') === 'false') await pasta.click()
+  await page.locator('.tema', { hasText: 'Unicórnio' }).click(); const escolhido = await tema(); expect(escolhido).not.toBe('meu'); await recarregar(page); expect(await tema()).toBe(escolhido)
+  await page.getByRole('button', { name: 'Montar as cores' }).click(); await page.getByRole('button', { name: 'Me surpreenda' }).click(); await page.getByRole('button', { name: 'Usar este tema' }).click()
+  expect(await tema()).toBe('meu'); await recarregar(page); expect(await tema()).toBe('meu')
+})
+test('deslizar a pendência para a direita conclui e para a esquerda deixa para amanhã', async ({ page }) => {
+  await abrir(page)
+  const deslizar = (nome: string, dx: number) => page.locator('.desliza', { hasText: nome }).evaluate((e, dx) => { const r = e.getBoundingClientRect(), y = r.y + r.height / 2; for (const [t, d] of [['down', 0], ['move', dx / 2], ['move', dx], ['up', dx]] as const) e.dispatchEvent(new PointerEvent(`pointer${t}`, { bubbles: true, pointerType: 'touch', pointerId: 1, clientX: 190 + d, clientY: y })) }, dx)
+  await page.evaluate(() => { Element.prototype.setPointerCapture = () => {} })
+  for (const t of ['Comprar pão hoje', 'Lavar roupa hoje']) { await page.getByLabel('Nova pendência').fill(t); await page.getByRole('button', { name: 'Adicionar' }).click() }
+  await deslizar('Comprar pão', 120); await expect(page.getByRole('checkbox', { name: 'Comprar pão' })).toBeChecked()
+  await deslizar('Lavar roupa', -120); await expect(page.getByText('Ficou para amanhã.')).toBeVisible(); await expect(page.getByRole('checkbox', { name: 'Lavar roupa' })).toHaveCount(0)
+  await page.clock.setFixedTime(new Date('2027-02-03T12:00:00')); await recarregar(page); await expect(page.getByRole('checkbox', { name: 'Lavar roupa' })).toBeVisible()
+})
+test('a busca também anota uma pendência', async ({ page }) => {
+  await abrir(page); await page.getByRole('button', { name: /^Buscar/ }).first().click()
+  await page.getByLabel('Buscar em tudo').fill('Levar o casaco'); await page.getByRole('dialog').getByRole('button', { name: /pendência|Anotar|Guardar/ }).first().click()
+  await page.goto('/#/hoje'); await expect(page.getByRole('checkbox', { name: 'Levar o casaco' })).toBeVisible()
+})
 const TELAS = ['hoje', 'semana', 'ita', 'ita/provas', 'ita/erros', 'ita/formulas', 'ita/tese', 'estudos', 'topico/ita-4.1', 'topico/B5.1', 'topico/J1.1', 'treino', 'treino/cargas', 'treino/corpo', 'faculdade', 'cuidados', 'espirito', 'metas', 'ceu', 'ajustes']
 for (const colorScheme of ['dark', 'light'] as const) test.describe(colorScheme, () => {
   test.use({ colorScheme })

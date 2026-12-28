@@ -22,7 +22,7 @@ export function FaixaDescanso() {
   useEffect(() => { if (!ate) return; const t = setInterval(() => { bate(n => n + 1); if (Date.now() >= ate) { vibrar([250, 120, 250]); descansar(0); avisar('Descanso terminado. Próxima série!') } }, 250); return () => clearInterval(t) }, [ate])
   if (!ate) return null
   const s = Math.max(0, Math.ceil((ate - Date.now()) / 1000))
-  return <div className="faixa-foco"><span><b>{Math.floor(s / 60)}:{String(s % 60).padStart(2, '0')}</b> de descanso</span><button type="button" className="texto-botao" onClick={() => descansar(s + 30)}>+30 s</button><button type="button" className="icone" aria-label="Parar o descanso" onClick={() => descansar(0)}><Square size={18} /></button></div>
+  return <div className="faixa-foco faixa-tempo"><span><b>{Math.floor(s / 60)}:{String(s % 60).padStart(2, '0')}</b> de descanso</span><button type="button" className="texto-botao" onClick={() => descansar(s + 30)}>+30 s</button><button type="button" className="icone" aria-label="Parar o descanso" onClick={() => descansar(0)}><Square size={18} /></button></div>
 }
 const faixa = (x: Exercicio) => `${x.min === x.max ? x.min : `${x.min} a ${x.max}`}${x.unidade === 's' ? ' s' : ''}${x.lado ? ` ${x.lado}` : ''}`
 const tempo = (s: number) => s >= 120 ? `${s / 60} min` : `${s} s`

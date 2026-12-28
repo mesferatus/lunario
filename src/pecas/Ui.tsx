@@ -2,10 +2,11 @@ import { Check as Visto, ChevronLeft, X } from 'lucide-react'
 import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react'
 import { ir, voltar } from '../lib/rota'
 import { vibrar } from '../lib/nativo'
+import { tocar } from '../lib/som'
 
 /** Check em forma de lua: vazio é lua nova, feito é lua cheia. */
 export function Marca({ feito, aoMudar, nome, pequeno }: { feito: boolean; aoMudar: () => void; nome: string; pequeno?: boolean }) {
-  return <button type="button" role="checkbox" aria-checked={feito} aria-label={nome} className={`marca${pequeno ? ' marca-p' : ''}`} onClick={x => { x.stopPropagation(); vibrar(); aoMudar() }}><span><Visto size={pequeno ? 13 : 17} strokeWidth={3} /></span></button>
+  return <button type="button" role="checkbox" aria-checked={feito} aria-label={nome} className={`marca${pequeno ? ' marca-p' : ''}`} onClick={x => { x.stopPropagation(); vibrar(); tocar(feito ? 'desfeito' : 'feito'); aoMudar() }}><span><Visto size={pequeno ? 13 : 17} strokeWidth={3} /></span></button>
 }
 export function Folha({ titulo, aoFechar, children, larga }: { titulo: string; aoFechar: () => void; children: ReactNode; larga?: boolean }) {
   const r = useRef<HTMLDialogElement>(null), f = useRef(aoFechar); f.current = aoFechar

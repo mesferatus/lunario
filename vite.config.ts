@@ -13,7 +13,7 @@ const paraOffline = (): Plugin => ({
 })
 
 export default defineConfig({
-  define: { __VERSAO__: JSON.stringify(pacote.version) },
+  define: { __VERSAO__: JSON.stringify(process.env.VERSAO_TESTE ?? pacote.version) },
   base: process.env.PAGES_BASE ?? '/',
   plugins: [react(), paraOffline()],
   build: { chunkSizeWarningLimit: 900 },

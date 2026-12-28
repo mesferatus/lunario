@@ -1,7 +1,10 @@
+import { Plus } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
-import { Folha } from '../pecas/Ui'
+import { avisar, Folha } from '../pecas/Ui'
 import { NOMES, notasDe, PARTES, TOPICOS } from '../lib/conteudo'
-import { useEstado } from '../lib/estado'
+import { falaHora, relativa } from '../lib/datas'
+import { mudar, novoId, useEstado } from '../lib/estado'
+import { entender } from '../lib/frase'
 import { ir } from '../lib/rota'
 
 const limpo = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -17,5 +20,6 @@ export function Busca({ aoFechar }: { aoFechar: () => void }) {
     for (const x of e.erros) if (limpo(x.questao + x.resolucao).includes(b)) r.push({ para: 'ita/erros', nome: x.questao, sub: 'Caderno de erros', peso: 2 })
     return r.sort((a, c) => a.peso - c.peso).slice(0, 40)
   }, [q, notas, e])
-  return <Folha titulo="Buscar" aoFechar={aoFechar} larga><input type="search" className="busca" autoFocus aria-label="Buscar em tudo" placeholder="Aula, fórmula, pendência…" value={q} onChange={x => setQ(x.target.value)} /><ul className="achados">{rs.map((r, i) => <li key={i}><button type="button" className="item-texto" onClick={() => { aoFechar(); ir(r.para) }}>{r.nome}<small>{r.sub}</small></button></li>)}</ul>{q.trim().length > 1 && !rs.length && <p className="nota-p">Nada com “{q}”.</p>}</Folha>
+  const lido = entender(q), guardar = () => { mudar(x => { x.pendencias.push({ id: novoId(), ...lido }) }); avisar(lido.data ? `Guardei para ${relativa(lido.data)}.` : 'Guardei nas pendências.'); aoFechar() }
+  return <Folha titulo="Buscar ou anotar" aoFechar={aoFechar} larga><input type="search" className="busca" autoFocus aria-label="Buscar em tudo" placeholder="Aula, fórmula, pendência…" value={q} onChange={x => setQ(x.target.value)} /><ul className="achados">{rs.map((r, i) => <li key={i}><button type="button" className="item-texto" onClick={() => { aoFechar(); ir(r.para) }}>{r.nome}<small>{r.sub}</small></button></li>)}</ul>{q.trim().length > 1 && <button type="button" className="botao-2 cheio" onClick={guardar}><Plus size={19} />Guardar como pendência{lido.data ? `, ${relativa(lido.data)}${lido.hora ? ` às ${falaHora(lido.hora)}` : ''}` : ''}</button>}</Folha>
 }

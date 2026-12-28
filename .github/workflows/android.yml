@@ -4,7 +4,7 @@ name: App Android
 on:
   workflow_dispatch:
   pull_request:
-    paths: ['android/**', 'src/**', 'public/**', 'index.html', 'package-lock.json', 'package.json', 'capacitor.config.json', '.github/workflows/android.yml', '.github/android/**']
+    paths: ['android/**', 'src/**', 'public/**', 'index.html', 'package-lock.json', 'package.json', 'capacitor.config.json', '.github/workflows/android.yml', '.github/android/**', '.github/pacotes-teste.sh', 'scripts/pacote.mjs']
   push:
     branches: [main]
     paths: ['android/**', 'src/**', 'public/**', 'index.html', 'package-lock.json', 'package.json', 'capacitor.config.json']
@@ -25,17 +25,22 @@ jobs:
         with: { distribution: temurin, java-version: 17, cache: gradle }
       - run: npm ci
       - run: npm run android
-      - run: ./gradlew assembleRelease assembleDebug --no-daemon
+      - run: ./gradlew assembleRelease --no-daemon
         working-directory: android
       - name: Guardar o APK num rascunho de release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir saida && cp android/app/build/outputs/apk/release/app-release-unsigned.apk saida/Lunario-sem-assinatura.apk
+          mkdir saida && cp android/app/build/outputs/apk/release/app-release-unsigned.apk saida/Lunario-sem-assinatura.apk && tar czf saida/web.tgz -C dist .
           gh release delete rascunho-android --yes 2>/dev/null || true
           gh release create rascunho-android --draft --title "Lunário para Android (rascunho)" --notes "Montado de $GITHUB_SHA. Falta assinar." saida/*
+      - name: App e versões de teste, com chave descartável
+        run: |
+          VITE_ATUALIZA_URL=http://10.0.2.2:8123/ bash .github/pacotes-teste.sh teste
+          VITE_ATUALIZA_URL=http://10.0.2.2:8123/ VITE_ATUALIZA_CHAVE=$(node -p "require('./teste/teste.json').chave") npm run android
+          (cd android && ./gradlew assembleDebug --no-daemon) && cp android/app/build/outputs/apk/debug/app-debug.apk teste/
       - uses: actions/upload-artifact@v4
-        with: { name: teste, path: android/app/build/outputs/apk/debug/app-debug.apk, retention-days: 3 }
+        with: { name: teste, path: teste, retention-days: 3 }
   abrir:
     needs: montar
     runs-on: ubuntu-latest

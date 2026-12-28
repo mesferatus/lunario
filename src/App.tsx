@@ -1,7 +1,9 @@
 import { Search } from 'lucide-react'
 import { Component, useEffect, useState, type ReactNode } from 'react'
 import { Avisos, Folha } from './pecas/Ui'
+import { Ar } from './pecas/Ceu'
 import { FaixaFoco } from './pecas/Foco'
+import { FaixaVersao } from './pecas/Atualizacao'
 import { Luma } from './pecas/Luma'
 import { agendar } from './lib/avisos'
 import { copiaDoDia, exportar } from './lib/backup'
@@ -11,6 +13,7 @@ import { atualizarWidget, nativo } from './lib/nativo'
 import { diasDoWidget } from './lib/widget'
 import { ir, useRota } from './lib/rota'
 import { useTema, vestir } from './lib/tema'
+import { abriuBem, atualizarSozinho } from './lib/versao'
 import { Hoje } from './telas/Hoje'
 import { Semana } from './telas/Semana'
 import { Ita } from './telas/Ita'
@@ -58,7 +61,8 @@ export function App() {
   useEffect(() => { document.documentElement.classList.toggle('pouco', pouco) }, [pouco])
   const lugar = tela === 'topico' ? `topico/${resto[0]}` : tela
   useEffect(() => { setMais(false); scrollTo(0, 0) }, [lugar])
-  useEffect(() => { const f = (x: KeyboardEvent) => { if ((x.ctrlKey || x.metaKey) && x.key.toLowerCase() === 'k') { x.preventDefault(); setBusca(true) } }; addEventListener('keydown', f); return () => removeEventListener('keydown', f) }, [])
+  useEffect(() => { const f = (x: KeyboardEvent) => { if ((x.ctrlKey || x.metaKey) && x.key.toLowerCase() === 'k') { x.preventDefault(); setBusca(true) } else if (x.altKey && +x.key >= 1 && +x.key <= NAV.length) { x.preventDefault(); ir(NAV[+x.key - 1][0]) } }; addEventListener('keydown', f); return () => removeEventListener('keydown', f) }, [])
+  useEffect(() => { void abriuBem(); return atualizarSozinho() }, [])
   useEffect(() => {
     if (!pronto) return
     void copiaDoDia()
@@ -90,11 +94,11 @@ export function App() {
   if (!pronto) return <BoasVindas />
   const parte = tela === 'topico' ? TOPICOS.get(resto[0])?.p.id === 'ita' ? 'ita' : 'estudos' : tela, noMais = MAIS.some(m => m[0] === tela)
   const conteudo = { semana: <Semana />, ita: <Ita aba={resto[0]} />, estudos: <Estudos />, topico: <Topico id={resto[0]} />, treino: <Treino aba={resto[0]} />, faculdade: <Faculdade />, cuidados: <Cuidados />, espirito: <Espirito />, metas: <Metas />, ceu: <MeuCeu />, ajustes: <Ajustes /> }[tela] ?? <Hoje />
-  return <div className="app">
+  return <div className="app">{e.config.ar === 'tudo' && <Ar tipo={t.ar} fundo />}
     <a className="pular" href="#conteudo" onClick={x => { x.preventDefault(); document.getElementById('conteudo')?.focus() }}>Pular para o conteúdo</a>
     <main id="conteudo" tabIndex={-1} className={`tela tela-${tela}`}><Segura key={tela}>{conteudo}</Segura></main>
     <button type="button" className="icone buscar" aria-label="Buscar" onClick={() => setBusca(true)}><Search size={21} /></button>
-    <div className="pe"><Avisos /><FaixaDescanso /><FaixaFoco />
+    <div className="pe"><Avisos /><FaixaVersao /><FaixaDescanso /><FaixaFoco />
       <nav aria-label="Principal">{NAV.map(([k, n]) => <button type="button" key={k} aria-current={parte === k ? 'page' : undefined} onClick={() => { if (parte === k && tela !== 'topico') scrollTo({ top: 0, behavior: 'smooth' }); else ir(k) }}><Traco k={k} />{n}</button>)}<button type="button" aria-current={noMais ? 'page' : undefined} aria-expanded={mais} onClick={() => setMais(true)}><Traco k="mais" />Mais</button></nav></div>
     {mais && <Folha titulo="Mais" aoFechar={() => setMais(false)}><ul className="mais">{MAIS.map(([k, n]) => <li key={k}><button type="button" onClick={() => { setMais(false); ir(k) }}><Traco k={k} />{n}</button></li>)}</ul></Folha>}
     {busca && <Busca aoFechar={() => setBusca(false)} />}

@@ -29,6 +29,7 @@
 - [Privacidade](#-privacidade)
 - [Como Rodar](#-como-rodar)
 - [Android e Windows](#-android-e-windows)
+- [Atualização](#-atualização)
 - [Estrutura](#-estrutura)
 
 ---
@@ -62,10 +63,12 @@ Os bonecos do treino são desenhados pelo próprio app em SVG: a pose vem de um 
 
 ## ✦ Temas
 
-Sete temas escuros e sete claros, cada um com letra, céu e ornamento próprios. O app acompanha o claro e escuro do aparelho ou fica fixo no tema escolhido.
+São 58 temas prontos em oito pastas: Bosque e ervas, Lua e astros, Bruxaria, Sombrios, Águas, Flores, Fantasias da Luma e Alto contraste. Cada um muda cores, letra, cenário, desenho de fundo, o que flutua no ar e a roupinha da Luma.
 
-**Escuros:** Bosque da lua, Noite de tarô, Grimório, Hibisco, Aurora, Eclipse e Maré alta.
-**Claros:** Ametista, Herbário, Alvorada, Névoa, Papiro, Lavanda e Orvalho.
+- **Quando trocar:** junto com o aparelho, pelo horário, pela fase da lua ou sempre o mesmo.
+- **Meu tema:** escolha as cores, a paisagem, o desenho e a roupa. O app ajusta o tom se algo ficar difícil de ler.
+- **Guarda-roupa:** 41 roupinhas para a Luma, que pula com um toque e dança com três.
+- **Toques:** deslizar uma pendência para a direita conclui e para a esquerda passa para amanhã. Sons, vibração e movimento podem ser desligados.
 
 ---
 
@@ -116,6 +119,21 @@ cd pc && npm ci && npm run dist          # instalador do Windows
 ```
 
 Os fluxos `App Android` e `App de Windows` fazem isso no GitHub e abrem o app de verdade antes de guardar o arquivo. A chave de assinatura não fica no repositório.
+
+---
+
+## ✦ Atualização
+
+O app procura versão nova sozinho, baixa só os arquivos que mudaram e troca quando você sai da tela. Os dados ficam onde estão. Se a versão nova não abrir, ele volta para a anterior.
+
+Cada pacote é assinado e conferido antes do uso. O pacote fica no ramo `publicado` e é montado assim:
+
+```bash
+npm run build
+node scripts/pacote.mjs dist <versão> <APK mínimo> <chave.pem> <saída>
+```
+
+Só é preciso instalar um APK de novo quando muda a parte nativa do Android, e o app avisa quando isso acontece.
 
 ---
 

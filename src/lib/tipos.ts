@@ -1,3 +1,4 @@
+import type { MeuTema } from '../dados/temas'
 export type TipoBloco = 'fixo' | 'aula' | 'treino' | 'leve' | 'ita' | 'estudos' | 'facul' | 'livre' | 'cuidado' | 'casa' | 'espirito' | 'pausa'
 export interface Bloco { id: string; dia: number; ini: string; fim: string; nome: string; tipo: TipoBloco; /** tem check */ marca?: boolean; /** pode mudar de lugar */ solto?: boolean; opcional?: boolean; mudou?: boolean }
 export interface Troca { dia?: number; ini?: string; fim?: string; cancelado?: boolean }
@@ -25,7 +26,9 @@ export interface Estado {
   boasVindas?: string
   config: {
     nomeLuma: string; esconderLuma: boolean; pouco: boolean
-    temaModo: 'sistema' | 'fixo'; temaEscuro: string; temaClaro: string; tema: string
+    temaModo: 'sistema' | 'horario' | 'lua' | 'fixo'; temaEscuro: string; temaClaro: string; tema: string; meuTema?: MeuTema
+    /** o que flutua no fundo: só no céu de Hoje, em todas as telas ou em nenhuma */
+    ar: 'ceu' | 'tudo' | 'nada'; sons: boolean; vibra: boolean
     letra: number; roupa: string
     noites: number[]; ferias: boolean; inicio: string
     horas: { acordar: string; dormir: string; skincare: string }
