@@ -4,7 +4,7 @@
 set -u
 P=com.lunario.app; R=0
 ligar() {
-  local s=''; for _ in $(seq 40); do s=$(adb shell cat /proc/net/unix | tr -d '\r' | grep -o "webview_devtools_remote_$(adb shell pidof $P | tr -d '\r')$" | head -1); [ -n "$s" ] && break; sleep 1; done
+  s=''; for _ in $(seq 20); do s=$(adb shell cat /proc/net/unix | tr -d '\r' | grep -o "webview_devtools_remote_$(adb shell pidof $P | tr -d '\r')$" | head -1); [ -n "$s" ] && break; sleep 1; done
   echo "WebView: ${s:-nenhum}"; [ -n "$s" ] || quem; adb forward tcp:9222 "localabstract:$s"
 }
 # por que o app não está de pé: o que o Android anotou sobre ele
@@ -17,6 +17,8 @@ abrir() {
     echo "AVISO: o Android fechou o app junto com os serviços do Google; abrindo de novo"; timeout 60 adb shell am start -W -n $P/.MainActivity; sleep "${1:-10}"
   fi
   ligar
+  # às vezes o app abre inteiro, mas o emulador não cria a porta de inspeção do WebView: sem ela não há como conferir
+  if [ -z "$s" ] && [ -n "$(adb shell pidof $P | tr -d '\r')" ]; then echo "AVISO: app aberto sem porta de inspeção; abrindo de novo"; adb shell am force-stop $P; timeout 60 adb shell am start -W -n $P/.MainActivity; sleep "${1:-10}"; ligar; fi
 }
 conferir() { timeout 90 node .github/android/conferir.mjs "$@" || { echo "FALHOU: $*"; quem; R=1; }; }
 servir() { [ -n "${S:-}" ] && kill "$S"; (cd "teste/$1" && exec python3 -m http.server 8123 >/dev/null 2>&1) & S=$!; sleep 1; }
@@ -35,7 +37,7 @@ abrir; conferir versao 9.0.1
 echo "== versão que não abre"
 servir quebrada; abrir; conferir pronta 9000002
 adb shell input keyevent KEYCODE_HOME; sleep 28
-for _ in 1 2 3 4; do abrir 5; done
+for _ in 1 2 3 4; do adb shell am force-stop $P; timeout 60 adb shell am start -W -n $P/.MainActivity; sleep 6; done
 abrir; conferir versao "$(node -p "require('./package.json').version")"
 kill "$S"; adb logcat -d > saida/log.txt
 grep -A8 "FATAL EXCEPTION" saida/log.txt | grep -A8 "$P" && R=1
