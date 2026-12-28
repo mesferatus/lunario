@@ -1,7 +1,6 @@
 {
 "-2vFngNFT4E": "Criptografia Simétrica e Assimétrica",
 "-9XpvHWDcOo": "Arquitetura Hexagonal com Java - Aula 1",
-"-DMZJSGKOq4": "Aprenda a usar Kafka com Java e Spring Boot na prática",
 "-TQ-WhFVxoM": "Permutação Circular | Aula de Matemática - Análise Combinatória p/ IME/ITA",
 "-aqfFvg49zs": "Lei dos SENOS (Aula de MATEMÁTICA) | Demonstração, Explicação e Exercícios",
 "-g0iJjnO2_w": "Learning - Lecture 4 - CS50's Introduction to Artificial Intelligence with Python 2020",
@@ -104,7 +103,6 @@
 "8fxKJWJcRTw": "Curso MySQL #14 - Modelo Relacional",
 "8mei6uVttho": "Introdução a Algoritmos - Curso de Algoritmos #01 - Gustavo Guanabara",
 "8mpPzFWgR54": "OWASP Top 10 for LLM Applications 2026: recomendações para uma maior segurança em projetos de IA!",
-"8nsQMDL75pQ": "Spring Boot - Transactional",
 "8uWVkjgzB7A": "📚 Limites no Infinito e Limites Infinitos - Cálculo 1 (#9)",
 "91UN2cbzBGY": "📚 Derivada da Exponencial e do Logaritmo - Cálculo 1 (#21)",
 "96XciwHI1UM": "Cabos de Rede e seus detalhes - Curso Redes #13",
@@ -247,7 +245,6 @@
 "NqYGSLorfvk": "CloudTrail e CloudWatch na AWS: Como monitorar e detectar incidentes de segurança #4",
 "NviwT9nvJEc": "📚 L'Hospital - Aquela Regra que te salva nos Limites - Cálculo 1 (#29)",
 "O-r0P2Yjlj4": "Aprendizado Profundo - CNN: Arquiteturas",
-"O8y9VZVBmq0": "Diagonais de um dodecaedro",
 "OFR8tPzwk_k": "MITRE ATT&CK framework and THREAT HUNTING scenarios",
 "OMvGmAB96do": "Funções: Função Injetora (Função Injetiva) (Aula 11 de 15)",
 "OTea54BelTg": "Windows MACB Timestamps (NTFS Forensics)",
@@ -631,5 +628,12 @@
 "zly6S-x3qBo": "Curso Hardware #21 - Testando a Performance do PC",
 "znVGKikWlJg": "Cálculo I - Introdução às Funções Hiperbólicas - Aula extra de Cálculo I",
 "zu2z4F0g91Y": "CURSO SPRING BOOT NA PRÁTICA: CRIE SUA PRIMEIRA API REST COM JAVA (do Zero ao Avançado!) | PARTE 01",
-"zuZemCJb1YE": "🔭 Kubernetes: Monitorar API Spring Boot é com Grafana, Prometheus, Loki e Promtail"
+"zuZemCJb1YE": "🔭 Kubernetes: Monitorar API Spring Boot é com Grafana, Prometheus, Loki e Promtail",
+"9g7twJrXqoY": "System Design: Escalando uma Arquitetura do Zero a Um Milhão de Usuários",
+"M8yoYmiL7rA": "SOC Analyst Skills - Wireshark Malicious Traffic Analysis",
+"BM23_H2GGMA": "What are Yara Rules (and How Cybersecurity Analysts Use Them)",
+"5YLpjPmsPCA": "What is the Transactional Outbox Pattern?",
+"6VjlrLVQMEA": "Aprenda JPA 14 - @Transactional e suas armadilhas",
+"QrOa2jUk5SQ": "Poliedros -- Número de diagonais - Aula 08",
+"lU7IxE2ivis": "Produzindo e Consumindo Mensagens com Kafka usando Spring Boot 3: Tutorial Passo a Passo"
 }
