@@ -4,15 +4,15 @@ import { expect, test, type Page } from '@playwright/test'
 const TERCA = new Date('2027-02-02T18:40:00')
 async function abrir(p: Page, rota = 'hoje') {
   await p.clock.setFixedTime(TERCA)
-  await p.goto('/'); await p.getByRole('button', { name: 'Começar' }).click(); await p.getByRole('button', { name: 'Pular', exact: true }).click()
-  await expect(p.getByRole('heading', { level: 1, name: 'Terça' })).toBeVisible()
+  await p.goto('/'); await p.getByLabel('Como te chamo').fill('Duda'); await p.getByRole('button', { name: 'Começar' }).click(); await p.getByRole('button', { name: 'Pular', exact: true }).click()
+  await expect(p.getByRole('heading', { level: 1, name: /Duda/ })).toBeVisible()
   if (rota !== 'hoje') await p.goto(`/#/${rota}`)
 }
 const recarregar = async (p: Page) => { await p.waitForTimeout(450); await p.reload() }
 
 test('pendência: escrever, marcar com um toque e continuar marcada depois de fechar', async ({ page }) => {
   await abrir(page)
-  await page.getByLabel('Nova pendência').fill('Entregar resumo hoje 20h'); await page.getByRole('button', { name: 'Adicionar' }).click()
+  await page.getByRole('textbox', { name: 'Nova pendência' }).fill('Entregar resumo hoje 20h'); await page.getByRole('button', { name: 'Adicionar' }).click()
   const c = page.getByRole('checkbox', { name: 'Entregar resumo' }); await c.click(); await expect(c).toBeChecked()
   await page.getByRole('checkbox', { name: 'ITA', exact: true }).click()
   await recarregar(page); await expect(c).toBeChecked(); await expect(page.getByRole('checkbox', { name: 'ITA', exact: true })).toBeChecked()
@@ -28,13 +28,14 @@ test('mudar as noites de aula remonta a semana; mover um bloco vale só nesta se
 })
 test('tópico inteiro: vídeo, anotação, cartões, exercício errado no caderno, minhas anotações e concluir', async ({ page }) => {
   await abrir(page, 'topico/ita-1.1')
-  for (const n of ['Vídeos', 'Anotação', 'Cartões', 'Exercícios', 'Minhas anotações']) await expect(page.getByRole('heading', { name: n, exact: true })).toBeVisible()
+  const aba = (nome: string) => page.getByRole('group', { name: 'Partes da aula' }).or(page.getByRole('tablist', { name: 'Partes da aula' })).getByText(nome, { exact: true }).click()
   await page.getByRole('checkbox', { name: /^Já vi:/ }).first().click()
-  await page.getByRole('button', { name: 'Virar o cartão' }).click(); await page.getByRole('button', { name: 'Não lembrei' }).click()
-  await page.getByRole('button', { name: 'Ver a resposta' }).first().click(); await page.getByRole('button', { name: 'Errei', exact: true }).first().click()
-  await page.getByRole('textbox', { name: 'Minhas anotações' }).fill('refazer o diagrama'); await page.waitForTimeout(700)
+  await page.getByRole('button', { name: 'Ir para anotações' }).click(); await expect(page.getByRole('heading', { name: 'Anotações', exact: true })).toBeVisible()
+  await aba('Cartões'); await page.getByRole('button', { name: 'Virar o cartão' }).click(); await page.getByRole('button', { name: 'Não lembrei' }).click()
+  await aba('Exercícios'); await page.getByRole('button', { name: 'Ver a resposta' }).first().click(); await page.getByRole('button', { name: 'Errei', exact: true }).first().click()
+  await aba('Minhas'); await page.getByRole('textbox', { name: 'Minhas anotações' }).fill('refazer o diagrama'); await page.waitForTimeout(700)
   await page.getByRole('button', { name: /Concluir/ }).click(); await expect(page.getByRole('dialog')).toBeVisible()
-  await recarregar(page); await expect(page.getByRole('textbox', { name: 'Minhas anotações' })).toHaveText('refazer o diagrama'); await expect(page.getByRole('checkbox', { name: /^Já vi:/ }).first()).toBeChecked()
+  await recarregar(page); await expect(page.getByRole('textbox', { name: 'Minhas anotações' })).toHaveText('refazer o diagrama'); await aba('Vídeos'); await expect(page.getByRole('checkbox', { name: /^Já vi:/ }).first()).toBeChecked()
   await page.goto('/#/ita/erros'); await expect(page.getByText(/volta em 09\/02/)).toBeVisible()
 })
 test('treino: preparo, bonecos, carga, próximo da fila', async ({ page }) => {
@@ -48,40 +49,45 @@ test('treino: preparo, bonecos, carga, próximo da fila', async ({ page }) => {
   await page.getByRole('button', { name: 'Terminar treino' }).click(); await expect(page.getByText(/O próximo da fila é o B/)).toBeVisible()
 })
 test('backup leva tudo e volta em um aparelho novo', async ({ page, browser }) => {
-  await abrir(page, 'topico/B1.1'); await page.getByRole('textbox', { name: 'Minhas anotações' }).fill('nota do backup'); await page.waitForTimeout(700)
+  await abrir(page, 'topico/B1.1/minhas'); await page.getByRole('textbox', { name: 'Minhas anotações' }).fill('nota do backup'); await page.waitForTimeout(700)
   await page.goto('/#/ajustes'); const d = page.waitForEvent('download'); await page.getByRole('button', { name: 'Exportar' }).click(); const arq = await (await d).path()
   const outro = await (await browser.newContext({ viewport: { width: 393, height: 851 } })).newPage(); await abrir(outro, 'ajustes')
   await outro.locator('input[type=file]').setInputFiles(arq); await expect(outro.getByText('Backup restaurado.')).toBeVisible()
-  await outro.goto('/#/topico/B1.1'); await expect(outro.getByRole('textbox', { name: 'Minhas anotações' })).toHaveText('nota do backup')
+  await outro.goto('/#/topico/B1.1/minhas'); await expect(outro.getByRole('textbox', { name: 'Minhas anotações' })).toHaveText('nota do backup')
 })
 test('temas: abrir a pasta, escolher, montar o meu e continuar depois de fechar', async ({ page }) => {
   const tema = () => page.evaluate(() => document.documentElement.dataset.tema)
   await abrir(page, 'ajustes'); const pasta = page.locator('.pasta-topo', { hasText: 'Fantasias da Luma' })
   if (await pasta.getAttribute('aria-expanded') === 'false') await pasta.click()
-  await page.locator('.tema', { hasText: 'Unicórnio' }).click(); const escolhido = await tema(); expect(escolhido).not.toBe('meu'); await recarregar(page); expect(await tema()).toBe(escolhido)
+  await page.locator('.tema', { hasText: 'Unicórnio' }).click(); const escolhido = await tema(); expect(escolhido).not.toBe('meu'); await recarregar(page); await expect.poll(tema).toBe(escolhido)
   await page.getByRole('button', { name: 'Montar as cores' }).click(); await page.getByRole('button', { name: 'Me surpreenda' }).click(); await page.getByRole('button', { name: 'Usar este tema' }).click()
-  expect(await tema()).toBe('meu'); await recarregar(page); expect(await tema()).toBe('meu')
+  expect(await tema()).toBe('meu'); await recarregar(page); await expect.poll(tema).toBe('meu')
 })
 test('deslizar a pendência para a direita conclui e para a esquerda deixa para amanhã', async ({ page }) => {
   await abrir(page)
   const deslizar = (nome: string, dx: number) => page.locator('.desliza', { hasText: nome }).evaluate((e, dx) => { const r = e.getBoundingClientRect(), y = r.y + r.height / 2; for (const [t, d] of [['down', 0], ['move', dx / 2], ['move', dx], ['up', dx]] as const) e.dispatchEvent(new PointerEvent(`pointer${t}`, { bubbles: true, pointerType: 'touch', pointerId: 1, clientX: 190 + d, clientY: y })) }, dx)
   await page.evaluate(() => { Element.prototype.setPointerCapture = () => {} })
-  for (const t of ['Comprar pão hoje', 'Lavar roupa hoje']) { await page.getByLabel('Nova pendência').fill(t); await page.getByRole('button', { name: 'Adicionar' }).click() }
+  for (const t of ['Comprar pão hoje', 'Lavar roupa hoje']) { await page.getByRole('textbox', { name: 'Nova pendência' }).fill(t); await page.getByRole('button', { name: 'Adicionar' }).click() }
   await deslizar('Comprar pão', 120); await expect(page.getByRole('checkbox', { name: 'Comprar pão' })).toBeChecked()
   await deslizar('Lavar roupa', -120); await expect(page.getByText('Ficou para amanhã.')).toBeVisible(); await expect(page.getByRole('checkbox', { name: 'Lavar roupa' })).toHaveCount(0)
   await page.clock.setFixedTime(new Date('2027-02-03T12:00:00')); await recarregar(page); await expect(page.getByRole('checkbox', { name: 'Lavar roupa' })).toBeVisible()
 })
+test('o + abre o leque, anota e as abas do dia mostram a semana', async ({ page }) => {
+  await abrir(page); await page.getByRole('button', { name: 'Criar', exact: true }).click(); await page.getByRole('button', { name: 'Pendência', exact: true }).last().click()
+  await page.getByLabel('O que precisa fazer').fill('Regar as plantas'); await page.getByRole('button', { name: 'Guardar', exact: true }).click(); await expect(page.getByRole('checkbox', { name: 'Regar as plantas' })).toBeVisible()
+  await page.getByRole('button', { name: /quarta/i }).click(); await expect(page.getByRole('heading', { name: /quarta/i })).toBeVisible(); await expect(page.getByRole('checkbox', { name: 'Regar as plantas' })).toHaveCount(0)
+})
 test('a busca também anota uma pendência', async ({ page }) => {
-  await abrir(page); await page.getByRole('button', { name: /^Buscar/ }).first().click()
+  await abrir(page); await page.getByRole('button', { name: 'Mais telas' }).click(); await page.getByRole('button', { name: 'Buscar em tudo' }).click()
   await page.getByLabel('Buscar em tudo').fill('Levar o casaco'); await page.getByRole('dialog').getByRole('button', { name: /pendência|Anotar|Guardar/ }).first().click()
   await page.goto('/#/hoje'); await expect(page.getByRole('checkbox', { name: 'Levar o casaco' })).toBeVisible()
 })
-const TELAS = ['hoje', 'semana', 'ita', 'ita/provas', 'ita/erros', 'ita/formulas', 'ita/tese', 'estudos', 'topico/ita-4.1', 'topico/B5.1', 'topico/J1.1', 'treino', 'treino/cargas', 'treino/corpo', 'faculdade', 'cuidados', 'espirito', 'metas', 'ceu', 'ajustes']
+const TELAS = ['hoje', 'semana', 'ita', 'ita/provas', 'ita/erros', 'ita/formulas', 'ita/tese', 'estudos', 'topico/ita-4.1', 'topico/B5.1/anotacoes', 'topico/J1.1/cartoes', 'topico/J1.1/exercicios', 'treino', 'treino/cargas', 'treino/corpo', 'faculdade', 'cuidados', 'ciclo', 'espirito', 'metas', 'ceu', 'ajustes']
 for (const colorScheme of ['dark', 'light'] as const) test.describe(colorScheme, () => {
   test.use({ colorScheme })
   for (const grupo of [0, 1, 2, 3]) test(`telas ${grupo + 1}: sem erro, sem vazar para o lado e acessíveis`, async ({ page }) => {
     const erros: string[] = []; page.on('pageerror', e => erros.push(e.message))
-    await abrir(page)
+    await abrir(page, 'ajustes'); await page.getByRole('button', { name: 'Com o aparelho' }).or(page.getByRole('tab', { name: 'Com o aparelho' })).click(); await page.waitForTimeout(450)
     for (const t of TELAS.filter((_, i) => i % 4 === grupo)) {
       await page.goto(`/#/${t}`); await expect(page.locator('h1').first()).toBeVisible(); await page.waitForTimeout(250)
       expect(await page.evaluate(() => document.documentElement.scrollWidth), `${t} vaza`).toBeLessThanOrEqual(393)
