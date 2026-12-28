@@ -5794,7 +5794,7 @@ O que mais ajuda: imagens menores em AVIF ou WebP, menos JavaScript, cache e CDN
 
 **Exercícios:** (1) Em que ordem sai: log A; setTimeout com B; promessa com C; log D? [A, D, C, B.] (2) A rota GET /notas/88 confere se há login, mas não de quem é a nota. Que falha é? [IDOR. Falta conferir o dono.] (3) Um comentário com <script> roda na tela de outros usuários. Nome e correção. [XSS armazenado. Escapar na saída e usar CSP.] (4) Um usuário foi demitido, e o JWT dele vale 24 h. Qual o problema, e como melhorar? [Ele continua entrando. Vida curta, renovação cancelável ou lista de bloqueio.] (5) Imagens fazem o texto pular enquanto a página carrega. Que medida piora, e como corrigir? [CLS. Informar largura e altura das imagens.]
 
-### B9. Engenharia de software (10h)
+### B9. Engenharia de software (16h)
 📖 3b24e8bf244581bfb29dcb4f7fc60199 · 3b24e8bf2445813ba249d86b9f8ed4fb · 3b24e8bf2445819988c8dba4d43c1866 · 3b24e8bf24458146b1edd77a5ab0208f
 
 #### B9.1 Do requisito ao teste
@@ -5974,6 +5974,53 @@ Uma máquina e uma réplica dão conta. Fazer a conta evita construir uma catedr
 **Fontes:** The System Design Primer https://github.com/donnemartin/system-design-primer · Google SRE, livro aberto https://sre.google/books/ · Raft, animação https://raft.github.io/
 
 **Exercícios:** (1) Um site depende de 4 serviços em série, cada um com 99,9%. Qual a disponibilidade? [Cerca de 99,6%. 0,999⁴.] (2) 5 milhões de pedidos por dia dão quantos por segundo, em média? E no pico de 5 vezes? [Cerca de 58 e 290.] (3) Um consumidor recebeu a mesma mensagem duas vezes e mandou dois e-mails. Correção? [Guardar o id das mensagens já tratadas e ignorar a repetida.] (4) Carrinho de compras durante queda de rede entre regiões: consistência ou disponibilidade? [Em geral, disponibilidade: aceitar e juntar depois. O pagamento é que pede consistência.] (5) Por que 4 nós não são melhores que 3 em um grupo Raft? [A maioria de 4 é 3, então também aguenta só 1 queda.]
+
+#### B9.3 System design: desenhar um sistema
+▶ ycaLfuBsfd4 · 9g7twJrXqoY · yaNjUYg6yY0
+➕ yZfFQpBfEVI
+**Aprofundamento.** Nível avançado. Não é preciso para a prova.
+
+**Anotação completa**
+
+**Em uma frase:** desenhar sistema é escolher o que sacrificar e saber dizer por quê.
+
+**Roteiro de 6 passos**
+1. **O que ele faz?** Três funções principais, nada além.
+2. **Quanto?** Usuários, pedidos por segundo, dados por dia.
+3. **API e dados:** rotas, tabelas, acessos mais comuns.
+4. **Desenho simples** que funciona.
+5. **Onde quebra primeiro?** Aí sim, melhore.
+6. **Falhas, segurança e custo.**
+
+**Conta de padaria.** 1 milhão de usuários × 10 pedidos por dia = 10 milhões. Um dia tem 86.400 s, então cerca de 116 por segundo. No pico, 5 vezes: perto de 600. Muita gente resolve isso com poucas máquinas e um banco bem cuidado.
+
+| Bloco | Resolve | Cobra |
+|---|---|---|
+| Balanceador | várias cópias do serviço | mais uma peça |
+| Cache | leitura repetida | dado velho |
+| Réplica de leitura | muita leitura | atraso entre cópias |
+| Fila | pico e tarefa lenta | resposta depois |
+| Particionar dados | escrita demais | consulta cruzada difícil |
+| CDN | arquivo longe do usuário | invalidação |
+
+**Serviço sem estado.** A sessão fica fora da máquina. Assim, qualquer cópia atende.
+
+**Medir disponibilidade.** 99,9% ao ano são cerca de 8,8 horas fora do ar. Duas peças de 99,9% em sequência: 0,999 × 0,999 = 99,8%.
+
+**Comece pelo monólito.** Bem dividido por dentro, é mais fácil de construir, testar e operar. Separe um serviço quando houver motivo: equipe, escala ou risco diferente.
+
+**Exemplo: gestão de incidentes de segurança.** Os alertas entram por fila, porque chegam em rajada. O PostgreSQL guarda casos e auditoria. O arquivo de evidência vai para armazenamento próprio, com hash no banco. A tela lê uma réplica.
+
+**Erros comuns:** desenhar para milhões tendo cem usuários; pôr fila sem dizer o que acontece se a mensagem repetir; esquecer backup testado.
+
+**Cartões**
+- Primeira pergunta de um desenho? → o que ele precisa fazer e quanto
+- 99,9% ao ano é quanto parado? → perto de 8,8 horas
+- Quando separar um serviço? → quando há motivo de equipe, escala ou risco
+
+**Fontes:** System Design Primer https://github.com/donnemartin/system-design-primer · Google SRE, livro gratuito https://sre.google/books/
+
+**Exercícios:** (1) 200 mil usuários fazem 20 pedidos por dia. Quantos por segundo, em média? [4.000.000 ÷ 86.400 ≈ 46.] (2) Três peças de 99% em sequência dão quanto? [0,99³ ≈ 97%.] (3) Desenhar um encurtador de links em uma página: rotas, tabela, cache e o primeiro ponto que quebra.
 
 ### B10. Estatística e probabilidade (12h)
 
@@ -6648,7 +6695,7 @@ A terceira é a mais comum. Confira faixa, faltantes e contagem antes de culpar 
 
 **Exercícios:** (1) Previsões 0,9, 0,2 e 0,6, com resultados 1, 0 e 0. Calcule o Brier. [Cerca de 0,137. (0,01 + 0,04 + 0,36)/3.] (2) A nota caiu de repente ontem, só em uma região. Primeira suspeita? [Quebra de dados naquela região. Confira faltantes e contagens.] (3) Reduzi a taxa de aprendizado à metade. O que ajustar junto? [Mais árvores, com parada antecipada.] (4) Faixas de 80/20 viraram 60/40. Qual o PSI? [Cerca de 0,20. −0,2 · ln(0,75) + 0,2 · ln(2).] (5) Por que não aplicar o modelo novo a todos de uma vez? [Um erro atinge todo mundo. Sombra e canário limitam o estrago.]
 
-### I3. IA clássica (24h)
+### I3. IA clássica (28h)
 Cada aula tem projetos corrigidos no site do CS50 AI.
 
 #### I3.1 Busca e conhecimento
@@ -6863,7 +6910,50 @@ Q(s, a) ← Q(s, a) + α[r + γ · max Q(s', a') − Q(s, a)]
 
 **Exercícios:** (1) projetos Shopping e Traffic. (2) Q = 5, α = 0,1, γ = 0,9, recompensa −1, melhor seguinte 10. Novo valor? [5,3. 5 + 0,1(−1 + 9 − 5).] (3) Perceptron: w = (0, 1), entrada (2, 1), alvo 1, previsto 0, α = 0,5. Novos pesos? [(1, 1,5).] (4) Bigramas de "o gato viu o rato". [o gato, gato viu, viu o, o rato.] (5) Entrada 32 × 32, filtro 5, borda 2, passo 2. Tamanho da saída, arredondando para baixo? [16 × 16. (32 + 4 − 5)/2 + 1 = 16,5.] (6) Por que rodar k-means várias vezes? [O resultado depende dos centros iniciais.]
 
-### I4. Redes neurais (14h)
+#### I3.4 Aprendizado por reforço
+▶ 2pWv7GOvuf0
+➕ 0g4j2k_Ggc4
+**Aprofundamento.** Nível avançado. Não é preciso para a prova.
+
+**Anotação completa**
+
+**Em uma frase:** ninguém diz a resposta certa; o agente tenta, recebe recompensa e ajusta.
+
+**As peças:** estado, ação, recompensa, próximo estado e **política**, que é o jeito de agir.
+
+**Desconto.** Recompensa futura vale menos: G = r₁ + γr₂ + γ²r₃ + …
+Com γ = 0,9 e recompensas 1, 1, 1: 1 + 0,9 + 0,81 = 2,71.
+
+**Explorar ou aproveitar?** Com ε-guloso, na maior parte do tempo faz o melhor conhecido e às vezes arrisca.
+
+**Q-learning**
+Q(s, a) ← Q(s, a) + α [ r + γ · máx Q(s', a') − Q(s, a) ]
+Leia: "ando um pouco na direção do que vi, menos o que eu achava".
+
+**Conta.** Q = 5, α = 0,1, r = 2, γ = 0,9, melhor próximo = 10. Alvo: 2 + 9 = 11. Novo Q: 5 + 0,1 × 6 = 5,6.
+
+| Família | Aprende | Exemplo |
+|---|---|---|
+| Valor | quanto vale cada ação | DQN |
+| Política | a ação direto | REINFORCE, PPO |
+| Ator e crítico | as duas | A2C, SAC |
+
+**Reforço nos LLMs.** Pessoas ou regras dão a recompensa, e o modelo ajusta a política. Em matemática e código, a recompensa pode vir de um verificador automático.
+
+**Burlar a recompensa.** O agente maximiza o que você **escreveu**, não o que você **quis**. Barco que gira em círculo pegando bônus e nunca termina a corrida é o exemplo clássico.
+
+**Erros comuns:** recompensa mal desenhada; julgar com uma semente só; usar reforço quando uma busca simples resolveria.
+
+**Cartões**
+- O que é política? → a regra que escolhe a ação em cada estado
+- O que faz o γ? → diminui o peso da recompensa futura
+- O que é burlar a recompensa? → ganhar pontos sem cumprir o objetivo
+
+**Fontes:** Sutton e Barto, livro gratuito http://incompleteideas.net/book/the-book-2nd.html · Spinning Up https://spinningup.openai.com/ · Gymnasium https://gymnasium.farama.org/
+
+**Exercícios:** (1) γ = 0,5 e recompensas 4, 2, 8. Qual o retorno? [4 + 1 + 2 = 7.] (2) Resolver o FrozenLake com Q-learning e desenhar a curva de recompensa com cinco sementes.
+
+### I4. Redes neurais (18h)
 
 #### I4.1 Como uma rede aprende
 ▶ Z2SGE3_2Grg · qZ9xuPcoWSA · snXZg11IJ-8 · SVlsK2goeoI
@@ -7059,6 +7149,50 @@ print(atencao(q, q, q).round(2).ravel())     # [0.73 0.5 ]
 **Fontes:** PyTorch, tutoriais https://docs.pytorch.org/tutorials/ · Dive into Deep Learning https://d2l.ai/ · CS231n https://cs231n.github.io/
 
 **Exercícios:** (1) Parâmetros de uma convolução com 32 canais de entrada, 64 filtros 3 × 3 e viés. [18.496. 32 · 9 · 64 + 64.] (2) Imagem 64 × 64 passa por 3 poolings 2 × 2, com convoluções que mantêm o tamanho. Qual o tamanho final? [8 × 8.] (3) Uma imagem 224 × 224 em pedaços de 16 × 16 dá quantos tokens no ViT? [196. 14 · 14.] (4) Você tem 500 fotos de 3 classes. Treina do zero ou transfere? [Transfere: congela a rede pronta e treina a última camada.] (5) Na atenção causal com 4 tokens, quantos pares são permitidos? [10. 1 + 2 + 3 + 4.]
+
+#### I4.3 Modelos de difusão
+▶ iv-5mZ_9CPY · EhndHhIvWWw
+➕ x2GRE-RzmD8
+**Aprofundamento.** Nível avançado. Não é preciso para a prova.
+
+**Anotação completa**
+
+**Em uma frase:** ensine a rede a tirar ruído e ela aprende a criar imagem a partir de ruído puro.
+
+**Os dois caminhos**
+- **Ida, sem aprender nada:** some ruído aos poucos até a imagem virar chuvisco
+- **Volta, o que se aprende:** prever o ruído e retirar um pouco por vez
+
+**O treino é simples**
+1. Pegue uma imagem x₀, um passo t e um ruído ε
+2. Monte x_t = √ā · x₀ + √(1 − ā) · ε
+3. Peça para a rede adivinhar ε
+4. Perda: erro quadrático entre o ruído real e o previsto
+
+O ā começa perto de 1 (imagem limpa) e termina perto de 0 (só ruído).
+
+**Como o texto entra.** O texto vira vetores, e a rede os consulta por atenção cruzada. A **orientação sem classificador** compara a previsão com e sem texto e exagera a diferença. Força demais deixa a imagem saturada e repetida.
+
+**Difusão latente.** Trabalhar no pixel é caro. Um codificador comprime a imagem, a difusão acontece no espaço pequeno e um decodificador traz de volta.
+
+| Família | Força | Fraqueza |
+|---|---|---|
+| Difusão | qualidade e variedade | vários passos |
+| GAN | um passo só | treino instável |
+| VAE | espaço organizado | imagem mais borrada |
+
+**O lado da perícia.** Detector de imagem falsa erra, ainda mais após compressão e recorte. Melhor somar indícios: origem do arquivo, metadados, coerência da cena, assinatura de procedência como **C2PA**. Metadado ausente não prova falsificação.
+
+**Erros comuns:** achar que ele cola pedaços de imagens; usar resultado de detector como prova única.
+
+**Cartões**
+- O que a rede de difusão prevê? → o ruído
+- Por que usar espaço latente? → sai bem mais barato
+- Detector de imagem falsa basta como prova? → não, é só um indício
+
+**Fontes:** DDPM https://arxiv.org/abs/2006.11239 · Difusão latente https://arxiv.org/abs/2112.10752 · Curso da Hugging Face https://huggingface.co/learn/diffusion-course · C2PA https://c2pa.org/
+
+**Exercícios:** (1) Com ā = 0,64, quais os pesos da imagem e do ruído? [√0,64 = 0,8 e √0,36 = 0,6.] (2) Treinar uma difusão pequena em dígitos e salvar as etapas da geração.
 
 ### I5. LLMs e agentes (24h)
 📖 3b44e8bf2445816bb854d068f34b1e53 · 3b44e8bf244581ca9ab1dd14f8202895 · 3b44e8bf244581289e2fc46218c0ec83
@@ -8576,7 +8710,7 @@ print(round(cv([0, 60, 121, 180, 240, 302]), 3))
 
 **Exercícios:** (1) Calcule desvio/média dos intervalos 30, 30, 30, 90. [Cerca de 0,58. Média 45, desvio 26.] (2) Escreva uma hipótese testável sobre uso indevido de ferramenta de acesso remoto. [Exemplo: se alguém instalou acesso remoto sem aprovação, verei processo ou DNS dessa ferramenta em máquina fora da lista.] (3) Uma técnica tem regra, mas ninguém nunca testou. Que nível da escada é? [2: o log chega. Sem teste, não chega ao 3.] (4) Script codificado vale 20, admin novo 40 e login de país novo 30, com limite de 60. Quais pares viram caso? [Só admin com país novo, que soma 70. Admin com script dá 60, e a regra pede mais de 60.] (5) Por que guardar um evento "bom" junto do teste da regra? [Para garantir que ela não volte a alertar no que é legítimo.]
 
-### S5. Ameaças e resposta a incidentes (12h)
+### S5. Ameaças e resposta a incidentes (22h)
 📖 3b24e8bf244581619723df21d6d61084 · 3b24e8bf24458161b42ee455d8ed2f08 · 3b24e8bf2445815ea5d5d3ed2594c50f
 
 #### S5.1 ATT&CK, hunting e resposta
@@ -8776,6 +8910,127 @@ rule Treino_Baixador {
 **Fontes:** REMnux https://remnux.org/ · FLARE-VM https://github.com/mandiant/flare-vm · YARA https://yara.readthedocs.io/ · oletools https://github.com/decalage2/oletools
 
 **Exercícios:** (1) Um executável importa só LoadLibrary e GetProcAddress, com entropia de 7,8. O que você supõe? [Está empacotado: carrega o resto em execução.] (2) Entropia de um arquivo com metade dos bytes A e metade B? [1 bit por byte.] (3) Uma YARA com a condição "any of them" e o texto "Microsoft" é boa? [Não. Vai acusar quase todo programa do Windows.] (4) Relacione: chave Run criada; domínio consultado a cada 60 s; vssadmin delete shadows. [Persistência; comando e controle; impacto, impedindo a recuperação.] (5) O chefe quer enviar um contrato suspeito ao VirusTotal. O que propor? [Buscar só o hash. O envio torna o conteúdo acessível a terceiros.]
+
+#### S5.3 PCAP, Zeek e Suricata
+▶ C5xLXBY5--g · M8yoYmiL7rA · WBid7AZ5w4A
+➕ f8suXpjfE2Q
+**Aprofundamento.** Nível avançado. Não é preciso para a prova.
+
+**Anotação completa**
+
+**Em uma frase:** o computador pode mentir, mas a rede guarda com quem ele falou.
+
+**Quatro tipos de dado**
+
+| Dado | O que tem | Custo |
+|---|---|---|
+| Pacote completo | tudo | enorme |
+| Fluxo | quem, quando, quanto | pequeno |
+| Registro do Zeek | resumo por protocolo | médio |
+| Alerta do Suricata | bateu com regra | pequeno |
+
+**Ordem de trabalho em um PCAP**
+1. Hash do arquivo, antes de abrir
+2. Horário e fuso da captura
+3. Estatísticas → Conversas: quem fala mais?
+4. DNS: que nomes pediram?
+5. HTTP e TLS: destino, nome do servidor, certificado
+6. Extrair objetos, em máquina isolada
+7. Linha do tempo
+
+**Filtros do Wireshark**
+```
+dns && !dns.flags.response
+http.request.method == "POST"
+tls.handshake.extensions_server_name
+ip.addr == 10.0.0.5 && tcp.flags.syn == 1 && tcp.flags.ack == 0
+```
+
+**Zeek.** Cada conexão ganha um `uid` que liga `conn.log`, `dns.log`, `http.log`, `ssl.log` e `files.log`. Achou um arquivo estranho? O uid leva à conexão.
+
+**Sinal de batimento.** Malware costuma ligar para casa em ritmo regular. Conexões a cada 60 s, com pouca variação e tamanho parecido, pedem atenção. Atualizador legítimo também faz isso: confira o destino.
+
+**DNS como túnel:** nomes muito longos, muitos subdomínios únicos do mesmo domínio, muito TXT.
+
+**E se está cifrado?** Ainda sobram nome do servidor, certificado, volume, horário e a impressão digital do cliente (JA3, JA4). São indícios, não prova sozinhos.
+
+**Erros comuns:** ignorar o fuso; esquecer que o NAT esconde a máquina real; abrir objeto extraído no computador de trabalho.
+
+**Cartões**
+- O que liga os registros do Zeek? → o uid
+- Primeira coisa a fazer com um PCAP? → calcular o hash
+- Tráfego cifrado não serve para nada? → serve: destino, certificado, volume e ritmo
+
+**Fontes:** Exercícios com PCAP https://www.malware-traffic-analysis.net/ · Zeek https://docs.zeek.org/ · Suricata https://docs.suricata.io/
+
+**Exercícios:** (1) Conexões às 10:00:00, 10:05:01, 10:09:59 e 10:15:00 para o mesmo IP. O que sugere? [Batimento de uns 5 minutos. Conferir processo, destino e certificado.] (2) Resolver um exercício do malware-traffic-analysis e escrever: vítima, hora, destino e indicadores.
+
+#### S5.4 YARA e engenharia reversa
+▶ BM23_H2GGMA · fu71CljrxsU · fTGTnrgjuGA
+➕ mBfqFrYyy68
+**Aprofundamento.** Nível avançado. Não é preciso para a prova.
+
+**Anotação completa**
+
+**Em uma frase:** a reversa entende um caso; a YARA transforma isso em busca para todos.
+
+**Uma regra YARA**
+```
+rule Exemplo_Laboratorio
+{
+    meta:
+        autor = "eu"
+        descricao = "amostra do laboratorio"
+    strings:
+        $a = "chave-do-laboratorio" ascii wide
+        $b = { 6A 40 68 00 30 00 00 }
+        $c = /https?:\/\/[a-z0-9]{12}\.exemplo/
+    condition:
+        uint16(0) == 0x5A4D and filesize < 2MB and 2 of them
+}
+```
+`0x5A4D` são as letras MZ, começo dos programas do Windows, lidas ao contrário.
+
+**Regra boa**
+- Usa algo **raro e necessário** ao programa
+- Junta várias pistas
+- É testada contra arquivos legítimos, para medir falso alarme
+
+**Montagem que basta para começar (x86-64)**
+
+| Instrução | Faz |
+|---|---|
+| `mov a, b` | copia b para a |
+| `lea` | calcula endereço |
+| `cmp` e `jz` | compara e pula se igual |
+| `call` e `ret` | chama e volta |
+| `xor eax, eax` | zera o registrador |
+
+No Windows de 64 bits, os quatro primeiros argumentos vão em **RCX, RDX, R8, R9**.
+
+**Roteiro no Ghidra**
+1. Importar e deixar analisar
+2. Ver textos e funções importadas
+3. Partir de um texto interessante e seguir **quem usa**
+4. Ler o decompilado, renomear variáveis e funções
+5. Anotar conforme entende
+
+Não leia do começo ao fim. Parta de uma pergunta: "onde ele monta o endereço?".
+
+**XOR simples.** Muito texto escondido é só XOR com um byte. Aplicar a mesma chave de novo devolve o original: 0x41 xor 0x20 = 0x61.
+
+**Limite legal.** Licença e lei importam. Treine com programa seu, desafio feito para isso ou amostra em contexto autorizado.
+
+**Erros comuns:** regra com texto que todo programa tem; confiar no decompilado como se fosse o original; perder dias sem uma pergunta.
+
+**Cartões**
+- O que é 0x5A4D no começo do arquivo? → a assinatura MZ de programa Windows
+- XOR duas vezes com a mesma chave dá o quê? → o original
+- Por onde começar no Ghidra? → por um texto ou função importada e por quem os usa
+
+**Fontes:** YARA https://yara.readthedocs.io/ · Ghidra https://github.com/NationalSecurityAgency/ghidra · Desafios para treinar https://crackmes.one/ · OpenSecurityTraining2 https://opensecuritytraining.info/
+
+**Exercícios:** (1) Qual o resultado de 0x5A xor 0x13? [0x49.] (2) Escrever um programa pequeno em C que pede senha, abrir no Ghidra e achar a comparação. (3) Fazer uma regra YARA para ele e medir falso alarme na pasta do sistema.
 
 ### S6. Forense de Windows (24h)
 📖 3b24e8bf2445817187d1ce894694f70d · 3b24e8bf244581dbb7ebdc7e64fa66cd · 3b24e8bf244581f1a8e4dbe9d36623a2 · 3b24e8bf2445814fa42ef6b9c89629a1 · 3b24e8bf244581489b4cccc131b3ac46
@@ -11298,7 +11553,7 @@ Códigos: 137, morto, quase sempre por memória; 1, erro da aplicação; `ImageP
 
 **Exercícios:** (1) SLO de 99,5% em 30 dias. Quantas horas pode ficar fora? [3,6 h. 0,5% de 720 h.] (2) O p95 de dois servidores é 100 ms e 300 ms. O p95 geral é 200 ms? [Não se sabe. É preciso juntar os histogramas.] (3) 12 pods com 15 conexões e banco com limite de 100. O que acontece? [Pedem até 180 e faltam conexões. Reduza por pod ou use um intermediário, como o PgBouncer.] (4) O pod responde ao liveness, mas o cache ainda carrega por 40 s. O que configurar? [Readiness só pronta depois do cache e, se a partida é lenta, uma startupProbe.] (5) Escreva um alerta melhor que "CPU acima de 80%". [Exemplo: mais de 2% dos pedidos com erro 5xx por 10 minutos, com link para o roteiro.]
 
-### J7. Especialista: desenho de sistemas (12h)
+### J7. Especialista: desenho de sistemas (20h)
 
 #### J7.1 DDD, arquitetura hexagonal e serviços
 ▶ 3U09ez40oSw · 9hlRHZ4Pfyo · -9XpvHWDcOo · f1w6u4ngz0Q · dITqvVB34ys
@@ -11415,6 +11670,121 @@ Uma página que evita a mesma discussão daqui a um ano.
 **Fontes:** Domain-Driven Design Reference, gratuito https://www.domainlanguage.com/ddd/reference/ · Martin Fowler, arquitetura https://martinfowler.com/architecture/ · microservices.io https://microservices.io/patterns/
 
 **Exercícios:** (1) Endereço de entrega: entidade ou objeto de valor? [Em geral, objeto de valor: dois iguais são o mesmo endereço.] (2) Renomeie para a língua do negócio: setStatus(2), processar(), dados. [Exemplo: aprovar(), emitirNota(), pedidosPendentes.] (3) O evento "ClienteAtualizado" traz a linha inteira do banco. Critique. [Não diz o que houve e amarra os outros à sua tabela. Prefira EnderecoAlterado, com o necessário.] (4) Uma loja pequena quer 8 microsserviços com 3 pessoas. O que você propõe? [Monólito modular, com contextos separados por pacote e contrato, e divisão só com motivo medido.] (5) Para reservar estoque e cobrar em serviços diferentes, o que fazer se a cobrança falhar? [Saga: liberar a reserva como compensação, e tudo idempotente.] (6) Escreva a porta de saída para gravar e buscar incidentes, sem citar JPA. [interface IncidenteRepositorio { Optional<Incidente> buscar(UUID id); void salvar(Incidente i); }]
+
+#### J7.2 Kafka com Spring
+▶ 97TF2xZgAhU · qOqXz5Qv_-8 · -DMZJSGKOq4
+➕ JWRK54Y-a9M
+**Aprofundamento.** Nível avançado. Não é preciso para a prova.
+
+**Anotação completa**
+
+**Em uma frase:** o Kafka é um diário em que se escreve no fim, e cada leitor marca a própria página.
+
+**As peças**
+
+| Peça | O que é |
+|---|---|
+| Tópico | assunto |
+| Partição | pedaço do tópico, com ordem garantida |
+| Offset | posição da mensagem |
+| Grupo | leitores que dividem o trabalho |
+
+**Três regras que caem em entrevista**
+1. A ordem vale **dentro da partição**, não no tópico todo.
+2. Mesma **chave**, mesma partição. Use o id do pedido como chave.
+3. Em um grupo, cada partição tem um leitor. Com 6 partições, o sétimo leitor fica parado.
+
+**Kafka ou RabbitMQ?** O Kafka guarda o histórico e aguenta volume; dá para ler de novo. O RabbitMQ é ótimo para distribuir tarefas, com rotas flexíveis.
+
+```java
+@KafkaListener(topics = "incidentes", groupId = "avisos")
+public void receber(IncidenteCriado e) {
+    if (processados.jaVi(e.eventoId())) return;   // pode chegar repetida
+    avisar(e);
+    processados.marcar(e.eventoId());
+}
+```
+No uso real, marcar e gravar o efeito devem ficar na mesma transação.
+
+**Garantias.** O comum é **pelo menos uma vez**: pode repetir. Por isso o leitor precisa ser idempotente.
+
+**Não perder ao escrever:** `acks=all`, produtor idempotente, 3 cópias e `min.insync.replicas=2`.
+
+**Mensagem que sempre falha.** Tente algumas vezes, com espera crescente, e mande para o **tópico de mensagens mortas**. Sem isso, ela trava a partição.
+
+**Olhe o atraso do grupo (lag).** Subindo sem parar, o leitor não dá conta.
+
+**Contrato.** Mudar o formato quebra quem lê. Acrescente campo opcional, não renomeie. Um registro de esquemas ajuda a cobrar isso.
+
+**Erros comuns:** chave igual para tudo, que lota uma partição; usar Kafka onde um método bastava; mandar dado pessoal que ninguém precisa.
+
+**Cartões**
+- Onde o Kafka garante ordem? → dentro da partição
+- 4 partições e 6 leitores no grupo, quantos trabalham? → 4
+- Mensagem que sempre falha vai para onde? → tópico de mensagens mortas
+
+**Fontes:** Kafka https://kafka.apache.org/documentation/ · Spring Kafka https://docs.spring.io/spring-kafka/reference/
+
+**Exercícios:** (1) Chegam 1.000 mensagens por segundo e cada leitor trata 150. Quantas partições, no mínimo? [7, pois 1000 ÷ 150 ≈ 6,7.] (2) Publicar "incidente criado", consumir em outro serviço e provar com teste que a repetição não duplica o aviso.
+
+#### J7.3 Saga, outbox e consistência
+▶ Q5qZVWTQQOE · Qk8zM-SpbUY · Fl_zXWvK2F8
+➕ 5YLpjPmsPCA
+**Aprofundamento.** Nível avançado. Não é preciso para a prova.
+
+**Anotação completa**
+
+**Em uma frase:** sem transação única entre serviços, cada passo precisa saber se desfazer.
+
+**O problema da escrita dupla.** Gravar no banco **e** publicar no Kafka são duas operações. Se cair no meio, um lado sabe e o outro não.
+
+**Outbox, a solução**
+1. Na **mesma transação**, grave o pedido e uma linha na tabela `outbox`
+2. Um processo lê a tabela e publica
+3. Marca como enviado
+
+Se cair entre 2 e 3, publica de novo. Logo, quem lê precisa ser idempotente.
+
+```sql
+CREATE TABLE outbox (
+  id UUID PRIMARY KEY,
+  tipo TEXT NOT NULL,
+  dados JSONB NOT NULL,
+  criado_em TIMESTAMPTZ NOT NULL DEFAULT now(),
+  enviado_em TIMESTAMPTZ
+);
+```
+
+**Saga.** Uma sequência de transações locais. Deu errado, roda a **compensação** ao contrário:
+
+| Passo | Compensação |
+|---|---|
+| Criar pedido | cancelar pedido |
+| Reservar estoque | devolver estoque |
+| Cobrar | estornar |
+
+Compensar não apaga o passado: o cliente pode ver a cobrança e o estorno.
+
+**Dois jeitos**
+- **Coreografia:** cada um reage a eventos. Simples com poucos passos, confusa com muitos.
+- **Orquestração:** um coordenador manda. O fluxo fica visível em um lugar.
+
+**Ordem esperta.** Deixe por último o que não tem volta, como enviar o produto.
+
+**Consistência eventual na tela.** Mostre "em processamento" em vez de fingir que terminou.
+
+**Precisa mesmo?** Se os dados mudam sempre juntos, talvez devam morar no mesmo serviço, com uma transação comum.
+
+**Erros comuns:** compensação que também falha e ninguém tenta de novo; publicar antes de confirmar a transação; saga sem registro do estado.
+
+**Cartões**
+- Que problema o outbox resolve? → gravar no banco e publicar sem perder um dos dois
+- O que é compensação? → ação que desfaz o efeito de um passo
+- Muitos passos: coreografia ou orquestração? → orquestração
+
+**Fontes:** Padrões de microsserviços https://microservices.io/patterns/data/saga.html · Outbox https://microservices.io/patterns/data/transactional-outbox.html · Debezium https://debezium.io/documentation/
+
+**Exercícios:** (1) Pedido criado, estoque reservado, cobrança recusada. O que compensar e em que ordem? [Devolver o estoque e depois cancelar o pedido.] (2) Implementar o outbox com uma tarefa agendada, derrubar o serviço no meio e mostrar que nada se perdeu.
 
 ---
 

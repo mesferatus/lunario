@@ -7986,7 +7986,7 @@
      "id": "B9",
      "cod": "B9",
      "nome": "Engenharia de software",
-     "horas": 10,
+     "horas": 16,
      "intro": "",
      "checks": [],
      "notion": [
@@ -8186,6 +8186,67 @@
         }
        ],
        "fontes": "The System Design Primer https://github.com/donnemartin/system-design-primer · Google SRE, livro aberto https://sre.google/books/ · Raft, animação https://raft.github.io/",
+       "depois": ""
+      },
+      {
+       "id": "B9.3",
+       "cod": "B9.3",
+       "nome": "System design: desenhar um sistema",
+       "videos": [
+        {
+         "id": "ycaLfuBsfd4"
+        },
+        {
+         "id": "9g7twJrXqoY"
+        },
+        {
+         "id": "yaNjUYg6yY0"
+        }
+       ],
+       "extras": [
+        {
+         "id": "yZfFQpBfEVI"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Não é preciso para a prova.",
+       "checks": [],
+       "frase": "desenhar sistema é escolher o que sacrificar e saber dizer por quê.",
+       "cartoes": [
+        {
+         "id": "B9.3:1cxifqi",
+         "f": "Primeira pergunta de um desenho?",
+         "v": "o que ele precisa fazer e quanto"
+        },
+        {
+         "id": "B9.3:3vqg6s",
+         "f": "99,9% ao ano é quanto parado?",
+         "v": "perto de 8,8 horas"
+        },
+        {
+         "id": "B9.3:30tc47",
+         "f": "Quando separar um serviço?",
+         "v": "quando há motivo de equipe, escala ou risco"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B9.3:q18jla",
+         "p": "200 mil usuários fazem 20 pedidos por dia. Quantos por segundo, em média?",
+         "r": "4.000.000 ÷ 86.400 ≈ 46."
+        },
+        {
+         "id": "B9.3:nyae0c",
+         "p": "Três peças de 99% em sequência dão quanto?",
+         "r": "0,99³ ≈ 97%."
+        },
+        {
+         "id": "B9.3:bz9sb9",
+         "p": "Desenhar um encurtador de links em uma página: rotas, tabela, cache e o primeiro ponto que quebra."
+        }
+       ],
+       "fontes": "System Design Primer https://github.com/donnemartin/system-design-primer · Google SRE, livro gratuito https://sre.google/books/",
        "depois": ""
       }
      ]
@@ -8993,7 +9054,7 @@
      "id": "I3",
      "cod": "I3",
      "nome": "IA clássica",
-     "horas": 24,
+     "horas": 28,
      "intro": "Cada aula tem projetos corrigidos no site do CS50 AI.",
      "checks": [],
      "notion": [],
@@ -9267,6 +9328,56 @@
        ],
        "fontes": "",
        "depois": ""
+      },
+      {
+       "id": "I3.4",
+       "cod": "I3.4",
+       "nome": "Aprendizado por reforço",
+       "videos": [
+        {
+         "id": "2pWv7GOvuf0"
+        }
+       ],
+       "extras": [
+        {
+         "id": "0g4j2k_Ggc4"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Não é preciso para a prova.",
+       "checks": [],
+       "frase": "ninguém diz a resposta certa; o agente tenta, recebe recompensa e ajusta.",
+       "cartoes": [
+        {
+         "id": "I3.4:y5d95o",
+         "f": "O que é política?",
+         "v": "a regra que escolhe a ação em cada estado"
+        },
+        {
+         "id": "I3.4:1fm7tat",
+         "f": "O que faz o γ?",
+         "v": "diminui o peso da recompensa futura"
+        },
+        {
+         "id": "I3.4:yqn3jt",
+         "f": "O que é burlar a recompensa?",
+         "v": "ganhar pontos sem cumprir o objetivo"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "I3.4:9ir131",
+         "p": "γ = 0,5 e recompensas 4, 2, 8. Qual o retorno?",
+         "r": "4 + 1 + 2 = 7."
+        },
+        {
+         "id": "I3.4:13191zm",
+         "p": "Resolver o FrozenLake com Q-learning e desenhar a curva de recompensa com cinco sementes."
+        }
+       ],
+       "fontes": "Sutton e Barto, livro gratuito http://incompleteideas.net/book/the-book-2nd.html · Spinning Up https://spinningup.openai.com/ · Gymnasium https://gymnasium.farama.org/",
+       "depois": ""
       }
      ]
     },
@@ -9274,7 +9385,7 @@
      "id": "I4",
      "cod": "I4",
      "nome": "Redes neurais",
-     "horas": 14,
+     "horas": 18,
      "intro": "",
      "checks": [],
      "notion": [],
@@ -9454,6 +9565,59 @@
         }
        ],
        "fontes": "PyTorch, tutoriais https://docs.pytorch.org/tutorials/ · Dive into Deep Learning https://d2l.ai/ · CS231n https://cs231n.github.io/",
+       "depois": ""
+      },
+      {
+       "id": "I4.3",
+       "cod": "I4.3",
+       "nome": "Modelos de difusão",
+       "videos": [
+        {
+         "id": "iv-5mZ_9CPY"
+        },
+        {
+         "id": "EhndHhIvWWw"
+        }
+       ],
+       "extras": [
+        {
+         "id": "x2GRE-RzmD8"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Não é preciso para a prova.",
+       "checks": [],
+       "frase": "ensine a rede a tirar ruído e ela aprende a criar imagem a partir de ruído puro.",
+       "cartoes": [
+        {
+         "id": "I4.3:1l3gou0",
+         "f": "O que a rede de difusão prevê?",
+         "v": "o ruído"
+        },
+        {
+         "id": "I4.3:a2tc1b",
+         "f": "Por que usar espaço latente?",
+         "v": "sai bem mais barato"
+        },
+        {
+         "id": "I4.3:ugfvsz",
+         "f": "Detector de imagem falsa basta como prova?",
+         "v": "não, é só um indício"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "I4.3:19h8mcs",
+         "p": "Com ā = 0,64, quais os pesos da imagem e do ruído?",
+         "r": "√0,64 = 0,8 e √0,36 = 0,6."
+        },
+        {
+         "id": "I4.3:1hvj0l5",
+         "p": "Treinar uma difusão pequena em dígitos e salvar as etapas da geração."
+        }
+       ],
+       "fontes": "DDPM https://arxiv.org/abs/2006.11239 · Difusão latente https://arxiv.org/abs/2112.10752 · Curso da Hugging Face https://huggingface.co/learn/diffusion-course · C2PA https://c2pa.org/",
        "depois": ""
       }
      ]
@@ -10993,7 +11157,7 @@
      "id": "S5",
      "cod": "S5",
      "nome": "Ameaças e resposta a incidentes",
-     "horas": 12,
+     "horas": 22,
      "intro": "",
      "checks": [],
      "notion": [
@@ -11169,6 +11333,122 @@
         }
        ],
        "fontes": "REMnux https://remnux.org/ · FLARE-VM https://github.com/mandiant/flare-vm · YARA https://yara.readthedocs.io/ · oletools https://github.com/decalage2/oletools",
+       "depois": ""
+      },
+      {
+       "id": "S5.3",
+       "cod": "S5.3",
+       "nome": "PCAP, Zeek e Suricata",
+       "videos": [
+        {
+         "id": "C5xLXBY5--g"
+        },
+        {
+         "id": "M8yoYmiL7rA"
+        },
+        {
+         "id": "WBid7AZ5w4A"
+        }
+       ],
+       "extras": [
+        {
+         "id": "f8suXpjfE2Q"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Não é preciso para a prova.",
+       "checks": [],
+       "frase": "o computador pode mentir, mas a rede guarda com quem ele falou.",
+       "cartoes": [
+        {
+         "id": "S5.3:akho75",
+         "f": "O que liga os registros do Zeek?",
+         "v": "o uid"
+        },
+        {
+         "id": "S5.3:wlt79g",
+         "f": "Primeira coisa a fazer com um PCAP?",
+         "v": "calcular o hash"
+        },
+        {
+         "id": "S5.3:1mnzwwv",
+         "f": "Tráfego cifrado não serve para nada?",
+         "v": "serve: destino, certificado, volume e ritmo"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S5.3:1hlwtjf",
+         "p": "Conexões às 10:00:00, 10:05:01, 10:09:59 e 10:15:00 para o mesmo IP. O que sugere?",
+         "r": "Batimento de uns 5 minutos. Conferir processo, destino e certificado."
+        },
+        {
+         "id": "S5.3:3fnjlb",
+         "p": "Resolver um exercício do malware-traffic-analysis e escrever: vítima, hora, destino e indicadores."
+        }
+       ],
+       "fontes": "Exercícios com PCAP https://www.malware-traffic-analysis.net/ · Zeek https://docs.zeek.org/ · Suricata https://docs.suricata.io/",
+       "depois": ""
+      },
+      {
+       "id": "S5.4",
+       "cod": "S5.4",
+       "nome": "YARA e engenharia reversa",
+       "videos": [
+        {
+         "id": "BM23_H2GGMA"
+        },
+        {
+         "id": "fu71CljrxsU"
+        },
+        {
+         "id": "fTGTnrgjuGA"
+        }
+       ],
+       "extras": [
+        {
+         "id": "mBfqFrYyy68"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Não é preciso para a prova.",
+       "checks": [],
+       "frase": "a reversa entende um caso; a YARA transforma isso em busca para todos.",
+       "cartoes": [
+        {
+         "id": "S5.4:1dqtrao",
+         "f": "O que é 0x5A4D no começo do arquivo?",
+         "v": "a assinatura MZ de programa Windows"
+        },
+        {
+         "id": "S5.4:6ckgll",
+         "f": "XOR duas vezes com a mesma chave dá o quê?",
+         "v": "o original"
+        },
+        {
+         "id": "S5.4:128qriv",
+         "f": "Por onde começar no Ghidra?",
+         "v": "por um texto ou função importada e por quem os usa"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S5.4:3cawst",
+         "p": "Qual o resultado de 0x5A xor 0x13?",
+         "r": "0x49."
+        },
+        {
+         "id": "S5.4:n28hng",
+         "p": "Escrever um programa pequeno em C que pede senha, abrir no Ghidra e achar a comparação."
+        },
+        {
+         "id": "S5.4:7xx0p6",
+         "p": "Fazer uma regra YARA para ele e medir falso alarme na pasta do sistema."
+        }
+       ],
+       "fontes": "YARA https://yara.readthedocs.io/ · Ghidra https://github.com/NationalSecurityAgency/ghidra · Desafios para treinar https://crackmes.one/ · OpenSecurityTraining2 https://opensecuritytraining.info/",
        "depois": ""
       }
      ]
@@ -13447,7 +13727,7 @@
      "id": "J7",
      "cod": "J7",
      "nome": "Especialista: desenho de sistemas",
-     "horas": 12,
+     "horas": 20,
      "intro": "",
      "checks": [],
      "notion": [],
@@ -13539,6 +13819,118 @@
         }
        ],
        "fontes": "Domain-Driven Design Reference, gratuito https://www.domainlanguage.com/ddd/reference/ · Martin Fowler, arquitetura https://martinfowler.com/architecture/ · microservices.io https://microservices.io/patterns/",
+       "depois": ""
+      },
+      {
+       "id": "J7.2",
+       "cod": "J7.2",
+       "nome": "Kafka com Spring",
+       "videos": [
+        {
+         "id": "97TF2xZgAhU"
+        },
+        {
+         "id": "qOqXz5Qv_-8"
+        },
+        {
+         "id": "-DMZJSGKOq4"
+        }
+       ],
+       "extras": [
+        {
+         "id": "JWRK54Y-a9M"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Não é preciso para a prova.",
+       "checks": [],
+       "frase": "o Kafka é um diário em que se escreve no fim, e cada leitor marca a própria página.",
+       "cartoes": [
+        {
+         "id": "J7.2:1kuna2w",
+         "f": "Onde o Kafka garante ordem?",
+         "v": "dentro da partição"
+        },
+        {
+         "id": "J7.2:1y0zyhx",
+         "f": "4 partições e 6 leitores no grupo, quantos trabalham?",
+         "v": "4"
+        },
+        {
+         "id": "J7.2:an4y82",
+         "f": "Mensagem que sempre falha vai para onde?",
+         "v": "tópico de mensagens mortas"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "J7.2:vr4rm3",
+         "p": "Chegam 1.000 mensagens por segundo e cada leitor trata 150. Quantas partições, no mínimo?",
+         "r": "7, pois 1000 ÷ 150 ≈ 6,7."
+        },
+        {
+         "id": "J7.2:1g1vjos",
+         "p": "Publicar \"incidente criado\", consumir em outro serviço e provar com teste que a repetição não duplica o aviso."
+        }
+       ],
+       "fontes": "Kafka https://kafka.apache.org/documentation/ · Spring Kafka https://docs.spring.io/spring-kafka/reference/",
+       "depois": ""
+      },
+      {
+       "id": "J7.3",
+       "cod": "J7.3",
+       "nome": "Saga, outbox e consistência",
+       "videos": [
+        {
+         "id": "Q5qZVWTQQOE"
+        },
+        {
+         "id": "Qk8zM-SpbUY"
+        },
+        {
+         "id": "Fl_zXWvK2F8"
+        }
+       ],
+       "extras": [
+        {
+         "id": "5YLpjPmsPCA"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Não é preciso para a prova.",
+       "checks": [],
+       "frase": "sem transação única entre serviços, cada passo precisa saber se desfazer.",
+       "cartoes": [
+        {
+         "id": "J7.3:15889d",
+         "f": "Que problema o outbox resolve?",
+         "v": "gravar no banco e publicar sem perder um dos dois"
+        },
+        {
+         "id": "J7.3:9mh8se",
+         "f": "O que é compensação?",
+         "v": "ação que desfaz o efeito de um passo"
+        },
+        {
+         "id": "J7.3:1f7wlb7",
+         "f": "Muitos passos: coreografia ou orquestração?",
+         "v": "orquestração"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "J7.3:1d0z6vw",
+         "p": "Pedido criado, estoque reservado, cobrança recusada. O que compensar e em que ordem?",
+         "r": "Devolver o estoque e depois cancelar o pedido."
+        },
+        {
+         "id": "J7.3:8qb4bq",
+         "p": "Implementar o outbox com uma tarefa agendada, derrubar o serviço no meio e mostrar que nada se perdeu."
+        }
+       ],
+       "fontes": "Padrões de microsserviços https://microservices.io/patterns/data/saga.html · Outbox https://microservices.io/patterns/data/transactional-outbox.html · Debezium https://debezium.io/documentation/",
        "depois": ""
       }
      ]
