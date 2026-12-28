@@ -1,0 +1,39 @@
+import type { Estado } from './tipos'
+import { diaDe } from './rotina'
+import { falaHora, hoje, ler, mais, minutos } from './datas'
+import { nativo } from './nativo'
+
+export interface Aviso { id: number; quando: Date; titulo: string; texto: string; ir: string }
+const DIAS_A_FRENTE = 10
+/** No máximo 4 por dia: resumo da manhã, início da noite, preparar amanhã e hora de dormir. */
+export function planejar(e: Estado, agora = new Date()): Aviso[] {
+  const l = e.config.lembretes, out: Aviso[] = [], h0 = hoje()
+  if (!l.ligado) return out
+  for (let i = 0; i < DIAS_A_FRENTE; i++) {
+    const data = mais(h0, i), bs = diaDe(e, data); if (!bs.length) continue
+    const por = (n: number, hora: string, titulo: string, texto: string, ir = 'hoje') => { const q = ler(data); q.setMinutes(minutos(hora)); if (q > agora) out.push({ id: i * 10 + n + 1, quando: q, titulo, texto, ir }) }
+    const marcas = bs.filter(b => b.marca && b.tipo !== 'cuidado'), noite = marcas.find(b => minutos(b.ini) >= 17 * 60)
+    const pend = e.pendencias.filter(p => !p.feita && !p.largada && p.data === data).length
+    if (l.manha) por(0, '06:20', 'Bom dia!', [...marcas.map(b => `${falaHora(b.ini)} ${b.nome}`), pend ? `${pend} ${pend === 1 ? 'pendência' : 'pendências'}` : ''].filter(Boolean).join(' · ') || 'Hoje está leve.')
+    if (l.noite && noite) por(1, noite.ini, noite.nome, noite.tipo === 'aula' ? 'Boa aula!' : 'Tudo pronto para começar.', noite.tipo === 'treino' ? 'treino' : noite.tipo === 'ita' ? 'ita' : 'hoje')
+    const sk = bs.find(b => b.id.endsWith(':skincare')), dormir = bs.find(b => b.id.endsWith(':dormir'))
+    if (l.preparar && sk) por(2, sk.ini, 'Preparar o dia seguinte', 'Skincare e separar as coisas de amanhã.')
+    if (l.dormir && dormir) por(3, dormir.ini, 'Hora de dormir', 'A lua cuida do resto.')
+  }
+  return out
+}
+export async function permitir(): Promise<boolean> {
+  if (nativo) return (await (await import('@capacitor/local-notifications')).LocalNotifications.requestPermissions()).display === 'granted'
+  return typeof Notification !== 'undefined' && await Notification.requestPermission() === 'granted'
+}
+let ultimo = ''
+export async function agendar(e: Estado) {
+  if (!nativo) return
+  const xs = planejar(e), marca = JSON.stringify(xs); if (marca === ultimo) return
+  ultimo = marca
+  const { LocalNotifications: L } = await import('@capacitor/local-notifications'), { notifications: v } = await L.getPending()
+  if (v.length) await L.cancel({ notifications: v.map(n => ({ id: n.id })) })
+  if (!xs.length || (await L.checkPermissions()).display !== 'granted') return
+  await L.createChannel({ id: 'rotina', name: 'Rotina', description: 'Os lembretes do dia', importance: 4 })
+  await L.schedule({ notifications: xs.map(x => ({ id: x.id, title: x.titulo, body: x.texto, channelId: 'rotina', extra: { ir: x.ir }, schedule: { at: x.quando, allowWhileIdle: true } })) })
+}

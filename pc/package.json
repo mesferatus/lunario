@@ -1,0 +1,26 @@
+{
+  "name": "lunario-pc",
+  "productName": "Lunario",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lunário para Windows",
+  "author": "Lunário",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.lunario.app",
+    "productName": "Lunario",
+    "directories": { "output": "saida" },
+    "files": ["main.cjs", "icon.png", "app/**"],
+    "electronLanguages": ["pt-BR", "en-US"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "icon.png", "artifactName": "Lunario-Setup-${version}.${ext}" },
+    "nsis": { "oneClick": true, "perMachine": false, "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "Lunário", "deleteAppDataOnUninstall": false }
+  }
+}

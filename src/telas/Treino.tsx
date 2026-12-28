@@ -1,0 +1,114 @@
+import { Repeat2, Square, Timer, TrendingUp } from 'lucide-react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
+import { Abas, avisar, Barra, Campo, CampoNumero, Folha, Marca, mostra, Secao, Titulo, Vazio } from '../pecas/Ui'
+import { Anotar } from '../pecas/Anotar'
+import { BotaoFoto, Foto } from '../pecas/Fotos'
+import { Linha } from '../pecas/Grafico'
+import { Boneco } from '../pecas/Boneco'
+import { FICHAS, LEVE, ORIENTACOES, PREPARO, type Exercicio } from '../dados/treino'
+import { curta, extenso, hoje, mais, segunda } from '../lib/datas'
+import { mudar, novoId, useEstado } from '../lib/estado'
+import { apagarFoto } from '../lib/fotos'
+import { vibrar } from '../lib/nativo'
+import { trocar } from '../lib/rota'
+import { diaDe, treinoLiberado } from '../lib/rotina'
+import { deveSubir, ehLeve, faixaMeta, historico, marcos, montar, proximaLetra, progressoEscondido, rapidoDemais, semanaDeTreino, tendencia, ultimaVez } from '../lib/treino'
+
+// ---------- descanso ----------
+let fim = 0; const fs = new Set<() => void>()
+export const descansar = (s: number) => { fim = s ? Date.now() + s * 1000 : 0; fs.forEach(f => f()) }
+export function FaixaDescanso() {
+  const ate = useSyncExternalStore(f => { fs.add(f); return () => { fs.delete(f) } }, () => fim), [, bate] = useState(0)
+  useEffect(() => { if (!ate) return; const t = setInterval(() => { bate(n => n + 1); if (Date.now() >= ate) { vibrar([250, 120, 250]); descansar(0); avisar('Descanso terminado. Próxima série!') } }, 250); return () => clearInterval(t) }, [ate])
+  if (!ate) return null
+  const s = Math.max(0, Math.ceil((ate - Date.now()) / 1000))
+  return <div className="faixa-foco"><span><b>{Math.floor(s / 60)}:{String(s % 60).padStart(2, '0')}</b> de descanso</span><button type="button" className="texto-botao" onClick={() => descansar(s + 30)}>+30 s</button><button type="button" className="icone" aria-label="Parar o descanso" onClick={() => descansar(0)}><Square size={18} /></button></div>
+}
+const faixa = (x: Exercicio) => `${x.min === x.max ? x.min : `${x.min} a ${x.max}`}${x.unidade === 's' ? ' s' : ''}${x.lado ? ` ${x.lado}` : ''}`
+const tempo = (s: number) => s >= 120 ? `${s / 60} min` : `${s} s`
+
+/** a prévia abre um exercício por vez, com o boneco */
+const Previa = ({ exs }: { exs: Exercicio[] }) => <div className="previa">{exs.map(x => <details key={x.id} name="previa"><summary><b>{x.nome}</b><span>{x.series} × {faixa(x)}</span></summary><Boneco nome={x.nome} qual={x.desenho} /><p className="dica">{x.dica}.</p><details className="dobra"><summary>Se estiver ocupado: {x.alternativa.nome}</summary><Boneco nome={x.alternativa.nome} qual={x.alternativa.desenho} /></details></details>)}</div>
+/** os checks do preparo valem para o treino do dia, então moram na lista de feitos do dia */
+function Preparo() {
+  const e = useEstado(), h = hoje(), f = e.dias[h]?.feitos ?? [], n = PREPARO.filter(p => f.includes(p.id)).length
+  return <details className="modulo preparo" open={n < PREPARO.length || undefined}><summary><span><b>Pré-ativação e pés</b><small>{n} de {PREPARO.length}, cerca de 8 min</small></span></summary><ul className="itens">{PREPARO.map(p => <li key={p.id} className={f.includes(p.id) ? 'feito' : undefined}><Marca nome={p.nome} feito={f.includes(p.id)} aoMudar={() => mudar(x => { const d = (x.dias[h] ??= { feitos: [] }), i = d.feitos.indexOf(p.id); if (i < 0) d.feitos.push(p.id); else d.feitos.splice(i, 1) })} /><details><summary>{p.nome}<small>{p.quanto}</small></summary><Boneco nome={p.nome} qual={p.desenho} /></details></li>)}</ul></details>
+}
+
+function Aberto() {
+  const e = useEstado(), t = e.treinoAberto!, f = FICHAS.find(x => x.letra === t.letra)!, exs = f.ex.filter(x => t.ex[x.id]), todas = exs.flatMap(x => t.ex[x.id].series), feitas = todas.filter(s => s.ok).length
+  const muda = (id: string, g: (x: { nome: string; series: { carga?: number; reps?: number; ok?: boolean }[] }) => void) => mudar(y => { const z = y.treinoAberto?.ex[id]; if (z) g(z) })
+  const terminar = () => { descansar(0); mudar(x => { const y = x.treinoAberto!, d = (x.dias[y.data] ??= { feitos: [] }); y.fim = new Date().toISOString(); x.treinos.push(y); delete x.treinoAberto; const id = d.corrido ? 'curto:treino' : diaDe(x, y.data).find(b => b.tipo === 'treino')?.id; if (id && !d.feitos.includes(id)) d.feitos.push(id) }); avisar('Treino guardado. Que bom que você foi!'); scrollTo(0, 0) }
+  return <><div className="treino-topo"><p>{feitas} de {todas.length} séries</p><Barra v={feitas} total={todas.length} nome="Séries feitas" /></div>
+    <Preparo />
+    {exs.map(x => { const r = t.ex[x.id], u = ultimaVez(e.treinos, x.id, r.nome), antes = u?.ex[x.id].series, subir = deveSubir(x, antes)
+      return <section key={x.id} className="exe"><header><div><h2>{r.nome}</h2><p>{r.series.length} × {faixa(x)} · descanso de {tempo(x.descanso)}</p></div><button type="button" className="icone" aria-label={`Trocar ${r.nome}`} title="Trocar por alternativa" onClick={() => { const outro = r.nome === x.nome ? x.alternativa.nome : x.nome; muda(x.id, z => { z.nome = outro; for (const s of z.series) if (!s.ok) delete s.carga }); avisar(`Trocado por ${outro}.`) }}><Repeat2 size={22} /></button></header>
+        <Boneco key={r.nome} nome={r.nome} qual={r.nome === x.nome ? x.desenho : x.alternativa.desenho} />
+        {r.nome === x.nome && <p className="dica">{x.dica}</p>}
+        {antes && <p className="nota-p">Última vez, {curta(u!.data)}: {antes.map(s => `${s.carga ? `${mostra(s.carga, 2)} kg` : ''}${s.carga && s.reps ? ' × ' : ''}${s.reps ?? ''}`).filter(Boolean).join(', ')}</p>}
+        {subir && <p className="subir"><TrendingUp size={18} />Você chegou no topo em todas. Hoje dá para subir a menor carga disponível.</p>}
+        <ol className="series">{r.series.map((s, i) => <li key={i} className={s.ok ? 'feito' : undefined}><b>{i + 1}</b>
+          {x.unidade !== 's' && <CampoNumero nome={`Carga da série ${i + 1} de ${r.nome}`} sufixo="kg" valor={s.carga} passo={mostra(r.series[i - 1]?.carga ?? antes?.[i]?.carga, 2)} aoMudar={n => muda(x.id, z => { z.series[i].carga = n })} />}
+          <CampoNumero nome={`${x.unidade === 's' ? 'Segundos' : 'Repetições'} da série ${i + 1} de ${r.nome}`} sufixo={x.unidade === 's' ? 's' : 'reps'} valor={s.reps} passo={String(x.max)} aoMudar={n => muda(x.id, z => { z.series[i].reps = n })} />
+          <Marca nome={`Série ${i + 1} de ${r.nome}`} feito={!!s.ok} aoMudar={() => { const on = !s.ok; muda(x.id, z => { const y = z.series[i]; y.ok = on; if (on) { y.reps ??= x.max; if (x.unidade !== 's') { const c = z.series[i - 1]?.carga ?? antes?.[i]?.carga; if (y.carga === undefined && c !== undefined) y.carga = c } } }); descansar(on ? x.descanso : 0) }} /></li>)}</ol>
+        <button type="button" className="texto-botao" onClick={() => descansar(x.descanso)}><Timer size={18} />Descansar {tempo(x.descanso)}</button></section> })}
+    <button type="button" className="botao cheio" disabled={!feitas} onClick={terminar}>Terminar treino</button>
+    <button type="button" className="texto-botao" onClick={() => { const antes = t; descansar(0); mudar(x => { delete x.treinoAberto }); avisar('Treino descartado.', () => mudar(x => { x.treinoAberto = antes })) }}>Sair sem guardar</button></>
+}
+
+function DoDia({ curto }: { curto: boolean }) {
+  const e = useEstado(), h = hoje(), libera = treinoLiberado(e, h), prox = proximaLetra(e.treinos), [letra, setL] = useState(prox), sem = semanaDeTreino(e.treinos, h), f = FICHAS.find(x => x.letra === letra), feito = e.treinos.some(t => t.data === h && t.fim)
+  if (e.treinoAberto) return <Aberto />
+  const falta = !(e.prontoTreino.roupa && e.prontoTreino.academia)
+  if (!libera) return <><section className="destaque"><div><p>Por enquanto</p><h2>Movimento leve ou descanso</h2><p>{falta ? 'O treino abre quando os dois itens abaixo estiverem marcados.' : `A academia começa na segunda semana, em ${extenso(mais(segunda(e.config.inicio), 7))}.`}</p></div></section>
+    <Secao titulo="Antes de começar"><ul className="itens">{([['roupa', 'Comprei top e short', 'p-roupa'], ['academia', 'Escolhi a academia', 'p-academia']] as const).map(([k, n, p]) => <li key={k} className={e.prontoTreino[k] ? 'feito' : undefined}><Marca nome={n} feito={!!e.prontoTreino[k]} aoMudar={() => mudar(x => { const y = x.pendencias.find(z => z.id === p); if (x.prontoTreino[k]) { delete x.prontoTreino[k]; if (y) delete y.feita } else { x.prontoTreino[k] = h; if (y) y.feita = h } })} /><span className="item-texto">{n}</span></li>)}</ul></Secao><Fichas /></>
+  const comecar = (c: boolean) => { mudar(x => { x.treinoAberto = montar(letra, sem, h, novoId(), c) }); scrollTo(0, 0) }
+  return <>{feito && <p className="nota-p">Você já treinou hoje. O próximo da fila é o {prox}.</p>}
+    <Abas nome="Treino" atual={letra} aoMudar={setL} itens={['A', 'B', 'C', 'D'].map(x => [x, x === prox ? `${x}, o próximo` : x === 'D' ? 'D, opcional' : x])} />
+    {letra === 'D' ? <section className="destaque"><div><h2>{LEVE.nome}</h2><p>{LEVE.texto}</p></div><button type="button" className="botao" onClick={() => { mudar(x => { x.treinos.push({ id: novoId(), letra: 'D', data: h, fim: new Date().toISOString(), ex: {} }) }); avisar('Movimento guardado.') }}>Fiz hoje</button></section>
+      : <><section className="destaque"><div><p>Treino {letra}</p><h2>{f!.nome}</h2><p>{sem <= 2 ? `Semana ${sem} de adaptação: 2 séries por exercício, com folga.` : ehLeve(sem) ? 'Semana leve: metade das séries.' : 'Cerca de 70 min.'}</p></div></section>
+        <div className="par"><button type="button" className="botao-2" onClick={() => comecar(true)}>Versão de 30 min</button><button type="button" className="botao" onClick={() => comecar(false)}>{curto ? 'Treino completo' : 'Começar'}</button></div>
+        <Preparo /><Previa exs={f!.ex} /></>}
+    <details className="dobra"><summary>Como fazer</summary><ul>{ORIENTACOES.map(o => <li key={o}>{o}</li>)}</ul></details></>
+}
+const Fichas = () => <Secao titulo="As fichas"><Preparo />{FICHAS.map(f => <details key={f.letra} className="modulo"><summary><span><b>Treino {f.letra}</b><small>{f.nome}</small></span></summary><Previa exs={f.ex} /></details>)}<details className="dobra"><summary>Como fazer</summary><ul>{ORIENTACOES.map(o => <li key={o}>{o}</li>)}</ul></details></Secao>
+
+function Cargas() {
+  const e = useEstado(), xs = FICHAS.flatMap(f => f.ex.flatMap(x => [...new Set([x.nome, ...e.treinos.flatMap(t => t.ex[x.id] ? [t.ex[x.id].nome] : [])])].map(nome => ({ id: x.id, nome, letra: f.letra })))).map(x => ({ ...x, h: historico(e.treinos, x.id, x.nome) })).filter(x => x.h.length), [a, setA] = useState('')
+  if (!xs.length) return <Vazio>Depois do primeiro treino com carga, a evolução de cada exercício aparece aqui.</Vazio>
+  const at = xs.find(x => x.id + x.nome === a) ?? xs.find(x => x.id === 'a-pelvica') ?? xs[0]
+  return <><Secao titulo={at.nome}><Linha nome={`Carga de ${at.nome}`} unidade="kg" pontos={at.h} />{at.h.length > 1 && at.h.at(-1)!.v > at.h[0].v && <p>De {mostra(at.h[0].v, 2)} para {mostra(at.h.at(-1)!.v, 2)} kg desde {extenso(at.h[0].data)}.</p>}</Secao>
+    <Campo nome="Ver outro exercício"><select value={at.id + at.nome} onChange={x => setA(x.target.value)}>{xs.map(x => <option key={x.id + x.nome} value={x.id + x.nome}>{x.letra}: {x.nome}</option>)}</select></Campo>
+    <Secao titulo="Treinos feitos"><ul className="datas">{e.treinos.filter(t => t.fim).slice(-12).reverse().map(t => <li key={t.id}><time>{curta(t.data)}</time><span>{t.letra === 'D' ? LEVE.nome : `Treino ${t.letra}, ${FICHAS.find(f => f.letra === t.letra)?.nome.toLowerCase()}`}{t.curto ? ', versão de 30 min' : ''}</span></li>)}</ul></Secao></>
+}
+
+function Corpo() {
+  const e = useEstado(), h = hoje(), c = e.corpo, [ed, setEd] = useState<'peso' | 'medidas' | 'dados' | null>(null), t = tendencia(c.pesos), agora = t.at(-1)?.v, ini = c.pesos[0]?.kg, fx = agora && c.meta ? faixaMeta(agora, c.meta) : null, bom = progressoEscondido(e)
+  const [kg, setKg] = useState<number>(), [m, setM] = useState<{ cintura?: number; quadril?: number; coxa?: number; foto?: string }>({})
+  const pesoVelho = !c.pesos.length || c.pesos.at(-1)!.data <= mais(h, -7), medVelha = !c.medidas.length || c.medidas.at(-1)!.data <= mais(h, -28)
+  return <><p className="nota-p">Tudo desta tela fica só neste aparelho.</p>
+    {bom && <p className="subir"><TrendingUp size={18} />{bom}</p>}
+    {rapidoDemais(c.pesos) && <p className="cuidado-aviso">A média caiu mais de 1 kg por semana nas últimas três. Vale comer melhor e conversar com um profissional.</p>}
+    <Secao titulo="Peso" acao={<button type="button" className="texto-botao" onClick={() => setEd('peso')}>Registrar</button>}>
+      {c.pesos.length ? <Linha nome="Tendência do peso" unidade="kg" pontos={t} fundo={c.pesos.map(p => ({ data: p.data, v: p.kg }))} /> : <Vazio>Uma vez por semana já basta. A linha mostra o rumo, não o sobe e desce de cada dia.</Vazio>}
+      {pesoVelho && c.pesos.length > 0 && <p className="nota-p">Já faz uma semana do último registro.</p>}
+      {fx && <p>No ritmo de referência, a meta chega entre {fx.min} e {fx.max} semanas.</p>}
+      {ini && c.meta && marcos(ini, c.meta).length > 0 && <ul className="marcos">{marcos(ini, c.meta).map(k => <li key={k} className={agora! <= k ? 'feito' : undefined}>{mostra(k)} kg</li>)}</ul>}</Secao>
+    <Secao titulo="Medidas" acao={<button type="button" className="texto-botao" onClick={() => setEd('medidas')}>Registrar</button>}>
+      {c.medidas.length ? <div className="tabela" tabIndex={0} role="region" aria-label="Medidas"><table><thead><tr><th>Dia</th><th>Cintura</th><th>Quadril</th><th>Coxa</th><th>Foto</th></tr></thead><tbody>{[...c.medidas].reverse().map(x => <tr key={x.data}><td>{curta(x.data)}</td><td>{mostra(x.cintura)}</td><td>{mostra(x.quadril)}</td><td>{mostra(x.coxa)}</td><td>{x.foto && <Foto id={x.foto} nome={`Foto de ${extenso(x.data)}`} aoTirar={() => { void apagarFoto(x.foto!); mudar(y => { delete y.corpo.medidas.find(z => z.data === x.data)!.foto }) }} />}</td></tr>)}</tbody></table></div> : <Vazio>Medidas e foto, uma vez por mês.</Vazio>}
+      {medVelha && c.medidas.length > 0 && <p className="nota-p">Já faz um mês das últimas medidas.</p>}</Secao>
+    <Secao titulo="Plano alimentar"><p className="nota-p">Espaço para o plano que um nutricionista passar.</p><Anotar id="plano" dica="Cole ou escreva o plano aqui" /></Secao>
+    <button type="button" className="botao-2" onClick={() => setEd('dados')}>Altura e meta</button>
+    {ed === 'peso' && <Folha titulo="Peso de hoje" aoFechar={() => setEd(null)}><CampoNumero nome="Peso em kg" sufixo="kg" valor={kg} aoMudar={setKg} /><button type="button" className="botao cheio" onClick={() => { if (!kg) return avisar('Digite o peso.'); mudar(x => { x.corpo.pesos = [...x.corpo.pesos.filter(p => p.data !== h), { data: h, kg }] }); setKg(undefined); setEd(null) }}>Guardar</button>
+      {c.pesos.length > 0 && <button type="button" className="texto-botao" onClick={() => { const u = c.pesos.at(-1)!; mudar(x => { x.corpo.pesos.pop() }); setEd(null); avisar('Último registro apagado.', () => mudar(x => { x.corpo.pesos.push(u) })) }}>Apagar o último registro</button>}</Folha>}
+    {ed === 'medidas' && <Folha titulo="Medidas de hoje" aoFechar={() => setEd(null)}>{(['cintura', 'quadril', 'coxa'] as const).map(k => <Campo key={k} nome={k[0].toUpperCase() + k.slice(1)}><CampoNumero nome={`${k} em cm`} sufixo="cm" valor={m[k]} aoMudar={n => setM(x => ({ ...x, [k]: n }))} /></Campo>)}{m.foto ? <Foto id={m.foto} /> : <BotaoFoto aoGuardar={foto => setM(x => ({ ...x, foto }))} />}
+      <button type="button" className="botao cheio" onClick={() => { if (!m.cintura && !m.quadril && !m.coxa && !m.foto) return avisar('Preencha pelo menos uma medida.'); mudar(x => { const a = x.corpo.medidas.find(y => y.data === h); if (a) Object.assign(a, m); else x.corpo.medidas.push({ data: h, ...m }) }); setM({}); setEd(null) }}>Guardar</button></Folha>}
+    {ed === 'dados' && <Folha titulo="Altura e meta" aoFechar={() => setEd(null)}><Campo nome="Altura"><CampoNumero nome="Altura em cm" sufixo="cm" valor={c.altura} aoMudar={n => mudar(x => { x.corpo.altura = n })} /></Campo><Campo nome="Meta"><CampoNumero nome="Meta em kg" sufixo="kg" valor={c.meta} aoMudar={n => mudar(x => { x.corpo.meta = n })} /></Campo><button type="button" className="botao cheio" onClick={() => setEd(null)}>Pronto</button></Folha>}</>
+}
+
+export function Treino({ aba = 'hoje' }: { aba?: string }) {
+  const k = aba === 'curto' ? 'hoje' : aba
+  return <><Titulo sub="A ordem segue o último feito, mesmo se faltar um dia.">Treino</Titulo>
+    <Abas nome="Partes do treino" atual={k} aoMudar={x => trocar(`treino/${x}`)} itens={[['hoje', 'Hoje'], ['cargas', 'Cargas'], ['corpo', 'Corpo']]} />
+    {k === 'cargas' ? <Cargas /> : k === 'corpo' ? <Corpo /> : <DoDia curto={aba === 'curto'} />}</>
+}

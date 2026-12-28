@@ -1,0 +1,28 @@
+import { ExternalLink, Minus, Plus, Timer } from 'lucide-react'
+import { useState } from 'react'
+import { comecarFoco } from '../pecas/Foco'
+import { avisar, Campo, CampoNumero, Folha, Marca, Secao, Titulo, Vazio } from '../pecas/Ui'
+import { DIAS, extenso, falaHora, hoje, relativa } from '../lib/datas'
+import { mudar, novoId, useEstado } from '../lib/estado'
+import type { Materia } from '../lib/tipos'
+import { EscolherNoites } from './Semana'
+
+export function Faculdade() {
+  const e = useEstado(), h = hoje(), [ed, setEd] = useState<string | null>(null), [prazo, setP] = useState<string | null>(null), m = e.materias.find(x => x.id === ed)
+  const muda = (id: string, f: (x: Materia) => void) => mudar(x => { const y = x.materias.find(z => z.id === id); if (y) f(y) })
+  const nova = () => { const id = novoId(); mudar(x => { x.materias.push({ id, nome: '', faltas: 0, prazos: [] }) }); setEd(id) }
+  const fechar = () => { if (m && !m.nome.trim()) mudar(x => { x.materias = x.materias.filter(y => y.id !== m.id) }); setEd(null) }
+  return <><Titulo volta="hoje" sub="Os prazos aparecem em Hoje uma semana antes.">Faculdade</Titulo>
+    <Secao titulo="Noites de aula"><EscolherNoites valor={e.config.noites} aoMudar={v => mudar(x => { x.config.noites = v; x.config.ferias = false; const p = x.pendencias.find(y => y.id === 'p-noites'); if (p && v.length) p.feita ??= h })} /><p className="nota-p">A semana inteira se remonta em volta das aulas.</p></Secao>
+    {!e.materias.length && <Vazio>As matérias entram aqui depois da matrícula.</Vazio>}
+    {e.materias.map(x => <section key={x.id} className="materia"><header><button type="button" className="item-texto" onClick={() => setEd(x.id)}><h2>{x.nome || 'Sem nome'}</h2><p>{[x.dia !== undefined && DIAS[x.dia], x.hora && falaHora(x.hora), x.local && !/^https?:/.test(x.local) && x.local].filter(Boolean).join(', ') || 'Toque para preencher'}</p></button>{x.local && /^https?:\/\//.test(x.local) && <a className="icone" href={x.local} target="_blank" rel="noopener noreferrer" aria-label="Abrir a aula"><ExternalLink size={20} /></a>}<button type="button" className="icone" aria-label={`Começar 25 min de foco em ${x.nome}`} onClick={() => comecarFoco('facul', x.nome, 25)}><Timer size={21} /></button></header>
+      <p className="faltas"><span>Faltas</span><button type="button" className="icone" aria-label="Tirar uma falta" disabled={!x.faltas} onClick={() => muda(x.id, y => { y.faltas-- })}><Minus size={18} /></button><b>{x.faltas}{x.limiteFaltas ? ` de ${x.limiteFaltas}` : ''}</b><button type="button" className="icone" aria-label="Somar uma falta" onClick={() => muda(x.id, y => { y.faltas++ })}><Plus size={18} /></button></p>
+      <ul className="itens">{[...x.prazos].sort((a, b) => a.data.localeCompare(b.data)).map(p => <li key={p.id} className={p.feito ? 'feito' : undefined}><Marca nome={p.nome} feito={!!p.feito} aoMudar={() => muda(x.id, y => { const q = y.prazos.find(z => z.id === p.id)!; if (q.feito) delete q.feito; else q.feito = h })} /><span className="item-texto">{p.nome}<small>{p.tipo === 'prova' ? 'Prova' : 'Trabalho'}, {relativa(p.data)}</small></span><button type="button" className="texto-botao" onClick={() => { muda(x.id, y => { y.prazos = y.prazos.filter(z => z.id !== p.id) }); avisar('Prazo apagado.', () => muda(x.id, y => { y.prazos.push(p) })) }}>Tirar</button></li>)}</ul>
+      <button type="button" className="texto-botao" onClick={() => setP(x.id)}><Plus size={18} />Prova ou trabalho</button></section>)}
+    <button type="button" className="botao-2 cheio" onClick={nova}><Plus size={19} />Nova matéria</button>
+    {m && <Folha titulo="Matéria" aoFechar={fechar}><Campo nome="Nome"><input defaultValue={m.nome} onBlur={x => muda(m.id, y => { y.nome = x.target.value.trim() })} /></Campo>
+      <div className="dois"><Campo nome="Dia"><select value={m.dia ?? ''} onChange={x => muda(m.id, y => { if (x.target.value) y.dia = +x.target.value; else delete y.dia })}><option value="">a definir</option>{[1, 2, 3, 4, 5, 6].map(d => <option key={d} value={d}>{DIAS[d]}</option>)}</select></Campo><Campo nome="Horário"><input type="time" value={m.hora ?? ''} onChange={x => muda(m.id, y => { if (x.target.value) y.hora = x.target.value; else delete y.hora })} /></Campo></div>
+      <Campo nome="Sala ou link"><input defaultValue={m.local} onBlur={x => muda(m.id, y => { y.local = x.target.value.trim() })} /></Campo><Campo nome="Limite de faltas"><CampoNumero nome="Limite de faltas" valor={m.limiteFaltas} aoMudar={n => muda(m.id, y => { y.limiteFaltas = n })} /></Campo>
+      <button type="button" className="botao cheio" onClick={fechar}>Pronto</button><button type="button" className="texto-botao" onClick={() => { const a = m; mudar(x => { x.materias = x.materias.filter(y => y.id !== a.id) }); setEd(null); avisar('Matéria apagada.', () => mudar(x => { x.materias.push(a) })) }}>Apagar matéria</button></Folha>}
+    {prazo && <Folha titulo="Prova ou trabalho" aoFechar={() => setP(null)}><form onSubmit={x => { x.preventDefault(); const d = new FormData(x.currentTarget); const data = String(d.get('data')); muda(prazo, y => { y.prazos.push({ id: novoId(), nome: String(d.get('nome')).trim(), data, tipo: d.get('tipo') as 'prova' }) }); setP(null); avisar(`Guardado para ${extenso(data)}.`) }}><Campo nome="O que é"><input name="nome" required /></Campo><Campo nome="Tipo"><select name="tipo"><option value="prova">Prova</option><option value="trabalho">Trabalho</option></select></Campo><Campo nome="Dia"><input type="date" name="data" required defaultValue={h} /></Campo><button className="botao cheio">Guardar</button></form></Folha>}</>
+}

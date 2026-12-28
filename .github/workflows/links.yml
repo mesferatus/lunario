@@ -1,0 +1,24 @@
+name: Vídeos e links
+# Busca o título de cada vídeo no YouTube e confere se todos os links do conteúdo abrem. Não troca nada sozinho: só relata.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 11 1 * *'
+  pull_request:
+    paths: ['conteudo/**', 'scripts/conferir-links.mjs', '.github/workflows/links.yml']
+permissions:
+  contents: write # só para o rascunho de release com o relatório
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: node scripts/conferir-links.mjs links.json
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete rascunho-links --yes 2>/dev/null || true
+          gh release create rascunho-links --draft --title "Relatório de vídeos e links" --notes "$GITHUB_SHA" links.json

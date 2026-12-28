@@ -1,0 +1,5930 @@
+{
+ "partes": [
+  {
+   "id": "ita",
+   "nome": "ITA",
+   "intro": "Mestrado na área de Informática, com entrada esperada no 2º semestre de 2027. A prova tem matemática e inglês.\n\n**Método:** responder os exercícios do tópico antes. Acertei tudo? Marco e sigo. Errei? Vejo só o vídeo daquele tópico e refaço.\n\n**Mostrar no app:** as provas antigas abaixo são da PG-EIA (Engenharia de Infraestrutura). Confirmar no edital se a minha prova segue o mesmo modelo.\n\n**Trocas em relação ao meu plano antigo:** a playlist de Cálculo parava em limites, a de geometria espacial estava incompleta e a de polinômios era básica demais. Aqui já estão as substitutas.",
+   "modulos": [
+    {
+     "id": "ita-0",
+     "cod": "0",
+     "nome": "Diagnóstico",
+     "data": "2027-01-04",
+     "intro": "- Resultado: o app destaca os módulos dos temas que errei.",
+     "checks": [
+      {
+       "id": "r6otb3",
+       "t": "Prova de 2025-1 em 1h30, sem consulta"
+      },
+      {
+       "id": "l5yl3z",
+       "t": "Separar os erros por tema no caderno de erros"
+      }
+     ],
+     "notion": [],
+     "topicos": []
+    },
+    {
+     "id": "ita-1",
+     "cod": "1",
+     "nome": "Conjuntos e aritmética",
+     "data": "2027-01-11",
+     "intro": "",
+     "checks": [],
+     "notion": [],
+     "topicos": [
+      {
+       "id": "ita-1.1",
+       "cod": "1.1",
+       "nome": "Conjuntos",
+       "videos": [
+        {
+         "id": "0aUEDxYjZg8"
+        },
+        {
+         "id": "Wxm3ugnq9Sw"
+        },
+        {
+         "id": "c5a99sX-Sq8"
+        },
+        {
+         "id": "eZfFpnvudR0"
+        }
+       ],
+       "extras": [
+        {
+         "id": "6ZZfEs-ccAY",
+         "nota": "questões avançadas"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "conjunto é uma coleção bem definida, e quase toda questão se resolve desenhando o diagrama certo.",
+       "cartoes": [
+        {
+         "id": "ita-1.1:1m4uzwn",
+         "f": "Quantos subconjuntos tem um conjunto de n elementos?",
+         "v": "2ⁿ"
+        },
+        {
+         "id": "ita-1.1:1n4kp14",
+         "f": "Complementar da união?",
+         "v": "interseção dos complementares"
+        },
+        {
+         "id": "ita-1.1:76by63",
+         "f": "{∅} é vazio?",
+         "v": "não, tem 1 elemento"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-1.1:c635gs",
+         "p": "De 100 pessoas, 60 falam inglês, 45 espanhol e 20 os dois. Quantas não falam nenhum?",
+         "r": "15"
+        },
+        {
+         "id": "ita-1.1:r65vi4",
+         "p": "Quantos subconjuntos tem um conjunto de 5 elementos?",
+         "r": "32"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-1.2",
+       "cod": "1.2",
+       "nome": "Divisibilidade, primos, MDC e MMC",
+       "videos": [
+        {
+         "id": "6YnChMLDcos"
+        },
+        {
+         "id": "kjg8a41wwjQ"
+        },
+        {
+         "id": "QCMUMufcK5M"
+        },
+        {
+         "id": "NWtwEm8M2qw"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "todo inteiro maior que 1 se quebra em primos de um único jeito, e é essa quebra que entrega MDC, MMC e número de divisores.",
+       "cartoes": [
+        {
+         "id": "ita-1.2:7rhsrv",
+         "f": "MDC de números primos entre si?",
+         "v": "1"
+        },
+        {
+         "id": "ita-1.2:1lcx0hb",
+         "f": "Quantos divisores tem p³q²?",
+         "v": "12"
+        },
+        {
+         "id": "ita-1.2:15egc5n",
+         "f": "1 é primo?",
+         "v": "não"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-1.2:14zdh6i",
+         "p": "MDC e MMC de 84 e 126.",
+         "r": "42 e 252"
+        },
+        {
+         "id": "ita-1.2:1xwxe53",
+         "p": "Dois ônibus saem juntos e voltam a cada 12 e 18 min. Quando coincidem?",
+         "r": "36 min"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "ita-2",
+     "cod": "2",
+     "nome": "Álgebra",
+     "data": "2027-01-18",
+     "intro": "",
+     "checks": [],
+     "notion": [],
+     "topicos": [
+      {
+       "id": "ita-2.1",
+       "cod": "2.1",
+       "nome": "Potências, raízes, produtos notáveis e fatoração",
+       "videos": [
+        {
+         "id": "4Vfw1XiHTpM"
+        },
+        {
+         "id": "QmIjZgKhAEo"
+        },
+        {
+         "id": "_3YQvVKbqn0"
+        },
+        {
+         "id": "3amBZupsIdc"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "produtos notáveis são atalhos, e fatorar é fazer o caminho de volta.",
+       "cartoes": [
+        {
+         "id": "ita-2.1:1fck6h7",
+         "f": "a² − b²?",
+         "v": "(a + b)(a − b)"
+        },
+        {
+         "id": "ita-2.1:kzj6h7",
+         "f": "√(x²)?",
+         "v": "|x|"
+        },
+        {
+         "id": "ita-2.1:hh8046",
+         "f": "x² + 1/x², se x + 1/x = k?",
+         "v": "k² − 2"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-2.1:19qcy0w",
+         "p": "Se x + 1/x = 3, quanto vale x² + 1/x²?",
+         "r": "7"
+        },
+        {
+         "id": "ita-2.1:1h0skip",
+         "p": "Fatore x³ − 8.",
+         "r": "(x−2)(x²+2x+4)"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-2.2",
+       "cod": "2.2",
+       "nome": "Equações",
+       "videos": [
+        {
+         "id": "toAaUBwitFE"
+        },
+        {
+         "id": "qYQllsg8ka8"
+        },
+        {
+         "id": "YEaQDJeADTg"
+        },
+        {
+         "id": "gJFfBSlzl8U"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "resolver é transformar a equação sem mudar as soluções, e testar quando algum passo puder criar solução falsa.",
+       "cartoes": [
+        {
+         "id": "ita-2.2:i0yl58",
+         "f": "Soma e produto das raízes?",
+         "v": "−b/a e c/a"
+        },
+        {
+         "id": "ita-2.2:1jok26",
+         "f": "Quando preciso testar?",
+         "v": "quando elevo ao quadrado ou há x no denominador"
+        },
+        {
+         "id": "ita-2.2:7iw4ma",
+         "f": "Condição para raízes reais iguais?",
+         "v": "Δ = 0"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-2.2:137rl3o",
+         "p": "√(x+3) = x − 3.",
+         "r": "6; o 1 é falso"
+        },
+        {
+         "id": "ita-2.2:1h6b194",
+         "p": "x⁴ − 5x² + 4 = 0.",
+         "r": "±1 e ±2"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-2.3",
+       "cod": "2.3",
+       "nome": "Inequações",
+       "videos": [
+        {
+         "id": "UKgRWYwrzd0"
+        },
+        {
+         "id": "Rh99ZjA2NuU"
+        },
+        {
+         "id": "u1zvLoATa-8"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "inequação é um estudo de sinais, não uma equação com outro símbolo.",
+       "cartoes": [
+        {
+         "id": "ita-2.3:9drkmz",
+         "f": "Quando o sinal inverte?",
+         "v": "ao multiplicar ou dividir por negativo"
+        },
+        {
+         "id": "ita-2.3:160pcfp",
+         "f": "x² < 9?",
+         "v": "−3 < x < 3"
+        },
+        {
+         "id": "ita-2.3:1o58tqa",
+         "f": "O zero do denominador entra?",
+         "v": "nunca"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-2.3:1u6haaf",
+         "p": "x² − 5x + 6 ≤ 0.",
+         "r": "2 ≤ x ≤ 3"
+        },
+        {
+         "id": "ita-2.3:1sdcdm3",
+         "p": "(x−1)/(x+2) ≥ 0.",
+         "r": "x < −2 ou x ≥ 1"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "ita-3",
+     "cod": "3",
+     "nome": "Exponenciais e logaritmos",
+     "data": "2027-01-25",
+     "intro": "",
+     "checks": [],
+     "notion": [],
+     "topicos": [
+      {
+       "id": "ita-3.1",
+       "cod": "3.1",
+       "nome": "Exponencial",
+       "videos": [
+        {
+         "id": "SXkjJZHM5UU"
+        },
+        {
+         "id": "3EXISt9iVqg"
+        },
+        {
+         "id": "NPBry6hE3NA"
+        },
+        {
+         "id": "Y7gaJoRnLAY"
+        }
+       ],
+       "extras": [
+        {
+         "id": "CFb6-3bR98M"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "na exponencial, a incógnita está no expoente, e a saída é igualar as bases ou trocar de variável.",
+       "cartoes": [
+        {
+         "id": "ita-3.1:7xeqcz",
+         "f": "Imagem de aˣ?",
+         "v": "reais positivos"
+        },
+        {
+         "id": "ita-3.1:15u7us6",
+         "f": "(1/2)ˣ < (1/2)³?",
+         "v": "x > 3"
+        },
+        {
+         "id": "ita-3.1:1cfet20",
+         "f": "2ˣ = −4 tem solução real?",
+         "v": "não"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-3.1:1bdywdr",
+         "p": "4ˣ − 5·2ˣ + 4 = 0.",
+         "r": "0 e 2"
+        },
+        {
+         "id": "ita-3.1:zxpolf",
+         "p": "(1/3)ˣ > 9.",
+         "r": "x < −2"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-3.2",
+       "cod": "3.2",
+       "nome": "Logaritmo",
+       "videos": [
+        {
+         "id": "9qahX25kwXw"
+        },
+        {
+         "id": "fKF3sK3cP-g"
+        },
+        {
+         "id": "WfY7X03IOsE"
+        },
+        {
+         "id": "V_13aZrQpV4"
+        },
+        {
+         "id": "s9KdcPl0QpM"
+        }
+       ],
+       "extras": [
+        {
+         "id": "LXamhAIIaUg"
+        },
+        {
+         "id": "VH0LnZLs3z4",
+         "nota": "1h de exercícios"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "logaritmo é o expoente. Perguntar log₂ 8 é perguntar \"2 elevado a quanto dá 8?\".",
+       "cartoes": [
+        {
+         "id": "ita-3.2:15zl5rm",
+         "f": "log_b 1?",
+         "v": "0"
+        },
+        {
+         "id": "ita-3.2:1p2r3gi",
+         "f": "log₄ 8?",
+         "v": "3/2"
+        },
+        {
+         "id": "ita-3.2:13vfe2u",
+         "f": "Primeira coisa a fazer numa equação com log?",
+         "v": "condições de existência"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-3.2:yfhhdb",
+         "p": "log₂x + log₂(x−2) = 3.",
+         "r": "4"
+        },
+        {
+         "id": "ita-3.2:qqdphp",
+         "p": "log na base 1/2 de (x−1) > 1.",
+         "r": "1 < x < 3/2"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "ita-4",
+     "cod": "4",
+     "nome": "Funções",
+     "data": "2027-02-01",
+     "intro": "",
+     "checks": [],
+     "notion": [],
+     "topicos": [
+      {
+       "id": "ita-4.1",
+       "cod": "4.1",
+       "nome": "Domínio, gráfico e paridade",
+       "videos": [
+        {
+         "id": "G3zjNRYbDv8"
+        },
+        {
+         "id": "Y1urlgE0lBU"
+        },
+        {
+         "id": "HYvlmUiRpGc"
+        }
+       ],
+       "extras": [
+        {
+         "id": "5aLsdGSxCM4"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "função é uma máquina: cada entrada permitida produz exatamente uma saída.",
+       "cartoes": [
+        {
+         "id": "ita-4.1:ja2pza",
+         "f": "Domínio de log(x − 1)?",
+         "v": "x > 1"
+        },
+        {
+         "id": "ita-4.1:1777qf6",
+         "f": "Gráfico de função ímpar é simétrico a quê?",
+         "v": "à origem"
+        },
+        {
+         "id": "ita-4.1:v2krjf",
+         "f": "f(x − 4) anda para onde?",
+         "v": "4 à direita"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-4.1:11jlae3",
+         "p": "Domínio de √(x−2)/(x−5).",
+         "r": "x ≥ 2 e x ≠ 5"
+        },
+        {
+         "id": "ita-4.1:1u9gw6p",
+         "p": "x³ + x é par ou ímpar?",
+         "r": "ímpar"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-4.2",
+       "cod": "4.2",
+       "nome": "Injetora, sobrejetora, composta e inversa",
+       "videos": [
+        {
+         "id": "B8TtvV_vKQc"
+        },
+        {
+         "id": "V9yhPL87lGs"
+        },
+        {
+         "id": "k-BPycvaZLA"
+        }
+       ],
+       "extras": [
+        {
+         "id": "OMvGmAB96do"
+        },
+        {
+         "id": "057CkKna7kM"
+        },
+        {
+         "id": "mytzKEjGM_A"
+        },
+        {
+         "id": "HXAdRVV_SMc"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "só dá para voltar atrás, isto é, ter inversa, quando ninguém divide a mesma saída e nenhuma saída sobra.",
+       "cartoes": [
+        {
+         "id": "ita-4.2:1obnsz1",
+         "f": "Qual função tem inversa?",
+         "v": "a bijetora"
+        },
+        {
+         "id": "ita-4.2:7fscrn",
+         "f": "(f ∘ g)(x) quem age primeiro?",
+         "v": "g"
+        },
+        {
+         "id": "ita-4.2:1c55uok",
+         "f": "Se f(2) = 7, quanto é f⁻¹(7)?",
+         "v": "2"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-4.2:hw391r",
+         "p": "f(x) = 2x+1 e g(x) = x². Calcule f(g(3)) e g(f(3)).",
+         "r": "19 e 49"
+        },
+        {
+         "id": "ita-4.2:1c4pi2g",
+         "p": "Inversa de (2x+1)/(x−3).",
+         "r": "(3x+1)/(x−2)"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-4.3",
+       "cod": "4.3",
+       "nome": "Quadrática e modular",
+       "videos": [
+        {
+         "id": "ZnxMdyN4Xp8"
+        },
+        {
+         "id": "U9I1LFFcUkw"
+        },
+        {
+         "id": "HMEBmYNncuQ"
+        },
+        {
+         "id": "2fFnD5vgE5Q"
+        },
+        {
+         "id": "jnEskZaPah0"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "na quadrática, tudo gira em torno do vértice; no módulo, tudo é distância.",
+       "cartoes": [
+        {
+         "id": "ita-4.3:1jkqkhr",
+         "f": "x do vértice?",
+         "v": "−b/2a"
+        },
+        {
+         "id": "ita-4.3:16nbnvu",
+         "f": "|x − 4| < 2?",
+         "v": "2 < x < 6"
+        },
+        {
+         "id": "ita-4.3:1yzp68m",
+         "f": "|2x + 1| = −3?",
+         "v": "sem solução"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-4.3:96cv4b",
+         "p": "|2x − 1| < 5.",
+         "r": "−2 < x < 3"
+        },
+        {
+         "id": "ita-4.3:1na4vo4",
+         "p": "Valor mínimo de x² − 6x + 11.",
+         "r": "2"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "ita-5",
+     "cod": "5",
+     "nome": "Trigonometria",
+     "data": "2027-02-08",
+     "intro": "",
+     "checks": [],
+     "notion": [],
+     "topicos": [
+      {
+       "id": "ita-5.1",
+       "cod": "5.1",
+       "nome": "Arcos, triângulo retângulo e ciclo",
+       "videos": [
+        {
+         "id": "P4UCQ-ncE5s"
+        },
+        {
+         "id": "IwDSokY2FvQ"
+        },
+        {
+         "id": "GlgXTWP1HoM"
+        },
+        {
+         "id": "m6gboP61E6s"
+        }
+       ],
+       "extras": [
+        {
+         "id": "zZmNCqcIClE"
+        },
+        {
+         "id": "5OwCSNyamYE"
+        },
+        {
+         "id": "_tQKo6OtpVY"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "o ciclo trigonométrico transforma ângulos em coordenadas: cosseno é o x, seno é o y.",
+       "cartoes": [
+        {
+         "id": "ita-5.1:1a4nheh",
+         "f": "240° em radianos?",
+         "v": "4π/3"
+        },
+        {
+         "id": "ita-5.1:7ls89x",
+         "f": "Sinal do cosseno no 3º quadrante?",
+         "v": "negativo"
+        },
+        {
+         "id": "ita-5.1:184o7wn",
+         "f": "Período de sen 2x?",
+         "v": "π"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-5.1:190a14a",
+         "p": "150° em radianos.",
+         "r": "5π/6"
+        },
+        {
+         "id": "ita-5.1:x3e19",
+         "p": "sen x = 3/5 no 2º quadrante. Quanto vale cos x?",
+         "r": "−4/5"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-5.2",
+       "cod": "5.2",
+       "nome": "Equações trigonométricas",
+       "videos": [
+        {
+         "id": "rxpxqQJYYHs"
+        },
+        {
+         "id": "RH2W335EqN4"
+        },
+        {
+         "id": "1GAvoI_YKnc"
+        },
+        {
+         "id": "Jzts45FmShI"
+        }
+       ],
+       "extras": [
+        {
+         "id": "IOF3GUbuLdc",
+         "nota": "1h de exercícios"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "ache os ângulos de uma volta e acrescente as voltas completas.",
+       "cartoes": [
+        {
+         "id": "ita-5.2:wnnuig",
+         "f": "cos x = 1/2 em [0, 2π)?",
+         "v": "π/3 e 5π/3"
+        },
+        {
+         "id": "ita-5.2:k7ow45",
+         "f": "sen x = 2?",
+         "v": "sem solução real"
+        },
+        {
+         "id": "ita-5.2:eclcun",
+         "f": "Solução geral de tg x = 1?",
+         "v": "π/4 + kπ"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-5.2:9syvq2",
+         "p": "2sen²x + sen x − 1 = 0 em [0, 2π).",
+         "r": "π/6, 5π/6 e 3π/2"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-5.3",
+       "cod": "5.3",
+       "nome": "Soma de arcos e arco duplo",
+       "videos": [
+        {
+         "id": "6otHLB-NA6s"
+        },
+        {
+         "id": "TH7fYau1V4E"
+        },
+        {
+         "id": "WMg-noRLRtY"
+        },
+        {
+         "id": "tK99JIN-idA"
+        },
+        {
+         "id": "lYsl2_6soV8"
+        },
+        {
+         "id": "jUcbNmcmR6k"
+        }
+       ],
+       "extras": [
+        {
+         "id": "TAJXwMiozUk"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "seno da soma não é soma dos senos; aprenda duas fórmulas e deduza o resto.",
+       "cartoes": [
+        {
+         "id": "ita-5.3:15x9ifl",
+         "f": "sen 2a?",
+         "v": "2 sen a cos a"
+        },
+        {
+         "id": "ita-5.3:14srl6o",
+         "f": "cos 2a só com seno?",
+         "v": "1 − 2sen²a"
+        },
+        {
+         "id": "ita-5.3:1pmpmte",
+         "f": "sen²a em função de cos 2a?",
+         "v": "(1 − cos 2a)/2"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-5.3:1fp6o12",
+         "p": "cos 75°.",
+         "r": "(√6 − √2)/4"
+        },
+        {
+         "id": "ita-5.3:1t5hzyt",
+         "p": "sen x + cos x = 1/2. Quanto vale sen 2x?",
+         "r": "−3/4"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-5.4",
+       "cod": "5.4",
+       "nome": "Leis dos senos e dos cossenos",
+       "videos": [
+        {
+         "id": "-aqfFvg49zs"
+        },
+        {
+         "id": "CtOonrVQqbQ"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "são as ferramentas para triângulos que não têm ângulo reto.",
+       "cartoes": [
+        {
+         "id": "ita-5.4:ldxfm2",
+         "f": "a/sen A é igual a quê, além das outras razões?",
+         "v": "2R"
+        },
+        {
+         "id": "ita-5.4:oguvmm",
+         "f": "Três lados conhecidos: qual lei?",
+         "v": "cossenos"
+        },
+        {
+         "id": "ita-5.4:5hzgby",
+         "f": "Lados 3, 5 e 7: que tipo?",
+         "v": "obtusângulo (49 > 34)"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-5.4:6pvc31",
+         "p": "Lados 5 e 7 com ângulo de 60° entre eles. Terceiro lado?",
+         "r": "√39"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "ita-6",
+     "cod": "6",
+     "nome": "Geometria plana e espacial",
+     "data": "2027-02-15",
+     "intro": "",
+     "checks": [],
+     "notion": [],
+     "topicos": [
+      {
+       "id": "ita-6.1",
+       "cod": "6.1",
+       "nome": "Triângulos e semelhança",
+       "videos": [
+        {
+         "id": "LxFlnxS6iMg"
+        },
+        {
+         "id": "f4JBVvr72MQ"
+        },
+        {
+         "id": "XlJEpO0K4b0"
+        }
+       ],
+       "extras": [
+        {
+         "id": "dAZ-mUZbA-A"
+        },
+        {
+         "id": "MQw2524ZZcU"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "quase toda questão difícil de plana esconde dois triângulos semelhantes.",
+       "cartoes": [
+        {
+         "id": "ita-6.1:1vs6unj",
+         "f": "Razão das áreas se os lados estão em 2:3?",
+         "v": "4:9"
+        },
+        {
+         "id": "ita-6.1:ydg9ws",
+         "f": "Altura do equilátero de lado L?",
+         "v": "L√3/2"
+        },
+        {
+         "id": "ita-6.1:147x9v",
+         "f": "O baricentro divide a mediana em quê?",
+         "v": "2:1"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-6.1:9ftaac",
+         "p": "Raio da circunferência inscrita no triângulo 3, 4 e 5.",
+         "r": "1"
+        },
+        {
+         "id": "ita-6.1:vp093x",
+         "p": "Área do triângulo equilátero de lado 6.",
+         "r": "9√3"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-6.2",
+       "cod": "6.2",
+       "nome": "Circunferência",
+       "videos": [
+        {
+         "id": "kIqcsGBKRq0"
+        },
+        {
+         "id": "qKyE7Q8rr1I"
+        },
+        {
+         "id": "NKEPE99XOkQ"
+        },
+        {
+         "id": "oaN_ui6K2w4"
+        }
+       ],
+       "extras": [
+        {
+         "id": "JphuTOv_kE8"
+        },
+        {
+         "id": "MNxLUQQDr18"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "em circunferência, procure o centro, trace raios e use que o ângulo inscrito é metade do central.",
+       "cartoes": [
+        {
+         "id": "ita-6.2:1rynbxc",
+         "f": "Ângulo inscrito num arco de 80°?",
+         "v": "40°"
+        },
+        {
+         "id": "ita-6.2:1hw6hzm",
+         "f": "Tangente e secante?",
+         "v": "PT² = PA · PB"
+        },
+        {
+         "id": "ita-6.2:121a4vx",
+         "f": "Diagonais do hexágono?",
+         "v": "9"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-6.2:fs9w91",
+         "p": "Área do setor de raio 6 e ângulo de 60°.",
+         "r": "6π"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-6.3",
+       "cod": "6.3",
+       "nome": "Geometria espacial",
+       "videos": [
+        {
+         "id": "_sKcgx590J4"
+        },
+        {
+         "id": "P8Cw3tafL3s"
+        },
+        {
+         "id": "U2Ip283DZiM"
+        },
+        {
+         "id": "rpbFsCa7D4E"
+        },
+        {
+         "id": "RJSBvqVWHJo"
+        },
+        {
+         "id": "4mEqtfBXrl8"
+        }
+       ],
+       "extras": [
+        {
+         "id": "v_PQnBk-8Mc"
+        },
+        {
+         "id": "UUyX2FlenuI"
+        },
+        {
+         "id": "QD3I7FbFCPo"
+        },
+        {
+         "id": "lnQnoZ5-_24"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "volume é \"área da base vezes altura\", e quando a figura termina em ponta, divide por 3.",
+       "cartoes": [
+        {
+         "id": "ita-6.3:xno1il",
+         "f": "Diagonal do cubo?",
+         "v": "a√3"
+        },
+        {
+         "id": "ita-6.3:12x3afl",
+         "f": "Euler?",
+         "v": "V − A + F = 2"
+        },
+        {
+         "id": "ita-6.3:1log1od",
+         "f": "Pirâmide cortada na metade da altura: fração do volume na ponta?",
+         "v": "1/8"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-6.3:tbjbba",
+         "p": "Volume do cone com r = 3 e geratriz 5.",
+         "r": "12π"
+        },
+        {
+         "id": "ita-6.3:1xw124z",
+         "p": "Volume da esfera inscrita num cubo de aresta 6.",
+         "r": "36π"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "ita-7",
+     "cod": "7",
+     "nome": "Geometria analítica",
+     "data": "2027-02-22",
+     "intro": "",
+     "checks": [
+      {
+       "id": "1hozg8n",
+       "t": "Começar a proposta de pesquisa com o orientador (fevereiro)"
+      }
+     ],
+     "notion": [],
+     "topicos": [
+      {
+       "id": "ita-7.1",
+       "cod": "7.1",
+       "nome": "Pontos e retas",
+       "videos": [
+        {
+         "id": "ZJ5Aqwcx9f4"
+        },
+        {
+         "id": "gHSkOeW1sRc"
+        },
+        {
+         "id": "vMK8ehuAZk8"
+        },
+        {
+         "id": "N4QfzVvgH4Y"
+        },
+        {
+         "id": "toO6S_gbKC4"
+        },
+        {
+         "id": "FSfwY1fM4EI"
+        }
+       ],
+       "extras": [
+        {
+         "id": "pRNnguDcR6Y"
+        },
+        {
+         "id": "P5Fkmldajg4"
+        },
+        {
+         "id": "UaPAWHTkCBE"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "a geometria analítica troca desenho por conta: ponto vira par, reta vira equação.",
+       "cartoes": [
+        {
+         "id": "ita-7.1:1vlrufs",
+         "f": "Perpendicular a m = 3 tem qual m?",
+         "v": "−1/3"
+        },
+        {
+         "id": "ita-7.1:vy6ff",
+         "f": "Três pontos alinhados: determinante?",
+         "v": "0"
+        },
+        {
+         "id": "ita-7.1:1mll6l1",
+         "f": "m de 2x − 5y + 1 = 0?",
+         "v": "2/5"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-7.1:kvvy2z",
+         "p": "Distância de (1, 2) a 3x + 4y − 1 = 0.",
+         "r": "2"
+        },
+        {
+         "id": "ita-7.1:ipkfet",
+         "p": "Reta por (2, 3) perpendicular a y = 2x + 1.",
+         "r": "y = −x/2 + 4"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-7.2",
+       "cod": "7.2",
+       "nome": "Circunferência",
+       "videos": [
+        {
+         "id": "p93CirSoL8A"
+        },
+        {
+         "id": "tu81HCPl4mU"
+        },
+        {
+         "id": "5GNJmo1bMlY"
+        },
+        {
+         "id": "9lK6KL9kQmk"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "circunferência é o conjunto dos pontos que estão à mesma distância do centro, e a equação é essa distância ao quadrado.",
+       "cartoes": [
+        {
+         "id": "ita-7.2:pb2815",
+         "f": "Centro de (x + 1)² + (y − 5)² = 9?",
+         "v": "(−1, 5)"
+        },
+        {
+         "id": "ita-7.2:kkhoq4",
+         "f": "Condição de tangência?",
+         "v": "distância do centro à reta = raio"
+        },
+        {
+         "id": "ita-7.2:1txxxjp",
+         "f": "Corda com r = 5 e d = 3?",
+         "v": "8"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-7.2:132ulk7",
+         "p": "Centro e raio de x² + y² − 4x + 6y − 3 = 0.",
+         "r": "(2, −3) e 4"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "ita-8",
+     "cod": "8",
+     "nome": "Sequências e séries",
+     "data": "2027-03-01",
+     "intro": "",
+     "checks": [],
+     "notion": [],
+     "topicos": [
+      {
+       "id": "ita-8.1",
+       "cod": "8.1",
+       "nome": "Progressão aritmética",
+       "videos": [
+        {
+         "id": "ctAHOeO4CRs"
+        },
+        {
+         "id": "23vCWaOEGoM"
+        },
+        {
+         "id": "IB96R1ubXI4"
+        },
+        {
+         "id": "vyJGTm6WvdU"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "PA é subir uma escada de degraus iguais: sempre soma o mesmo número.",
+       "cartoes": [
+        {
+         "id": "ita-8.1:ksz7a1",
+         "f": "aₙ a partir de aₖ?",
+         "v": "aₖ + (n − k)r"
+        },
+        {
+         "id": "ita-8.1:8nn68x",
+         "f": "Soma dos 20 primeiros ímpares?",
+         "v": "400"
+        },
+        {
+         "id": "ita-8.1:1d53yt3",
+         "f": "aₙ em função de Sₙ?",
+         "v": "Sₙ − Sₙ₋₁"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-8.1:1njy02g",
+         "p": "a₃ = 7 e a₇ = 19. Calcule S₁₀.",
+         "r": "145"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-8.2",
+       "cod": "8.2",
+       "nome": "Progressão geométrica e série infinita",
+       "videos": [
+        {
+         "id": "7hs4yEJNL1A"
+        },
+        {
+         "id": "aGrPjsHstHA"
+        },
+        {
+         "id": "N_EatIhGANo"
+        },
+        {
+         "id": "iFv5ZmLemkM"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "PG multiplica sempre pelo mesmo número, e se ele for pequeno, até uma soma infinita dá um valor certo.",
+       "cartoes": [
+        {
+         "id": "ita-8.2:aot09d",
+         "f": "Condição da soma infinita?",
+         "v": "|q| < 1"
+        },
+        {
+         "id": "ita-8.2:35whbr",
+         "f": "0,454545… em fração?",
+         "v": "5/11"
+        },
+        {
+         "id": "ita-8.2:sbyosp",
+         "f": "Termo do meio ao quadrado?",
+         "v": "produto dos vizinhos"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-8.2:d8kgtk",
+         "p": "1/2 + 1/4 + 1/8 + …",
+         "r": "1"
+        },
+        {
+         "id": "ita-8.2:12p2ac",
+         "p": "a₁ = 3 e q = 2. Calcule S₆.",
+         "r": "189"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "ita-9",
+     "cod": "9",
+     "nome": "Combinatória e probabilidade",
+     "data": "2027-03-08",
+     "intro": "",
+     "checks": [],
+     "notion": [],
+     "topicos": [
+      {
+       "id": "ita-9.1",
+       "cod": "9.1",
+       "nome": "Contagem",
+       "videos": [
+        {
+         "id": "rlEahuPqd3I"
+        },
+        {
+         "id": "Drj2Y5_ix1Y"
+        },
+        {
+         "id": "PRQpUleWr-4"
+        },
+        {
+         "id": "-TQ-WhFVxoM"
+        },
+        {
+         "id": "lqpLVhakThg"
+        },
+        {
+         "id": "oSn4fNdOTgE"
+        }
+       ],
+       "extras": [
+        {
+         "id": "wdRAOQRWOZU"
+        },
+        {
+         "id": "HmYJyBcJdnM"
+        },
+        {
+         "id": "POQUHo0kZgA"
+        },
+        {
+         "id": "tN3RN5IthCQ",
+         "nota": "ITA"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "antes de qualquer fórmula, pergunte: a ordem importa? pode repetir?",
+       "cartoes": [
+        {
+         "id": "ita-9.1:1q4scob",
+         "f": "Comissão sem cargos: arranjo ou combinação?",
+         "v": "combinação"
+        },
+        {
+         "id": "ita-9.1:xoxg7o",
+         "f": "6 pessoas em roda?",
+         "v": "120"
+        },
+        {
+         "id": "ita-9.1:1cpirlj",
+         "f": "C(n, p) = C(n, ?)",
+         "v": "n − p"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-9.1:1jcb9cc",
+         "p": "Anagramas de BANANA.",
+         "r": "60"
+        },
+        {
+         "id": "ita-9.1:1nhebge",
+         "p": "Comissões de 3, entre 5 mulheres e 4 homens, com ao menos 1 mulher.",
+         "r": "80"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-9.2",
+       "cod": "9.2",
+       "nome": "Binômio de Newton",
+       "videos": [
+        {
+         "id": "x5eNVNxSU2k"
+        },
+        {
+         "id": "62Uh0OqR2Z0"
+        },
+        {
+         "id": "BwwnYPa9YwI"
+        }
+       ],
+       "extras": [
+        {
+         "id": "MQzPdau-3K8",
+         "nota": "ITA"
+        },
+        {
+         "id": "Wy3kmMcv15E",
+         "nota": "ITA"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "o binômio de Newton abre (a + b)ⁿ sem multiplicar n vezes, usando combinações.",
+       "cartoes": [
+        {
+         "id": "ita-9.2:4rqgx3",
+         "f": "Quantos termos tem (a + b)⁹?",
+         "v": "10"
+        },
+        {
+         "id": "ita-9.2:1nvak2b",
+         "f": "Soma dos coeficientes de (2x + 1)⁴?",
+         "v": "81"
+        },
+        {
+         "id": "ita-9.2:xpmzzk",
+         "f": "C(7, 2) + C(7, 3)?",
+         "v": "C(8, 3) = 56"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-9.2:uimwa2",
+         "p": "Coeficiente de x³ em (x+2)⁵.",
+         "r": "40"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-9.3",
+       "cod": "9.3",
+       "nome": "Probabilidade",
+       "videos": [
+        {
+         "id": "fvS5Je30_bg"
+        },
+        {
+         "id": "X6Q1SgEWdgI"
+        },
+        {
+         "id": "z9yz7ZABoKE"
+        },
+        {
+         "id": "YKjlusDJRpE"
+        },
+        {
+         "id": "79V9Th14rgk"
+        }
+       ],
+       "extras": [
+        {
+         "id": "uuzObwtdiNs"
+        },
+        {
+         "id": "RN3RQauQkzg",
+         "nota": "ITA"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "probabilidade é casos favoráveis sobre possíveis, desde que todos sejam igualmente prováveis.",
+       "cartoes": [
+        {
+         "id": "ita-9.3:rdlec",
+         "f": "P(A | B)?",
+         "v": "P(A ∩ B)/P(B)"
+        },
+        {
+         "id": "ita-9.3:m58pfy",
+         "f": "Pelo menos um?",
+         "v": "1 menos nenhum"
+        },
+        {
+         "id": "ita-9.3:1ez3iqj",
+         "f": "Excludentes com chance positiva podem ser independentes?",
+         "v": "não"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-9.3:vvnket",
+         "p": "Dois dados: soma 7, sabendo que o primeiro é par.",
+         "r": "1/6"
+        },
+        {
+         "id": "ita-9.3:8ejecx",
+         "p": "Três moedas: exatamente 2 caras.",
+         "r": "3/8"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "ita-10",
+     "cod": "10",
+     "nome": "Matrizes, determinantes e sistemas",
+     "data": "2027-03-15",
+     "intro": "",
+     "checks": [],
+     "notion": [],
+     "topicos": [
+      {
+       "id": "ita-10.1",
+       "cod": "10.1",
+       "nome": "Matrizes",
+       "videos": [
+        {
+         "id": "sVeUQ9GgwqE"
+        },
+        {
+         "id": "LpAKoZqVlGY"
+        },
+        {
+         "id": "idLc9TvvJ4o"
+        },
+        {
+         "id": "mZi_4VMLZTU"
+        }
+       ],
+       "extras": [
+        {
+         "id": "FnYXMRC1R5I"
+        },
+        {
+         "id": "60FiVE6MELg"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "matriz é uma tabela que age como função: transforma um vetor em outro.",
+       "cartoes": [
+        {
+         "id": "ita-10.1:p1hrne",
+         "f": "(AB)⁻¹?",
+         "v": "B⁻¹A⁻¹"
+        },
+        {
+         "id": "ita-10.1:nh87uy",
+         "f": "Diagonal da antissimétrica?",
+         "v": "zeros"
+        },
+        {
+         "id": "ita-10.1:1e1xv84",
+         "f": "3×2 por 2×5 dá?",
+         "v": "3×5"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-10.1:1340hev",
+         "p": "A é 2×3 e B é 3×4. Ordem de AB?",
+         "r": "2×4"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-10.2",
+       "cod": "10.2",
+       "nome": "Determinantes",
+       "videos": [
+        {
+         "id": "yv7Is43uc_w"
+        },
+        {
+         "id": "JExNRplPLe0"
+        },
+        {
+         "id": "ICo-mmha-hc"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "o determinante diz quanto a matriz estica a área ou o volume, e zero significa que ela achatou tudo.",
+       "cartoes": [
+        {
+         "id": "ita-10.2:10r9b07",
+         "f": "det(kA), ordem n?",
+         "v": "kⁿ det A"
+        },
+        {
+         "id": "ita-10.2:bsj3d9",
+         "f": "det(A⁻¹)?",
+         "v": "1/det A"
+        },
+        {
+         "id": "ita-10.2:1ta59eg",
+         "f": "Duas linhas proporcionais?",
+         "v": "0"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-10.2:1vr7xea",
+         "p": "A de ordem 3 com det A = 2. Quanto é det(2A)?",
+         "r": "16"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-10.3",
+       "cod": "10.3",
+       "nome": "Sistemas lineares",
+       "videos": [
+        {
+         "id": "Lh9ANVA4RcU"
+        },
+        {
+         "id": "RBzv-CXog2A"
+        },
+        {
+         "id": "ZjXsmhr6mX8"
+        },
+        {
+         "id": "FQDV6GU5juA"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "resolver um sistema é achar onde retas ou planos se encontram: em um ponto, em infinitos ou em nenhum.",
+       "cartoes": [
+        {
+         "id": "ita-10.3:1qsyekw",
+         "f": "D = 0 garante impossível?",
+         "v": "não"
+        },
+        {
+         "id": "ita-10.3:13r8qub",
+         "f": "Homogêneo com D ≠ 0?",
+         "v": "só a solução nula"
+        },
+        {
+         "id": "ita-10.3:vq4nib",
+         "f": "0 = 7 no fim?",
+         "v": "impossível"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-10.3:ctcgtd",
+         "p": "x + y = 2 e 2x + ky = 4. Discuta em k.",
+         "r": "k ≠ 2: única, (2, 0); k = 2: infinitas"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "ita-11",
+     "cod": "11",
+     "nome": "Polinômios e números complexos",
+     "data": "2027-03-22",
+     "intro": "",
+     "checks": [],
+     "notion": [],
+     "topicos": [
+      {
+       "id": "ita-11.1",
+       "cod": "11.1",
+       "nome": "Polinômios",
+       "videos": [
+        {
+         "id": "RevbMgyMQmg"
+        },
+        {
+         "id": "727OCYIFbNw"
+        },
+        {
+         "id": "WjmENMLiKbc"
+        },
+        {
+         "id": "yPWtUElC_YA"
+        },
+        {
+         "id": "wd8i0cxmS2c"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "polinômios se dividem como números, e o resto por (x − a) sai de graça: é P(a).",
+       "cartoes": [
+        {
+         "id": "ita-11.1:hmgwnf",
+         "f": "Resto por (x + 1)?",
+         "v": "P(−1)"
+        },
+        {
+         "id": "ita-11.1:1ddbot3",
+         "f": "Soma dos coeficientes?",
+         "v": "P(1)"
+        },
+        {
+         "id": "ita-11.1:13wc8dp",
+         "f": "Grau máximo do resto na divisão por grau 3?",
+         "v": "2"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-11.1:10e4oq5",
+         "p": "Resto de x³ − 2x + 5 por x − 2.",
+         "r": "9"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-11.2",
+       "cod": "11.2",
+       "nome": "Raízes e relações de Girard",
+       "videos": [
+        {
+         "id": "4x44C0qbz0g"
+        },
+        {
+         "id": "M0Qmvl6xcyY"
+        },
+        {
+         "id": "pvEXTNnfDKo"
+        },
+        {
+         "id": "m2MSn45YCxY"
+        },
+        {
+         "id": "cf478CkcvqY"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "um polinômio de grau n tem n raízes complexas, e os coeficientes contam a história delas.",
+       "cartoes": [
+        {
+         "id": "ita-11.2:15mkyw3",
+         "f": "Produto das raízes em grau 3?",
+         "v": "−d/a"
+        },
+        {
+         "id": "ita-11.2:1hpcdrf",
+         "f": "Grau 5 com coeficientes reais: no mínimo quantas raízes reais?",
+         "v": "1"
+        },
+        {
+         "id": "ita-11.2:f0rcoc",
+         "f": "Candidatas a raiz racional?",
+         "v": "divisores de a₀ sobre divisores de aₙ"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-11.2:1nuqife",
+         "p": "Raízes de x³ − 6x² + 11x − 6.",
+         "r": "1, 2 e 3"
+        },
+        {
+         "id": "ita-11.2:12ihdo5",
+         "p": "i é raiz de x³ − x² + x − 1. Quais as outras?",
+         "r": "−i e 1"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-11.3",
+       "cod": "11.3",
+       "nome": "Números complexos",
+       "videos": [
+        {
+         "id": "2vkJGCUh8Rw"
+        },
+        {
+         "id": "8a1vMFqKg0U"
+        }
+       ],
+       "extras": [
+        {
+         "id": "a6VLKfhq4fg",
+         "nota": "ITA 2015"
+        },
+        {
+         "id": "JppyWMPfy4U",
+         "nota": "ITA 2014"
+        },
+        {
+         "id": "lbvu6d5H2EY",
+         "nota": "ITA 2013"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "número complexo é um ponto do plano, e multiplicar é girar e esticar.",
+       "cartoes": [
+        {
+         "id": "ita-11.3:2xls4q",
+         "f": "i¹⁰⁰?",
+         "v": "1"
+        },
+        {
+         "id": "ita-11.3:d1op0p",
+         "f": "z · z̄?",
+         "v": "|z|²"
+        },
+        {
+         "id": "ita-11.3:1gpca6",
+         "f": "Multiplicar por i faz o quê?",
+         "v": "gira 90° no sentido anti-horário"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-11.3:17ir55t",
+         "p": "(1 + i)⁸.",
+         "r": "16"
+        },
+        {
+         "id": "ita-11.3:1li57ru",
+         "p": "Módulo de 3 − 4i.",
+         "r": "5"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "ita-12",
+     "cod": "12",
+     "nome": "Simulado 2025-2",
+     "data": "2027-03-29",
+     "intro": "",
+     "checks": [
+      {
+       "id": "11fknay",
+       "t": "Fazer com tempo marcado"
+      },
+      {
+       "id": "peojo3",
+       "t": "Corrigir e atualizar o caderno de erros"
+      }
+     ],
+     "notion": [],
+     "topicos": []
+    },
+    {
+     "id": "ita-13",
+     "cod": "13",
+     "nome": "Limites",
+     "data": "2027-04-05",
+     "intro": "",
+     "checks": [],
+     "notion": [],
+     "topicos": [
+      {
+       "id": "ita-13.1",
+       "cod": "13.1",
+       "nome": "Ideia, propriedades e indeterminação",
+       "videos": [
+        {
+         "id": "QdPTWhACIwY"
+        },
+        {
+         "id": "2wolMQImLpY"
+        },
+        {
+         "id": "HwHO_w6V_No"
+        },
+        {
+         "id": "ChB77_9RJOM"
+        }
+       ],
+       "extras": [
+        {
+         "id": "s3j69Fd3GWM"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "limite é o valor de que a função se aproxima, mesmo que ela não exista no ponto.",
+       "cartoes": [
+        {
+         "id": "ita-13.1:fsycyk",
+         "f": "Limite existe quando?",
+         "v": "laterais iguais e finitas"
+        },
+        {
+         "id": "ita-13.1:1qc6q4c",
+         "f": "0/0 é?",
+         "v": "indeterminação"
+        },
+        {
+         "id": "ita-13.1:1rydlmn",
+         "f": "Limitada vezes algo que vai a 0?",
+         "v": "0"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-13.1:bh1k4p",
+         "p": "(x² − 9)/(x − 3), x → 3.",
+         "r": "6"
+        },
+        {
+         "id": "ita-13.1:y7sh1z",
+         "p": "(√(x+4) − 2)/x, x → 0.",
+         "r": "1/4"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-13.2",
+       "cod": "13.2",
+       "nome": "Infinito, limites fundamentais e continuidade",
+       "videos": [
+        {
+         "id": "8uWVkjgzB7A"
+        },
+        {
+         "id": "nxpW6EqN2Jc"
+        },
+        {
+         "id": "PW_Y2pvJg4s"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "no infinito, só o termo mais forte importa.",
+       "cartoes": [
+        {
+         "id": "ita-13.2:qqwkcy",
+         "f": "(1 + 2/x)ˣ no infinito?",
+         "v": "e²"
+        },
+        {
+         "id": "ita-13.2:c43v5k",
+         "f": "sen x/x com x → ∞?",
+         "v": "0"
+        },
+        {
+         "id": "ita-13.2:qqs1c2",
+         "f": "Três condições da continuidade?",
+         "v": "f(a) existe, limite existe, são iguais"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-13.2:yfwmyh",
+         "p": "sen 3x / x, x → 0.",
+         "r": "3"
+        },
+        {
+         "id": "ita-13.2:1qi0d2r",
+         "p": "(2x² + 1)/(x² − 5), x → ∞.",
+         "r": "2"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "ita-14",
+     "cod": "14",
+     "nome": "Derivadas",
+     "data": "2027-04-12",
+     "intro": "",
+     "checks": [],
+     "notion": [],
+     "topicos": [
+      {
+       "id": "ita-14.1",
+       "cod": "14.1",
+       "nome": "Definição e regras",
+       "videos": [
+        {
+         "id": "cWBEMN75IMc"
+        },
+        {
+         "id": "2NBVVW3XvZc"
+        },
+        {
+         "id": "b5m864fIKvA"
+        },
+        {
+         "id": "91UN2cbzBGY"
+        },
+        {
+         "id": "OY4RHvyrRsI"
+        }
+       ],
+       "extras": [
+        {
+         "id": "TIe5E_TqrvQ"
+        },
+        {
+         "id": "Wmf_ST7sDqs",
+         "nota": "1h de exercícios"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "derivada é a velocidade com que a função muda naquele instante, a inclinação da reta tangente.",
+       "cartoes": [
+        {
+         "id": "ita-14.1:e72mtc",
+         "f": "Derivada de ln(x² + 1)?",
+         "v": "2x/(x² + 1)"
+        },
+        {
+         "id": "ita-14.1:1mb1jwm",
+         "f": "Derivada de cos 2x?",
+         "v": "−2 sen 2x"
+        },
+        {
+         "id": "ita-14.1:1b4opy9",
+         "f": "|x| é derivável em 0?",
+         "v": "não"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-14.1:3d738n",
+         "p": "x²eˣ.",
+         "r": "eˣ(x² + 2x)"
+        },
+        {
+         "id": "ita-14.1:1c3ouh7",
+         "p": "sen(3x²).",
+         "r": "6x cos(3x²)"
+        },
+        {
+         "id": "ita-14.1:16ag80t",
+         "p": "Reta tangente a y = x³ em x = 1.",
+         "r": "y = 3x − 2"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-14.2",
+       "cod": "14.2",
+       "nome": "Aplicações",
+       "videos": [
+        {
+         "id": "NviwT9nvJEc"
+        },
+        {
+         "id": "dDwWaoJlSlA"
+        },
+        {
+         "id": "PMOEMs00Jz4"
+        },
+        {
+         "id": "vrG-627wBMI"
+        }
+       ],
+       "extras": [
+        {
+         "id": "X3_FkHr3loQ"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "onde a derivada zera, a função para para respirar: pode ser topo, vale ou só uma pausa.",
+       "cartoes": [
+        {
+         "id": "ita-14.2:1goop3v",
+         "f": "f' = 0 e f'' > 0?",
+         "v": "mínimo local"
+        },
+        {
+         "id": "ita-14.2:1awz20j",
+         "f": "Quando vale L'Hôpital?",
+         "v": "0/0 ou ∞/∞"
+        },
+        {
+         "id": "ita-14.2:1vwe0g1",
+         "f": "Onde testar máximo em [a, b]?",
+         "v": "críticos e pontas"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-14.2:14db617",
+         "p": "Maior área de um retângulo de perímetro 20.",
+         "r": "25"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "ita-15",
+     "cod": "15",
+     "nome": "Integrais",
+     "data": "2027-04-19",
+     "intro": "",
+     "checks": [],
+     "notion": [],
+     "topicos": [
+      {
+       "id": "ita-15.1",
+       "cod": "15.1",
+       "nome": "Primitivas e técnicas",
+       "videos": [
+        {
+         "id": "M_xCxHcBdBo"
+        },
+        {
+         "id": "fHom2rFJGjg"
+        },
+        {
+         "id": "E3ZILV7ER54"
+        }
+       ],
+       "extras": [
+        {
+         "id": "jasn_jVXlZc"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "integrar é derivar ao contrário: \"quem, derivado, dá isso?\".",
+       "cartoes": [
+        {
+         "id": "ita-15.1:slxxjf",
+         "f": "∫1/x dx?",
+         "v": "ln|x| + C"
+        },
+        {
+         "id": "ita-15.1:1s6o3qy",
+         "f": "LIATE serve para?",
+         "v": "escolher u"
+        },
+        {
+         "id": "ita-15.1:ctjygp",
+         "f": "∫cos 3x dx?",
+         "v": "(sen 3x)/3 + C"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-15.1:uf80dt",
+         "p": "∫2x·e^(x²) dx.",
+         "r": "e^(x²) + C"
+        },
+        {
+         "id": "ita-15.1:3stybn",
+         "p": "∫x cos x dx.",
+         "r": "x sen x + cos x + C"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "ita-15.2",
+       "cod": "15.2",
+       "nome": "Integral definida e área",
+       "videos": [
+        {
+         "id": "CWWbjoOjYOg"
+        },
+        {
+         "id": "qRMvrwLt96s"
+        },
+        {
+         "id": "wv23YefHGJA"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "a integral definida soma infinitas fatias finas, e o teorema fundamental diz que basta conhecer o começo e o fim.",
+       "cartoes": [
+        {
+         "id": "ita-15.2:j45kc3",
+         "f": "Derivada de ∫₀ˣ cos(t²) dt?",
+         "v": "cos(x²)"
+        },
+        {
+         "id": "ita-15.2:9hwjjz",
+         "f": "Função ímpar em [−a, a]?",
+         "v": "0"
+        },
+        {
+         "id": "ita-15.2:131yjfp",
+         "f": "Área entre curvas?",
+         "v": "de cima menos a de baixo"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "ita-15.2:xd93ly",
+         "p": "∫ de 0 a 2 de (3x² + 2x) dx.",
+         "r": "12"
+        },
+        {
+         "id": "ita-15.2:1ldf38j",
+         "p": "Área entre y = x e y = x².",
+         "r": "1/6"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "ita-16",
+     "cod": "16",
+     "nome": "Reta final",
+     "intro": "Se o edital marcar a prova para antes, avisar que os simulados precisam ser adiantados.",
+     "checks": [
+      {
+       "id": "1dz4m8f",
+       "t": "Conferir o edital e fazer a inscrição (abril)"
+      },
+      {
+       "id": "14qo2f0",
+       "t": "26/04: simulado 2026-1, matemática e inglês"
+      },
+      {
+       "id": "1cg4daw",
+       "t": "03/05: simulado 2026-2 e revisão dos erros"
+      },
+      {
+       "id": "169bh6g",
+       "t": "10/05: simulado 2027-1 e revisão dos erros"
+      },
+      {
+       "id": "8m2we7",
+       "t": "17/05: caderno de erros e fórmulas"
+      }
+     ],
+     "notion": [],
+     "topicos": []
+    }
+   ]
+  },
+  {
+   "id": "base",
+   "nome": "Base (o que revi em ADS)",
+   "intro": "",
+   "modulos": [
+    {
+     "id": "B1",
+     "cod": "B1",
+     "nome": "Hardware e arquitetura",
+     "horas": 14,
+     "intro": "",
+     "checks": [],
+     "notion": [
+      "3b24e8bf2445811ebbd7ea6cebd0ac6c",
+      "3b24e8bf2445813eaacbeb202f61ea8f",
+      "3b24e8bf244581649a86e651b289d05c",
+      "3b24e8bf244581ed9d8af3e3a5a95266"
+     ],
+     "topicos": [
+      {
+       "id": "B1.1",
+       "cod": "B1.1",
+       "nome": "Peças do computador",
+       "videos": [
+        {
+         "id": "J0adFq97U_s"
+        },
+        {
+         "id": "E-n0A4txXf4"
+        },
+        {
+         "id": "dxI_z2h42B8"
+        },
+        {
+         "id": "sa4ei7m1ASg"
+        },
+        {
+         "id": "m9iBEwaMenU"
+        }
+       ],
+       "extras": [
+        {
+         "id": "pmoZnq9QGns"
+        },
+        {
+         "id": "U3qtA8w04OQ"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "o computador é uma cozinha: a CPU cozinha, a RAM é a bancada e o SSD é a despensa.",
+       "cartoes": [
+        {
+         "id": "B1.1:1jh5vzd",
+         "f": "O que se perde ao desligar?",
+         "v": "o conteúdo da RAM"
+        },
+        {
+         "id": "B1.1:1xqep3y",
+         "f": "Por que NVMe é mais rápido que SATA?",
+         "v": "usa PCI Express, com mais banda e paralelismo"
+        },
+        {
+         "id": "B1.1:1fjkkng",
+         "f": "Muito swap indica o quê?",
+         "v": "falta de RAM"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B1.1:17mj8gf",
+         "p": "Anote CPU, núcleos, RAM e tipo de disco do seu PC."
+        },
+        {
+         "id": "B1.1:fem9px",
+         "p": "O PC trava com muitas abas e o disco fica em 100%. Qual peça investigar primeiro?",
+         "r": "RAM insuficiente, usando o disco como apoio"
+        }
+       ],
+       "fontes": "CS:APP https://csapp.cs.cmu.edu/ · Ben Eater https://eater.net/",
+       "depois": ""
+      },
+      {
+       "id": "B1.2",
+       "cod": "B1.2",
+       "nome": "Montar, instalar e cuidar",
+       "videos": [
+        {
+         "id": "BBWiEfuhz1c"
+        },
+        {
+         "id": "PMPo5rxeGEo"
+        },
+        {
+         "id": "snbqeMDE7m0"
+        },
+        {
+         "id": "iEp4lEOxNU0"
+        },
+        {
+         "id": "a3_bhBpc05w"
+        }
+       ],
+       "extras": [
+        {
+         "id": "r-IVuQcjFLw"
+        },
+        {
+         "id": "zly6S-x3qBo"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "ligar o PC é uma corrida de bastão: firmware, carregador, kernel, serviços e você.",
+       "cartoes": [
+        {
+         "id": "B1.2:1cb3coz",
+         "f": "Quem carrega o kernel?",
+         "v": "o carregador de inicialização"
+        },
+        {
+         "id": "B1.2:12h9max",
+         "f": "Regra 3-2-1?",
+         "v": "3 cópias, 2 mídias, 1 fora"
+        },
+        {
+         "id": "B1.2:1idijng",
+         "f": "Para que conferir o hash da ISO?",
+         "v": "ter certeza de que não foi alterada"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B1.2:mqbinp",
+         "p": "Desenhe o caminho do botão de ligar até a área de trabalho."
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "B1.3",
+       "cod": "B1.3",
+       "nome": "Binário, portas lógicas e CPU por dentro",
+       "videos": [
+        {
+         "id": "1GSjbWt0c9M"
+        },
+        {
+         "id": "gI-qXk7XojA"
+        },
+        {
+         "id": "1I5ZMmrOfnA"
+        },
+        {
+         "id": "fpnE6UAfbtU"
+        },
+        {
+         "id": "FZGugFqdr60"
+        },
+        {
+         "id": "zltgXvg6r3k"
+        },
+        {
+         "id": "rtAlC5J1U40"
+        },
+        {
+         "id": "TQCr9RV7twk"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "com chaves que só ligam e desligam, dá para guardar números, letras, imagens e decisões.",
+       "cartoes": [
+        {
+         "id": "B1.3:1juodkp",
+         "f": "1010 em decimal?",
+         "v": "10"
+        },
+        {
+         "id": "B1.3:gg8j2q",
+         "f": "Quantos bits tem um dígito hexadecimal?",
+         "v": "4"
+        },
+        {
+         "id": "B1.3:lreql0",
+         "f": "Por que 0.1 + 0.2 não dá 0.3?",
+         "v": "0,1 não tem forma binária finita"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B1.3:1xgukkx",
+         "p": "13 em binário e 255 em hexadecimal.",
+         "r": "1101 e FF"
+        },
+        {
+         "id": "B1.3:b9lz6l",
+         "p": "Quantos valores cabem em 8 bits?",
+         "r": "256"
+        }
+       ],
+       "fontes": "Nand2Tetris https://www.nand2tetris.org/",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "B2",
+     "cod": "B2",
+     "nome": "Lógica e algoritmos",
+     "horas": 16,
+     "intro": "Principal: CS50x, Weeks 0 e 1.",
+     "checks": [],
+     "notion": [
+      "3b24e8bf244581888593cfb71f7e32ab"
+     ],
+     "topicos": [
+      {
+       "id": "B2.1",
+       "cod": "B2.1",
+       "nome": "Variáveis, operadores e condições",
+       "videos": [
+        {
+         "id": "8mei6uVttho"
+        },
+        {
+         "id": "M2Af7gkbbro"
+        },
+        {
+         "id": "RDrfZ-7WE8c"
+        },
+        {
+         "id": "Ig4QZNpVZYs"
+        },
+        {
+         "id": "_g05aHdBAEY"
+        },
+        {
+         "id": "7gGFHzqh4d8"
+        }
+       ],
+       "extras": [],
+       "aulas": [
+        {
+         "id": "GHZzYAy4NKA",
+         "nota": "CS50x, aula 0, dublada"
+        }
+       ],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "programar é explicar uma tarefa para alguém muito rápido e que leva tudo ao pé da letra.",
+       "cartoes": [
+        {
+         "id": "B2.1:1g2jx7k",
+         "f": "Resto de n por 2 serve para?",
+         "v": "saber se é par"
+        },
+        {
+         "id": "B2.1:dkga1n",
+         "f": "Diferença entre = e ==?",
+         "v": "guardar e comparar"
+        },
+        {
+         "id": "B2.1:1ry9fez",
+         "f": "Três testes que sempre valem?",
+         "v": "zero, negativo e vazio"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B2.1:5rv6ip",
+         "p": "Dizer se um ano é bissexto.",
+         "r": "divisível por 4 e não por 100, ou divisível por 400"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "B2.2",
+       "cod": "B2.2",
+       "nome": "Repetição, funções, vetores e matrizes",
+       "videos": [
+        {
+         "id": "U5PnCt58Q68"
+        },
+        {
+         "id": "fP49L1i_-HU"
+        },
+        {
+         "id": "WJQz20i7CyI"
+        },
+        {
+         "id": "-nNx7e8GzHQ"
+        },
+        {
+         "id": "j9473xQ39vY"
+        },
+        {
+         "id": "hkE9WrjpAAk"
+        }
+       ],
+       "extras": [
+        {
+         "id": "KoNehy7rn8U"
+        }
+       ],
+       "aulas": [
+        {
+         "id": "eepzDoovmAw",
+         "nota": "CS50x, aula 1, dublada"
+        }
+       ],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "laços repetem, funções organizam e vetores guardam muitos valores com um nome só.",
+       "cartoes": [
+        {
+         "id": "B2.2:h0dlx4",
+         "f": "Último índice de um vetor de 10?",
+         "v": "9"
+        },
+        {
+         "id": "B2.2:p3509d",
+         "f": "Valor inicial de um acumulador de produto?",
+         "v": "1"
+        },
+        {
+         "id": "B2.2:sxi3ev",
+         "f": "O que não pode faltar na recursão?",
+         "v": "caso base"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B2.2:5fmkwd",
+         "p": "Maior valor de um vetor sem função pronta."
+        },
+        {
+         "id": "B2.2:8thhes",
+         "p": "Inverter um texto."
+        },
+        {
+         "id": "B2.2:svji2z",
+         "p": "Contar vogais."
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "B3",
+     "cod": "B3",
+     "nome": "Estruturas de dados e complexidade",
+     "horas": 18,
+     "intro": "Principal: CS50x, Weeks 2 a 5.",
+     "checks": [],
+     "notion": [
+      "3b24e8bf244581dcb918cad46be45496",
+      "3b24e8bf24458190a2a4d184eb9684e0",
+      "3b24e8bf2445811ab3c3dc9c2dd16f00"
+     ],
+     "topicos": [
+      {
+       "id": "B3.1",
+       "cod": "B3.1",
+       "nome": "Memória e complexidade",
+       "videos": [
+        {
+         "id": "rL8X2mlNHPM"
+        },
+        {
+         "id": "DuDz6B4cqVc"
+        },
+        {
+         "id": "RGD3iwqDdAE"
+        }
+       ],
+       "extras": [],
+       "aulas": [
+        {
+         "id": "vdCJU-1mB-A",
+         "nota": "aula 2"
+        },
+        {
+         "id": "1dV61IMUwIc",
+         "nota": "aula 3"
+        },
+        {
+         "id": "DweS4KseeDE",
+         "nota": "aula 4"
+        }
+       ],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "Big O não mede segundos; mede como o trabalho cresce quando os dados crescem.",
+       "cartoes": [
+        {
+         "id": "B3.1:11646fq",
+         "f": "Dois laços aninhados até n?",
+         "v": "O(n²)"
+        },
+        {
+         "id": "B3.1:13k6euy",
+         "f": "Pré-requisito da busca binária?",
+         "v": "estar ordenada"
+        },
+        {
+         "id": "B3.1:56ycla",
+         "f": "Quem devolve o malloc?",
+         "v": "free"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B3.1:1b5spqg",
+         "p": "Quantas comparações, no máximo, a busca binária faz em 1.000 itens?",
+         "r": "10"
+        }
+       ],
+       "fontes": "Visualgo https://visualgo.net/ · Algorithms, Princeton https://algs4.cs.princeton.edu/home/",
+       "depois": ""
+      },
+      {
+       "id": "B3.2",
+       "cod": "B3.2",
+       "nome": "Listas, pilhas e filas",
+       "videos": [
+        {
+         "id": "iBoWPFDQC_I"
+        },
+        {
+         "id": "bUAPkUGEPSE"
+        },
+        {
+         "id": "iphqkUNXxek"
+        },
+        {
+         "id": "tdRx2UeXBK4"
+        }
+       ],
+       "extras": [],
+       "aulas": [
+        {
+         "id": "pttqNxchp9k",
+         "nota": "CS50x, aula 5, dublada"
+        }
+       ],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "escolher a estrutura é escolher o que vai ser rápido.",
+       "cartoes": [
+        {
+         "id": "B3.2:18aj3ni",
+         "f": "Estrutura do Ctrl+Z?",
+         "v": "pilha"
+        },
+        {
+         "id": "B3.2:pt7fh7",
+         "f": "Acessar índice em lista ligada custa?",
+         "v": "O(n)"
+        },
+        {
+         "id": "B3.2:19hylxq",
+         "f": "Teste final dos parênteses?",
+         "v": "pilha vazia"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B3.2:46o2ud",
+         "p": "Verificar se os parênteses de um texto fecham certo.",
+         "r": "pilha"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "B3.3",
+       "cod": "B3.3",
+       "nome": "Árvores, hash e grafos",
+       "videos": [
+        {
+         "id": "eiMMtyRBYCE"
+        },
+        {
+         "id": "7IKXYhqipK8"
+        },
+        {
+         "id": "YkF76cOgtMQ"
+        },
+        {
+         "id": "MC0u4f334mI"
+        },
+        {
+         "id": "doH9o1sO-Cw"
+        },
+        {
+         "id": "RNJxSV3BmcI"
+        },
+        {
+         "id": "ovkITlgyJ2s"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "hash acha direto, árvore mantém a ordem e grafo mostra as ligações.",
+       "cartoes": [
+        {
+         "id": "B3.3:lsbwk2",
+         "f": "Percurso que sai ordenado na árvore de busca?",
+         "v": "em ordem"
+        },
+        {
+         "id": "B3.3:askbh4",
+         "f": "Estrutura da busca em largura?",
+         "v": "fila"
+        },
+        {
+         "id": "B3.3:4hjn4c",
+         "f": "Pior caso de uma árvore de busca sem balancear?",
+         "v": "O(n)"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B3.3:1pqabzv",
+         "p": "Menor caminho no metrô contando estações: qual algoritmo?",
+         "r": "busca em largura"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "B4",
+     "cod": "B4",
+     "nome": "Python e Git",
+     "horas": 20,
+     "intro": "Principal: CS50x, Week 6. Continuação em português: https://www.cursoemvideo.com/curso/python-3-mundo-2/ e https://www.cursoemvideo.com/curso/python-3-mundo-3/",
+     "checks": [],
+     "notion": [
+      "3b24e8bf244581dc93c1e4c0f9d7fb80",
+      "3b24e8bf2445815eafd1c6a5e50cb950",
+      "3b24e8bf2445811082c8e18e773a20fc",
+      "3b24e8bf244581999006d96107165fc9"
+     ],
+     "topicos": [
+      {
+       "id": "B4.1",
+       "cod": "B4.1",
+       "nome": "Python essencial",
+       "videos": [
+        {
+         "id": "31llNGKWDdo"
+        },
+        {
+         "id": "hdDHg1p3YVc"
+        },
+        {
+         "id": "Vw6gLypRKmY"
+        },
+        {
+         "id": "oOUyhGNib2Q"
+        },
+        {
+         "id": "a7DH88vk2Sk"
+        },
+        {
+         "id": "K10u3XIf1-Q"
+        }
+       ],
+       "extras": [],
+       "aulas": [
+        {
+         "id": "iIG8j9kWlIY",
+         "nota": "CS50x, aula 6, dublada"
+        }
+       ],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "Python deixa você pensar no problema, e não na máquina.",
+       "cartoes": [
+        {
+         "id": "B4.1:1vnd77k",
+         "f": "Último item da lista?",
+         "v": "`lista[-1]`"
+        },
+        {
+         "id": "B4.1:11jola9",
+         "f": "Por que usar `with`?",
+         "v": "fecha o arquivo mesmo se der erro"
+        },
+        {
+         "id": "B4.1:dkl2hl",
+         "f": "Contar repetidos fácil?",
+         "v": "`Counter`"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B4.1:2knyfe",
+         "p": "Ler um CSV e somar uma coluna."
+        },
+        {
+         "id": "B4.1:27l9gx",
+         "p": "Contar IPs repetidos num log."
+        },
+        {
+         "id": "B4.1:jjn7pz",
+         "p": "Comparar o SHA-256 de dois arquivos."
+        }
+       ],
+       "fontes": "documentação em português https://docs.python.org/pt-br/3/",
+       "depois": ""
+      },
+      {
+       "id": "B4.2",
+       "cod": "B4.2",
+       "nome": "Git e GitHub",
+       "videos": [
+        {
+         "id": "xEKo29OWILE"
+        },
+        {
+         "id": "5BYm7UdCrX0"
+        },
+        {
+         "id": "xAOBQtSVI_k"
+        },
+        {
+         "id": "LntSB-gl-ZI"
+        },
+        {
+         "id": "bsI6P_IM_hg"
+        }
+       ],
+       "extras": [
+        {
+         "id": "mUZOySyVcuQ"
+        },
+        {
+         "id": "2Y0HXnYpn9E"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "Git é uma máquina do tempo para o código; GitHub é onde ela fica guardada e compartilhada.",
+       "cartoes": [
+        {
+         "id": "B4.2:een96x",
+         "f": "Diferença entre commit e push?",
+         "v": "grava aqui e envia"
+        },
+        {
+         "id": "B4.2:oum8ng",
+         "f": "Subi uma senha, e agora?",
+         "v": "trocar a senha"
+        },
+        {
+         "id": "B4.2:1fr8rr",
+         "f": "Desfazer com segurança o que já foi enviado?",
+         "v": "`git revert`"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B4.2:sb1sb1",
+         "p": "Criar um repositório com README e resolver um conflito de propósito."
+        }
+       ],
+       "fontes": "Pro Git, em português https://git-scm.com/book/pt-br/v2 · GitHub Skills https://skills.github.com/",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "B5",
+     "cod": "B5",
+     "nome": "Sistemas operacionais e Linux",
+     "horas": 18,
+     "intro": "Livro gratuito em português: https://wiki.inf.ufpr.br/maziero/doku.php?id=socm:start",
+     "checks": [],
+     "notion": [
+      "3b24e8bf24458140b77ede75dd1301d8",
+      "3b24e8bf24458112a859e202ed75c10f",
+      "3b24e8bf2445812a96c1c52e580f6734",
+      "3b24e8bf24458107bd74c0ea6a378ee2"
+     ],
+     "topicos": [
+      {
+       "id": "B5.1",
+       "cod": "B5.1",
+       "nome": "Como o sistema funciona",
+       "videos": [
+        {
+         "id": "26QPDBe-NB8"
+        },
+        {
+         "id": "KN8YgJnShPM"
+        },
+        {
+         "id": "JbDHLaf1c5Y"
+        },
+        {
+         "id": "Tbwu55Iov5s"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "o sistema operacional é o síndico: divide CPU, memória e disco sem deixar um programa invadir o outro.",
+       "cartoes": [
+        {
+         "id": "B5.1:4t2yvs",
+         "f": "O que as threads de um processo dividem?",
+         "v": "a memória"
+        },
+        {
+         "id": "B5.1:yod9v7",
+         "f": "As 4 condições do deadlock?",
+         "v": "exclusão, posse e espera, sem tomada, espera circular"
+        },
+        {
+         "id": "B5.1:kskjvq",
+         "f": "Travamento por excesso de troca de páginas?",
+         "v": "thrashing"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B5.1:wkmqz3",
+         "p": "Programa, processo e thread: qual a diferença?"
+        }
+       ],
+       "fontes": "Maziero, em português https://wiki.inf.ufpr.br/maziero/doku.php?id=socm:start · OSTEP https://pages.cs.wisc.edu/~remzi/OSTEP/",
+       "depois": ""
+      },
+      {
+       "id": "B5.2",
+       "cod": "B5.2",
+       "nome": "Linux no terminal",
+       "videos": [
+        {
+         "id": "ZhLjvy23rrs"
+        },
+        {
+         "id": "mgs92GtkQCE"
+        },
+        {
+         "id": "kK6eBHSxAgA"
+        },
+        {
+         "id": "7XQ3Qt7EuWg"
+        },
+        {
+         "id": "GEU0tmpjVfM"
+        }
+       ],
+       "extras": [
+        {
+         "id": "L79u8csXwBU"
+        },
+        {
+         "id": "HlbrYQqyXpg"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "Aprofundar: https://training.linuxfoundation.org/training/introduction-to-linux/",
+       "checks": [],
+       "frase": "no Linux tudo parece arquivo, e o terminal é o jeito mais curto de mandar nele.",
+       "cartoes": [
+        {
+         "id": "B5.2:u8b81s",
+         "f": "chmod 755?",
+         "v": "dono tudo; grupo e outros leem e executam"
+        },
+        {
+         "id": "B5.2:w37r7b",
+         "f": "Ver log ao vivo?",
+         "v": "`tail -f`"
+        },
+        {
+         "id": "B5.2:18jpqw0",
+         "f": "Onde ficam as configurações?",
+         "v": "/etc"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B5.2:1baugoh",
+         "p": "O que significa 640?",
+         "r": "dono lê e escreve, grupo lê, outros nada"
+        },
+        {
+         "id": "B5.2:15vyo5m",
+         "p": "Achar \"erro\" em todos os .log de uma pasta.",
+         "r": "`grep -r --include=\"*.log\" erro .`"
+        }
+       ],
+       "fontes": "Linux Journey https://linuxjourney.com/",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "B6",
+     "cod": "B6",
+     "nome": "Redes",
+     "horas": 16,
+     "intro": "",
+     "checks": [],
+     "notion": [
+      "3b24e8bf244581f38a91dd9cd3c26ebf",
+      "3b24e8bf24458133a0cbe109793e54e3",
+      "3b24e8bf244581049094d9d0066106be",
+      "3b24e8bf244581cab657cfeedb2f65de",
+      "3b24e8bf2445817aad88dd1599bb1c5a"
+     ],
+     "topicos": [
+      {
+       "id": "B6.1",
+       "cod": "B6.1",
+       "nome": "Fundamentos e endereços",
+       "videos": [
+        {
+         "id": "_826vVEokj8"
+        },
+        {
+         "id": "pwZ7ex9m_e8"
+        },
+        {
+         "id": "q65kHIvtWxg"
+        },
+        {
+         "id": "ee5htpGdWHY"
+        },
+        {
+         "id": "wBUxveZAgco"
+        }
+       ],
+       "extras": [
+        {
+         "id": "3QhU9jd03a0"
+        },
+        {
+         "id": "AEaKrq3SpW8"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "a internet manda sua mensagem como cartas em envelopes dentro de envelopes.",
+       "cartoes": [
+        {
+         "id": "B6.1:85qwc8",
+         "f": "Úteis num /28?",
+         "v": "14"
+        },
+        {
+         "id": "B6.1:54q6n4",
+         "f": "Aperto de mão TCP?",
+         "v": "SYN, SYN-ACK, ACK"
+        },
+        {
+         "id": "B6.1:1ck3q0u",
+         "f": "Pinga IP, mas não abre nome?",
+         "v": "DNS"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B6.1:1j3eb4k",
+         "p": "Quantos hosts úteis tem um /26?",
+         "r": "62"
+        },
+        {
+         "id": "B6.1:1h7gvil",
+         "p": "Portas padrão de HTTP, HTTPS, SSH e DNS.",
+         "r": "80, 443, 22 e 53"
+        }
+       ],
+       "fontes": "Computer Networking, livro aberto https://www.computer-networking.info/",
+       "depois": ""
+      },
+      {
+       "id": "B6.2",
+       "cod": "B6.2",
+       "nome": "Cabos, Wi-Fi e prática",
+       "videos": [
+        {
+         "id": "96XciwHI1UM"
+        },
+        {
+         "id": "j99nrDXasMA"
+        },
+        {
+         "id": "8Kv-b7GoRTQ"
+        },
+        {
+         "id": "AEvZ9A-dJP8"
+        },
+        {
+         "id": "rlmSGhU_wqM"
+        },
+        {
+         "id": "7NzEMeLi7A0"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "switch junta quem é da mesma casa; roteador leva para outras casas; firewall é o porteiro.",
+       "cartoes": [
+        {
+         "id": "B6.2:1h35so8",
+         "f": "Limite do cabo de par trançado?",
+         "v": "100 m"
+        },
+        {
+         "id": "B6.2:1v0yyna",
+         "f": "O que separa grupos no mesmo switch?",
+         "v": "VLAN"
+        },
+        {
+         "id": "B6.2:60q4a2",
+         "f": "Filtro para ver só DNS?",
+         "v": "`dns`"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B6.2:1hwe23c",
+         "p": "Montar 2 redes no Packet Tracer e pingar entre elas."
+        },
+        {
+         "id": "B6.2:12w9cdy",
+         "p": "Capturar uma consulta DNS no Wireshark: https://www.wireshark.org/learn"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "B7",
+     "cod": "B7",
+     "nome": "Banco de dados",
+     "horas": 16,
+     "intro": "Aprofundar: https://cs50.harvard.edu/sql/",
+     "checks": [],
+     "notion": [
+      "3b24e8bf244581559f2bd0970bd9967b",
+      "3b24e8bf24458116815ec4454d7a8c10",
+      "3b24e8bf2445813aad93c0a11d4bf699",
+      "3b24e8bf244581ee80faf3142b9dcadf",
+      "3b24e8bf244581feac34d5e42c7b495f"
+     ],
+     "topicos": [
+      {
+       "id": "B7.1",
+       "cod": "B7.1",
+       "nome": "Modelar e criar",
+       "videos": [
+        {
+         "id": "Ofktsne-utM"
+        },
+        {
+         "id": "m9YPlX0fcJk"
+        },
+        {
+         "id": "cHLKtALWDos"
+        },
+        {
+         "id": "8fxKJWJcRTw"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "modelar é decidir o que existe, o que cada coisa tem e como elas se ligam, antes de criar tabela.",
+       "cartoes": [
+        {
+         "id": "B7.1:1ej32kt",
+         "f": "N:N vira o quê?",
+         "v": "tabela intermediária"
+        },
+        {
+         "id": "B7.1:1ca9n4",
+         "f": "Em 1:N, onde fica a estrangeira?",
+         "v": "no lado N"
+        },
+        {
+         "id": "B7.1:cmiuf4",
+         "f": "Tipo para dinheiro?",
+         "v": "DECIMAL"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B7.1:4a0vye",
+         "p": "Modele alunos, cursos e matrículas.",
+         "r": "3 tabelas; matrícula tem as duas chaves estrangeiras"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "B7.2",
+       "cod": "B7.2",
+       "nome": "Consultar",
+       "videos": [
+        {
+         "id": "NCG9niOlm40"
+        },
+        {
+         "id": "GaOlyL3Uv9M"
+        },
+        {
+         "id": "q4hPo83-Buo"
+        },
+        {
+         "id": "ocyVJ9gRUaE"
+        },
+        {
+         "id": "paZNDJAPT4E"
+        },
+        {
+         "id": "jx2ne8iZMOA"
+        }
+       ],
+       "extras": [
+        {
+         "id": "wXViczeTr6Q"
+        }
+       ],
+       "aulas": [
+        {
+         "id": "Samqz7iHwPM",
+         "nota": "CS50x, aula 7, dublada"
+        }
+       ],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "em SQL você diz o que quer, e o banco descobre como buscar.",
+       "cartoes": [
+        {
+         "id": "B7.2:vjdw2t",
+         "f": "WHERE ou HAVING para filtrar COUNT?",
+         "v": "HAVING"
+        },
+        {
+         "id": "B7.2:1dc5exz",
+         "f": "Testar nulo?",
+         "v": "IS NULL"
+        },
+        {
+         "id": "B7.2:3f3f79",
+         "f": "ACID?",
+         "v": "atomicidade, consistência, isolamento, durabilidade"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B7.2:3y6h8m",
+         "p": "Alunos sem matrícula.",
+         "r": "LEFT JOIN e filtro de matrícula nula"
+        },
+        {
+         "id": "B7.2:i93cfx",
+         "p": "Cursos com mais de 10 alunos.",
+         "r": "GROUP BY com HAVING COUNT(*) > 10"
+        }
+       ],
+       "fontes": "PostgreSQL https://www.postgresql.org/docs/current/tutorial.html · Use The Index, Luke https://use-the-index-luke.com/ · SQLBolt https://sqlbolt.com/",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "B8",
+     "cod": "B8",
+     "nome": "Web",
+     "horas": 10,
+     "intro": "Principal: CS50x, Weeks 8 e 9. Consulta: https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+     "checks": [],
+     "notion": [
+      "3b24e8bf244581528b81edbd50be50ee",
+      "3b24e8bf244581788d35e319e64e3dd8"
+     ],
+     "topicos": [
+      {
+       "id": "B8.1",
+       "cod": "B8.1",
+       "nome": "Do navegador à API",
+       "videos": [
+        {
+         "id": "guvsH5OFizE"
+        },
+        {
+         "id": "bMmdksBHyXc"
+        },
+        {
+         "id": "PcHbyGVoqZk"
+        }
+       ],
+       "extras": [],
+       "aulas": [
+        {
+         "id": "i_GmZgveqpw",
+         "nota": "CS50x, aula 8, dublada"
+        },
+        {
+         "id": "Uddye35TNp4",
+         "nota": "aula 9, Flask, dublada"
+        }
+       ],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "a web é uma conversa de perguntas e respostas: o navegador pede, o servidor responde.",
+       "cartoes": [
+        {
+         "id": "B8.1:mapvst",
+         "f": "401 e 403?",
+         "v": "não identificado e sem permissão"
+        },
+        {
+         "id": "B8.1:16ramw7",
+         "f": "Cookie que o JavaScript não lê?",
+         "v": "HttpOnly"
+        },
+        {
+         "id": "B8.1:x3i0ty",
+         "f": "PUT é idempotente?",
+         "v": "sim"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B8.1:r012ce",
+         "p": "401 e 403: qual a diferença?",
+         "r": "401: não me identifiquei; 403: identificado, mas sem permissão"
+        },
+        {
+         "id": "B8.1:79t62z",
+         "p": "Página que lista dados de uma API pública."
+        }
+       ],
+       "fontes": "MDN, em português https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "B9",
+     "cod": "B9",
+     "nome": "Engenharia de software",
+     "horas": 10,
+     "intro": "",
+     "checks": [],
+     "notion": [
+      "3b24e8bf244581bfb29dcb4f7fc60199",
+      "3b24e8bf2445813ba249d86b9f8ed4fb",
+      "3b24e8bf2445819988c8dba4d43c1866",
+      "3b24e8bf24458146b1edd77a5ab0208f"
+     ],
+     "topicos": [
+      {
+       "id": "B9.1",
+       "cod": "B9.1",
+       "nome": "Do requisito ao teste",
+       "videos": [
+        {
+         "id": "3vwne84TMgI"
+        },
+        {
+         "id": "Pn93e2fgIro"
+        },
+        {
+         "id": "ME0LrcqbeO0"
+        },
+        {
+         "id": "0uhwR0ieLaM"
+        },
+        {
+         "id": "2R4l995J2Jw"
+        },
+        {
+         "id": "rYBiuN02hls"
+        },
+        {
+         "id": "3NjdV_-UTWo"
+        }
+       ],
+       "extras": [
+        {
+         "id": "kO1PSkzTsYc"
+        },
+        {
+         "id": "eNYNv156YlY"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "engenharia de software é construir a coisa certa, do jeito certo, e conseguir mudar depois.",
+       "cartoes": [
+        {
+         "id": "B9.1:qjyo7r",
+         "f": "\"Funcionar offline\" é?",
+         "v": "não funcional"
+        },
+        {
+         "id": "B9.1:1oa0qsn",
+         "f": "O D do SOLID?",
+         "v": "depender de abstração"
+        },
+        {
+         "id": "B9.1:ynrdxi",
+         "f": "Base da pirâmide?",
+         "v": "testes unitários"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B9.1:14fk1zt",
+         "p": "Escreva 3 requisitos funcionais e 2 não funcionais do Lunário."
+        }
+       ],
+       "fontes": "SWEBOK https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4 · Refactoring Guru, em português https://refactoring.guru/pt-br/design-patterns",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "B10",
+     "cod": "B10",
+     "nome": "Estatística e probabilidade",
+     "horas": 12,
+     "intro": "",
+     "checks": [],
+     "notion": [],
+     "topicos": [
+      {
+       "id": "B10.1",
+       "cod": "B10.1",
+       "nome": "Descrever dados",
+       "videos": [
+        {
+         "id": "AI8IoN0donI"
+        },
+        {
+         "id": "lCe761IdbuY"
+        },
+        {
+         "id": "3EDqcdiMN38"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "antes de qualquer modelo, olhe os dados: onde é o centro, quanto espalham e quem é estranho.",
+       "cartoes": [
+        {
+         "id": "B10.1:knrnsq",
+         "f": "Medida que resiste a extremos?",
+         "v": "mediana"
+        },
+        {
+         "id": "B10.1:1hx6aoe",
+         "f": "Unidade do desvio padrão?",
+         "v": "a mesma dos dados"
+        },
+        {
+         "id": "B10.1:16iepfz",
+         "f": "Pearson 0 garante que não há relação?",
+         "v": "não"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B10.1:kmua88",
+         "p": "Média e mediana de 1, 2, 3, 4 e 90.",
+         "r": "20 e 3"
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "B10.2",
+       "cod": "B10.2",
+       "nome": "Probabilidade e inferência",
+       "videos": [
+        {
+         "id": "EbM4iOL56FE"
+        },
+        {
+         "id": "BdhPs55w9o0"
+        },
+        {
+         "id": "i7TMT1Eq3lM"
+        },
+        {
+         "id": "M70seFN-T5k"
+        },
+        {
+         "id": "34qb9m0NeNc"
+        },
+        {
+         "id": "MmWwHz8nsVc"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "inferência é provar uma colher de sopa para falar da panela, dizendo quanto você pode estar errado.",
+       "cartoes": [
+        {
+         "id": "B10.2:1kqe66u",
+         "f": "Erro padrão da média?",
+         "v": "σ/√n"
+        },
+        {
+         "id": "B10.2:1cdib9f",
+         "f": "Valor-p é a chance de H₀ ser verdade?",
+         "v": "não"
+        },
+        {
+         "id": "B10.2:1dodbx1",
+         "f": "0 falhas em 30: limite superior aproximado?",
+         "v": "10%"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B10.2:fy6htl",
+         "p": "1% tem a doença; o teste acerta 99% dos doentes e dá falso positivo em 5% dos saudáveis. Deu positivo: qual a chance de ter?",
+         "r": "cerca de 17%"
+        }
+       ],
+       "fontes": "Khan Academy https://pt.khanacademy.org/math/statistics-probability · OpenIntro Statistics https://www.openintro.org/book/os/",
+       "depois": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ia",
+   "nome": "IA e machine learning",
+   "intro": "Consolidam a área: **Machine Learning 2025, do Téo Me Why**, em português, da ideia ao projeto; e **CS50 AI**, https://cs50.harvard.edu/ai/, com exercícios corrigidos. Leitura rápida: https://developers.google.com/machine-learning/crash-course",
+   "modulos": [
+    {
+     "id": "I1",
+     "cod": "I1",
+     "nome": "Primeiros modelos",
+     "horas": 14,
+     "intro": "",
+     "checks": [],
+     "notion": [
+      "3b44e8bf244581d7a119d31b86bd6d1e"
+     ],
+     "topicos": [
+      {
+       "id": "I1.1",
+       "cod": "I1.1",
+       "nome": "O que é aprender com dados",
+       "videos": [
+        {
+         "id": "oz_rZ92Tmls"
+        },
+        {
+         "id": "dPL3eZNjsMs"
+        },
+        {
+         "id": "80B4Ze11qWw"
+        },
+        {
+         "id": "KIGKWjmWavU"
+        }
+       ],
+       "extras": [
+        {
+         "id": "s8jFHHM679s"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "em vez de escrever a regra, você mostra exemplos e o computador descobre a regra.",
+       "cartoes": [
+        {
+         "id": "I1.1:2ujjml",
+         "f": "Prever categoria?",
+         "v": "classificação"
+        },
+        {
+         "id": "I1.1:10pobmw",
+         "f": "Ótimo no treino e ruim no teste?",
+         "v": "sobreajuste"
+        },
+        {
+         "id": "I1.1:17aitu8",
+         "f": "Usar informação do futuro?",
+         "v": "vazamento"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "I1.1:uj1r7p",
+         "p": "Prever o preço de um imóvel é o quê?",
+         "r": "regressão"
+        }
+       ],
+       "fontes": "Google ML Crash Course https://developers.google.com/machine-learning/crash-course · Domingos (2012), \"A Few Useful Things to Know About Machine Learning\", Communications of the ACM",
+       "depois": ""
+      },
+      {
+       "id": "I1.2",
+       "cod": "I1.2",
+       "nome": "Regressão, árvores e Bayes",
+       "videos": [
+        {
+         "id": "IZcDceAjFWk"
+        },
+        {
+         "id": "pPWxZpSkt1s"
+        },
+        {
+         "id": "baTTP48cOho"
+        },
+        {
+         "id": "Pk7cHs9H1OY"
+        },
+        {
+         "id": "4HwFrWAULkk"
+        },
+        {
+         "id": "ahJks3rmK34"
+        },
+        {
+         "id": "QhjyjH8CRKw"
+        }
+       ],
+       "extras": [
+        {
+         "id": "ba7tMJZbGyA",
+         "nota": "SVM"
+        },
+        {
+         "id": "DeAuVrhKw58",
+         "nota": "K-NN"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "cada algoritmo tem uma visão de mundo: a reta soma efeitos, a árvore faz perguntas, Bayes pesa evidências.",
+       "cartoes": [
+        {
+         "id": "I1.2:1nk92vz",
+         "f": "Regressão logística prevê número ou classe?",
+         "v": "classe, por probabilidade"
+        },
+        {
+         "id": "I1.2:a3m0aw",
+         "f": "Lasso faz o que a Ridge não faz?",
+         "v": "zera pesos"
+        },
+        {
+         "id": "I1.2:w79tnk",
+         "f": "Árvore precisa de escala?",
+         "v": "não"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "I1.2:12lqysl",
+         "p": "Treinar uma árvore no conjunto Iris e desenhá-la."
+        }
+       ],
+       "fontes": "scikit-learn https://scikit-learn.org/stable/user_guide.html · An Introduction to Statistical Learning https://www.statlearning.com/ · Breiman (2001), \"Random Forests\", Machine Learning",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "I2",
+     "cod": "I2",
+     "nome": "Avaliar e melhorar",
+     "horas": 14,
+     "intro": "",
+     "checks": [],
+     "notion": [],
+     "topicos": [
+      {
+       "id": "I2.1",
+       "cod": "I2.1",
+       "nome": "Métricas",
+       "videos": [
+        {
+         "id": "ImWgtWmP61s"
+        },
+        {
+         "id": "oB6vEx11vZU"
+        },
+        {
+         "id": "LhXiEDrt418"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "a métrica certa é a que mede o erro que dói.",
+       "cartoes": [
+        {
+         "id": "I2.1:1tq67of",
+         "f": "Dos que apontei, quantos eram?",
+         "v": "precisão"
+        },
+        {
+         "id": "I2.1:anicqv",
+         "f": "Métrica para não deixar passar ataque?",
+         "v": "recall"
+        },
+        {
+         "id": "I2.1:53tbdx",
+         "f": "Quantas vezes se usa o teste?",
+         "v": "uma"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "I2.1:1f5zmo7",
+         "p": "1% dos e-mails é golpe e o modelo diz \"não é\" sempre. Acurácia e recall?",
+         "r": "99% e 0%"
+        }
+       ],
+       "fontes": "Saito e Rehmsmeier (2015), sobre curvas de precisão-recall em dados desbalanceados, PLOS ONE",
+       "depois": ""
+      },
+      {
+       "id": "I2.2",
+       "cod": "I2.2",
+       "nome": "Projeto completo",
+       "videos": [
+        {
+         "id": "QMThkUWSEVM"
+        },
+        {
+         "id": "GdFvcj_m4VE"
+        },
+        {
+         "id": "u23Ld3ji_nk"
+        },
+        {
+         "id": "kPQAla_r8d0"
+        },
+        {
+         "id": "jK5ljNa_Qrs"
+        },
+        {
+         "id": "lYXyYmSOZLM"
+        }
+       ],
+       "extras": [
+        {
+         "id": "tAohrE-ot28"
+        },
+        {
+         "id": "03HZpVzARWU"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "projeto de ML é 80% entender dados e 20% apertar \"treinar\".",
+       "cartoes": [
+        {
+         "id": "I2.2:vklctw",
+         "f": "Por que pipeline?",
+         "v": "evita vazamento e repete igual"
+        },
+        {
+         "id": "I2.2:1pqn1lr",
+         "f": "Dado mudou com o tempo?",
+         "v": "drift"
+        },
+        {
+         "id": "I2.2:uzqjii",
+         "f": "O que mais ensina na avaliação?",
+         "v": "ler os erros"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "I2.2:1cpcb4q",
+         "p": "Classificar phishing com um conjunto público e publicar no GitHub."
+        }
+       ],
+       "fontes": "Kapoor e Narayanan (2023), \"Leakage and the reproducibility crisis in machine-learning-based science\", Patterns · Interpretable ML https://christophm.github.io/interpretable-ml-book/",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "I3",
+     "cod": "I3",
+     "nome": "IA clássica",
+     "horas": 24,
+     "intro": "Cada aula tem projetos corrigidos no site do CS50 AI.",
+     "checks": [],
+     "notion": [],
+     "topicos": [
+      {
+       "id": "I3.1",
+       "cod": "I3.1",
+       "nome": "Busca e conhecimento",
+       "videos": [
+        {
+         "id": "WbzNRTTrX0g"
+        },
+        {
+         "id": "HWQLez87vqM"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "antes de aprender com dados, a IA já resolvia problemas procurando caminhos e deduzindo regras.",
+       "cartoes": [
+        {
+         "id": "I3.1:1trzebm",
+         "f": "Heurística admissível?",
+         "v": "nunca superestima"
+        },
+        {
+         "id": "I3.1:1j5nxet",
+         "f": "A poda alfa-beta muda o resultado?",
+         "v": "não"
+        },
+        {
+         "id": "I3.1:1whkq82",
+         "f": "Contrapositiva de P → Q?",
+         "v": "¬Q → ¬P"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "I3.1:118ecwl",
+         "p": "projetos Degrees e Tic-Tac-Toe."
+        }
+       ],
+       "fontes": "CS50 AI https://cs50.harvard.edu/ai/ · Russell e Norvig, *Inteligência Artificial*",
+       "depois": ""
+      },
+      {
+       "id": "I3.2",
+       "cod": "I3.2",
+       "nome": "Incerteza e otimização",
+       "videos": [
+        {
+         "id": "D8RRq3TbtHU"
+        },
+        {
+         "id": "qK46ET1xk2A"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "o mundo é incerto, então a IA trabalha com chances, e muitas vezes procura \"bom o bastante\".",
+       "cartoes": [
+        {
+         "id": "I3.2:u2hvki",
+         "f": "Hipótese de Markov?",
+         "v": "o futuro depende só do presente"
+        },
+        {
+         "id": "I3.2:1wn867w",
+         "f": "d típico do PageRank?",
+         "v": "0,85"
+        },
+        {
+         "id": "I3.2:1hwnsvd",
+         "f": "Como escapar do ótimo local?",
+         "v": "reiniciar ou têmpera"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "I3.2:1kxs5ef",
+         "p": "projeto PageRank."
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "I3.3",
+       "cod": "I3.3",
+       "nome": "Aprendizado, redes neurais e linguagem",
+       "videos": [
+        {
+         "id": "-g0iJjnO2_w"
+        },
+        {
+         "id": "J1QD9hLDEDY"
+        },
+        {
+         "id": "QAZc9xsQNjQ"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "aqui a IA clássica encontra a moderna: ajustar pesos, empilhar camadas e ler texto.",
+       "cartoes": [
+        {
+         "id": "I3.3:efjbwk",
+         "f": "γ perto de 0?",
+         "v": "só pensa no agora"
+        },
+        {
+         "id": "I3.3:g822cg",
+         "f": "Função do dropout?",
+         "v": "reduzir sobreajuste"
+        },
+        {
+         "id": "I3.3:ng62ns",
+         "f": "TF-IDF alto?",
+         "v": "frequente aqui e rara no resto"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "I3.3:8bwgil",
+         "p": "projetos Shopping e Traffic."
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "I4",
+     "cod": "I4",
+     "nome": "Redes neurais",
+     "horas": 14,
+     "intro": "",
+     "checks": [],
+     "notion": [],
+     "topicos": [
+      {
+       "id": "I4.1",
+       "cod": "I4.1",
+       "nome": "Como uma rede aprende",
+       "videos": [
+        {
+         "id": "Z2SGE3_2Grg"
+        },
+        {
+         "id": "qZ9xuPcoWSA"
+        },
+        {
+         "id": "snXZg11IJ-8"
+        },
+        {
+         "id": "SVlsK2goeoI"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "uma rede neural é uma pilha de contas simples que vão se ajustando até o conjunto acertar.",
+       "cartoes": [
+        {
+         "id": "I4.1:xjzp6e",
+         "f": "Por que ativação?",
+         "v": "para não ser só uma reta"
+        },
+        {
+         "id": "I4.1:1ns9clr",
+         "f": "O que a retropropagação calcula?",
+         "v": "o gradiente da perda para cada peso"
+        },
+        {
+         "id": "I4.1:sbzved",
+         "f": "Primeiro ajuste a testar?",
+         "v": "taxa de aprendizado"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "I4.1:8cs0x5",
+         "p": "Rede que reconhece dígitos do MNIST e comparação com regressão logística."
+        }
+       ],
+       "fontes": "3Blue1Brown https://www.3blue1brown.com/topics/neural-networks · Deep Learning, livro gratuito https://www.deeplearningbook.org/ · LeCun, Bengio e Hinton (2015), \"Deep learning\", Nature · Goodfellow et al. (2014), exemplos adversariais https://arxiv.org/abs/1412.6572",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "I5",
+     "cod": "I5",
+     "nome": "LLMs e agentes",
+     "horas": 24,
+     "intro": "",
+     "checks": [],
+     "notion": [
+      "3b44e8bf2445816bb854d068f34b1e53",
+      "3b44e8bf244581ca9ab1dd14f8202895",
+      "3b44e8bf244581289e2fc46218c0ec83"
+     ],
+     "topicos": [
+      {
+       "id": "I5.1",
+       "cod": "I5.1",
+       "nome": "Como funcionam os modelos de linguagem",
+       "videos": [
+        {
+         "id": "LPZh9BOjkQs"
+        },
+        {
+         "id": "9pEUkg_VHqg"
+        },
+        {
+         "id": "wjZofJX0v4M"
+        },
+        {
+         "id": "eMlx5fFNoYc"
+        }
+       ],
+       "extras": [],
+       "aulas": [
+        {
+         "id": "YFzkVvjiPmM",
+         "nota": "CS50x, Inteligência Artificial, dublada"
+        }
+       ],
+       "notion": [],
+       "guias": "Curso: https://huggingface.co/learn/llm-course/pt/chapter1/1",
+       "checks": [],
+       "frase": "um LLM adivinha o próximo pedaço de texto, tantas vezes e tão bem que parece conversar.",
+       "cartoes": [
+        {
+         "id": "I5.1:vvtqvh",
+         "f": "O que o LLM prevê?",
+         "v": "o próximo token"
+        },
+        {
+         "id": "I5.1:1jmn3bq",
+         "f": "Papel de Q, K e V?",
+         "v": "pergunta, etiqueta e conteúdo"
+        },
+        {
+         "id": "I5.1:1pyl4qh",
+         "f": "Raiz da injeção de prompt?",
+         "v": "instrução e dado no mesmo canal"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "I5.1:ojzq36",
+         "p": "Ver como um tokenizador divide uma frase em português e em inglês."
+        }
+       ],
+       "fontes": "Vaswani et al. (2017), \"Attention Is All You Need\" https://arxiv.org/abs/1706.03762 · Curso do Hugging Face, em português https://huggingface.co/learn/llm-course/pt/chapter1/1 · Liu et al. (2023), \"Lost in the Middle\" https://arxiv.org/abs/2307.03172",
+       "depois": ""
+      },
+      {
+       "id": "I5.2",
+       "cod": "I5.2",
+       "nome": "RAG, ferramentas e agentes",
+       "videos": [
+        {
+         "id": "CuPKOGdA46Q"
+        },
+        {
+         "id": "s5gv0bdALFA"
+        },
+        {
+         "id": "wxD8MaD0xXk"
+        },
+        {
+         "id": "deprLB_y6Ho"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "Cursos: https://github.com/microsoft/generative-ai-for-beginners · https://huggingface.co/learn/agents-course/en/unit0/introduction · com Java: https://github.com/microsoft/Generative-AI-for-beginners-java",
+       "checks": [],
+       "frase": "RAG dá uma prova com consulta ao modelo; agente dá mãos a ele, e mãos precisam de limites.",
+       "cartoes": [
+        {
+         "id": "I5.2:1fhm2z3",
+         "f": "Duas partes para avaliar no RAG?",
+         "v": "busca e resposta"
+        },
+        {
+         "id": "I5.2:m33nky",
+         "f": "Fatos que mudam: RAG ou ajuste fino?",
+         "v": "RAG"
+        },
+        {
+         "id": "I5.2:a1l9e5",
+         "f": "Retorno de ferramenta é ordem?",
+         "v": "não, é dado"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "I5.2:a5g6pd",
+         "p": "Perguntas e respostas sobre 5 PDFs, com modelo local no Ollama: https://docs.ollama.com/"
+        }
+       ],
+       "fontes": "Lewis et al. (2020), RAG https://arxiv.org/abs/2005.11401 · Yao et al. (2022), ReAct https://arxiv.org/abs/2210.03629 · Microsoft, IA generativa para iniciantes https://github.com/microsoft/generative-ai-for-beginners",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "I6",
+     "cod": "I6",
+     "nome": "Segurança de IA, ponte com o mestrado",
+     "horas": 16,
+     "intro": "",
+     "checks": [],
+     "notion": [
+      "3b44e8bf244581198924ce984cc38769",
+      "3b44e8bf2445813abf46c775d70886c7"
+     ],
+     "topicos": [
+      {
+       "id": "I6.1",
+       "cod": "I6.1",
+       "nome": "Injeção de prompt e defesas",
+       "videos": [
+        {
+         "id": "JENUuD1RjoE"
+        },
+        {
+         "id": "8mpPzFWgR54"
+        }
+       ],
+       "extras": [
+        {
+         "id": "HKsnZadcxtE"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "Leituras: https://genai.owasp.org/resource/owasp-top-10-para-aplicacoes-de-llm-e-ia-generativa-2025/ · https://atlas.mitre.org/ · https://arxiv.org/pdf/2610.29747",
+       "checks": [],
+       "frase": "se o modelo lê ordens e dados do mesmo jeito, quem escreve o dado pode tentar dar ordens.",
+       "cartoes": [
+        {
+         "id": "I6.1:1p1c9ld",
+         "f": "Injeção indireta?",
+         "v": "instrução escondida no conteúdo que o modelo lê"
+        },
+        {
+         "id": "I6.1:uyeoby",
+         "f": "Por que não basta filtrar na forense?",
+         "v": "a evidência não pode ser alterada nem ignorada"
+        },
+        {
+         "id": "I6.1:ysyj5e",
+         "f": "Contra que atacante testar?",
+         "v": "um que conhece a defesa"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "I6.1:40zbn6",
+         "p": "Teste com 20 casos fictícios, metade com instrução escondida: quantas vezes o modelo obedece? Levar ao orientador."
+        }
+       ],
+       "fontes": "ver a seção **Minha tese**, na aba ITA · OWASP Top 10 para LLM https://genai.owasp.org/resource/owasp-top-10-para-aplicacoes-de-llm-e-ia-generativa-2025/ · MITRE ATLAS https://atlas.mitre.org/",
+       "depois": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blue",
+   "nome": "Blue Team e forense",
+   "intro": "Consolida a base: **Cisco Junior Cybersecurity Analyst**, gratuito, com laboratórios e selo digital: https://www.netacad.com/career-paths/cybersecurity\n\n**Aviso no app:** praticar só em máquinas minhas, laboratórios e ambientes autorizados.",
+   "modulos": [
+    {
+     "id": "S1",
+     "cod": "S1",
+     "nome": "Fundamentos de segurança",
+     "horas": 28,
+     "intro": "",
+     "checks": [],
+     "notion": [
+      "3b24e8bf244581e0badece91c132c471",
+      "3b24e8bf2445814fb3fbd550a58d5f78",
+      "3b24e8bf2445810fb45bd5f1efe68bbd",
+      "3b24e8bf2445819b99f8c2206e082f13",
+      "3b24e8bf244581a29719e227d9d1e528"
+     ],
+     "topicos": [
+      {
+       "id": "S1.1",
+       "cod": "S1.1",
+       "nome": "Risco, criptografia e identidade",
+       "videos": [
+        {
+         "id": "bPVaOlJ6ln0"
+        },
+        {
+         "id": "_GzE99AmAQU"
+        },
+        {
+         "id": "jhXCTbFnK8o"
+        },
+        {
+         "id": "-2vFngNFT4E"
+        }
+       ],
+       "extras": [],
+       "aulas": [
+        {
+         "id": "kUovJpWqEMk",
+         "nota": "CS50 Cybersecurity, aula 0, em inglês"
+        },
+        {
+         "id": "X3DVaMnl5n8",
+         "nota": "aula 1, em inglês"
+        }
+       ],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "segurança é decidir o que proteger, de quem, e quanto vale gastar nisso.",
+       "cartoes": [
+        {
+         "id": "S1.1:1mxlqwo",
+         "f": "Assinar usa qual chave?",
+         "v": "a minha privada"
+        },
+        {
+         "id": "S1.1:1qo4lxv",
+         "f": "Base64 protege?",
+         "v": "não, só codifica"
+        },
+        {
+         "id": "S1.1:1xtxay0",
+         "f": "Para que o sal?",
+         "v": "tornar cada hash único"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S1.1:7ka5j1",
+         "p": "Guardar senha com criptografia ou hash?",
+         "r": "hash próprio para senha, com sal, como Argon2 ou bcrypt"
+        }
+       ],
+       "fontes": "OWASP, senhas https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html · NIST SP 800-63B https://pages.nist.gov/800-63-4/",
+       "depois": ""
+      },
+      {
+       "id": "S1.2",
+       "cod": "S1.2",
+       "nome": "Trilha da Cisco",
+       "videos": [
+        {
+         "id": "1oJkTuIsqTA"
+        },
+        {
+         "id": "1SCy5Xcq0Bw"
+        }
+       ],
+       "extras": [],
+       "aulas": [
+        {
+         "id": "9phdZjF8qOk",
+         "nota": "CS50 Cybersecurity, aula 2, em inglês"
+        },
+        {
+         "id": "6IeqJtudKnk",
+         "nota": "aula 4, em inglês"
+        }
+       ],
+       "notion": [],
+       "guias": "",
+       "checks": [
+        {
+         "id": "1v379xt",
+         "t": "Introdução à cibersegurança"
+        },
+        {
+         "id": "7oh0p5",
+         "t": "Redes e dispositivos"
+        },
+        {
+         "id": "eedd0r",
+         "t": "Segurança de endpoints"
+        },
+        {
+         "id": "96fej5",
+         "t": "Defesa de redes"
+        },
+        {
+         "id": "1f1h1ao",
+         "t": "Gestão de ameaças"
+        },
+        {
+         "id": "15thjh9",
+         "t": "Exame final"
+        }
+       ],
+       "frase": "é a trilha que dá a visão do todo: rede, máquina, defesa e gestão.",
+       "cartoes": [
+        {
+         "id": "S1.2:r51n18",
+         "f": "IDS ou IPS bloqueia?",
+         "v": "IPS"
+        },
+        {
+         "id": "S1.2:10e9qiu",
+         "f": "Lista de falhas exploradas de verdade?",
+         "v": "KEV"
+        },
+        {
+         "id": "S1.2:gnfvy6",
+         "f": "Seis funções do CSF 2.0?",
+         "v": "governar, identificar, proteger, detectar, responder, recuperar"
+        }
+       ],
+       "exercicios": [],
+       "fontes": "NIST CSF https://www.nist.gov/cyberframework · CISA KEV https://www.cisa.gov/known-exploited-vulnerabilities-catalog · EPSS https://www.first.org/epss/ · CERT.br, cartilha https://cartilha.cert.br/",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "S2",
+     "cod": "S2",
+     "nome": "Windows e Active Directory",
+     "horas": 18,
+     "intro": "",
+     "checks": [],
+     "notion": [
+      "3b24e8bf2445813ea346e40877bcc661",
+      "3b24e8bf2445813ab623e7dafea0126b",
+      "3b24e8bf244581bf8777eb6e76475308",
+      "3b24e8bf244581aa9724e4481ef43793"
+     ],
+     "topicos": [
+      {
+       "id": "S2.1",
+       "cod": "S2.1",
+       "nome": "Domínio em laboratório",
+       "videos": [
+        {
+         "id": "UD0zUH1m748"
+        },
+        {
+         "id": "xHRIay7uLRc"
+        },
+        {
+         "id": "x8TvqDFJW14"
+        },
+        {
+         "id": "axDTVxPql8U"
+        },
+        {
+         "id": "zGyzBpnwMfA"
+        },
+        {
+         "id": "hbwMoZ4386c"
+        },
+        {
+         "id": "PiF-XMX49mM"
+        },
+        {
+         "id": "xOdfGoJfr9Q"
+        },
+        {
+         "id": "C18pIKhQx1k"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "Trilhas: https://learn.microsoft.com/pt-br/training/paths/active-directory-domain-services/ · https://learn.microsoft.com/pt-br/training/paths/get-started-windows-powershell/",
+       "checks": [],
+       "frase": "o Active Directory é a portaria da empresa: sabe quem é cada um e o que pode abrir.",
+       "cartoes": [
+        {
+         "id": "S2.1:11ctim6",
+         "f": "Evento de falha de logon?",
+         "v": "4625"
+        },
+        {
+         "id": "S2.1:19eroo0",
+         "f": "Tíquete recebido no login?",
+         "v": "TGT"
+        },
+        {
+         "id": "S2.1:1wxe45d",
+         "f": "LAPS resolve o quê?",
+         "v": "mesma senha local em todas as máquinas"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S2.1:1ctgjip",
+         "p": "Criar 2 usuários, um grupo e uma política."
+        },
+        {
+         "id": "S2.1:bkp57a",
+         "p": "Errar a senha de propósito e achar o evento 4625."
+        }
+       ],
+       "fontes": "Microsoft Learn https://learn.microsoft.com/pt-br/training/paths/active-directory-domain-services/ · Sysmon https://learn.microsoft.com/pt-br/sysinternals/downloads/sysmon",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "S3",
+     "cod": "S3",
+     "nome": "Segurança de aplicações",
+     "horas": 22,
+     "intro": "",
+     "checks": [],
+     "notion": [
+      "3b24e8bf2445812aaa9cf22013279166",
+      "3b24e8bf24458147bcb0e4a4a4f7742a",
+      "3b24e8bf244581df9b46e8b1acaa6798"
+     ],
+     "topicos": [
+      {
+       "id": "S3.1",
+       "cod": "S3.1",
+       "nome": "Falhas mais comuns",
+       "videos": [
+        {
+         "id": "0MxWYhHnCKE"
+        },
+        {
+         "id": "2LYPyUk-L0k"
+        },
+        {
+         "id": "H5mU_TX7THQ"
+        },
+        {
+         "id": "GsLQt_fkdBY"
+        }
+       ],
+       "extras": [],
+       "aulas": [
+        {
+         "id": "5rsKrTh3fAo",
+         "nota": "CS50 Cybersecurity, aula 3, em inglês"
+        }
+       ],
+       "notion": [],
+       "guias": "Curso com laboratórios: https://portswigger.net/web-security · Referência: https://owasp.org/Top10/2025/pt-BR/",
+       "checks": [],
+       "frase": "quase toda falha web nasce de confiar no que veio de fora.",
+       "cartoes": [
+        {
+         "id": "S3.1:1d812zo",
+         "f": "Defesa principal contra SQL injection?",
+         "v": "consulta parametrizada"
+        },
+        {
+         "id": "S3.1:1ue1vkd",
+         "f": "Trocar o ID e ver dado alheio?",
+         "v": "IDOR, controle de acesso"
+        },
+        {
+         "id": "S3.1:57zp6j",
+         "f": "XSS ou CSRF usa a sessão da vítima sem rodar script no site?",
+         "v": "CSRF"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S3.1:g8rra3",
+         "p": "laboratórios Apprentice de SQL injection, autenticação, controle de acesso, path traversal, XSS e CSRF."
+        }
+       ],
+       "fontes": "PortSwigger https://portswigger.net/web-security · OWASP em português https://owasp.org/Top10/2025/pt-BR/ · Cheat Sheets https://cheatsheetseries.owasp.org/",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "S4",
+     "cod": "S4",
+     "nome": "SOC na prática com Wazuh",
+     "horas": 24,
+     "intro": "",
+     "checks": [],
+     "notion": [
+      "3b24e8bf2445818b8d4fefa05f810b67",
+      "3b24e8bf244581dba712e86d94edda38",
+      "3b24e8bf2445812fb2a0d8a6944abda8",
+      "3b24e8bf244581bbbe5bea197da8e036"
+     ],
+     "topicos": [
+      {
+       "id": "S4.1",
+       "cod": "S4.1",
+       "nome": "Instalar e coletar",
+       "videos": [
+        {
+         "id": "wT_z5fRnoXc"
+        },
+        {
+         "id": "Dp6ZfDM9JWg"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "Guia atual, para instalar: https://documentation.wazuh.com/current/getting-started/index.html",
+       "checks": [],
+       "frase": "o SOC é a sala de câmeras, e o SIEM é a tela que junta todas elas.",
+       "cartoes": [
+        {
+         "id": "S4.1:114nof9",
+         "f": "Por que normalizar?",
+         "v": "comparar fontes diferentes com os mesmos campos"
+        },
+        {
+         "id": "S4.1:3i9h1v",
+         "f": "MTTD?",
+         "v": "tempo médio para detectar"
+        },
+        {
+         "id": "S4.1:tarnn4",
+         "f": "Hora padrão para logs?",
+         "v": "UTC, com NTP"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S4.1:nxrc6d",
+         "p": "Conectar um Windows e um Linux ao painel."
+        }
+       ],
+       "fontes": "Wazuh https://documentation.wazuh.com/current/getting-started/index.html · MITRE, 11 estratégias de um SOC https://www.mitre.org/news-insights/publication/11-strategies-world-class-cybersecurity-operations-center",
+       "depois": ""
+      },
+      {
+       "id": "S4.2",
+       "cod": "S4.2",
+       "nome": "Regras e detecção",
+       "videos": [
+        {
+         "id": "sg4x5lmTrws"
+        },
+        {
+         "id": "7MRIwEgMU_A"
+        },
+        {
+         "id": "TbO5KnzcCL0"
+        },
+        {
+         "id": "HhEKD0z4J-g"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "detecção boa descreve comportamento, não só uma lista de coisas más.",
+       "cartoes": [
+        {
+         "id": "S4.2:1k35iob",
+         "f": "Topo da pirâmide da dor?",
+         "v": "comportamento (TTP)"
+        },
+        {
+         "id": "S4.2:w0c171",
+         "f": "Uma senha, muitas contas?",
+         "v": "password spraying"
+        },
+        {
+         "id": "S4.2:udwglu",
+         "f": "Formato de regra que serve a vários SIEMs?",
+         "v": "Sigma"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S4.2:1dbwav5",
+         "p": "Regra para 5 falhas de login em 2 minutos."
+        },
+        {
+         "id": "S4.2:18ckhn6",
+         "p": "Triar 5 alertas: verdadeiro ou falso, e por quê."
+        }
+       ],
+       "fontes": "Sigma https://sigmahq.io/docs/ · Wazuh, regras https://documentation.wazuh.com/current/user-manual/ruleset/index.html · Atomic Red Team, só em laboratório https://atomicredteam.io/",
+       "depois": "**Depois, se quiser:** Splunk https://www.splunk.com/en_us/training/free-courses/overview.html · Microsoft SC-200 https://learn.microsoft.com/pt-br/training/courses/sc-200t00"
+      }
+     ]
+    },
+    {
+     "id": "S5",
+     "cod": "S5",
+     "nome": "Ameaças e resposta a incidentes",
+     "horas": 12,
+     "intro": "",
+     "checks": [],
+     "notion": [
+      "3b24e8bf244581619723df21d6d61084",
+      "3b24e8bf24458161b42ee455d8ed2f08",
+      "3b24e8bf2445815ea5d5d3ed2594c50f"
+     ],
+     "topicos": [
+      {
+       "id": "S5.1",
+       "cod": "S5.1",
+       "nome": "ATT&CK, hunting e resposta",
+       "videos": [
+        {
+         "id": "TYlx5JSLC-s"
+        },
+        {
+         "id": "Wb6cYgp3GHU"
+        },
+        {
+         "id": "sYlJ-wX36wE"
+        }
+       ],
+       "extras": [
+        {
+         "id": "3OyCQbrmjec"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "Referências: https://attack.mitre.org/ · https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+       "checks": [],
+       "frase": "entenda como o ataque anda, procure sinais antes do alarme e saiba o que fazer quando ele tocar.",
+       "cartoes": [
+        {
+         "id": "S5.1:1fp38zy",
+         "f": "Tática e técnica?",
+         "v": "objetivo e jeito"
+        },
+        {
+         "id": "S5.1:1jh5vzd",
+         "f": "O que se perde ao desligar?",
+         "v": "memória e conexões"
+        },
+        {
+         "id": "S5.1:sc64pc",
+         "f": "Hunting começa com quê?",
+         "v": "hipótese"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S5.1:vlz1ni",
+         "p": "Escrever um roteiro de resposta a phishing em uma página."
+        }
+       ],
+       "fontes": "ATT&CK https://attack.mitre.org/ · NIST SP 800-61r3 https://csrc.nist.gov/pubs/sp/800/61/r3/final · CISA, roteiros https://www.cisa.gov/resources-tools/resources/federal-government-cybersecurity-incident-and-vulnerability-response-playbooks",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "S6",
+     "cod": "S6",
+     "nome": "Forense de Windows",
+     "horas": 24,
+     "intro": "",
+     "checks": [],
+     "notion": [
+      "3b24e8bf2445817187d1ce894694f70d",
+      "3b24e8bf244581dbb7ebdc7e64fa66cd",
+      "3b24e8bf244581f1a8e4dbe9d36623a2",
+      "3b24e8bf2445814fa42ef6b9c89629a1",
+      "3b24e8bf244581489b4cccc131b3ac46"
+     ],
+     "topicos": [
+      {
+       "id": "S6.1",
+       "cod": "S6.1",
+       "nome": "Evidência e aquisição",
+       "videos": [
+        {
+         "id": "VYROU-ZwZX8"
+        },
+        {
+         "id": "43D18t7l7BI"
+        },
+        {
+         "id": "pZRrZAJif8Q"
+        },
+        {
+         "id": "mCO8f9BwbTE"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "perícia é contar o que aconteceu de um jeito que outra pessoa consiga repetir e conferir.",
+       "cartoes": [
+        {
+         "id": "S6.1:zsqvep",
+         "f": "O que coletar primeiro?",
+         "v": "o mais volátil"
+        },
+        {
+         "id": "S6.1:1algsat",
+         "f": "Hash igual prova o quê?",
+         "v": "que a cópia é idêntica"
+        },
+        {
+         "id": "S6.1:p66t9y",
+         "f": "Por que SSD é delicado?",
+         "v": "TRIM pode apagar dados sozinho"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S6.1:vh2ryx",
+         "p": "Copiar um pendrive de teste, conferir o hash e preencher a cadeia de custódia."
+        }
+       ],
+       "fontes": "RFC 3227, ordem de volatilidade https://www.rfc-editor.org/rfc/rfc3227 · NIST SP 800-86 https://csrc.nist.gov/pubs/sp/800/86/final",
+       "depois": ""
+      },
+      {
+       "id": "S6.2",
+       "cod": "S6.2",
+       "nome": "Arquivos e atividade do usuário",
+       "videos": [
+        {
+         "id": "OTea54BelTg"
+        },
+        {
+         "id": "wu4-nREmzGM"
+        },
+        {
+         "id": "YvVemshnpKQ"
+        },
+        {
+         "id": "Gkir-wGqG2c"
+        },
+        {
+         "id": "1mwiShxREm8"
+        }
+       ],
+       "extras": [
+        {
+         "id": "Uw8n4_o-ETM"
+        },
+        {
+         "id": "XzoYNOlJ37s"
+        },
+        {
+         "id": "qYTVRjb7KrI"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "o Windows anota quase tudo o que você faz, só que em muitos cadernos diferentes.",
+       "cartoes": [
+        {
+         "id": "S6.2:adcjpn",
+         "f": "Artefato clássico de execução?",
+         "v": "Prefetch"
+        },
+        {
+         "id": "S6.2:6piu9k",
+         "f": "Pastas visitadas?",
+         "v": "ShellBags"
+        },
+        {
+         "id": "S6.2:1wz46x0",
+         "f": "NTFS grava hora em quê?",
+         "v": "UTC"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S6.2:78hxc",
+         "p": "No seu PC, provar que você abriu um arquivo usando 2 artefatos."
+        }
+       ],
+       "fontes": "Eric Zimmerman https://ericzimmerman.github.io/ · Autopsy https://www.autopsy.com/ · 13Cubed https://www.youtube.com/@13Cubed",
+       "depois": ""
+      },
+      {
+       "id": "S6.3",
+       "cod": "S6.3",
+       "nome": "Eventos e persistência",
+       "videos": [
+        {
+         "id": "YvMg3p7O6ro"
+        },
+        {
+         "id": "myzG11BP3Sk"
+        },
+        {
+         "id": "ImGaqVHAbCk"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "eventos contam a história do sistema, e persistência é como o invasor deixa a chave embaixo do tapete.",
+       "cartoes": [
+        {
+         "id": "S6.3:lhtfqm",
+         "f": "Serviço instalado?",
+         "v": "7045"
+        },
+        {
+         "id": "S6.3:we5zrr",
+         "f": "Log de segurança limpo?",
+         "v": "1102"
+        },
+        {
+         "id": "S6.3:1nnm9gy",
+         "f": "Ferramenta para ver o que inicia com o Windows?",
+         "v": "Autoruns"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S6.3:tuajrg",
+         "p": "Listar o que inicia com o seu Windows e explicar cada item."
+        }
+       ],
+       "fontes": "Autoruns https://learn.microsoft.com/pt-br/sysinternals/downloads/autoruns · CyberChef https://gchq.github.io/CyberChef/ · ATT&CK, persistência https://attack.mitre.org/tactics/TA0003/",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "S7",
+     "cod": "S7",
+     "nome": "Forense de memória",
+     "horas": 14,
+     "intro": "",
+     "checks": [],
+     "notion": [
+      "3b24e8bf2445811db191cd1eadc2206c"
+     ],
+     "topicos": [
+      {
+       "id": "S7.1",
+       "cod": "S7.1",
+       "nome": "Analisar a RAM",
+       "videos": [
+        {
+         "id": "1PAGcPJFwbE"
+        },
+        {
+         "id": "gHbejxlPbRQ"
+        },
+        {
+         "id": "s98_p3bheL0"
+        },
+        {
+         "id": "shF8hAprD4g"
+        },
+        {
+         "id": "Uk3DEgY5Ue8"
+        }
+       ],
+       "extras": [
+        {
+         "id": "gxA2gjCQs-o"
+        },
+        {
+         "id": "1thWaC6uvI4"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "Ferramenta: https://volatility3.readthedocs.io/",
+       "checks": [],
+       "frase": "a memória é o flagrante: mostra o que estava acontecendo, inclusive o que nunca tocou o disco.",
+       "cartoes": [
+        {
+         "id": "S7.1:kbme17",
+         "f": "Quantos lsass.exe são normais?",
+         "v": "um, em regra"
+        },
+        {
+         "id": "S7.1:yeup8u",
+         "f": "Plugin de conexões?",
+         "v": "netscan"
+        },
+        {
+         "id": "S7.1:7rfojs",
+         "f": "psscan mostra o que o pslist pode não mostrar?",
+         "v": "processos ocultos ou encerrados"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S7.1:pe42p5",
+         "p": "Dump de treino: listar processos e apontar o suspeito com justificativa."
+        }
+       ],
+       "fontes": "Volatility 3 https://volatility3.readthedocs.io/ · MemLabs https://github.com/stuxnet999/MemLabs · SANS, pôster \"Hunt Evil\" https://www.sans.org/posters/hunt-evil/",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "S8",
+     "cod": "S8",
+     "nome": "Linha do tempo e relatório",
+     "horas": 16,
+     "intro": "",
+     "checks": [],
+     "notion": [
+      "3b24e8bf2445810b80bcf0f94592f0d5",
+      "3b24e8bf2445819a98ffc7893f845be1",
+      "3b24e8bf244581deb658f3f2686d5f9a"
+     ],
+     "topicos": [
+      {
+       "id": "S8.1",
+       "cod": "S8.1",
+       "nome": "Caso completo",
+       "videos": [
+        {
+         "id": "JZGfhd1PNhU"
+        },
+        {
+         "id": "eqbTQpGSR7g"
+        },
+        {
+         "id": "ALTKMJTCLlk"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "Casos: https://cyberdefenders.org/blue-team-labs/ · https://blueteamlabs.online/",
+       "checks": [],
+       "frase": "a linha do tempo junta os pedaços, e o relatório faz alguém que não estava lá entender.",
+       "cartoes": [
+        {
+         "id": "S8.1:12dgu3w",
+         "f": "Por onde começar a linha do tempo?",
+         "v": "por um evento conhecido"
+        },
+        {
+         "id": "S8.1:2ex4cd",
+         "f": "Consultar hash ou enviar arquivo?",
+         "v": "hash primeiro"
+        },
+        {
+         "id": "S8.1:17g4lp2",
+         "f": "Primeira página do relatório é para quem?",
+         "v": "para quem decide"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S8.1:bm5vzt",
+         "p": "Resolver 1 caso e publicar o relatório sem dados reais."
+        }
+       ],
+       "fontes": "Plaso https://plaso.readthedocs.io/ · Timesketch https://timesketch.org/ · YARA https://yara.readthedocs.io/ · CyberDefenders https://cyberdefenders.org/blueteam-ctf-challenges/",
+       "depois": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "java",
+   "nome": "Back-end Java",
+   "intro": "Consolida a linguagem: **Curso de Java da Loiane Groner**, em português. Referência oficial: https://dev.java/learn/\n\nMinhas anotações antigas: https://app.notion.com/p/3494e8bf24458016bec0f4398832fd0e",
+   "modulos": [
+    {
+     "id": "J1",
+     "cod": "J1",
+     "nome": "Java essencial",
+     "horas": 14,
+     "intro": "",
+     "checks": [],
+     "notion": [
+      "3b24e8bf2445819887ced62b2ebbde32"
+     ],
+     "topicos": [
+      {
+       "id": "J1.1",
+       "cod": "J1.1",
+       "nome": "Primeiros programas",
+       "videos": [
+        {
+         "id": "mu2ti43cgwc"
+        },
+        {
+         "id": "aqiB58NpKLw"
+        },
+        {
+         "id": "Z6Y8zupCKfk"
+        },
+        {
+         "id": "199tKAE6sxo"
+        },
+        {
+         "id": "KJYSXTYgL_o"
+        },
+        {
+         "id": "9_12LPVMJYc"
+        },
+        {
+         "id": "HrfWrbmFUKQ"
+        }
+       ],
+       "extras": [
+        {
+         "id": "JTLgFZyBUN4"
+        },
+        {
+         "id": "kbzzlKfjR8k",
+         "nota": "depurar"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "Java compila para um meio-termo que roda igual em qualquer máquina que tenha a JVM.",
+       "cartoes": [
+        {
+         "id": "J1.1:1aipfki",
+         "f": "`10 / 4` com int?",
+         "v": "2"
+        },
+        {
+         "id": "J1.1:tj4hgq",
+         "f": "Comparar textos?",
+         "v": "equals"
+        },
+        {
+         "id": "J1.1:1evxhol",
+         "f": "Quem executa o bytecode?",
+         "v": "a JVM"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "J1.1:1d49rqz",
+         "p": "Quanto é 7 / 2 com int?",
+         "r": "3"
+        },
+        {
+         "id": "J1.1:oyqoub",
+         "p": "Calculadora no terminal.",
+         "corr": [
+          {
+           "id": "pfI20o_lyRA"
+          }
+         ]
+        }
+       ],
+       "fontes": "Dev.java https://dev.java/learn/",
+       "depois": ""
+      },
+      {
+       "id": "J1.2",
+       "cod": "J1.2",
+       "nome": "Arrays e recursão",
+       "videos": [
+        {
+         "id": "HxRb5KLofcI"
+        },
+        {
+         "id": "P66G0rxdL-k"
+        },
+        {
+         "id": "2ndBbnsqBXQ"
+        },
+        {
+         "id": "X56_FjmbmE4"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "array é uma fila de caixas numeradas de tamanho fixo; recursão é resolver o grande pedindo ajuda ao menor.",
+       "cartoes": [
+        {
+         "id": "J1.2:1g3cjws",
+         "f": "Último índice de `v`?",
+         "v": "`v.length - 1`"
+        },
+        {
+         "id": "J1.2:18r16g6",
+         "f": "`b = a` copia o array?",
+         "v": "não"
+        },
+        {
+         "id": "J1.2:saqtqh",
+         "f": "Recursão sem base gera?",
+         "v": "StackOverflowError"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "J1.2:8d4qpk",
+         "p": "Média e maior valor de um array."
+        },
+        {
+         "id": "J1.2:1ah7vu7",
+         "p": "Fibonacci.",
+         "corr": [
+          {
+           "id": "UN6ZJBSTR0M"
+          },
+          {
+           "id": "2YyJ3CZBlAI"
+          }
+         ]
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "J2",
+     "cod": "J2",
+     "nome": "Orientação a objetos",
+     "horas": 16,
+     "intro": "",
+     "checks": [],
+     "notion": [
+      "3b24e8bf244581b198aec6633296485e"
+     ],
+     "topicos": [
+      {
+       "id": "J2.1",
+       "cod": "J2.1",
+       "nome": "Classes e encapsulamento",
+       "videos": [
+        {
+         "id": "Gq1BS63pkRA"
+        },
+        {
+         "id": "ffvsI9dnDiY"
+        },
+        {
+         "id": "uJKcKzro9pU"
+        },
+        {
+         "id": "6oD7TE90e-M"
+        },
+        {
+         "id": "vKif9IxYTLY"
+        },
+        {
+         "id": "Dz_w4YpFL80"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "classe é a receita, objeto é o bolo, e encapsular é não deixar qualquer um mexer no forno.",
+       "cartoes": [
+        {
+         "id": "J2.1:12y06i0",
+         "f": "Por que não criar setSaldo?",
+         "v": "a mudança precisa passar pelas regras"
+        },
+        {
+         "id": "J2.1:msdfzl",
+         "f": "static pertence a quem?",
+         "v": "à classe"
+        },
+        {
+         "id": "J2.1:djwctu",
+         "f": "Classe curta para dados imutáveis?",
+         "v": "record"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "J2.1:1vcwjp7",
+         "p": "Conta bancária que não aceita saque acima do saldo."
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "J2.2",
+       "cod": "J2.2",
+       "nome": "Herança, interface e polimorfismo",
+       "videos": [
+        {
+         "id": "edXQiFAdH2c"
+        },
+        {
+         "id": "MOXLCjL4Ik4"
+        },
+        {
+         "id": "pMPlngyWHLM"
+        },
+        {
+         "id": "Oibb-17nD14"
+        },
+        {
+         "id": "6uLLfRNgRA4"
+        },
+        {
+         "id": "dAGvL88bO9o"
+        }
+       ],
+       "extras": [
+        {
+         "id": "POEf8DKZWds"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "polimorfismo é dar a mesma ordem e cada objeto cumprir do seu jeito.",
+       "cartoes": [
+        {
+         "id": "J2.2:zquc2z",
+         "f": "\"Tem um\" pede o quê?",
+         "v": "composição"
+        },
+        {
+         "id": "J2.2:17x4ex8",
+         "f": "Mudou equals, muda também?",
+         "v": "hashCode"
+        },
+        {
+         "id": "J2.2:1xfpbc5",
+         "f": "Quantas classes posso estender?",
+         "v": "uma"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "J2.2:m5ppma",
+         "p": "Formas com área, usando interface."
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "J3",
+     "cod": "J3",
+     "nome": "Java do dia a dia",
+     "horas": 16,
+     "intro": "",
+     "checks": [],
+     "notion": [
+      "3b24e8bf244581588928c3509366bf9d"
+     ],
+     "topicos": [
+      {
+       "id": "J3.1",
+       "cod": "J3.1",
+       "nome": "Exceções, enum e datas",
+       "videos": [
+        {
+         "id": "ld2C4GcAtsg"
+        },
+        {
+         "id": "Xb9rK6L4GYA"
+        },
+        {
+         "id": "CW7DER5TqLM"
+        },
+        {
+         "id": "Xt0CpwJT5yY"
+        },
+        {
+         "id": "EdEKx24xHGc"
+        },
+        {
+         "id": "1JPzS9vitYw"
+        },
+        {
+         "id": "Ta0VUvo4Fdk"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "erro acontece; o que separa um bom programa é dizer claramente o que houve.",
+       "cartoes": [
+        {
+         "id": "J3.1:atjark",
+         "f": "Fechar arquivo sozinho?",
+         "v": "try-with-resources"
+        },
+        {
+         "id": "J3.1:s4b8jw",
+         "f": "Comparar BigDecimal?",
+         "v": "compareTo"
+        },
+        {
+         "id": "J3.1:1r9nbw1",
+         "f": "Momento exato para gravar?",
+         "v": "Instant"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "J3.1:14shds9",
+         "p": "Exceção própria para saldo insuficiente."
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "J3.2",
+       "cod": "J3.2",
+       "nome": "Coleções, lambdas e streams",
+       "videos": [
+        {
+         "id": "eUUWq0uwPng"
+        },
+        {
+         "id": "2oQXiY1Cskw"
+        },
+        {
+         "id": "iovHVVwgfYo"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "Aulas em texto: https://dev.java/learn/api/collections-framework/ · https://dev.java/learn/api/streams/",
+       "checks": [],
+       "frase": "escolha a coleção pelo que precisa fazer, e use stream para dizer o resultado em vez do passo a passo.",
+       "cartoes": [
+        {
+         "id": "J3.2:147qld4",
+         "f": "Coleção sem repetidos?",
+         "v": "Set"
+        },
+        {
+         "id": "J3.2:jun9a4",
+         "f": "Escolher itens num stream?",
+         "v": "filter"
+        },
+        {
+         "id": "J3.2:1tyhgm3",
+         "f": "Remover enquanto percorre?",
+         "v": "removeIf"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "J3.2:eibzns",
+         "p": "De uma lista de pessoas, os nomes das maiores de 18, em ordem alfabética."
+        }
+       ],
+       "fontes": "Coleções https://dev.java/learn/api/collections-framework/ · Streams https://dev.java/learn/api/streams/",
+       "depois": ""
+      },
+      {
+       "id": "J3.3",
+       "cod": "J3.3",
+       "nome": "Threads",
+       "videos": [
+        {
+         "id": "v5l30QMKv6c"
+        },
+        {
+         "id": "oWoU0uTEaA0"
+        },
+        {
+         "id": "uR0zWNqJ5a8"
+        },
+        {
+         "id": "_GJpaxk-QHY"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "threads fazem várias coisas ao mesmo tempo, e o perigo está no que elas dividem.",
+       "cartoes": [
+        {
+         "id": "J3.3:1nwrqqn",
+         "f": "start ou run cria a thread?",
+         "v": "start"
+        },
+        {
+         "id": "J3.3:1nicu3k",
+         "f": "volatile resolve n++?",
+         "v": "não"
+        },
+        {
+         "id": "J3.3:1kftl0m",
+         "f": "Como evitar deadlock?",
+         "v": "pegar as travas na mesma ordem"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "J3.3:1xht17a",
+         "p": "Contador com 2 threads, com e sem `synchronized`."
+        }
+       ],
+       "fontes": "",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "J4",
+     "cod": "J4",
+     "nome": "API com Spring Boot",
+     "horas": 20,
+     "intro": "Guias oficiais: https://spring.io/guides",
+     "checks": [],
+     "notion": [
+      "3b24e8bf244581b58e91c26c0d84fd1d",
+      "3b24e8bf2445811f84f9fb6f811941d8"
+     ],
+     "topicos": [
+      {
+       "id": "J4.1",
+       "cod": "J4.1",
+       "nome": "Primeira API",
+       "videos": [
+        {
+         "id": "zu2z4F0g91Y"
+        },
+        {
+         "id": "I06nhOKPHrQ"
+        },
+        {
+         "id": "vXz-iQpfjCA"
+        },
+        {
+         "id": "of_GfJlXZPk"
+        },
+        {
+         "id": "Ek89d3qxnTY"
+        }
+       ],
+       "extras": [
+        {
+         "id": "wlYvA2b1BWI"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "",
+       "checks": [],
+       "frase": "Spring Boot monta a estrutura, e você escreve as regras do seu problema.",
+       "cartoes": [
+        {
+         "id": "J4.1:1gqnkr2",
+         "f": "Onde fica a regra de negócio?",
+         "v": "service"
+        },
+        {
+         "id": "J4.1:xqz52u",
+         "f": "O que ativa a validação do DTO?",
+         "v": "@Valid"
+        },
+        {
+         "id": "J4.1:1b01h1m",
+         "f": "Código ao criar?",
+         "v": "201"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "J4.1:1q33qdt",
+         "p": "API de tarefas com criar, listar, editar e apagar."
+        }
+       ],
+       "fontes": "Spring Guides https://spring.io/guides · Referência https://docs.spring.io/spring-boot/reference/",
+       "depois": ""
+      },
+      {
+       "id": "J4.2",
+       "cod": "J4.2",
+       "nome": "Banco com JPA e documentação",
+       "videos": [
+        {
+         "id": "vr2_rCtbOQI"
+        },
+        {
+         "id": "8PXIQ6L_WWM"
+        },
+        {
+         "id": "vsri7np-T-k"
+        },
+        {
+         "id": "iMMm93r_baI"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [
+        "3b24e8bf2445814fa54ac840bfc33140"
+       ],
+       "guias": "",
+       "checks": [],
+       "frase": "JPA traduz objeto em tabela; ajuda muito, desde que você saiba que SQL ele está fazendo.",
+       "cartoes": [
+        {
+         "id": "J4.2:ua7s6",
+         "f": "Uma consulta por item?",
+         "v": "N+1"
+        },
+        {
+         "id": "J4.2:s4hvhp",
+         "f": "Onde vai @Transactional?",
+         "v": "no service"
+        },
+        {
+         "id": "J4.2:14tcjij",
+         "f": "ddl-auto em produção?",
+         "v": "validate"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "J4.2:x68uxc",
+         "p": "Ligar a API ao PostgreSQL e criar um relacionamento."
+        }
+       ],
+       "fontes": "Spring Data JPA https://docs.spring.io/spring-data/jpa/reference/ · Vlad Mihalcea https://vladmihalcea.com/",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "J5",
+     "cod": "J5",
+     "nome": "Segurança e testes",
+     "horas": 16,
+     "intro": "",
+     "checks": [],
+     "notion": [
+      "3b24e8bf2445813ea516e960e4e083f9",
+      "3b24e8bf2445819b8524e4c4cd85a445"
+     ],
+     "topicos": [
+      {
+       "id": "J5.1",
+       "cod": "J5.1",
+       "nome": "Login, JWT e testes",
+       "videos": [
+        {
+         "id": "BmzJ43xMweA"
+        },
+        {
+         "id": "WFZor9kVrf0"
+        },
+        {
+         "id": "rBdPPHq7REw"
+        },
+        {
+         "id": "T6ChO8LQxRE"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "Testes: https://spring.io/guides/gs/testing-web",
+       "checks": [],
+       "frase": "segurança responde \"quem é?\" e \"pode?\", e teste garante que a resposta continua certa amanhã.",
+       "cartoes": [
+        {
+         "id": "J5.1:sj4oqr",
+         "f": "JWT é secreto?",
+         "v": "não, só assinado"
+        },
+        {
+         "id": "J5.1:1svzj1m",
+         "f": "Sem token, qual código?",
+         "v": "401"
+        },
+        {
+         "id": "J5.1:14z81wa",
+         "f": "Banco real em teste?",
+         "v": "Testcontainers"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "J5.1:161uf56",
+         "p": "Garantir com teste que um usuário não lê dado de outro."
+        }
+       ],
+       "fontes": "Spring Security https://docs.spring.io/spring-security/reference/ · OWASP JWT https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html · Testcontainers https://java.testcontainers.org/",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "J6",
+     "cod": "J6",
+     "nome": "Colocar no ar",
+     "horas": 14,
+     "intro": "",
+     "checks": [],
+     "notion": [
+      "3b24e8bf2445815d8b79e7ad6564d53e",
+      "3b24e8bf2445810e8dfec8647f847865",
+      "3b24e8bf244581ba8d26db4050f0b29d"
+     ],
+     "topicos": [
+      {
+       "id": "J6.1",
+       "cod": "J6.1",
+       "nome": "Docker, automação e projeto",
+       "videos": [
+        {
+         "id": "ntbpIfS44Gw"
+        },
+        {
+         "id": "DdoncfOdru8"
+        },
+        {
+         "id": "F51HlrEeedw"
+        }
+       ],
+       "extras": [
+        {
+         "id": "df_WMXk7JxE"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "Guias: https://docs.docker.com/get-started/ · https://learn.microsoft.com/pt-br/training/paths/github-actions/",
+       "checks": [],
+       "frase": "colocar no ar é fazer funcionar igual em qualquer lugar, sozinho, e saber quando algo quebra.",
+       "cartoes": [
+        {
+         "id": "J6.1:1xbqyg6",
+         "f": "Dados do banco somem ao recriar?",
+         "v": "faltou volume"
+        },
+        {
+         "id": "J6.1:h946qv",
+         "f": "Por que duas etapas?",
+         "v": "imagem menor e com menos superfície de ataque"
+        },
+        {
+         "id": "J6.1:12xaxpq",
+         "f": "Entre containers, uso localhost?",
+         "v": "não, o nome do serviço"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "J6.1:1axbo3d",
+         "p": "Projeto final: API segura de gestão de incidentes, com login, PostgreSQL, testes, Docker e README. Junta Java com Blue Team."
+        }
+       ],
+       "fontes": "Docker https://docs.docker.com/get-started/ · GitHub Actions https://docs.github.com/pt/actions · The Twelve-Factor App https://12factor.net/pt_br/",
+       "depois": "**Provas gratuitas:** https://www.hackerrank.com/skills-verification/java_basic · https://www.hackerrank.com/skills-verification/rest_api_intermediate"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "avulso": {
+  "guia": "- Cada **módulo** (###) tem **tópicos** (####). Transforme cada tópico em uma tela.\n- `▶` lista os vídeos na ordem, com o ID do YouTube. Endereço: `https://www.youtube.com/watch?v=ID`. Dentro do app: `https://www.youtube-nocookie.com/embed/ID`.\n- `➕` são vídeos extras: ficam recolhidos em \"quero ver mais\".\n- `🎓` é a aula inteira do curso (1h a 2h30), para quem quiser ver tudo. As do CS50x são as versões dubladas em português do canal oficial.\n- **Anotação completa** já vem pronta. Mostrar inteira, bonita e dividida em blocos. Abaixo dela fica o espaço para as minhas.\n- **Cartões** (dentro da anotação) viram cartões de virar, com repetição espaçada.\n- **Fontes** ficam no fim, em letra menor, com link.\n- **Exercícios** trazem a resposta entre colchetes. Mostrar a pergunta e só revelar a resposta quando eu tocar.\n- `📖` é o meu capítulo completo no Notion, para aprofundar. Endereço: `https://app.notion.com/p/ID`.\n- **Eu não preciso assistir a cursos inteiros.** Os vídeos listados já são a seleção.",
+  "estudos": "São as 13 trilhas do meu cronograma antigo consolidadas em 30 módulos, em uma lista única. Os títulos \"Base\", \"IA\", \"Blue Team e Forense\" e \"Java\" são só divisórias dentro da mesma tela. Um curso principal por módulo.\n\n**Ordem sugerida:** Base → IA → Blue Team e Forense → Java. IA e forense vêm antes do Java porque minha ideia de pesquisa no mestrado junta as duas. Eu posso trocar a ordem com um toque.\n\n**Ritmo:** 1h30 por semana até a prova do ITA; depois, 8h por semana. Calcular as previsões pelas horas de cada módulo, sem datas fixas.\n\n**Curso que consolida:** o CS50x, de Harvard, cobre lógica, memória, estruturas de dados, Python, SQL e web num curso só, gratuito, com exercícios corrigidos e certificado. É o fio da Base. O canal oficial tem todas as aulas **dubladas em português**, e elas já estão nos tópicos com 🎓. Página do curso: https://cs50.harvard.edu/x/. Cada semana em `https://cs50.harvard.edu/x/weeks/N/`, com os exercícios em `https://cs50.harvard.edu/x/psets/N/`. Mostrar esses dois links nos tópicos que têm aula do CS50x. Para o certificado, é preciso entregar os exercícios no site. Muda de edição todo ano: conferir se a ordem continua igual.",
+  "biblioteca": "Lista recolhida, com busca. São os outros materiais do meu cronograma antigo.\n\n- **Base:** Nand2Tetris https://www.nand2tetris.org/ · Missing Semester https://missing.csail.mit.edu/2026/ · CS50P https://cs50.harvard.edu/python/ · Pro Git https://git-scm.com/book/pt-br/v2 · MIT matemática discreta https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/ · Use The Index, Luke https://use-the-index-luke.com/ · PostgreSQL https://www.postgresql.org/docs/current/tutorial.html\n- **IA:** An Introduction to Statistical Learning https://www.statlearning.com/ · Interpretable ML https://christophm.github.io/interpretable-ml-book/ · Deep Learning https://www.deeplearningbook.org/ · Álgebra linear, 3Blue1Brown https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab · StatQuest https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF\n- **Blue Team:** Hackers do Bem https://hackersdobem.org.br/formacao · SC-900 https://learn.microsoft.com/pt-br/training/courses/sc-900t00 · Security Onion https://docs.securityonion.net/en/3/main/introduction/ · MISP https://www.misp-project.org/documentation/ · YARA https://yara.readthedocs.io/en/latest/\n- **Forense:** OpenLearn https://www.open.edu/openlearn/science-maths-technology/digital-forensics/content-section-0 · Autopsy https://www.autopsy.com/ · 13Cubed https://www.youtube.com/@13Cubed · OpenSecurityTraining2 https://opensecuritytraining.info/\n- **Java:** Maratona Java, DevDojo https://www.youtube.com/playlist?list=PL62G310vn6nFIsOCC0H-C2infYgwm8SWW · Spring Boot https://docs.spring.io/spring-boot/reference/\n- **Idiomas:** TV5MONDE https://apprendre.tv5monde.com/ · RFI https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/ · BBC https://www.bbc.co.uk/learningenglish\n- **Pesquisa e escrita:** Metodologia Científica, Univesp https://integra.univesp.br/courses/1906/modules · Zotero https://www.zotero.org/support/quick_start_guide",
+  "provas": "Matemática: `https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_{ANO}-{S}oSem.pdf`\nInglês: `https://www.civil.ita.br/posgrad/Prova_Selecao_Ingles_PG-EIA_{ANO}-{S}oSem.pdf`\n\n| Prova | Uso |\n| --- | --- |\n| 2025-1 | Diagnóstico de 04/01 |\n| 2025-2 | Simulado de 29/03 |\n| 2026-1 | Simulado de 26/04 |\n| 2026-2 | Simulado de 03/05 |\n| 2027-1 | Simulado de 10/05. O PDF traz o gabarito: não abrir antes |\n| 2024-2, 2024-1, 2023-2, 2023-1, 2022-2, 2022-1 | Questões por tema, aos sábados |\n\n**Mais exercícios:** https://github.com/eduardodba/ita-mestrado-matematica (feito por estudante, não oficial) · https://portaldaobmep.impa.br\n\n**Inglês:** meu nível já é avançado. Fazer as provas junto com os simulados e anotar o vocabulário de matemática que travar."
+ }
+}

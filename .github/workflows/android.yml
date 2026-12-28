@@ -1,0 +1,68 @@
+name: App Android
+# Monta o APK com o app inteiro dentro e abre num emulador para conferir.
+# O APK sai sem assinatura de propósito: a chave não fica no GitHub, a assinatura é feita fora daqui.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['android/**', 'src/**', 'public/**', 'index.html', 'package-lock.json', 'package.json', 'capacitor.config.json', '.github/workflows/android.yml', '.github/android/**']
+  push:
+    branches: [main]
+    paths: ['android/**', 'src/**', 'public/**', 'index.html', 'package-lock.json', 'package.json', 'capacitor.config.json']
+permissions:
+  contents: write # só para o rascunho de release, que apenas quem tem acesso ao repositório vê
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 17, cache: gradle }
+      - run: npm ci
+      - run: npm run android
+      - run: ./gradlew assembleRelease assembleDebug --no-daemon
+        working-directory: android
+      - name: Guardar o APK num rascunho de release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir saida && cp android/app/build/outputs/apk/release/app-release-unsigned.apk saida/Lunario-sem-assinatura.apk
+          gh release delete rascunho-android --yes 2>/dev/null || true
+          gh release create rascunho-android --draft --title "Lunário para Android (rascunho)" --notes "Montado de $GITHUB_SHA. Falta assinar." saida/*
+      - uses: actions/upload-artifact@v4
+        with: { name: teste, path: android/app/build/outputs/apk/debug/app-debug.apk, retention-days: 3 }
+  abrir:
+    needs: montar
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: teste, path: teste }
+      - name: Preparar a máquina para o emulador
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          mkdir saida
+      - name: Abrir no emulador
+        timeout-minutes: 14
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -no-metrics
+          script: bash .github/android/abrir.sh
+      - name: Guardar as telas no rascunho
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: for f in saida/*; do [ -s "$f" ] && gh release upload rascunho-android "$f" --clobber || true; done

@@ -1,0 +1,18 @@
+// Conversa com o WebView do app aberto no emulador.
+const [fase] = process.argv.slice(2), alvos = await (await fetch('http://127.0.0.1:9222/json')).json(), ws = new WebSocket(alvos.find(a => a.type === 'page').webSocketDebuggerUrl)
+await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no })
+let n = 0
+const js = expression => new Promise(ok => { const id = ++n, f = m => { const r = JSON.parse(m.data); if (r.id === id) { ws.removeEventListener('message', f); ok(r.result?.exceptionDetails ? `ERRO ${JSON.stringify(r.result.exceptionDetails).slice(0, 300)}` : r.result?.result?.value) } }; ws.addEventListener('message', f); ws.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression, awaitPromise: true, returnByValue: true } })) })
+const dorme = ms => new Promise(ok => setTimeout(ok, ms)), tocar = t => js(`(()=>{const b=[...document.querySelectorAll('button')].find(b=>(b.getAttribute('aria-label')||b.textContent).trim()===${JSON.stringify(t)});b?.click();return !!b})()`)
+const certo = (ok, o) => { console.log(ok ? 'ok' : 'FALHOU', o); if (!ok) process.exitCode = 1 }
+if (fase === 'primeira') {
+  certo(await tocar('Começar'), 'boas-vindas'); await dorme(600); certo(await tocar('Pular'), 'pular os números'); await dorme(1200)
+  certo(await js(`!!document.querySelector('.ceu .luma')`), 'Hoje com a Luma')
+  certo(await tocar('Fazer um check-up'), 'marcar uma pendência'); await dorme(1200)
+} else {
+  certo(await js(`!!document.querySelector('[role=checkbox][aria-label="Fazer um check-up"][aria-checked=true]')`), 'a pendência continua marcada depois de fechar')
+  await js(`location.hash='#/topico/ita-1.1'`); await dorme(2500); certo((await js(`document.querySelector('.nota')?.textContent.length??0`)) > 500, 'anotação aberta sem internet do app')
+  await js(`location.hash='#/treino'`); await dorme(1500); certo(await js(`document.querySelectorAll('.previa,.preparo').length`) > 0, 'treino')
+}
+certo(await js('document.documentElement.scrollWidth<=innerWidth'), 'nada vaza para o lado')
+ws.close()
