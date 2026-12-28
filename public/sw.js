@@ -8,7 +8,7 @@ self.addEventListener('install', e => {
   self.skipWaiting()
   e.waitUntil((async () => {
     const pagina = await caches.open(PAGINA), pecas = await caches.open(PECAS)
-    await pagina.addAll([CASA, `${CASA}luma.svg`, `${CASA}manifest.webmanifest`])
+    await pagina.addAll([CASA, `${CASA}logo.svg`, `${CASA}manifest.webmanifest`])
     const xs = (await lista()).filter(u => COM_HASH.test(u))
     // em grupos pequenos, para não travar a rede; se um falhar, ele entra quando for usado
     for (let i = 0; i < xs.length; i += 6) await Promise.all(xs.slice(i, i + 6).map(async u => { if (!await pecas.match(u)) await pecas.add(u).catch(() => {}) }))

@@ -1,7 +1,7 @@
 import { ExternalLink, Minus, Plus, Timer } from 'lucide-react'
 import { useState } from 'react'
 import { comecarFoco } from '../pecas/Foco'
-import { avisar, Campo, CampoNumero, Folha, Marca, Secao, Titulo, Vazio } from '../pecas/Ui'
+import { AbasEstudo, avisar, Campo, CampoNumero, Folha, Marca, Secao, Titulo, Vazio } from '../pecas/Ui'
 import { DIAS, extenso, falaHora, hoje, relativa } from '../lib/datas'
 import { mudar, novoId, useEstado } from '../lib/estado'
 import type { Materia } from '../lib/tipos'
@@ -12,7 +12,7 @@ export function Faculdade() {
   const muda = (id: string, f: (x: Materia) => void) => mudar(x => { const y = x.materias.find(z => z.id === id); if (y) f(y) })
   const nova = () => { const id = novoId(); mudar(x => { x.materias.push({ id, nome: '', faltas: 0, prazos: [] }) }); setEd(id) }
   const fechar = () => { if (m && !m.nome.trim()) mudar(x => { x.materias = x.materias.filter(y => y.id !== m.id) }); setEd(null) }
-  return <><Titulo volta="hoje" sub="Os prazos aparecem em Hoje uma semana antes.">Faculdade</Titulo>
+  return <><Titulo sub="Os prazos aparecem no Início uma semana antes.">Estudos</Titulo><AbasEstudo atual="faculdade" />
     <Secao titulo="Noites de aula"><EscolherNoites valor={e.config.noites} aoMudar={v => mudar(x => { x.config.noites = v; x.config.ferias = false; const p = x.pendencias.find(y => y.id === 'p-noites'); if (p && v.length) p.feita ??= h })} /><p className="nota-p">A semana inteira se remonta em volta das aulas.</p></Secao>
     {!e.materias.length && <Vazio>As matérias entram aqui depois da matrícula.</Vazio>}
     {e.materias.map(x => <section key={x.id} className="materia"><header><button type="button" className="item-texto" onClick={() => setEd(x.id)}><h2>{x.nome || 'Sem nome'}</h2><p>{[x.dia !== undefined && DIAS[x.dia], x.hora && falaHora(x.hora), x.local && !/^https?:/.test(x.local) && x.local].filter(Boolean).join(', ') || 'Toque para preencher'}</p></button>{x.local && /^https?:\/\//.test(x.local) && <a className="icone" href={x.local} target="_blank" rel="noopener noreferrer" aria-label="Abrir a aula"><ExternalLink size={20} /></a>}<button type="button" className="icone" aria-label={`Começar 25 min de foco em ${x.nome}`} onClick={() => comecarFoco('facul', x.nome, 25)}><Timer size={21} /></button></header>

@@ -1,6 +1,7 @@
 import type { Bloco, Estado, TipoBloco, Troca } from './tipos'
-import { FIXOS } from '../dados/rotina'
+import { fixosDe, TRABALHO } from '../dados/rotina'
 import { diaSemana, mais, minutos, segunda } from './datas'
+import { folgaEm } from './feriados'
 
 export type Noite = 'aula' | 'treino-estudo' | 'estudo' | 'treino-folga'
 const UTEIS = [1, 2, 3, 4]
@@ -40,10 +41,10 @@ const NOITES: Record<Noite, (d: number) => Bloco[]> = {
 }
 
 /** A semana inteira como a regra monta, antes das mudanças feitas à mão. */
-export function semanaPadrao(aulas: number[], horas = { acordar: '06:00', skincare: '22:00', dormir: '22:30' }): Bloco[] {
+export function semanaPadrao(aulas: number[], horas = { acordar: '06:00', skincare: '22:00', dormir: '22:30' }, trabalho = TRABALHO): Bloco[] {
   const tipos = tiposDeNoite(aulas), out: Bloco[] = []
   for (const d of [1, 2, 3, 4, 5]) {
-    for (const f of FIXOS) out.push(bloco(d, f.slug, f.slug === 'manha' ? horas.acordar : f.ini, f.fim, f.nome, f.slug === 'almoco' ? 'pausa' : 'fixo'))
+    for (const f of fixosDe(trabalho)) out.push(bloco(d, f.slug, f.slug === 'manha' ? horas.acordar : f.ini, f.fim, f.nome, f.slug === 'almoco' ? 'pausa' : 'fixo'))
     out.push(...NOITES[tipos[d]](d))
     if (tipos[d] === 'aula') out.push(bloco(d, 'skincare', '23:00', '23:20', 'Skincare rápido', 'cuidado', { marca: true }), bloco(d, 'dormir', '23:20', '23:59', 'Dormir', 'pausa'))
     else out.push(bloco(d, 'skincare', horas.skincare, horas.dormir, 'Skincare e separar as coisas de amanhã', 'cuidado', { marca: true }), bloco(d, 'dormir', horas.dormir, '23:59', 'Dormir', 'pausa'))
@@ -91,7 +92,7 @@ export const treinoLiberado = (e: Pick<Estado, 'prontoTreino' | 'config'>, data:
 /** Todos os blocos da semana que contém a data. */
 export function semanaDe(e: Estado, data: string): Bloco[] {
   const seg = segunda(data)
-  let bs = semanaPadrao(noitesDe(e, data), e.config.horas)
+  let bs = semanaPadrao(noitesDe(e, data), e.config.horas, e.config.trabalho).filter(b => b.tipo !== 'fixo' && !b.id.endsWith(':almoco') || !folgaEm(e, dataDoDia(seg, b.dia)))
   bs = aplicarTrocas(bs, { ...e.trocas.sempre, ...e.trocas.semanas[seg] })
   return bs.map(b => b.tipo === 'treino' && !treinoLiberado(e, dataDoDia(seg, b.dia)) ? { ...b, tipo: 'leve' as const, nome: 'Movimento leve ou descanso' } : b)
     .sort((a, b) => minutos(a.ini) - minutos(b.ini))
@@ -113,6 +114,7 @@ export function tipoDoDia(e: Estado, data: string) {
   if (data < e.config.inicio) return 'Antes do começo'
   if (e.dias[data]?.corrido) return 'Dia corrido'
   const d = diaSemana(data)
+  const folga = folgaEm(e, data); if (folga && d > 0 && d < 6) return folga
   if (d === 6) return 'Sábado de provas'
   if (d === 0) return 'Domingo de respiro'
   return NOME_NOITE[tiposDeNoite(noitesDe(e, data))[d]]

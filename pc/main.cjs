@@ -38,11 +38,16 @@ function aplicar() {
 const faxina = () => { try { for (const n of fs.readdirSync(VERSOES)) if (n !== String(emUso)) fs.rmSync(path.join(VERSOES, n), { recursive: true, force: true }) } catch { /* nenhuma baixada */ } }
 ipcMain.handle('procurar', () => procurar())
 ipcMain.handle('aplicar', aplicar)
+// só o endereço secreto do Google Agenda, só leitura
+ipcMain.handle('agenda', async (e, url) => {
+  if (e.sender !== win?.webContents || !/^https:\/\/calendar\.google\.com\/calendar\/ical\/[^\s?#]+\.ics$/.test(String(url))) throw new Error('Endereço recusado.')
+  return (await pega(url)).toString('utf8')
+})
 ipcMain.on('pronto', (e, v) => { if (e.sender === win?.webContents && v === emUso) clearTimeout(espera) })
 
 function abrir() {
   const lugar = ler()
-  win = new BrowserWindow({ ...(cabe(lugar) ? lugar : { width: 1080, height: 820 }), minWidth: 380, minHeight: 560, show: false, icon: ICONE, title: 'Lunário', backgroundColor: '#0f1f19', webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true } })
+  win = new BrowserWindow({ ...(cabe(lugar) ? lugar : { width: 1080, height: 820 }), minWidth: 380, minHeight: 560, show: false, icon: ICONE, title: 'Lunário', backgroundColor: '#0b0806', webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true } })
   win.once('ready-to-show', () => win.show())
   win.on('close', () => { try { fs.writeFileSync(LUGAR, JSON.stringify(win.getNormalBounds())) } catch { /* perde só a posição da janela */ } })
   // links de fora abrem no navegador da pessoa; a janela nunca sai do app
@@ -80,9 +85,9 @@ function testar() {
       await js(`[...document.querySelectorAll('button')].find(b => b.innerText === 'Começar').click()`); await dorme(500); await js(`[...document.querySelectorAll('button')].find(b => b.innerText === 'Pular').click()`); await dorme(1500)
       const x = await procurar({ fonte: `${fonte}boa/`, chave }); confere(x.r === 'pronta' && x.v === boa, `busca: ${JSON.stringify(x)}`)
       confere(aplicar(), 'não trocou'); await dorme(5000)
-      const d = await js(`({ v: document.documentElement.dataset.versao, dentro: !!document.querySelector('.ceu .luma') })`); confere(emUso === boa && d.v === '9.0.1' && d.dentro, `depois da troca: ${JSON.stringify(d)}`)
+      const d = await js(`({ v: document.documentElement.dataset.versao, dentro: !!document.querySelector('.luma') })`); confere(emUso === boa && d.v === '9.0.1' && d.dentro, `depois da troca: ${JSON.stringify(d)}`)
       const y = await procurar({ fonte: `${fonte}quebrada/`, chave }); confere(y.r === 'pronta' && y.v === quebrada && aplicar(), `versão quebrada: ${JSON.stringify(y)}`)
-      await dorme(31_000); confere(emUso === boa && await js(`!!document.querySelector('.ceu .luma')`), `não voltou: ${emUso}`)
+      await dorme(31_000); confere(emUso === boa && await js(`!!document.querySelector('.luma')`), `não voltou: ${emUso}`)
       fim(true, 'tela, atualização com os dados no lugar e volta da versão que não abre')
     } catch (e) { fim(false, String(e)) }
   })())

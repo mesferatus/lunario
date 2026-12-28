@@ -18,7 +18,7 @@ const PRONTA = 'lunario:versao-pronta', MANUAL = 'lunario:atualiza-manual'
 
 export interface Pacote { v: number; nativo: number; arquivos: { n: string; h: string }[] }
 export type Achado = { r: 'pronta' | 'apk'; v: number } | { r: 'atual' | 'erro' }
-interface PontePC { procurar(): Promise<Achado>; aplicar(): Promise<boolean>; pronto(v: number): void }
+interface PontePC { agenda?(url: string): Promise<string>; procurar(): Promise<Achado>; aplicar(): Promise<boolean>; pronto(v: number): void }
 export const pc = typeof window === 'undefined' ? undefined : (window as unknown as { lunarioPC?: PontePC }).lunarioPC
 export const seAtualiza = nativo || !!pc
 const Versao = registerPlugin<{ usar(o: { v: string }): Promise<void>; pronto(): Promise<{ ruim?: string }> }>('Versao')

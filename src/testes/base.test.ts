@@ -27,7 +27,7 @@ test('no "Meu tema" qualquer cor escolhida continua legível', () => {
 })
 test('atualizar completa o que falta e não apaga nada', () => {
   const antigo = { v: 1, checks: { 'topico:ita-1.1': '2027-01-10' }, notas: { x: { html: 'oi', fotos: [] } }, config: { nomeLuma: 'Lua' }, pendencias: [], campoDoFuturo: { a: 1 } }, e = normalizar(antigo)
-  expect(e.checks).toEqual(antigo.checks); expect(e.notas).toEqual(antigo.notas); expect(e.config.nomeLuma).toBe('Lua'); expect(e.config.temaEscuro).toBe('bosque'); expect(e.pendencias).toEqual([]); expect((e as unknown as typeof antigo).campoDoFuturo).toEqual({ a: 1 }); expect(e.metas.length).toBe(METAS.length)
+  expect(e.checks).toEqual(antigo.checks); expect(e.notas).toEqual(antigo.notas); expect(e.config.nomeLuma).toBe('Lua'); expect(e.config.temaEscuro).toBe('cafe'); expect(e.pendencias).toEqual([]); expect((e as unknown as typeof antigo).campoDoFuturo).toEqual({ a: 1 }); expect(e.metas.length).toBe(METAS.length)
 })
 test('entende dia e hora no texto', () => {
   const h = new Date(2027, 1, 2) // terça

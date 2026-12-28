@@ -3,36 +3,46 @@ export type TipoBloco = 'fixo' | 'aula' | 'treino' | 'leve' | 'ita' | 'estudos' 
 export interface Bloco { id: string; dia: number; ini: string; fim: string; nome: string; tipo: TipoBloco; /** tem check */ marca?: boolean; /** pode mudar de lugar */ solto?: boolean; opcional?: boolean; mudou?: boolean }
 export interface Troca { dia?: number; ini?: string; fim?: string; cancelado?: boolean }
 
-export interface Pendencia { id: string; texto: string; data?: string; hora?: string; feita?: string; largada?: string; de?: string }
+export interface Repete { cada: number; unidade: 'dia' | 'semana' | 'mes'; /** dias da semana, 0 = domingo; só vale para semana */ dias?: number[] }
+export interface Pendencia { id: string; texto: string; data?: string; hora?: string; feita?: string; largada?: string; de?: string; repete?: Repete; /** a repetição que criou esta */ veio?: string; sub?: { id: string; t: string; feito?: string }[]; /** minutos antes da hora; -1 não avisa */ avisar?: number }
 export type Motivo = 'teoria' | 'conta' | 'leitura' | 'tempo'
 export interface Erro { id: string; questao: string; tema: string; motivo: Motivo; resolucao: string; foto?: string; criado: string; volta?: string; refeito?: string; origem?: string }
-export interface Serie { carga?: number; reps?: number; ok?: boolean }
-export interface Treino { id: string; letra: string; data: string; fim?: string; curto?: boolean; ex: Record<string, { nome: string; series: Serie[] }> }
+export interface Serie { carga?: number; reps?: number; ok?: boolean; /** repetições que ainda sobravam */ sobra?: number }
+export interface Treino { id: string; letra: string; data: string; fim?: string; curto?: boolean; ex: Record<string, { nome: string; series: Serie[] }>; /** como o corpo ficou depois, de 0 a 3 */ sentiu?: { onde: string; quanto: number; nota?: string } }
 export interface Peso { data: string; kg: number }
 export interface Medida { data: string; cintura?: number; quadril?: number; coxa?: number; foto?: string }
-export interface Prazo { id: string; nome: string; data: string; tipo: 'prova' | 'trabalho'; feito?: string; nota?: string }
-export interface Materia { id: string; nome: string; dia?: number; hora?: string; local?: string; faltas: number; limiteFaltas?: number; prazos: Prazo[] }
-export interface Cuidado { id: string; nome: string; cada: number | null; unidade: 'dias' | 'meses'; ultima?: string; fds?: boolean; grupo: 'casa' | 'corpo' }
-export interface Tiragem { id: string; data: string; pergunta: string; cartas: string[]; leitura: string }
-export interface Ritual { id: string; nome: string; quando?: string; feito?: string }
-export interface Meta { id: string; nome: string; nota?: string; passos: { id: string; t: string; feito?: string }[] }
+export interface Prazo { id: string; nome: string; data: string; tipo: 'prova' | 'trabalho'; feito?: string; nota?: string; valor?: number; peso?: number }
+export interface Aula { dia: number; hora?: string; local?: string }
+export interface Materia { id: string; nome: string; dia?: number; hora?: string; local?: string; /** outros dias da mesma matéria */ outras?: Aula[]; media?: number; faltas: number; limiteFaltas?: number; prazos: Prazo[] }
+export interface Cuidado { id: string; nome: string; cada: number | null; unidade: 'dias' | 'meses'; ultima?: string; fds?: boolean; grupo: 'casa' | 'corpo'; historico?: string[]; marcado?: { data: string; hora?: string; onde?: string } }
+export interface Tiragem { id: string; data: string; tipo?: string; pergunta: string; cartas: string[]; leitura: string }
+export interface Ritual { id: string; nome: string; quando?: string; feito?: string; /** fase da lua em que volta: 0 nova, 1 crescente, 2 cheia, 3 minguante */ fase?: number }
+export interface Meta { id: string; nome: string; nota?: string; prazo?: string; passos: { id: string; t: string; feito?: string }[] }
 export interface DataImportante { id: string; nome: string; data?: string; quando?: string; link?: string }
 export interface MeuExercicio { id: string; p: string; r: string; foto?: string }
 export interface Artigo { id: string; grupo: string; titulo: string; autores: string; link: string; nota: string }
 export interface Tese { intro: string; pergunta: string; comoLer: string; notas: string; artigos: Artigo[]; checks: { id: string; t: string }[]; colunas: string[]; campos: string[] }
 
+export interface Periodo { ini: string; fim?: string }
+export interface DiaCiclo { fluxo?: number; sinais?: string[]; nota?: string }
+export interface Evento { id: string; nome: string; data: string; ini?: string; fim?: string; onde?: string }
+export interface Simulado { id: string; prova: string; data: string; min: number; comecou: string; fim?: string; /** letra marcada em cada questão */ marcou: string[]; gabarito: string[] }
+export interface ExercicioMeu { id: string; nome: string; desenho: string; series: number; min: number; max: number; unidade?: 's'; lado?: string; descanso: number; dica: string; alternativa: { nome: string; desenho: string } }
+
 export interface Estado {
   v: number
   boasVindas?: string
   config: {
-    nomeLuma: string; esconderLuma: boolean; pouco: boolean
+    nome?: string; letraTema?: boolean; menuCurto?: boolean; nomeLuma: string; esconderLuma: boolean; pouco: boolean
     temaModo: 'sistema' | 'horario' | 'lua' | 'fixo'; temaEscuro: string; temaClaro: string; tema: string; meuTema?: MeuTema
     /** o que flutua no fundo: só no céu de Hoje, em todas as telas ou em nenhuma */
     ar: 'ceu' | 'tudo' | 'nada'; sons: boolean; vibra: boolean
     letra: number; roupa: string
     noites: number[]; ferias: boolean; inicio: string
     horas: { acordar: string; dormir: string; skincare: string }
-    lembretes: { ligado: boolean; manha: boolean; noite: boolean; preparar: boolean; dormir: boolean }
+    trabalho: { ida: string; entrada: string; almoco: string; volta: string; saida: string; casa: string }
+    feriados: boolean; folgas: { data: string; nome: string }[]
+    lembretes: { ligado: boolean; manha: boolean; noite: boolean; preparar: boolean; dormir: boolean; hora: string; pendencias: boolean; ciclo: boolean }
     provaIta?: string; planilha?: string; visao?: string
     ordem: string[]
   }
@@ -65,4 +75,15 @@ export interface Estado {
   fichas: Record<string, Record<string, string>>
   matriz: Record<string, string>[]
   artigosMeus: Artigo[]
+  /** segundos já vistos de cada vídeo */
+  pontos: Record<string, number>
+  simulados: Simulado[]
+  simuladoAberto?: Simulado
+  /** semana nova de cada módulo do ITA, quando a data da prova muda o plano */
+  planoIta: Record<string, string>
+  /** fichas de treino mudadas pela pessoa: letra → exercícios na ordem */
+  minhasFichas: Record<string, ExercicioMeu[]>
+  fechos: Record<string, { bom?: string; mudar?: string }>
+  ciclo: { periodos: Periodo[]; dias: Record<string, DiaCiclo> }
+  diario: Record<string, { sono?: number; humor?: number }>
 }

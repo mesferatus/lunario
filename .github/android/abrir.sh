@@ -19,6 +19,8 @@ abrir() {
   ligar
   # às vezes o app abre inteiro, mas o emulador não cria a porta de inspeção do WebView: sem ela não há como conferir
   if [ -z "$s" ] && [ -n "$(adb shell pidof $P | tr -d '\r')" ]; then echo "AVISO: app aberto sem porta de inspeção; abrindo de novo"; adb shell am force-stop $P; timeout 60 adb shell am start -W -n $P/.MainActivity; sleep "${1:-10}"; ligar; fi
+  # terceira chance: sair e voltar, que recria a tela sem matar o processo
+  if [ -z "$s" ]; then echo "portas abertas:"; adb shell cat /proc/net/unix | tr -d '\r' | grep devtools; adb shell input keyevent KEYCODE_BACK; sleep 2; timeout 60 adb shell am start -W -n $P/.MainActivity; sleep "${1:-10}"; ligar; fi
 }
 conferir() { timeout 90 node .github/android/conferir.mjs "$@" || { echo "FALHOU: $*"; quem; R=1; }; }
 servir() { [ -n "${S:-}" ] && kill "$S"; (cd "teste/$1" && exec python3 -m http.server 8123 >/dev/null 2>&1) & S=$!; sleep 1; }

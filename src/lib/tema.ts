@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Estado } from './tipos'
 import { DA_LUA, FONTES, fundoDe, temaDe, type Tema } from '../dados/temas'
-import { useEstado } from './estado'
+import { estado, useEstado } from './estado'
 import { fase } from './lua'
 export { contraste } from './cores'
 
@@ -22,11 +22,12 @@ export function useTema(): Tema {
 }
 export const variaveis = (t: Tema): Record<string, string> => ({
   ...Object.fromEntries(Object.entries(t.cor).map(([k, v]) => [`--${k}`, v])),
-  '--titulo': `${FONTES[t.fonte].familia}, Georgia, serif`, '--escala': String(FONTES[t.fonte].escala), '--motivo': fundoDe(t.motivo),
+  '--magico': `${FONTES[t.fonte].familia}, Georgia, serif`, '--escala-m': String(FONTES[t.fonte].escala), '--motivo': fundoDe(t.motivo),
 })
 export function vestir(t: Tema) {
   const h = document.documentElement
   for (const [k, v] of Object.entries(variaveis(t))) h.style.setProperty(k, v)
+  h.classList.toggle('letra-tema', !!estado().config.letraTema)
   h.style.colorScheme = t.escuro ? 'dark' : 'light'
   h.dataset.tema = t.id
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', t.cor.fundo)

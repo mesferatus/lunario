@@ -1,3 +1,4 @@
+import { Protegido } from '../pecas/Tranca'
 import { Repeat2, Square, Timer, TrendingUp } from 'lucide-react'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { Abas, avisar, Barra, Campo, CampoNumero, Folha, Marca, mostra, Secao, Titulo, Vazio } from '../pecas/Ui'
@@ -110,5 +111,5 @@ export function Treino({ aba = 'hoje' }: { aba?: string }) {
   const k = aba === 'curto' ? 'hoje' : aba
   return <><Titulo sub="A ordem segue o último feito, mesmo se faltar um dia.">Treino</Titulo>
     <Abas nome="Partes do treino" atual={k} aoMudar={x => trocar(`treino/${x}`)} itens={[['hoje', 'Hoje'], ['cargas', 'Cargas'], ['corpo', 'Corpo']]} />
-    {k === 'cargas' ? <Cargas /> : k === 'corpo' ? <Corpo /> : <DoDia curto={aba === 'curto'} />}</>
+    {k === 'cargas' ? <Cargas /> : k === 'corpo' ? <Protegido parte="corpo"><Corpo /></Protegido> : <DoDia curto={aba === 'curto'} />}</>
 }

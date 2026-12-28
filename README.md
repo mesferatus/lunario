@@ -63,7 +63,7 @@ Os bonecos do treino são desenhados pelo próprio app em SVG: a pose vem de um 
 
 ## ✦ Temas
 
-São 58 temas prontos em oito pastas: Bosque e ervas, Lua e astros, Bruxaria, Sombrios, Águas, Flores, Fantasias da Luma e Alto contraste. Cada um muda cores, letra, cenário, desenho de fundo, o que flutua no ar e a roupinha da Luma.
+São 59 temas prontos em oito pastas: Bosque e ervas, Lua e astros, Bruxaria, Sombrios, Águas, Flores, Fantasias da Luma e Alto contraste. Cada um muda cores, letra, cenário, desenho de fundo, o que flutua no ar e a roupinha da Luma.
 
 - **Quando trocar:** junto com o aparelho, pelo horário, pela fase da lua ou sempre o mesmo.
 - **Meu tema:** escolha as cores, a paisagem, o desenho e a roupa. O app ajusta o tom se algo ficar difícil de ler.
@@ -78,10 +78,10 @@ O texto de origem fica em `conteudo/ESTUDOS_Lunario.md`. O comando `npm run cont
 
 | Item | Quantidade |
 |---|---|
-| Tópicos | 90 |
-| Vídeos principais | 391 |
-| Cartões de revisão | 270 |
-| Exercícios | 130 |
+| Tópicos | 106 |
+| Vídeos principais | 438 |
+| Cartões de revisão | 496 |
+| Exercícios | 450 |
 
 A revisão dos cartões volta em 1, 3, 7, 16 e 35 dias. O fluxo `Vídeos e links` confere todo mês o que ainda abre.
 

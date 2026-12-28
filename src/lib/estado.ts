@@ -6,15 +6,17 @@ import { CUIDADOS } from '../dados/cuidados'
 import { DATAS, METAS } from '../dados/metas'
 import { PENDENCIAS } from '../dados/rotina'
 
+const TEMA_PADRAO = { temaModo: 'fixo', temaEscuro: 'cafe', temaClaro: 'papiro', tema: 'cafe' } as const
 export const novo = (): Estado => ({
   v: 1,
   config: {
     nomeLuma: 'Luma', esconderLuma: false, pouco: false,
-    temaModo: 'sistema', temaEscuro: 'bosque', temaClaro: 'herbario', tema: 'bosque', ar: 'ceu', sons: false, vibra: true,
+    ...TEMA_PADRAO, ar: 'ceu', sons: false, vibra: true,
     letra: 1, roupa: 'tema',
     noites: [], ferias: false, inicio: '2027-01-04',
     horas: { acordar: '06:00', skincare: '22:00', dormir: '22:30' },
-    lembretes: { ligado: false, manha: true, noite: true, preparar: true, dormir: true },
+    trabalho: { ida: '07:10', entrada: '08:00', almoco: '12:00', volta: '13:00', saida: '17:00', casa: '18:00' }, feriados: true, folgas: [],
+    lembretes: { ligado: false, manha: true, noite: true, preparar: true, dormir: true, hora: '06:20', pendencias: true, ciclo: true },
     ordem: ['base', 'ia', 'blue', 'java'],
   },
   checks: {}, notas: {}, respostas: {}, meusEx: {}, revisao: {}, revistos: {}, erros: [], provas: {},
@@ -22,6 +24,7 @@ export const novo = (): Estado => ({
   prontoTreino: {}, treinos: [], corpo: { pesos: [], medidas: [], plano: '' },
   materias: [], cuidados: structuredClone(CUIDADOS), tiragens: [], rituais: [], kali: '', cartaDoDia: {},
   metas: structuredClone(METAS), datas: structuredClone(DATAS), fichas: {}, matriz: [], artigosMeus: [],
+  pontos: {}, simulados: [], planoIta: {}, minhasFichas: {}, fechos: {}, ciclo: { periodos: [], dias: {} }, diario: {},
 })
 
 const objeto = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x)
@@ -63,7 +66,7 @@ export async function trocarTudo(e: Estado) { atual = e; sujo = true; avisa(); a
 
 export async function carregar() {
   const g = await pegar<unknown>('estado')
-  if (g) atual = normalizar(g)
+  if (g) { atual = normalizar(g); const c = atual.config; if (c.temaModo === 'sistema' && c.temaEscuro === 'bosque' && c.temaClaro === 'herbario' && c.tema === 'bosque') atual = { ...atual, config: { ...c, ...TEMA_PADRAO } } }
   avisa()
   addEventListener('visibilitychange', () => { if (document.hidden) void salvarJa() })
   addEventListener('pagehide', () => void salvarJa())
