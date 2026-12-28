@@ -10077,6 +10077,26 @@
          "id": "S1.1:1xtxay0",
          "f": "Para que o sal?",
          "v": "tornar cada hash único"
+        },
+        {
+         "id": "S1.1:1m6nvo2",
+         "f": "SLE vezes frequência anual?",
+         "v": "ALE, a perda anual esperada"
+        },
+        {
+         "id": "S1.1:16mmoc1",
+         "f": "HMAC prova autoria a terceiros?",
+         "v": "não, os dois lados têm a mesma chave"
+        },
+        {
+         "id": "S1.1:13x66v1",
+         "f": "Backup é que tipo de controle?",
+         "v": "corretivo"
+        },
+        {
+         "id": "S1.1:1sl4bal",
+         "f": "Colisão em hash de 256 bits custa cerca de?",
+         "v": "2 elevado a 128 tentativas"
         }
        ],
        "exercicios": [
@@ -10084,6 +10104,31 @@
          "id": "S1.1:7ka5j1",
          "p": "Guardar senha com criptografia ou hash?",
          "r": "hash próprio para senha, com sal, como Argon2 ou bcrypt"
+        },
+        {
+         "id": "S1.1:2abcdr",
+         "p": "Um ativo de R$ 80 mil perde 25% por evento, 2 vezes por ano. SLE e ALE?",
+         "r": "R$ 20 mil e R$ 40 mil."
+        },
+        {
+         "id": "S1.1:ltxhqn",
+         "p": "Senha e PIN são dois fatores?",
+         "r": "Não. Os dois são algo que sei."
+        },
+        {
+         "id": "S1.1:117rtvq",
+         "p": "Ana quer mandar um arquivo sigiloso e assinado a Bia. Que chaves usa?",
+         "r": "Assina com a privada da Ana e cifra com a pública da Bia."
+        },
+        {
+         "id": "S1.1:1bt7lma",
+         "p": "Classifique: câmera gravando, treinamento, firewall.",
+         "r": "Detectivo e físico; preventivo e administrativo; preventivo e técnico."
+        },
+        {
+         "id": "S1.1:mq18u3",
+         "p": "Todos os usuários têm o mesmo sal. O que se perde?",
+         "r": "Senhas iguais dão hashes iguais, e uma só tabela serve para atacar todos."
         }
        ],
        "fontes": "OWASP, senhas https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html · NIST SP 800-63B https://pages.nist.gov/800-63-4/",
@@ -10156,10 +10201,133 @@
          "id": "S1.2:gnfvy6",
          "f": "Seis funções do CSF 2.0?",
          "v": "governar, identificar, proteger, detectar, responder, recuperar"
+        },
+        {
+         "id": "S1.2:13vei80",
+         "f": "SPF, DKIM e DMARC corretos provam que o remetente é honesto?",
+         "v": "não"
+        },
+        {
+         "id": "S1.2:6ivrhw",
+         "f": "O que o DMARC exige?",
+         "v": "SPF ou DKIM alinhado ao domínio que aparece"
+        },
+        {
+         "id": "S1.2:vg237v",
+         "f": "BIA serve para quê?",
+         "v": "saber o que é crítico e definir RTO e RPO"
+        },
+        {
+         "id": "S1.2:z06qt9",
+         "f": "Primeiro passo de qualquer programa?",
+         "v": "inventário"
         }
        ],
-       "exercicios": [],
+       "exercicios": [
+        {
+         "id": "S1.2:dbemc7",
+         "p": "CVSS 9,8 em máquina isolada, ou 7,2 na lista KEV e exposta: qual primeiro?",
+         "r": "A de 7,2, porque está exposta e é explorada de verdade."
+        },
+        {
+         "id": "S1.2:qqza0f",
+         "p": "Um domínio falso passou em SPF, DKIM e DMARC. Que sinal ainda resta?",
+         "r": "O domínio não é o oficial, além de urgência e pedido fora do comum."
+        },
+        {
+         "id": "S1.2:1h37prq",
+         "p": "Uma falha não tem correção ainda. Cite três medidas.",
+         "r": "Tirar da internet, desligar a função afetada e criar detecção; também limitar a origem."
+        },
+        {
+         "id": "S1.2:1fdzlgk",
+         "p": "Diferença entre evento, alerta e incidente.",
+         "r": "Evento é algo que ocorreu; alerta é um evento que chamou atenção; incidente é violação confirmada, ou ameaça real, à segurança."
+        }
+       ],
        "fontes": "NIST CSF https://www.nist.gov/cyberframework · CISA KEV https://www.cisa.gov/known-exploited-vulnerabilities-catalog · EPSS https://www.first.org/epss/ · CERT.br, cartilha https://cartilha.cert.br/",
+       "depois": ""
+      },
+      {
+       "id": "S1.3",
+       "cod": "S1.3",
+       "nome": "Criptografia aplicada",
+       "videos": [
+        {
+         "id": "FmfE1qN1_aE"
+        },
+        {
+         "id": "oDkPH1uSgyg"
+        },
+        {
+         "id": "Pi-FQJ0NzfI"
+        }
+       ],
+       "extras": [
+        {
+         "id": "UzvDCyrCtuk"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Use para ler configurações e achar erros, não para inventar algoritmos.",
+       "checks": [],
+       "frase": "quase nenhum sistema cai porque o AES foi quebrado; cai porque a chave, o número único ou a conferência estavam errados.",
+       "cartoes": [
+        {
+         "id": "S1.3:3nr8vs",
+         "f": "Por que ECB é ruim?",
+         "v": "blocos iguais saem iguais"
+        },
+        {
+         "id": "S1.3:1n5ex0d",
+         "f": "Regra de ouro do GCM?",
+         "v": "nunca repetir o nonce com a mesma chave"
+        },
+        {
+         "id": "S1.3:1u3a1qk",
+         "f": "Diffie-Hellman sem autenticação sofre qual ataque?",
+         "v": "homem no meio"
+        },
+        {
+         "id": "S1.3:195sp6s",
+         "f": "Algoritmo quântico que ameaça RSA?",
+         "v": "Shor"
+        },
+        {
+         "id": "S1.3:17p1izu",
+         "f": "Vantagem da cifragem em envelope?",
+         "v": "trocar a chave mestra sem recifrar tudo"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S1.3:56vmw7",
+         "p": "Diffie-Hellman com p = 23 e g = 5. Ana usa 4 e Bia usa 3. Que números viajam e qual a chave?",
+         "r": "4 e 10; chave 18. 5⁴ = 625 ≡ 4; 5³ = 125 ≡ 10; 10⁴ ≡ 18."
+        },
+        {
+         "id": "S1.3:ppzpx0",
+         "p": "Com n = 55 e e = 3, cifre 2 e confira com d = 27.",
+         "r": "8. 8²⁷ mod 55 = 2."
+        },
+        {
+         "id": "S1.3:g7n1tj",
+         "p": "Um código usa AES-CBC sem MAC. O sigilo existe; o que falta?",
+         "r": "Integridade. O atacante pode alterar o texto cifrado sem ser notado."
+        },
+        {
+         "id": "S1.3:m5m7fh",
+         "p": "Um banco cifrado guarda a chave em um arquivo ao lado. Avalie.",
+         "r": "Quem copia o servidor leva os dois. Use KMS ou HSM."
+        },
+        {
+         "id": "S1.3:qizfyy",
+         "p": "Um certificado válido foi emitido para banc0-exemplo.com. Como você poderia descobrir?",
+         "r": "Vigiando os registros de Certificate Transparency por nomes parecidos."
+        }
+       ],
+       "fontes": "Cryptography, documentação https://cryptography.io/ · NIST, padrões pós-quânticos https://csrc.nist.gov/projects/post-quantum-cryptography · Crypto 101, livro gratuito https://www.crypto101.io/",
        "depois": ""
       }
      ]
@@ -10232,6 +10400,26 @@
          "id": "S2.1:1wxe45d",
          "f": "LAPS resolve o quê?",
          "v": "mesma senha local em todas as máquinas"
+        },
+        {
+         "id": "S2.1:1u9jd8j",
+         "f": "SubStatus de usuário inexistente?",
+         "v": "0xC0000064"
+        },
+        {
+         "id": "S2.1:sxap59",
+         "f": "Final 500 em um SID?",
+         "v": "administrador embutido"
+        },
+        {
+         "id": "S2.1:15e9flg",
+         "f": "Permissão de compartilhamento e NTFS: qual vale?",
+         "v": "a mais restrita"
+        },
+        {
+         "id": "S2.1:s3d9wb",
+         "f": "Evento com o conteúdo do script do PowerShell?",
+         "v": "4104"
         }
        ],
        "exercicios": [
@@ -10242,9 +10430,99 @@
         {
          "id": "S2.1:bkp57a",
          "p": "Errar a senha de propósito e achar o evento 4625."
+        },
+        {
+         "id": "S2.1:1k5f8ue",
+         "p": "200 eventos 4625 do mesmo IP, cada um para uma conta diferente. O que é?",
+         "r": "Password spraying."
+        },
+        {
+         "id": "S2.1:vtwg5u",
+         "p": "O compartilhamento dá controle total, e o NTFS, leitura. Ana consegue gravar?",
+         "r": "Não. Vale o mais restrito."
+        },
+        {
+         "id": "S2.1:gdydqx",
+         "p": "Uma máquina do domínio reclama de diferença de horário ao autenticar. Que protocolo está em jogo?",
+         "r": "Kerberos, com tolerância padrão de 5 minutos."
+        },
+        {
+         "id": "S2.1:1mh2v57",
+         "p": "Dois usuários de setores diferentes precisam da mesma pasta. Como dar acesso?",
+         "r": "Criar um grupo do recurso, incluir os grupos deles e dar a permissão ao grupo."
         }
        ],
        "fontes": "Microsoft Learn https://learn.microsoft.com/pt-br/training/paths/active-directory-domain-services/ · Sysmon https://learn.microsoft.com/pt-br/sysinternals/downloads/sysmon",
+       "depois": ""
+      },
+      {
+       "id": "S2.2",
+       "cod": "S2.2",
+       "nome": "Defender o Active Directory",
+       "videos": [
+        {
+         "id": "pRij8hODf5Y"
+        },
+        {
+         "id": "t6ZBZlibia8"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Vídeos em inglês. Tudo aqui é para detectar e defender: monte só no seu laboratório.",
+       "checks": [],
+       "frase": "no Active Directory, o invasor raramente precisa de uma falha; ele anda pelas permissões que alguém esqueceu.",
+       "cartoes": [
+        {
+         "id": "S2.2:hh7on2",
+         "f": "Cifra 0x17 em um 4769 é?",
+         "v": "RC4"
+        },
+        {
+         "id": "S2.2:e54te5",
+         "f": "Quantas vezes trocar o krbtgt depois de um tíquete forjado?",
+         "v": "duas, com intervalo"
+        },
+        {
+         "id": "S2.2:1ffj7hi",
+         "f": "O que é camada 0?",
+         "v": "DCs e tudo que manda neles"
+        },
+        {
+         "id": "S2.2:110yob",
+         "f": "Melhor correção para Kerberoasting?",
+         "v": "gMSA ou senhas longas e só AES"
+        },
+        {
+         "id": "S2.2:rlnla8",
+         "f": "Conta isca serve para?",
+         "v": "alertar com quase nenhum falso positivo"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S2.2:b8uh59",
+         "p": "4662 com direito de replicação, feito pela conta backup01, que não é DC. O que suspeitar?",
+         "r": "DCSync. Confirme se a conta deveria replicar, como a do Entra Connect."
+        },
+        {
+         "id": "S2.2:1cbaatv",
+         "p": "Um administrador do domínio entrou no PC de um estagiário para instalar um programa. Que regra quebrou?",
+         "r": "A das camadas: credencial da camada 0 ficou exposta em uma máquina da camada 2."
+        },
+        {
+         "id": "S2.2:12on0an",
+         "p": "Dez servidores têm a mesma senha do administrador local. Que ataque isso facilita, e o que usar?",
+         "r": "Pass-the-hash entre eles. LAPS."
+        },
+        {
+         "id": "S2.2:1gbprww",
+         "p": "Você tem uma hora para melhorar um AD desconhecido. O que olha?",
+         "r": "Quem está em Domain Admins, contas de serviço privilegiadas com senha velha e modelos de certificado perigosos."
+        }
+       ],
+       "fontes": "Microsoft, proteção do AD https://learn.microsoft.com/pt-br/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory · PingCastle https://www.pingcastle.com/ · ATT&CK, roubo de credenciais https://attack.mitre.org/tactics/TA0006/",
        "depois": ""
       }
      ]
@@ -10306,15 +10584,138 @@
          "id": "S3.1:57zp6j",
          "f": "XSS ou CSRF usa a sessão da vítima sem rodar script no site?",
          "v": "CSRF"
+        },
+        {
+         "id": "S3.1:1479eb3",
+         "f": "Resposta para nota que existe e não é sua?",
+         "v": "a mesma de não encontrada, 404"
+        },
+        {
+         "id": "S3.1:1aj67md",
+         "f": "169.254.169.254 em pedido do servidor sugere?",
+         "v": "SSRF"
+        },
+        {
+         "id": "S3.1:1hygoym",
+         "f": "Tentativa de ataque no log prova sucesso?",
+         "v": "não, veja a resposta"
+        },
+        {
+         "id": "S3.1:7alf2n",
+         "f": "Upload: confiar na extensão?",
+         "v": "não, conferir o conteúdo"
         }
        ],
        "exercicios": [
         {
          "id": "S3.1:g8rra3",
          "p": "laboratórios Apprentice de SQL injection, autenticação, controle de acesso, path traversal, XSS e CSRF."
+        },
+        {
+         "id": "S3.1:oarzsh",
+         "p": "`\"SELECT * FROM p WHERE nome LIKE '%\" + q + \"%'\"`. Corrija.",
+         "r": "`... LIKE ?` com o parâmetro \"%\" + q + \"%\"."
+        },
+        {
+         "id": "S3.1:jkrk8f",
+         "p": "O nome da coluna de ordenação vem do usuário, e parâmetro não serve para nome de coluna. O que fazer?",
+         "r": "Lista permitida: aceitar só nome, data ou preço, e usar o valor da lista."
+        },
+        {
+         "id": "S3.1:wbzg0h",
+         "p": "Um site aceita redirecionar para ?ir=URL. Qual o risco, e a correção?",
+         "r": "Redirecionamento aberto, útil em phishing. Aceitar só caminhos internos."
+        },
+        {
+         "id": "S3.1:1dsskdh",
+         "p": "Trocar o e-mail da conta não pede senha. Que cenário preocupa?",
+         "r": "Sessão aberta ou roubada leva à tomada da conta. Pedir a senha ou o segundo fator e avisar o e-mail antigo."
+        },
+        {
+         "id": "S3.1:6yawd1",
+         "p": "O pedido de cadastro aceita {\"nome\": \"x\", \"papel\": \"admin\"} e grava tudo. Que falha é?",
+         "r": "Atribuição em massa. Use um objeto de entrada só com os campos permitidos."
         }
        ],
        "fontes": "PortSwigger https://portswigger.net/web-security · OWASP em português https://owasp.org/Top10/2025/pt-BR/ · Cheat Sheets https://cheatsheetseries.owasp.org/",
+       "depois": ""
+      },
+      {
+       "id": "S3.2",
+       "cod": "S3.2",
+       "nome": "Desenvolvimento seguro e modelagem de ameaças",
+       "videos": [
+        {
+         "id": "xb-5jiLCPVg"
+        },
+        {
+         "id": "U33kAB0YKjU"
+        },
+        {
+         "id": "_QFkXQyIv1o"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Une o back-end Java e o Blue Team.",
+       "checks": [],
+       "frase": "segurança barata é a que entra no desenho e no pipeline; a cara é a que entra depois do incidente.",
+       "cartoes": [
+        {
+         "id": "S3.2:bu2jel",
+         "f": "As quatro perguntas da modelagem?",
+         "v": "no quê, o que pode dar errado, o que fazer, ficou bom"
+        },
+        {
+         "id": "S3.2:arihbq",
+         "f": "Onde moram as ameaças no desenho?",
+         "v": "nas fronteiras de confiança"
+        },
+        {
+         "id": "S3.2:1gv4ufp",
+         "f": "SAST, SCA e DAST?",
+         "v": "código, dependências e aplicação rodando"
+        },
+        {
+         "id": "S3.2:155eh02",
+         "f": "Para que serve o SBOM?",
+         "v": "saber rápido se você usa um componente com falha"
+        },
+        {
+         "id": "S3.2:i8zxm3",
+         "f": "Vazou um segredo: primeiro passo?",
+         "v": "trocar"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S3.2:lqetci",
+         "p": "Aplique STRIDE a \"recuperar senha por e-mail\", com duas ameaças e respostas.",
+         "r": "Exemplo: vazar se o e-mail existe, com mensagem única; usar link roubado, com validade curta e uso único."
+        },
+        {
+         "id": "S3.2:1487fii",
+         "p": "O SCA achou falha crítica em uma biblioteca que só roda nos testes. Prioridade?",
+         "r": "Menor: confirme que não vai para produção e atualize no ciclo normal."
+        },
+        {
+         "id": "S3.2:1nvkh7b",
+         "p": "O log grava o campo \"usuário\" como veio. O que um atacante faz com uma quebra de linha?",
+         "r": "Cria uma linha falsa. Escape ou use log estruturado em JSON."
+        },
+        {
+         "id": "S3.2:164xkz",
+         "p": "Escreva 3 testes de segurança para DELETE /pedidos/{id}.",
+         "r": "Sem login, 401; pedido de outro, 404 ou 403; papel sem permissão, 403, e o pedido continua lá."
+        },
+        {
+         "id": "S3.2:1q76jkm",
+         "p": "Por que uma ação de terceiros no pipeline fixada em \"v3\" é risco?",
+         "r": "A etiqueta pode apontar para outro código. Fixe pelo hash do commit."
+        }
+       ],
+       "fontes": "OWASP ASVS https://owasp.org/www-project-application-security-verification-standard/ · Threat Modeling Manifesto https://www.threatmodelingmanifesto.org/ · SLSA https://slsa.dev/ · NIST SSDF https://csrc.nist.gov/projects/ssdf",
        "depois": ""
       }
      ]
@@ -10366,12 +10767,52 @@
          "id": "S4.1:tarnn4",
          "f": "Hora padrão para logs?",
          "v": "UTC, com NTP"
+        },
+        {
+         "id": "S4.1:q3po5p",
+         "f": "O mesmo alerta vira incidente ou não por causa de?",
+         "v": "contexto"
+        },
+        {
+         "id": "S4.1:2ha8up",
+         "f": "Agente que parou de enviar é?",
+         "v": "um alerta em si"
+        },
+        {
+         "id": "S4.1:7on6ok",
+         "f": "O que automatizar primeiro?",
+         "v": "o repetido e reversível"
+        },
+        {
+         "id": "S4.1:1qo9sm0",
+         "f": "Benigno esperado é falso positivo?",
+         "v": "não: a regra acertou, mas a atividade é legítima"
         }
        ],
        "exercicios": [
         {
          "id": "S4.1:nxrc6d",
          "p": "Conectar um Windows e um Linux ao painel."
+        },
+        {
+         "id": "S4.1:1jps5ri",
+         "p": "100 máquinas, 30 eventos por minuto, 500 bytes cada. Quantos GB por dia?",
+         "r": "Cerca de 2,2 GB. 100 · 30 · 1.440 · 500."
+        },
+        {
+         "id": "S4.1:l73wl0",
+         "p": "Você tem 5 alertas e 30 minutos. Como decide a ordem?",
+         "r": "Gravidade, valor do ativo, exposição e se ainda está acontecendo."
+        },
+        {
+         "id": "S4.1:1c9yye2",
+         "p": "Reescreva \"parece malware, fechei\" em uma nota de caso.",
+         "r": "Deve ter o que se viu, evidência com hora e id, análise, conclusão com confiança e ação."
+        },
+        {
+         "id": "S4.1:1gdkmh3",
+         "p": "O número de alertas fechados dobrou e o MTTR caiu. O SOC melhorou?",
+         "r": "Não dá para saber. Pode ser fechamento sem análise: confira uma amostra e os incidentes perdidos."
         }
        ],
        "fontes": "Wazuh https://documentation.wazuh.com/current/getting-started/index.html · MITRE, 11 estratégias de um SOC https://www.mitre.org/news-insights/publication/11-strategies-world-class-cybersecurity-operations-center",
@@ -10416,6 +10857,26 @@
          "id": "S4.2:udwglu",
          "f": "Formato de regra que serve a vários SIEMs?",
          "v": "Sigma"
+        },
+        {
+         "id": "S4.2:1w6wtzx",
+         "f": "O que medir além da precisão?",
+         "v": "custo por achado"
+        },
+        {
+         "id": "S4.2:3rc9ca",
+         "f": "Toda exceção precisa de?",
+         "v": "dono, motivo e data para vencer"
+        },
+        {
+         "id": "S4.2:1wrldpt",
+         "f": "Spraying se detecta contando?",
+         "v": "contas distintas por origem"
+        },
+        {
+         "id": "S4.2:112ldfq",
+         "f": "Regra só em `schtasks.exe` perde o quê?",
+         "v": "tarefas criadas por outros meios"
         }
        ],
        "exercicios": [
@@ -10426,10 +10887,105 @@
         {
          "id": "S4.2:18ckhn6",
          "p": "Triar 5 alertas: verdadeiro ou falso, e por quê."
+        },
+        {
+         "id": "S4.2:jjp4hr",
+         "p": "50 alertas, 5 reais, 6 minutos cada. Precisão e minutos por achado?",
+         "r": "10% e 60 minutos."
+        },
+        {
+         "id": "S4.2:6trycz",
+         "p": "Uma regra procura \"mimikatz\" no nome do arquivo. Critique.",
+         "r": "Basta renomear. Detecte o acesso ao lsass."
+        },
+        {
+         "id": "S4.2:y1d5x",
+         "p": "Escreva a lógica: 5 falhas em 2 minutos **seguidas de sucesso** na mesma conta.",
+         "r": "Contar 4625 por conta em janela de 2 minutos; se passar de 5 e houver 4624 da mesma conta logo depois, alerta alto."
+        },
+        {
+         "id": "S4.2:1p81aky",
+         "p": "Uma regra nunca disparou em 6 meses. Boa notícia?",
+         "r": "Talvez não. Teste no laboratório: o log pode não estar chegando."
         }
        ],
        "fontes": "Sigma https://sigmahq.io/docs/ · Wazuh, regras https://documentation.wazuh.com/current/user-manual/ruleset/index.html · Atomic Red Team, só em laboratório https://atomicredteam.io/",
        "depois": "**Depois, se quiser:** Splunk https://www.splunk.com/en_us/training/free-courses/overview.html · Microsoft SC-200 https://learn.microsoft.com/pt-br/training/courses/sc-200t00"
+      },
+      {
+       "id": "S4.3",
+       "cod": "S4.3",
+       "nome": "Engenharia de detecção e caça",
+       "videos": [
+        {
+         "id": "1mf3De-UZkA"
+        },
+        {
+         "id": "OFR8tPzwk_k"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. É o trabalho de N3.",
+       "checks": [],
+       "frase": "detecção é um produto: tem requisito, teste, versão, dono e data para aposentar.",
+       "cartoes": [
+        {
+         "id": "S4.3:ielv0e",
+         "f": "Melhor lugar para uma regra?",
+         "v": "no passo que a técnica é obrigada a fazer"
+        },
+        {
+         "id": "S4.3:q8cp1s",
+         "f": "O que é empilhar na caça?",
+         "v": "contar e olhar o que é raro"
+        },
+        {
+         "id": "S4.3:84tmsh",
+         "f": "Intervalos muito regulares sugerem?",
+         "v": "batimento de malware ou automação"
+        },
+        {
+         "id": "S4.3:1t9rbhl",
+         "f": "Purple team?",
+         "v": "ataque e defesa trabalhando juntos na mesma técnica"
+        },
+        {
+         "id": "S4.3:1ra4uqw",
+         "f": "Falta de log encontrada na caça é?",
+         "v": "um resultado"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S4.3:f4kr8i",
+         "p": "Calcule desvio/média dos intervalos 30, 30, 30, 90.",
+         "r": "Cerca de 0,58. Média 45, desvio 26."
+        },
+        {
+         "id": "S4.3:1czaq33",
+         "p": "Escreva uma hipótese testável sobre uso indevido de ferramenta de acesso remoto.",
+         "r": "Exemplo: se alguém instalou acesso remoto sem aprovação, verei processo ou DNS dessa ferramenta em máquina fora da lista."
+        },
+        {
+         "id": "S4.3:1ivgpge",
+         "p": "Uma técnica tem regra, mas ninguém nunca testou. Que nível da escada é?",
+         "r": "2: o log chega. Sem teste, não chega ao 3."
+        },
+        {
+         "id": "S4.3:1dyqqyr",
+         "p": "Script codificado vale 20, admin novo 40 e login de país novo 30, com limite de 60. Quais pares viram caso?",
+         "r": "Só admin com país novo, que soma 70. Admin com script dá 60, e a regra pede mais de 60."
+        },
+        {
+         "id": "S4.3:eiuwvj",
+         "p": "Por que guardar um evento \"bom\" junto do teste da regra?",
+         "r": "Para garantir que ela não volte a alertar no que é legítimo."
+        }
+       ],
+       "fontes": "Sigma https://sigmahq.io/docs/ · Atomic Red Team https://atomicredteam.io/ · ThreatHunter-Playbook https://threathunterplaybook.com/ · Palantir, estrutura de alertas https://github.com/palantir/alerting-detection-strategy-framework",
+       "depois": ""
       }
      ]
     },
@@ -10486,15 +11042,133 @@
          "id": "S5.1:sc64pc",
          "f": "Hunting começa com quê?",
          "v": "hipótese"
+        },
+        {
+         "id": "S5.1:8tz2ph",
+         "f": "Papel do comandante do incidente?",
+         "v": "decidir e coordenar, sem mexer no teclado"
+        },
+        {
+         "id": "S5.1:1v7z5up",
+         "f": "Cantos do modelo do diamante?",
+         "v": "adversário, infraestrutura, capacidade e vítima"
+        },
+        {
+         "id": "S5.1:23npn0",
+         "f": "T1486 é?",
+         "v": "dados cifrados para impacto"
+        },
+        {
+         "id": "S5.1:1dpgeot",
+         "f": "Avisar a equipe por qual canal?",
+         "v": "um fora da rede afetada"
         }
        ],
        "exercicios": [
         {
          "id": "S5.1:vlz1ni",
          "p": "Escrever um roteiro de resposta a phishing em uma página."
+        },
+        {
+         "id": "S5.1:12s3iwv",
+         "p": "\"Serviço novo criado no servidor às 02:10 por conta de administrador.\" Que tática?",
+         "r": "Persistência, ou execução remota em movimento lateral. O contexto decide."
+        },
+        {
+         "id": "S5.1:zg529a",
+         "p": "O gestor pede para formatar tudo já. O que você responde?",
+         "r": "Sem coletar memória e imagem, não se sabe por onde entraram, e pode acontecer de novo. Proponha coletar os críticos primeiro."
+        },
+        {
+         "id": "S5.1:1pdq0eu",
+         "p": "Um usuário digitou a senha em um site falso há 10 minutos. Três ações em ordem.",
+         "r": "Trocar a senha e derrubar sessões; rever MFA e regras de e-mail; olhar logins desde então."
+        },
+        {
+         "id": "S5.1:tkb6ia",
+         "p": "Escreva uma boa ação de \"lições aprendidas\".",
+         "r": "Exemplo: ligar o registro de linha de comando em todos os servidores; dono Bia; até 30/06; conferido por consulta no SIEM."
         }
        ],
        "fontes": "ATT&CK https://attack.mitre.org/ · NIST SP 800-61r3 https://csrc.nist.gov/pubs/sp/800/61/r3/final · CISA, roteiros https://www.cisa.gov/resources-tools/resources/federal-government-cybersecurity-incident-and-vulnerability-response-playbooks",
+       "depois": ""
+      },
+      {
+       "id": "S5.2",
+       "cod": "S5.2",
+       "nome": "Análise de malware, primeiros passos",
+       "videos": [
+        {
+         "id": "75fPonYZ_wA"
+        },
+        {
+         "id": "iU3WZBWuYO4"
+        },
+        {
+         "id": "QL0kt8uQ8M0"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Só em laboratório isolado, com amostras de treino. Nunca na sua máquina.",
+       "checks": [],
+       "frase": "a pergunta não é \"como ele foi escrito?\", e sim \"o que ele faz, onde deixa rastro e como acho em outras máquinas?\".",
+       "cartoes": [
+        {
+         "id": "S5.2:kg5ubm",
+         "f": "Entropia acima de 7 sugere?",
+         "v": "compactado ou cifrado"
+        },
+        {
+         "id": "S5.2:1udsn15",
+         "f": "Amostra não fez nada na VM: possível motivo?",
+         "v": "percebeu a análise ou falta uma condição"
+        },
+        {
+         "id": "S5.2:14ulilh",
+         "f": "Ferramenta para macro sem abrir o documento?",
+         "v": "olevba"
+        },
+        {
+         "id": "S5.2:z76280",
+         "f": "Boa pista para YARA?",
+         "v": "algo raro e próprio, como o mutex"
+        },
+        {
+         "id": "S5.2:l3ht3q",
+         "f": "Quando parar a análise?",
+         "v": "quando a pergunta foi respondida"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S5.2:kbr7nv",
+         "p": "Um executável importa só LoadLibrary e GetProcAddress, com entropia de 7,8. O que você supõe?",
+         "r": "Está empacotado: carrega o resto em execução."
+        },
+        {
+         "id": "S5.2:1g24g60",
+         "p": "Entropia de um arquivo com metade dos bytes A e metade B?",
+         "r": "1 bit por byte."
+        },
+        {
+         "id": "S5.2:3d5wxa",
+         "p": "Uma YARA com a condição \"any of them\" e o texto \"Microsoft\" é boa?",
+         "r": "Não. Vai acusar quase todo programa do Windows."
+        },
+        {
+         "id": "S5.2:1h20xa2",
+         "p": "Relacione: chave Run criada; domínio consultado a cada 60 s; vssadmin delete shadows.",
+         "r": "Persistência; comando e controle; impacto, impedindo a recuperação."
+        },
+        {
+         "id": "S5.2:1hd674v",
+         "p": "O chefe quer enviar um contrato suspeito ao VirusTotal. O que propor?",
+         "r": "Buscar só o hash. O envio torna o conteúdo acessível a terceiros."
+        }
+       ],
+       "fontes": "REMnux https://remnux.org/ · FLARE-VM https://github.com/mandiant/flare-vm · YARA https://yara.readthedocs.io/ · oletools https://github.com/decalage2/oletools",
        "depois": ""
       }
      ]
@@ -10553,12 +11227,52 @@
          "id": "S6.1:p66t9y",
          "f": "Por que SSD é delicado?",
          "v": "TRIM pode apagar dados sozinho"
+        },
+        {
+         "id": "S6.1:piagst",
+         "f": "Os três hashes iguais são de quê?",
+         "v": "original antes, imagem e original depois"
+        },
+        {
+         "id": "S6.1:160cc1b",
+         "f": "Celular apreendido: isolar como?",
+         "v": "modo avião ou bolsa de Faraday, com energia"
+        },
+        {
+         "id": "S6.1:1nkte2x",
+         "f": "Recuperar por assinatura, sem nome?",
+         "v": "carving"
+        },
+        {
+         "id": "S6.1:22otqy",
+         "f": "O que anotar do relógio da máquina?",
+         "v": "a diferença para uma referência"
         }
        ],
        "exercicios": [
         {
          "id": "S6.1:vh2ryx",
          "p": "Copiar um pendrive de teste, conferir o hash e preencher a cadeia de custódia."
+        },
+        {
+         "id": "S6.1:zi1e1l",
+         "p": "Um arquivo de 10.000 bytes em blocos de 4.096. Quanto de slack?",
+         "r": "2.288 bytes. 3 · 4.096 = 12.288."
+        },
+        {
+         "id": "S6.1:1ljvag7",
+         "p": "O computador está ligado e o disco usa BitLocker. Desligar?",
+         "r": "Não antes de coletar a memória e, se autorizado, a cópia dos dados abertos e a chave."
+        },
+        {
+         "id": "S6.1:1p7gt6m",
+         "p": "Alguém copiou os arquivos arrastando para um pendrive. Cite duas perdas.",
+         "r": "Datas alteradas e nada do espaço livre ou dos apagados; também falta hash do original."
+        },
+        {
+         "id": "S6.1:k5v479",
+         "p": "Escreva a linha de custódia para \"HD entregue por Ana a Bruno\".",
+         "r": "Data e hora com fuso, item e lacre, de Ana para Bruno, motivo, hash e assinatura dos dois."
         }
        ],
        "fontes": "RFC 3227, ordem de volatilidade https://www.rfc-editor.org/rfc/rfc3227 · NIST SP 800-86 https://csrc.nist.gov/pubs/sp/800/86/final",
@@ -10616,12 +11330,57 @@
          "id": "S6.2:1wz46x0",
          "f": "NTFS grava hora em quê?",
          "v": "UTC"
+        },
+        {
+         "id": "S6.2:1rfbyef",
+         "f": "Copiar um arquivo muda qual data?",
+         "v": "a criação; a modificação se mantém"
+        },
+        {
+         "id": "S6.2:139d4rj",
+         "f": "Diferença entre FILETIME e Unix?",
+         "v": "11.644.473.600 segundos"
+        },
+        {
+         "id": "S6.2:w71tw2",
+         "f": "Data em 1601 costuma ser?",
+         "v": "campo zerado"
+        },
+        {
+         "id": "S6.2:a6qhhp",
+         "f": "\"A conta abriu\" prova que a pessoa abriu?",
+         "v": "não"
         }
        ],
        "exercicios": [
         {
          "id": "S6.2:78hxc",
          "p": "No seu PC, provar que você abriu um arquivo usando 2 artefatos."
+        },
+        {
+         "id": "S6.2:8gp4p7",
+         "p": "Criação em 10/03 e modificação em 02/03. O que é provável?",
+         "r": "O arquivo foi copiado para ali em 10/03."
+        },
+        {
+         "id": "S6.2:155t3s3",
+         "p": "Prefetch mostra 5 execuções e guarda 8 horários no máximo. Quantos horários você espera ver?",
+         "r": "Até 5, um por execução."
+        },
+        {
+         "id": "S6.2:15pkpfh",
+         "p": "Converta o tempo Unix 86.400 para data.",
+         "r": "02/01/1970, 00:00 UTC."
+        },
+        {
+         "id": "S6.2:151li9a",
+         "p": "Só o Shimcache cita ferramenta.exe. Escreva a frase correta para o relatório.",
+         "r": "Há registro de que o arquivo existiu nesse caminho; isso, sozinho, não demonstra execução."
+        },
+        {
+         "id": "S6.2:54w88l",
+         "p": "Que dois artefatos mostram uma pasta de pendrive que já não está conectado?",
+         "r": "ShellBags e LNK."
         }
        ],
        "fontes": "Eric Zimmerman https://ericzimmerman.github.io/ · Autopsy https://www.autopsy.com/ · 13Cubed https://www.youtube.com/@13Cubed",
@@ -10663,12 +11422,52 @@
          "id": "S6.3:1nnm9gy",
          "f": "Ferramenta para ver o que inicia com o Windows?",
          "v": "Autoruns"
+        },
+        {
+         "id": "S6.3:v8i8vd",
+         "f": "Ligar um processo à sessão de logon?",
+         "v": "pelo LogonId"
+        },
+        {
+         "id": "S6.3:6fdr9r",
+         "f": "Processo filho de wmiprvse.exe sugere?",
+         "v": "execução por WMI"
+        },
+        {
+         "id": "S6.3:1a2krmp",
+         "f": "PsExec deixa que serviço?",
+         "v": "PSEXESVC"
+        },
+        {
+         "id": "S6.3:1jtaxh6",
+         "f": "Salto no EventRecordID indica?",
+         "v": "registros faltando"
         }
        ],
        "exercicios": [
         {
          "id": "S6.3:tuajrg",
          "p": "Listar o que inicia com o seu Windows e explicar cada item."
+        },
+        {
+         "id": "S6.3:185949q",
+         "p": "4624 tipo 3 às 03:00 e, em seguida, 7045 com nome aleatório. Que hipótese?",
+         "r": "Execução remota por serviço, ao estilo PsExec, em movimento lateral."
+        },
+        {
+         "id": "S6.3:f2vdf8",
+         "p": "Um programa no Run aponta para `C:\\ProgramData\\svch0st.exe`, sem assinatura. Três sinais ruins.",
+         "r": "Nome imitando svchost, pasta incomum e sem assinatura."
+        },
+        {
+         "id": "S6.3:e5u60a",
+         "p": "O Security só tem 6 horas, e o incidente foi há 3 dias. Onde procurar?",
+         "r": "Outros logs, SIEM, cópias de sombra, memória e a máquina de origem."
+        },
+        {
+         "id": "S6.3:1e8xhag",
+         "p": "O texto codificado começa com \"SQBFAFgA\". O que são as três primeiras letras, em UTF-16?",
+         "r": "IEX, de Invoke-Expression, que executa texto."
         }
        ],
        "fontes": "Autoruns https://learn.microsoft.com/pt-br/sysinternals/downloads/autoruns · CyberChef https://gchq.github.io/CyberChef/ · ATT&CK, persistência https://attack.mitre.org/tactics/TA0003/",
@@ -10736,15 +11535,126 @@
          "id": "S7.1:7rfojs",
          "f": "psscan mostra o que o pslist pode não mostrar?",
          "v": "processos ocultos ou encerrados"
+        },
+        {
+         "id": "S7.1:sc7wdf",
+         "f": "pslist segue o quê, e psscan, o quê?",
+         "v": "a lista do kernel; varre a memória"
+        },
+        {
+         "id": "S7.1:1ikoonc",
+         "f": "hiberfil.sys contém?",
+         "v": "a memória gravada na hibernação"
+        },
+        {
+         "id": "S7.1:17x5w1h",
+         "f": "O que é smear?",
+         "v": "incoerência porque a memória mudava durante a coleta"
+        },
+        {
+         "id": "S7.1:19o24rz",
+         "f": "Mutex serve à análise como?",
+         "v": "indicador para achar outras máquinas"
         }
        ],
        "exercicios": [
         {
          "id": "S7.1:pe42p5",
          "p": "Dump de treino: listar processos e apontar o suspeito com justificativa."
+        },
+        {
+         "id": "S7.1:9dyif5",
+         "p": "services.exe com pai explorer.exe. O que há de errado?",
+         "r": "O pai deveria ser wininit.exe. Provável impostor."
+        },
+        {
+         "id": "S7.1:48f3fq",
+         "p": "Dois lsass.exe, um em `C:\\Users\\Public`. Qual investigar, e por quê?",
+         "r": "O de Public: o verdadeiro fica em System32 e, em regra, é único."
+        },
+        {
+         "id": "S7.1:1sui11g",
+         "p": "O malfind acusou o navegador. É malware?",
+         "r": "Não por si só. Navegadores geram código em execução. Veja se há MZ, a origem e as conexões."
+        },
+        {
+         "id": "S7.1:1a6zlww",
+         "p": "Escreva a ordem de comandos para um IP suspeito visto no firewall.",
+         "r": "netscan para achar o PID; pstree e cmdline; malfind e handles; dumpfiles; cruzar com o disco."
         }
        ],
        "fontes": "Volatility 3 https://volatility3.readthedocs.io/ · MemLabs https://github.com/stuxnet999/MemLabs · SANS, pôster \"Hunt Evil\" https://www.sans.org/posters/hunt-evil/",
+       "depois": ""
+      },
+      {
+       "id": "S7.2",
+       "cod": "S7.2",
+       "nome": "Memória avançada",
+       "videos": [
+        {
+         "id": "R1X8V9yy_Y4"
+        }
+       ],
+       "extras": [
+        {
+         "id": "McZjZBEbaSA"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. O primeiro vídeo é em inglês. Pratique com imagens de treino.",
+       "checks": [],
+       "frase": "quem ataca em memória tenta parecer normal; você procura a contradição entre o que o sistema diz e o que está lá.",
+       "cartoes": [
+        {
+         "id": "S7.2:uhc4vo",
+         "f": "Região executável, privada e sem arquivo sugere?",
+         "v": "código injetado"
+        },
+        {
+         "id": "S7.2:1lq1hol",
+         "f": "Processo oco: que contradição?",
+         "v": "memória diferente do arquivo no disco"
+        },
+        {
+         "id": "S7.2:f6beiq",
+         "f": "Regra geral para achar o escondido?",
+         "v": "comparar duas visões"
+        },
+        {
+         "id": "S7.2:1b34co3",
+         "f": "Comandos do bash apagados do histórico: onde ver?",
+         "v": "linux.bash"
+        },
+        {
+         "id": "S7.2:15iv6ay",
+         "f": "O que preparar antes para Linux?",
+         "v": "os símbolos do kernel"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S7.2:1xorheo",
+         "p": "Um módulo está no modscan e não no modules. O que pode ser?",
+         "r": "Driver descarregado ou escondido. Verifique o caminho, a assinatura e o horário."
+        },
+        {
+         "id": "S7.2:jt4tcs",
+         "p": "svchost.exe sem o parâmetro -k, filho de cmd.exe, em System32. Que técnica combina?",
+         "r": "Processo oco ou imitação. Compare a memória com o arquivo."
+        },
+        {
+         "id": "S7.2:o6mm4e",
+         "p": "A máquina tinha sessões de ana, svc_sql e adm_dom, e o lsass foi lido. Que contas trocar?",
+         "r": "As três, começando pela adm_dom."
+        },
+        {
+         "id": "S7.2:z5wowa",
+         "p": "A busca YARA achou a regra em 14 processos, incluindo o antivírus. O que pensar?",
+         "r": "O antivírus carrega assinaturas parecidas, e a regra pode ser genérica. Refine e confirme por outro meio."
+        }
+       ],
+       "fontes": "Volatility 3 https://volatility3.readthedocs.io/ · MemLabs https://github.com/stuxnet999/MemLabs · ATT&CK, injeção em processo https://attack.mitre.org/techniques/T1055/",
        "depois": ""
       }
      ]
@@ -10798,15 +11708,221 @@
          "id": "S8.1:17g4lp2",
          "f": "Primeira página do relatório é para quem?",
          "v": "para quem decide"
+        },
+        {
+         "id": "S8.1:1rokfm8",
+         "f": "Confiança alta exige?",
+         "v": "duas ou mais fontes independentes"
+        },
+        {
+         "id": "S8.1:1pcomnv",
+         "f": "Nas hipóteses concorrentes, conta mais o quê?",
+         "v": "o que contradiz"
+        },
+        {
+         "id": "S8.1:1yya816",
+         "f": "Uma linha do tempo final tem quantos eventos?",
+         "v": "algumas dezenas"
+        },
+        {
+         "id": "S8.1:rhfaqt",
+         "f": "Conteúdo cifrado enviado: o que escrever?",
+         "v": "volume e destino; o conteúdo não foi determinado"
         }
        ],
        "exercicios": [
         {
          "id": "S8.1:bm5vzt",
          "p": "Resolver 1 caso e publicar o relatório sem dados reais."
+        },
+        {
+         "id": "S8.1:uvigil",
+         "p": "Reescreva: \"o hacker invadiu e roubou tudo\".",
+         "r": "Exemplo: há registro de acesso não autorizado às 02:11 UTC e envio de 4,2 MB a endereço externo; o conteúdo não pôde ser determinado."
+        },
+        {
+         "id": "S8.1:1i7lx5v",
+         "p": "Um evento está em horário de São Paulo e outro em UTC, com 3 h de diferença. O que fazer?",
+         "r": "Converter tudo para UTC e dizer isso no método."
+        },
+        {
+         "id": "S8.1:17hr97i",
+         "p": "Monte duas hipóteses para \"arquivos apagados às 18h de sexta\" e uma evidência que separe as duas.",
+         "r": "Exemplo: limpeza de rotina ou ocultação; a tarefa agendada, com histórico semanal, separa."
+        },
+        {
+         "id": "S8.1:ig1f9i",
+         "p": "Que três perguntas o advogado da outra parte faria sobre a sua imagem de disco?",
+         "r": "Quem coletou e quando? O hash confere? Quem teve acesso até hoje?"
         }
        ],
        "fontes": "Plaso https://plaso.readthedocs.io/ · Timesketch https://timesketch.org/ · YARA https://yara.readthedocs.io/ · CyberDefenders https://cyberdefenders.org/blueteam-ctf-challenges/",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "S9",
+     "cod": "S9",
+     "nome": "Especialista: nuvem, Linux e celulares",
+     "horas": 14,
+     "intro": "",
+     "checks": [],
+     "notion": [],
+     "topicos": [
+      {
+       "id": "S9.1",
+       "cod": "S9.1",
+       "nome": "Nuvem e contêineres",
+       "videos": [
+        {
+         "id": "NqYGSLorfvk"
+        },
+        {
+         "id": "66kmHhbrPfg"
+        }
+       ],
+       "extras": [
+        {
+         "id": "suMtqZXqqvI",
+         "nota": "em inglês"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível especialista. Exemplos da AWS; a ideia vale para Azure e Google Cloud.",
+       "checks": [],
+       "frase": "na nuvem, a identidade é o novo perímetro e o registro de API é a principal testemunha.",
+       "cartoes": [
+        {
+         "id": "S9.1:1js88gb",
+         "f": "Leitura de objetos do S3 fica registrada por padrão?",
+         "v": "não, é preciso ligar os eventos de dados"
+        },
+        {
+         "id": "S9.1:1582aya",
+         "f": "Chave vazada: desativar ou apagar primeiro?",
+         "v": "desativar"
+        },
+        {
+         "id": "S9.1:1dnjsd2",
+         "f": "IMDSv2 protege contra?",
+         "v": "roubo de credencial por SSRF"
+        },
+        {
+         "id": "S9.1:2mwnt7",
+         "f": "Onde guardar os snapshots da perícia?",
+         "v": "em conta separada"
+        },
+        {
+         "id": "S9.1:sqg3d4",
+         "f": "Equivalente do CloudTrail no Kubernetes?",
+         "v": "audit log do servidor de API"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S9.1:1frhqu1",
+         "p": "Evento StopLogging na trilha às 03:02. O que significa e o que fazer?",
+         "r": "Alguém desligou o registro. Religar, tratar como incidente e olhar o que a mesma identidade fez antes e depois."
+        },
+        {
+         "id": "S9.1:1jdve14",
+         "p": "Você trocou a chave, mas o invasor continua. Por quê?",
+         "r": "Tokens temporários válidos ou outra persistência criada por ele."
+        },
+        {
+         "id": "S9.1:1cc92qx",
+         "p": "Um pod foi reiniciado e o malware sumiu. Que fontes ainda restam?",
+         "r": "Imagem, logs centralizados, audit log, registros do nó e fluxo de rede."
+        },
+        {
+         "id": "S9.1:16xhabh",
+         "p": "Uma política permite \"Action\": \"*\" e \"Resource\": \"*\" a um pipeline. Que risco há, e como melhorar?",
+         "r": "Quem toma o pipeline toma a conta. Dar só as ações e os recursos usados, com credencial curta."
+        },
+        {
+         "id": "S9.1:55wyoc",
+         "p": "50 máquinas grandes em uma região que a empresa não usa. Qual a primeira hipótese?",
+         "r": "Mineração com credencial roubada."
+        }
+       ],
+       "fontes": "AWS, guia de resposta a incidentes https://docs.aws.amazon.com/security-ir/latest/userguide/security-incident-response-guide.html · flaws.cloud, treino gratuito http://flaws.cloud/ · CIS Benchmarks https://www.cisecurity.org/cis-benchmarks",
+       "depois": ""
+      },
+      {
+       "id": "S9.2",
+       "cod": "S9.2",
+       "nome": "Linux e celulares",
+       "videos": [
+        {
+         "id": "Oldch6idJ6M"
+        },
+        {
+         "id": "whH4Jj2E80c"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível especialista. Só em aparelhos seus, imagens de treino ou com autorização.",
+       "checks": [],
+       "frase": "no Linux a verdade está em texto espalhado; no celular, está em bancos SQLite atrás de criptografia.",
+       "cartoes": [
+        {
+         "id": "S9.2:4rpqe4",
+         "f": "BFU e AFU?",
+         "v": "antes e depois do primeiro desbloqueio"
+        },
+        {
+         "id": "S9.2:nn632s",
+         "f": "`touch` engana qual data, e qual o denuncia?",
+         "v": "o mtime; o ctime"
+        },
+        {
+         "id": "S9.2:165yl1k",
+         "f": "PHP na pasta de uploads sugere?",
+         "v": "webshell"
+        },
+        {
+         "id": "S9.2:1tkyseh",
+         "f": "Época da Apple começa em?",
+         "v": "01/01/2001"
+        },
+        {
+         "id": "S9.2:ouoqw5",
+         "f": "Por que levar o arquivo -wal?",
+         "v": "pode ter registros recentes que faltam no banco"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S9.2:vjc6iz",
+         "p": "Um processo aparece com executável \"(deleted)\". Como recuperar?",
+         "r": "Copiar /proc/PID/exe antes de encerrar o processo."
+        },
+        {
+         "id": "S9.2:17nm0m2",
+         "p": "Celular ligado e bloqueado, que já foi usado hoje. O que fazer, e o que não fazer?",
+         "r": "Isolar do sinal, manter com energia e levar logo. Não reiniciar."
+        },
+        {
+         "id": "S9.2:176z36c",
+         "p": "Valor 700.000.000 em um banco de iPhone, em segundos desde 2001. Some a diferença para o Unix.",
+         "r": "1.678.307.200, que é março de 2023."
+        },
+        {
+         "id": "S9.2:f9i27o",
+         "p": ".bash_history vazio com o usuário em uso diário. O que registrar?",
+         "r": "A ausência, o contexto e outras fontes: sudo, auditd e memória."
+        },
+        {
+         "id": "S9.2:r9klu2",
+         "p": "Uma antena de raio de 2 km registrou o aparelho às 21h. Escreva a frase correta.",
+         "r": "O aparelho se conectou a uma antena que cobre aproximadamente aquela área; não é possível indicar o endereço."
+        }
+       ],
+       "fontes": "UAC https://github.com/tclahr/uac · ALEAPP https://github.com/abrignoni/ALEAPP · NIST SP 800-101r1, dispositivos móveis https://csrc.nist.gov/pubs/sp/800/101/r1/final",
        "depois": ""
       }
      ]

@@ -7667,14 +7667,46 @@ Porta sem tranca é vulnerabilidade; ladrão é ameaça; risco depende do bairro
 
 **Erros comuns:** inventar a própria criptografia; confundir codificar (Base64) com cifrar; chave guardada junto do dado.
 
+**Exemplo resolvido: conta de risco.** Servidor vale R$ 200 mil. Um incidente destrói 30% do valor: perda por evento (SLE) R$ 60 mil. Espera-se um a cada 4 anos: frequência 0,25. Perda anual esperada (ALE): R$ 15 mil. Um controle de R$ 5 mil por ano que corta a frequência pela metade economiza R$ 7,5 mil. Vale. Os números são estimativas: diga a faixa.
+
+**Exemplo resolvido: matriz de risco**
+
+| Risco | Chance | Impacto | Decisão |
+| --- | --- | --- | --- |
+| Phishing em contas sem MFA | alta | alto | reduzir já |
+| Enchente no servidor local | baixa | alto | transferir e ter cópia fora |
+| Site de teste fora do ar | média | baixo | aceitar, com dono |
+
+**Tipos de controle.** Quanto ao momento: **preventivo** (MFA), **detectivo** (alerta), **corretivo** (backup). Quanto à natureza: técnico, administrativo, físico. Só preventivo deixa você cego quando ele falha.
+
+**Que ferramenta de criptografia para cada problema?**
+
+| Preciso | Uso |
+| --- | --- |
+| Cifrar um arquivo | AES-GCM ou ChaCha20-Poly1305 |
+| Saber se o arquivo mudou | SHA-256 |
+| Saber se mudou **e** quem fez | HMAC, ou assinatura |
+| Provar a terceiros quem assinou | assinatura digital |
+| Guardar senha | Argon2id |
+
+HMAC não prova a terceiros: quem confere tem a mesma chave e poderia ter feito.
+
+**Aprofundamento: a força de uma senha.** Entropia em bits: log₂ das possibilidades. 8 caracteres aleatórios entre 94: 52 bits. 5 palavras sorteadas de 7.776: 65 bits, e mais fácil de lembrar. Só vale se for **sorteado**: "P@ssw0rd1" está em toda lista.
+
+**Aprofundamento: colisão e aniversário.** Com hash de n bits, espera-se colisão perto de 2^(n/2) tentativas. Por isso 128 bits de hash dão só 64 de proteção contra colisão.
+
 **Cartões**
 - Assinar usa qual chave? → a minha privada
 - Base64 protege? → não, só codifica
 - Para que o sal? → tornar cada hash único
+- SLE vezes frequência anual? → ALE, a perda anual esperada
+- HMAC prova autoria a terceiros? → não, os dois lados têm a mesma chave
+- Backup é que tipo de controle? → corretivo
+- Colisão em hash de 256 bits custa cerca de? → 2 elevado a 128 tentativas
 
 **Fontes:** OWASP, senhas https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html · NIST SP 800-63B https://pages.nist.gov/800-63-4/
 
-**Exercícios:** (1) Guardar senha com criptografia ou hash? [hash próprio para senha, com sal, como Argon2 ou bcrypt]
+**Exercícios:** (1) Guardar senha com criptografia ou hash? [hash próprio para senha, com sal, como Argon2 ou bcrypt] (2) Um ativo de R$ 80 mil perde 25% por evento, 2 vezes por ano. SLE e ALE? [R$ 20 mil e R$ 40 mil.] (3) Senha e PIN são dois fatores? [Não. Os dois são algo que sei.] (4) Ana quer mandar um arquivo sigiloso e assinado a Bia. Que chaves usa? [Assina com a privada da Ana e cifra com a pública da Bia.] (5) Classifique: câmera gravando, treinamento, firewall. [Detectivo e físico; preventivo e administrativo; preventivo e técnico.] (6) Todos os usuários têm o mesmo sal. O que se perde? [Senhas iguais dão hashes iguais, e uma só tabela serve para atacar todos.]
 
 #### S1.2 Trilha da Cisco
 ▶ 1oJkTuIsqTA · 1SCy5Xcq0Bw
@@ -7730,12 +7762,120 @@ Um CVSS 7 sendo explorado hoje em servidor exposto vem antes de um 9,8 numa máq
 
 **Erros comuns:** ordenar só pelo CVSS; achar que VPN deixa anônimo; ligar IPS em modo bloqueio sem período de ajuste.
 
+**Exemplo resolvido: priorizar cinco falhas**
+
+| Falha | CVSS | EPSS | KEV | Exposta | Ordem |
+| --- | --- | --- | --- | --- | --- |
+| A, VPN | 8,1 | 70% | sim | sim | 1 |
+| B, site | 7,5 | 30% | não | sim | 2 |
+| C, servidor interno | 9,8 | 2% | não | não | 3 |
+| D, estação | 7,8 | 1% | não | não | 4 |
+| E, impressora isolada | 9,1 | 0,5% | não | não | 5 |
+
+A de maior nota ficou em terceiro. Se não dá para corrigir a A hoje: tire da internet, limite por origem e aumente a vigilância.
+
+**Ler um alerta de e-mail.** SPF diz se o **servidor** podia enviar por aquele domínio. DKIM confere a **assinatura** da mensagem. DMARC exige que um dos dois combine com o domínio **que aparece** no "De" e diz o que fazer se falhar. Golpista com domínio próprio passa nos três: `banco-seguranca.exemplo` pode ter tudo certo. Autenticado não é honesto.
+
+**Modelo de política que as pessoas cumprem:** curta, com o porquê, com quem ligar na dúvida e sem punir quem avisa. Quem clicou e avisou em 2 minutos salvou a empresa.
+
+**Continuidade.** BIA (análise de impacto) diz o que para primeiro o negócio. Dela saem RTO e RPO. Teste de mesa: junte as pessoas, conte um cenário e pergunte "e agora?". Uma hora disso mostra mais furos que um documento de 80 páginas.
+
+**Aprofundamento: maturidade.** Muitos times compram ferramenta antes de ter inventário. Ordem com melhor retorno: inventário, MFA, atualização, backup testado, registro central, menor privilégio. Os CIS Controls têm um primeiro grupo de ações pensado para empresas pequenas.
+
 **Cartões**
 - IDS ou IPS bloqueia? → IPS
 - Lista de falhas exploradas de verdade? → KEV
 - Seis funções do CSF 2.0? → governar, identificar, proteger, detectar, responder, recuperar
+- SPF, DKIM e DMARC corretos provam que o remetente é honesto? → não
+- O que o DMARC exige? → SPF ou DKIM alinhado ao domínio que aparece
+- BIA serve para quê? → saber o que é crítico e definir RTO e RPO
+- Primeiro passo de qualquer programa? → inventário
 
 **Fontes:** NIST CSF https://www.nist.gov/cyberframework · CISA KEV https://www.cisa.gov/known-exploited-vulnerabilities-catalog · EPSS https://www.first.org/epss/ · CERT.br, cartilha https://cartilha.cert.br/
+
+**Exercícios:** (1) CVSS 9,8 em máquina isolada, ou 7,2 na lista KEV e exposta: qual primeiro? [A de 7,2, porque está exposta e é explorada de verdade.] (2) Um domínio falso passou em SPF, DKIM e DMARC. Que sinal ainda resta? [O domínio não é o oficial, além de urgência e pedido fora do comum.] (3) Uma falha não tem correção ainda. Cite três medidas. [Tirar da internet, desligar a função afetada e criar detecção; também limitar a origem.] (4) Diferença entre evento, alerta e incidente. [Evento é algo que ocorreu; alerta é um evento que chamou atenção; incidente é violação confirmada, ou ameaça real, à segurança.]
+
+#### S1.3 Criptografia aplicada
+▶ FmfE1qN1_aE · oDkPH1uSgyg · Pi-FQJ0NzfI
+➕ UzvDCyrCtuk
+**Aprofundamento.** Nível avançado. Use para ler configurações e achar erros, não para inventar algoritmos.
+
+**Anotação completa**
+
+**Em uma frase:** quase nenhum sistema cai porque o AES foi quebrado; cai porque a chave, o número único ou a conferência estavam errados.
+
+**Cifra de bloco precisa de um modo**
+
+| Modo | Situação |
+| --- | --- |
+| ECB | nunca: blocos iguais saem iguais, e o desenho aparece |
+| CBC | esconde, mas não detecta alteração. Precisa de MAC |
+| CTR | vira cifra de fluxo. Precisa de MAC |
+| GCM | cifra **e** autentica. O padrão hoje |
+
+**A regra de ouro do GCM:** nunca repita o **nonce** com a mesma chave. Repetiu, o atacante obtém o XOR dos dois textos e pode forjar mensagens.
+
+```python
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+import os
+chave = AESGCM.generate_key(bit_length=256)
+nonce = os.urandom(12)                       # novo a cada mensagem
+c = AESGCM(chave).encrypt(nonce, b"texto", b"caso-42")
+print(AESGCM(chave).decrypt(nonce, c, b"caso-42"))
+```
+`caso-42` é dado associado: não fica secreto, mas não pode ser trocado. Mudou qualquer bit, a abertura falha com erro.
+
+**Combinar chave à vista de todos: Diffie-Hellman.** Público: p = 23 e g = 5. Ana escolhe 6 e manda 5⁶ mod 23 = 8. Bia escolhe 15 e manda 5¹⁵ mod 23 = 19. Ana faz 19⁶ mod 23 = 2; Bia, 8¹⁵ mod 23 = 2. Mesma chave, sem nunca enviá-la. Quem só escuta precisa resolver o logaritmo discreto. Sem autenticação, um intermediário engana os dois: por isso existe certificado.
+
+**RSA com números pequenos.** p = 5, q = 11, n = 55, φ = 40, e = 3, d = 27, porque 3 · 27 = 81 ≡ 1 (mod 40). Cifrar 7: 7³ mod 55 = 13. Abrir: 13²⁷ mod 55 = 7. É a aritmética do tópico 1.4 do ITA. Na vida real, use 2.048 bits ou mais e preenchimento OAEP para cifrar e PSS para assinar.
+
+**Curvas elípticas** dão a mesma força com chaves menores: 256 bits de curva equivalem a cerca de 3.072 de RSA. X25519 para combinar chave; Ed25519 para assinar.
+
+**Certificado: a corrente**
+1. O site manda o dele e o intermediário.
+2. O navegador confere: nome, validade, assinatura até uma raiz confiável, revogação e registro público (Certificate Transparency).
+3. O site prova que tem a chave privada, assinando o aperto de mão.
+
+```
+openssl s_client -connect exemplo.com:443 -servername exemplo.com
+openssl x509 -in cert.pem -noout -subject -issuer -dates -ext subjectAltName
+```
+Certificate Transparency também é ferramenta de defesa: dá para ver certificados novos emitidos para nomes parecidos com o seu.
+
+**Guardar chaves.** A pergunta difícil é onde fica a chave.
+- **HSM ou KMS:** a chave nunca sai; você pede a operação.
+- **Envelope:** uma chave por arquivo, cifrada por uma chave mestra. Trocar a mestra não obriga a recifrar tudo.
+- **Rotação** com data, e plano para vazamento.
+- Nunca no código, nem no mesmo lugar do dado.
+
+**Erros que aparecem em revisão de código**
+
+| Vi isto | Problema |
+| --- | --- |
+| `AES/ECB` ou só `AES` em Java | o padrão costuma ser ECB |
+| nonce fixo ou zerado | quebra o GCM |
+| `random` para token | previsível. Use gerador seguro |
+| comparar MAC com `==` | vaza pelo tempo. Use comparação constante |
+| aceitar certificado inválido "só em teste" | acaba em produção |
+
+**Especialista: pós-quântico.** Um computador quântico grande o bastante quebraria RSA e curvas elípticas com o algoritmo de Shor. Simétrica e hash sofrem menos: prefira 256 bits. O risco de hoje é **guardar agora e abrir depois**. Em 2024 o NIST publicou os padrões ML-KEM (combinar chave), ML-DSA e SLH-DSA (assinar). A transição usa modo **híbrido**: clássico e pós-quântico juntos. Primeiro passo: inventariar onde há criptografia.
+
+**Prova de conhecimento zero, em uma ideia.** Convencer alguém de que sei um segredo sem contar qual é. Usada em autenticação e em sistemas de privacidade.
+
+**Na perícia.** Volume cifrado aberto: a chave está na RAM. Desligou, perdeu. Procure também chaves de recuperação guardadas em conta ou no domínio. Não tente "quebrar" AES: procure a chave.
+
+**Erros comuns:** cifrar sem autenticar; confundir compactar, codificar e cifrar; achar que cadeado prova que o site é honesto.
+
+**Cartões**
+- Por que ECB é ruim? → blocos iguais saem iguais
+- Regra de ouro do GCM? → nunca repetir o nonce com a mesma chave
+- Diffie-Hellman sem autenticação sofre qual ataque? → homem no meio
+- Algoritmo quântico que ameaça RSA? → Shor
+- Vantagem da cifragem em envelope? → trocar a chave mestra sem recifrar tudo
+
+**Fontes:** Cryptography, documentação https://cryptography.io/ · NIST, padrões pós-quânticos https://csrc.nist.gov/projects/post-quantum-cryptography · Crypto 101, livro gratuito https://www.crypto101.io/
+
+**Exercícios:** (1) Diffie-Hellman com p = 23 e g = 5. Ana usa 4 e Bia usa 3. Que números viajam e qual a chave? [4 e 10; chave 18. 5⁴ = 625 ≡ 4; 5³ = 125 ≡ 10; 10⁴ ≡ 18.] (2) Com n = 55 e e = 3, cifre 2 e confira com d = 27. [8. 8²⁷ mod 55 = 2.] (3) Um código usa AES-CBC sem MAC. O sigilo existe; o que falta? [Integridade. O atacante pode alterar o texto cifrado sem ser notado.] (4) Um banco cifrado guarda a chave em um arquivo ao lado. Avalie. [Quem copia o servidor leva os dois. Use KMS ou HSM.] (5) Um certificado válido foi emitido para banc0-exemplo.com. Como você poderia descobrir? [Vigiando os registros de Certificate Transparency por nomes parecidos.]
 
 ### S2. Windows e Active Directory (18h)
 📖 3b24e8bf2445813ea346e40877bcc661 · 3b24e8bf2445813ab623e7dafea0126b · 3b24e8bf244581bf8777eb6e76475308 · 3b24e8bf244581aa9724e4481ef43793
@@ -7806,14 +7946,133 @@ O pipeline passa **objetos**, não texto.
 
 **Erros comuns:** DNS do cliente apontando para o roteador; dar permissão a pessoa em vez de grupo; navegar com conta de administrador.
 
+**Exemplo resolvido: ler um 4625.** Campos que importam: conta, tipo de logon, IP de origem e **SubStatus**.
+
+| SubStatus | Quer dizer |
+| --- | --- |
+| 0xC0000064 | usuário não existe |
+| 0xC000006A | senha errada |
+| 0xC0000234 | conta bloqueada |
+| 0xC0000072 | conta desativada |
+
+Muitos 0xC0000064 seguidos: alguém está adivinhando nomes. Muitas contas com 0xC000006A, uma vez cada, do mesmo IP: spraying. Os dois seguidos de um 4624 da mesma origem: investigue agora.
+
+**Achar spraying com PowerShell**
+```powershell
+$ini = (Get-Date).AddHours(-1)
+Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625; StartTime=$ini} |
+  ForEach-Object {
+    $x = [xml]$_.ToXml(); $d = @{}
+    $x.Event.EventData.Data | ForEach-Object { $d[$_.Name] = $_.'#text' }
+    [pscustomobject]@{ Conta = $d.TargetUserName; IP = $d.IpAddress }
+  } | Group-Object IP |
+  Select-Object Name, Count, @{n='Contas'; e={ ($_.Group.Conta | Sort-Object -Unique).Count }} |
+  Sort-Object Contas -Descending
+```
+IP com muitas **contas distintas** sobe para o topo.
+
+**Permissões no Windows.** Acesso a uma pasta pela rede passa por duas listas: a do compartilhamento e a do NTFS. Vale a **mais restrita**. Negar explícito costuma ganhar de permitir. Dê acesso assim: usuário → grupo de função → grupo de recurso → permissão.
+
+**Registro do Windows, o mapa**
+
+| Ramo | Guarda |
+| --- | --- |
+| `HKLM\SOFTWARE` | programas da máquina |
+| `HKLM\SYSTEM` | serviços, dispositivos, fuso |
+| `HKLM\SAM` | contas locais |
+| HKCU | preferências do usuário, no arquivo NTUSER.DAT |
+
+**Auditoria que vale ligar:** criação de processo **com linha de comando** (4688), logon, mudança de grupo, acesso a objeto só nas pastas críticas, e registro de blocos de script do PowerShell (4104). Aumente o tamanho do log de segurança: o padrão pode encher em horas.
+
+**Aprofundamento: SID e contas famosas.** Cada conta tem um SID. O final 500 é o administrador embutido; 501, convidado; 502, krbtgt; 512, o grupo Domain Admins. Renomear o "Administrador" não engana quem olha o SID.
+
 **Cartões**
 - Evento de falha de logon? → 4625
 - Tíquete recebido no login? → TGT
 - LAPS resolve o quê? → mesma senha local em todas as máquinas
+- SubStatus de usuário inexistente? → 0xC0000064
+- Final 500 em um SID? → administrador embutido
+- Permissão de compartilhamento e NTFS: qual vale? → a mais restrita
+- Evento com o conteúdo do script do PowerShell? → 4104
 
 **Fontes:** Microsoft Learn https://learn.microsoft.com/pt-br/training/paths/active-directory-domain-services/ · Sysmon https://learn.microsoft.com/pt-br/sysinternals/downloads/sysmon
 
-**Exercícios:** (1) Criar 2 usuários, um grupo e uma política. (2) Errar a senha de propósito e achar o evento 4625.
+**Exercícios:** (1) Criar 2 usuários, um grupo e uma política. (2) Errar a senha de propósito e achar o evento 4625. (3) 200 eventos 4625 do mesmo IP, cada um para uma conta diferente. O que é? [Password spraying.] (4) O compartilhamento dá controle total, e o NTFS, leitura. Ana consegue gravar? [Não. Vale o mais restrito.] (5) Uma máquina do domínio reclama de diferença de horário ao autenticar. Que protocolo está em jogo? [Kerberos, com tolerância padrão de 5 minutos.] (6) Dois usuários de setores diferentes precisam da mesma pasta. Como dar acesso? [Criar um grupo do recurso, incluir os grupos deles e dar a permissão ao grupo.]
+
+#### S2.2 Defender o Active Directory
+▶ pRij8hODf5Y · t6ZBZlibia8
+**Aprofundamento.** Nível avançado. Vídeos em inglês. Tudo aqui é para detectar e defender: monte só no seu laboratório.
+
+**Anotação completa**
+
+**Em uma frase:** no Active Directory, o invasor raramente precisa de uma falha; ele anda pelas permissões que alguém esqueceu.
+
+**O caminho típico.** Uma estação comum → credencial guardada nela → servidor onde essa conta manda → sessão de um administrador → controlador de domínio. Defender é **cortar o caminho**, não só vigiar o fim.
+
+**Pensar em grafo.** Contas, grupos e máquinas são vértices; "é membro de", "administra", "tem sessão em" e "pode trocar a senha de" são arestas. Ferramentas como BloodHound e PingCastle mostram os caminhos. O time de defesa deve rodar **antes** do atacante, com autorização, e quebrar a aresta que aparece em mais caminhos.
+
+**Modelo em camadas**
+
+| Camada | O que tem | Regra |
+| --- | --- | --- |
+| 0 | DCs, AD CS, contas que mandam neles | só entra de estação dedicada |
+| 1 | servidores e aplicações | conta própria |
+| 2 | estações | conta própria |
+
+Regra única: credencial de camada alta **nunca** entra em máquina de camada baixa. Quem administra o domínio não faz logon na estação do usuário.
+
+**Ataques, sinal e correção**
+
+| Técnica | Sinal nos eventos | Correção |
+| --- | --- | --- |
+| Kerberoasting | 4769 com cifra 0x17 (RC4), muitos serviços, uma só conta | gMSA, senhas de 25 ou mais, desligar RC4 |
+| AS-REP roasting | 4768 sem pré-autenticação | exigir pré-autenticação |
+| Pass-the-hash | 4624 tipo 3 com NTLM, entre estações | LAPS, Credential Guard, bloquear logon de rede de contas locais |
+| DCSync | 4662 com direitos de replicação, de conta que não é DC | rever quem tem esses direitos |
+| Tíquete forjado | uso de tíquete sem pedido anterior no DC | trocar a senha do krbtgt **duas vezes**, com intervalo |
+| Abuso de AD CS | certificado pedido em nome de outro (4886, 4887) | corrigir modelos que deixam escolher o nome |
+
+Em ambiente que já usa só AES, qualquer 0x17 merece uma olhada.
+
+**Isca.** Crie uma conta de serviço que ninguém usa, com nome atraente e senha aleatória enorme. Qualquer pedido de tíquete para ela é alerta quase sem falso positivo. O mesmo vale para uma conta com senha falsa na descrição, com alerta de logon.
+
+**Exemplo resolvido: investigar um 4769 estranho**
+1. 09:14, conta `ana` pediu tíquete de 38 serviços em 5 segundos, com 0x17.
+2. É normal? Nos 30 dias anteriores, média de 6 por dia, todos AES.
+3. De onde? Estação PC-07. Que processo? Sysmon 1 e 3 na mesma hora.
+4. Suponha que as senhas desses 38 serviços podem ser testadas fora da rede. Troque primeiro as privilegiadas e antigas.
+5. Isole o PC-07 com coleta de memória, e derrube as sessões da `ana`.
+
+**Medir a exposição, toda semana**
+- Quantas contas em Domain Admins? Meta: poucas e nominais.
+- Contas de serviço com senha com mais de 1 ano
+- Contas com "senha nunca expira" e com pré-autenticação desligada
+- Máquinas com delegação irrestrita
+- Contas sem uso há 90 dias
+
+```powershell
+Get-ADGroupMember "Domain Admins" -Recursive | Select-Object Name
+Get-ADUser -Filter 'ServicePrincipalName -like "*"' -Properties PasswordLastSet, ServicePrincipalName
+Get-ADUser -Filter 'DoesNotRequirePreAuth -eq $true'
+Search-ADAccount -AccountInactive -TimeSpan 90.00:00:00 -UsersOnly
+```
+
+**Nuvem junto.** Com Entra ID sincronizado, comprometer um lado pode levar ao outro. Proteja o servidor de sincronização como camada 0. Tenha contas de emergência só da nuvem, com chave física, guardadas e **vigiadas**.
+
+**Especialista: recuperar a floresta.** Se um DC foi tomado, a confiança acabou. Tenha escrito: ordem de restauração, backup fora do domínio, troca dupla do krbtgt, das contas de serviço e das relações de confiança. Quem nunca ensaiou leva semanas.
+
+**Erros comuns:** achar que só o DC importa; conta de serviço em Domain Admins "porque funcionou"; trocar o krbtgt uma vez só; desligar NTLM ou RC4 sem medir antes quem usa.
+
+**Cartões**
+- Cifra 0x17 em um 4769 é? → RC4
+- Quantas vezes trocar o krbtgt depois de um tíquete forjado? → duas, com intervalo
+- O que é camada 0? → DCs e tudo que manda neles
+- Melhor correção para Kerberoasting? → gMSA ou senhas longas e só AES
+- Conta isca serve para? → alertar com quase nenhum falso positivo
+
+**Fontes:** Microsoft, proteção do AD https://learn.microsoft.com/pt-br/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory · PingCastle https://www.pingcastle.com/ · ATT&CK, roubo de credenciais https://attack.mitre.org/tactics/TA0006/
+
+**Exercícios:** (1) 4662 com direito de replicação, feito pela conta backup01, que não é DC. O que suspeitar? [DCSync. Confirme se a conta deveria replicar, como a do Entra Connect.] (2) Um administrador do domínio entrou no PC de um estagiário para instalar um programa. Que regra quebrou? [A das camadas: credencial da camada 0 ficou exposta em uma máquina da camada 2.] (3) Dez servidores têm a mesma senha do administrador local. Que ataque isso facilita, e o que usar? [Pass-the-hash entre eles. LAPS.] (4) Você tem uma hora para melhorar um AD desconhecido. O que olha? [Quem está em Domain Admins, contas de serviço privilegiadas com senha velha e modelos de certificado perigosos.]
 
 ### S3. Segurança de aplicações (22h)
 📖 3b24e8bf2445812aaa9cf22013279166 · 3b24e8bf24458147bcb0e4a4a4f7742a · 3b24e8bf244581df9b46e8b1acaa6798
@@ -7860,14 +8119,143 @@ O parâmetro vai separado: nunca é lido como comando. Some a isso conta de banc
 
 **Erros comuns:** validar só no navegador; lista do que é proibido em vez do que é permitido; mostrar erro técnico ao usuário.
 
+**Exemplo resolvido: revisar uma rota**
+```java
+@GetMapping("/notas/{id}")
+public Nota ver(@PathVariable Long id) {
+    return repo.findById(id).orElseThrow();
+}
+```
+Problemas: (a) qualquer pessoa logada vê qualquer nota; (b) devolve a entidade inteira, com campos internos; (c) o erro pode vazar detalhes. Correção:
+```java
+@GetMapping("/notas/{id}")
+public NotaResposta ver(@PathVariable Long id, Principal p) {
+    return repo.findByIdAndAlunoLogin(id, p.getName())
+               .map(NotaResposta::de)
+               .orElseThrow(NaoEncontrado::new);
+}
+```
+A busca já inclui o dono. Não achou ou não é seu: a mesma resposta 404, sem contar que a nota existe.
+
+**Escapar depende do lugar**
+
+| Onde o texto cai | Como tratar |
+| --- | --- |
+| Dentro de uma etiqueta HTML | trocar `<`, `>`, `&` e aspas por entidades |
+| Em atributo | o mesmo, sempre com aspas |
+| Em JavaScript | não monte texto: passe JSON e leia |
+| Em URL | codificar o parâmetro e aceitar só http e https |
+
+Por isso "limpar na entrada" não basta: na entrada você ainda não sabe onde vai cair.
+
+**Upload seguro.** Tamanho máximo; tipo pelo conteúdo, não pela extensão; nome gerado por você; guardar fora da pasta do site; servir como download; antivírus. Imagem: refaça com uma biblioteca, o que elimina código escondido.
+
+**Como isso aparece no log**
+
+| Vi | Suspeita |
+| --- | --- |
+| `' OR 1=1`, `UNION SELECT` na URL | tentativa de SQL injection |
+| `../` ou `%2e%2e%2f` | path traversal |
+| ids em sequência, do mesmo usuário | IDOR |
+| servidor chamando 169.254.169.254 | SSRF atrás de credencial de nuvem |
+
+Tentativa não é sucesso: olhe o código e o **tamanho** da resposta.
+
+**Aprofundamento: outras falhas que caem em entrevista.** **Desserialização insegura:** transformar bytes de fora em objetos pode executar código. **XXE:** XML que manda ler arquivos; desligue entidades externas. **Condição de corrida:** dois saques ao mesmo tempo; resolva com transação ou conferência atômica. **Prototype pollution:** em JavaScript, alterar o objeto-base de todos.
+
 **Cartões**
 - Defesa principal contra SQL injection? → consulta parametrizada
 - Trocar o ID e ver dado alheio? → IDOR, controle de acesso
 - XSS ou CSRF usa a sessão da vítima sem rodar script no site? → CSRF
+- Resposta para nota que existe e não é sua? → a mesma de não encontrada, 404
+- 169.254.169.254 em pedido do servidor sugere? → SSRF
+- Tentativa de ataque no log prova sucesso? → não, veja a resposta
+- Upload: confiar na extensão? → não, conferir o conteúdo
 
 **Fontes:** PortSwigger https://portswigger.net/web-security · OWASP em português https://owasp.org/Top10/2025/pt-BR/ · Cheat Sheets https://cheatsheetseries.owasp.org/
 
-**Exercícios:** laboratórios Apprentice de SQL injection, autenticação, controle de acesso, path traversal, XSS e CSRF.
+**Exercícios:** (1) laboratórios Apprentice de SQL injection, autenticação, controle de acesso, path traversal, XSS e CSRF. (2) `"SELECT * FROM p WHERE nome LIKE '%" + q + "%'"`. Corrija. [`... LIKE ?` com o parâmetro "%" + q + "%".] (3) O nome da coluna de ordenação vem do usuário, e parâmetro não serve para nome de coluna. O que fazer? [Lista permitida: aceitar só nome, data ou preço, e usar o valor da lista.] (4) Um site aceita redirecionar para ?ir=URL. Qual o risco, e a correção? [Redirecionamento aberto, útil em phishing. Aceitar só caminhos internos.] (5) Trocar o e-mail da conta não pede senha. Que cenário preocupa? [Sessão aberta ou roubada leva à tomada da conta. Pedir a senha ou o segundo fator e avisar o e-mail antigo.] (6) O pedido de cadastro aceita {"nome": "x", "papel": "admin"} e grava tudo. Que falha é? [Atribuição em massa. Use um objeto de entrada só com os campos permitidos.]
+
+#### S3.2 Desenvolvimento seguro e modelagem de ameaças
+▶ xb-5jiLCPVg · U33kAB0YKjU · _QFkXQyIv1o
+**Aprofundamento.** Nível avançado. Une o back-end Java e o Blue Team.
+
+**Anotação completa**
+
+**Em uma frase:** segurança barata é a que entra no desenho e no pipeline; a cara é a que entra depois do incidente.
+
+**Modelagem em quatro perguntas**
+1. No que estamos trabalhando? Desenhe.
+2. O que pode dar errado?
+3. O que vamos fazer?
+4. Fizemos um bom trabalho?
+
+**Desenhar o fluxo de dados.** Pessoas e sistemas de fora, processos, bancos, setas e **fronteiras de confiança**: linhas onde o dado passa de quem você não controla para você. As ameaças moram nas travessias.
+
+**Exemplo resolvido: envio de arquivo por aluno**
+
+| STRIDE | Ameaça | Resposta |
+| --- | --- | --- |
+| Falsificar | enviar no lugar de outro | login com MFA, dono vem da sessão |
+| Alterar | trocar o arquivo depois do prazo | hash e horário do servidor |
+| Negar | "eu enviei no prazo" | registro que o aluno também recebe |
+| Vazar | ver arquivo do colega | conferir dono e link que vence |
+| Derrubar | mil arquivos de 5 GB | limite de tamanho e de taxa |
+| Ganhar poder | arquivo que roda no servidor | guardar fora da pasta executável |
+
+Priorize as três piores. Modelo bom é o que muda uma tarefa do quadro.
+
+**Requisitos de segurança.** O **OWASP ASVS** é uma lista pronta em níveis. Escolha o nível do sistema e use como critério de aceite.
+
+**Pipeline com segurança**
+
+| Etapa | Ferramenta | Pega |
+| --- | --- | --- |
+| Antes do commit | gitleaks | segredo no código |
+| Análise do código (SAST) | Semgrep, CodeQL | SQL montado com texto, cripto fraca |
+| Dependências (SCA) | Dependabot, OWASP Dependency-Check | biblioteca com falha |
+| Imagem e infraestrutura | Trivy | pacote velho, porta aberta |
+| Rodando (DAST) | OWASP ZAP | cabeçalho ausente, XSS simples |
+
+Comece avisando, depois bloqueie só o que é grave **e novo**. Pipeline que grita sempre é ignorado. Nenhuma ferramenta acha regra de negócio quebrada.
+
+**Cadeia de suprimentos.** Sua aplicação é 10% seu código e 90% de outros.
+- **SBOM:** a lista de ingredientes. Quando surgir o próximo Log4Shell, você responde em minutos se usa.
+- Travar versões e conferir hashes
+- Repositório interno e atenção a **nome parecido** (typosquatting)
+- Assinar o que você publica (Sigstore) e registrar de onde veio (SLSA)
+- Permissão mínima para o pipeline: ele tem as chaves da produção
+
+**Segredos.** Cofre (Vault, serviço da nuvem) ou, melhor, **credencial curta**: o pipeline troca um token de identidade por acesso de 15 minutos. Vazou? Trocar primeiro, limpar depois.
+
+**Contêiner seguro**
+```
+FROM eclipse-temurin:21-jre
+RUN useradd --system app
+USER app
+COPY app.jar /app.jar
+ENTRYPOINT ["java", "-jar", "/app.jar"]
+```
+Usuário comum, imagem pequena, versão fixa pelo digest em produção, sistema de arquivos só leitura e sem o soquete do Docker dentro.
+
+**Testes de segurança como testes comuns.** Para cada rota: sem login dá 401; com login de outro dono dá 404 ou 403; com campo extra, ignora; com 1 MB onde cabem 100 letras, dá 400. São baratos e pegam o erro mais comum das APIs.
+
+**Especialista: registrar para detectar.** Grave: login e falha, troca de senha e de MFA, acesso negado, mudança de permissão e exportação grande. Com usuário, IP, id do pedido e resultado. **Nunca** senha, token ou dado pessoal sem necessidade. Troque quebras de linha vindas do usuário, para ninguém forjar entradas no log.
+
+**Receber relatos.** Um arquivo `/.well-known/security.txt` com contato e uma política clara fazem quem achou falha falar com você, e não com a internet.
+
+**Erros comuns:** modelagem que vira documento e ninguém lê; bloquear tudo no primeiro dia; confiar só em ferramenta; segredo em variável impressa no log do pipeline.
+
+**Cartões**
+- As quatro perguntas da modelagem? → no quê, o que pode dar errado, o que fazer, ficou bom
+- Onde moram as ameaças no desenho? → nas fronteiras de confiança
+- SAST, SCA e DAST? → código, dependências e aplicação rodando
+- Para que serve o SBOM? → saber rápido se você usa um componente com falha
+- Vazou um segredo: primeiro passo? → trocar
+
+**Fontes:** OWASP ASVS https://owasp.org/www-project-application-security-verification-standard/ · Threat Modeling Manifesto https://www.threatmodelingmanifesto.org/ · SLSA https://slsa.dev/ · NIST SSDF https://csrc.nist.gov/projects/ssdf
+
+**Exercícios:** (1) Aplique STRIDE a "recuperar senha por e-mail", com duas ameaças e respostas. [Exemplo: vazar se o e-mail existe, com mensagem única; usar link roubado, com validade curta e uso único.] (2) O SCA achou falha crítica em uma biblioteca que só roda nos testes. Prioridade? [Menor: confirme que não vai para produção e atualize no ciclo normal.] (3) O log grava o campo "usuário" como veio. O que um atacante faz com uma quebra de linha? [Cria uma linha falsa. Escape ou use log estruturado em JSON.] (4) Escreva 3 testes de segurança para DELETE /pedidos/{id}. [Sem login, 401; pedido de outro, 404 ou 403; papel sem permissão, 403, e o pedido continua lá.] (5) Por que uma ação de terceiros no pipeline fixada em "v3" é risco? [A etiqueta pode apontar para outro código. Fixe pelo hash do commit.]
 
 ### S4. SOC na prática com Wazuh (24h)
 📖 3b24e8bf2445818b8d4fefa05f810b67 · 3b24e8bf244581dba712e86d94edda38 · 3b24e8bf2445812fb2a0d8a6944abda8 · 3b24e8bf244581bbbe5bea197da8e036
@@ -7920,14 +8308,52 @@ Recursos: integridade de arquivos (FIM), detecção de vulnerabilidade, avaliaç
 
 **Erros comuns:** coletar tudo sem saber para quê; ignorar agente que parou de enviar; silenciar a regra em vez de ajustar.
 
+**Exemplo resolvido: triar um alerta.** "10 falhas de logon e 1 sucesso, conta `joao`, PC-22, 08:57."
+1. Regra: falhas seguidas de sucesso.
+2. Contexto: João trocou a senha ontem? O IP é o PC dele?
+3. Antes: falhas começaram 08:55, tipo 2 (na máquina).
+4. Depois: abriu e-mail e o sistema de sempre.
+5. Conclusão: **benigno esperado**, senha nova. Confiança alta, confirmado por telefone.
+
+Troque um dado: tipo 3, IP da VPN de outro país, 03:12, e depois `net group "Domain Admins"`. O mesmo alerta vira incidente. Quem decide é o contexto.
+
+**Nota de caso, modelo**
+```
+O quê: 10 falhas + 1 sucesso, joao, PC-22, 2026-03-02 11:57 UTC
+Evidência: 4625 x10 (tipo 2), 4624 (tipo 2), ids 88121-88131
+Análise: senha trocada ontem (4724). Sem atividade incomum em 1 h.
+Conclusão: benigno. Confiança: alta. Confirmado com o usuário por telefone.
+Ação: nenhuma. Sugestão: baixar gravidade se houve 4724 em 24 h.
+```
+
+**Que fonte responde a quê?**
+
+| Pergunta | Fonte |
+| --- | --- |
+| Quem entrou onde? | autenticação |
+| O que rodou? | Sysmon 1, 4688, EDR |
+| Falou com quem? | DNS, proxy, firewall, NetFlow |
+| O arquivo mudou? | FIM, Sysmon 11 |
+| Mandou o quê para fora? | proxy, DLP, tamanho dos fluxos |
+
+**Quanto disco?** 200 máquinas · 50 eventos por minuto · 1.440 min · 700 bytes ≈ 10 GB por dia. Em 90 dias, 900 GB antes de compressão e cópias. Faça a conta **antes** de prometer um ano de retenção.
+
+**Saúde da coleta é detecção.** Crie um alerta para agente mudo há mais de 1 hora em servidor crítico, e outro para queda brusca de volume. Desligar o log é uma das primeiras coisas que um invasor tenta.
+
+**Aprofundamento: automação (SOAR).** Automatize primeiro o que é repetido e reversível: buscar reputação, juntar contexto, abrir o caso. Bloquear conta ou isolar máquina pede limite: nunca o DC, nunca em massa, sempre com volta. Meça o tempo que economizou.
+
 **Cartões**
 - Por que normalizar? → comparar fontes diferentes com os mesmos campos
 - MTTD? → tempo médio para detectar
 - Hora padrão para logs? → UTC, com NTP
+- O mesmo alerta vira incidente ou não por causa de? → contexto
+- Agente que parou de enviar é? → um alerta em si
+- O que automatizar primeiro? → o repetido e reversível
+- Benigno esperado é falso positivo? → não: a regra acertou, mas a atividade é legítima
 
 **Fontes:** Wazuh https://documentation.wazuh.com/current/getting-started/index.html · MITRE, 11 estratégias de um SOC https://www.mitre.org/news-insights/publication/11-strategies-world-class-cybersecurity-operations-center
 
-**Exercícios:** (1) Conectar um Windows e um Linux ao painel.
+**Exercícios:** (1) Conectar um Windows e um Linux ao painel. (2) 100 máquinas, 30 eventos por minuto, 500 bytes cada. Quantos GB por dia? [Cerca de 2,2 GB. 100 · 30 · 1.440 · 500.] (3) Você tem 5 alertas e 30 minutos. Como decide a ordem? [Gravidade, valor do ativo, exposição e se ainda está acontecendo.] (4) Reescreva "parece malware, fechei" em uma nota de caso. [Deve ter o que se viu, evidência com hora e id, análise, conclusão com confiança e ação.] (5) O número de alertas fechados dobrou e o MTTR caiu. O SOC melhorou? [Não dá para saber. Pode ser fechamento sem análise: confira uma amostra e os incidentes perdidos.]
 
 #### S4.2 Regras e detecção
 ▶ sg4x5lmTrws · 7MRIwEgMU_A · TbO5KnzcCL0 · HhEKD0z4J-g
@@ -7992,16 +8418,163 @@ Exceção deve ser estreita: "esse servidor, essa conta, esse comando", nunca "i
 
 **Erros comuns:** regra sem saber o que fazer depois; copiar regra pronta sem testar; medir cobertura do ATT&CK como se fosse bingo.
 
+**Exemplo resolvido: da hipótese à regra.** Hipótese: "se alguém criar persistência por tarefa agendada, verei `schtasks /create` ou o evento 4698."
+```yaml
+title: Tarefa agendada apontando para pasta de usuário
+status: experimental
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  criar:
+    Image|endswith: '\schtasks.exe'
+    CommandLine|contains: '/create'
+  pasta:
+    CommandLine|contains:
+      - '\AppData\'
+      - '\Temp\'
+      - '\Users\Public\'
+  condition: criar and pasta
+falsepositives:
+  - Instaladores que se atualizam sozinhos
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1053.005
+```
+Limite conhecido: tarefa criada por PowerShell ou API não passa por `schtasks.exe`. Por isso o 4698 é complemento, e isso precisa estar escrito.
+
+**Detectar spraying: contar distintos.** Em linguagem de consulta: falhas agrupadas por IP em 30 minutos, com `contas distintas >= 15`. Em SQL:
+```sql
+SELECT ip, COUNT(DISTINCT conta) AS contas, COUNT(*) AS falhas
+FROM falha_logon
+WHERE hora >= now() - interval '30 minutes'
+GROUP BY ip
+HAVING COUNT(DISTINCT conta) >= 15;
+```
+NAT de escritório junta muita gente em um IP: ajuste o limiar por origem.
+
+**Medir uma regra.** Em 30 dias: 40 alertas, 6 reais. Precisão: 15%. É pouco? Se cada alerta leva 5 minutos, custou 200 minutos para achar 6 casos. Pode valer muito. Já 4.000 alertas com 6 reais, não. **Custo por achado** decide melhor que porcentagem.
+
+**Exceção bem escrita**
+
+| Ruim | Boa |
+| --- | --- |
+| ignorar `powershell.exe` | conta `svc_backup` + máquina BKP01 + script com este hash |
+| ignorar a sub-rede da TI | aquela ferramenta, daquele servidor, até 30/06 |
+
+Toda exceção tem dono, motivo e **data para vencer**.
+
+**Aprofundamento: contornar a própria regra.** Depois de escrever, tente fugir dela no laboratório: outro nome de arquivo, aspas no meio do comando, letra maiúscula, outra ferramenta com o mesmo efeito. O que sobra de regra é o que descreve **comportamento**.
+
 **Cartões**
 - Topo da pirâmide da dor? → comportamento (TTP)
 - Uma senha, muitas contas? → password spraying
 - Formato de regra que serve a vários SIEMs? → Sigma
+- O que medir além da precisão? → custo por achado
+- Toda exceção precisa de? → dono, motivo e data para vencer
+- Spraying se detecta contando? → contas distintas por origem
+- Regra só em `schtasks.exe` perde o quê? → tarefas criadas por outros meios
 
 **Fontes:** Sigma https://sigmahq.io/docs/ · Wazuh, regras https://documentation.wazuh.com/current/user-manual/ruleset/index.html · Atomic Red Team, só em laboratório https://atomicredteam.io/
 
-**Exercícios:** (1) Regra para 5 falhas de login em 2 minutos. (2) Triar 5 alertas: verdadeiro ou falso, e por quê.
+**Exercícios:** (1) Regra para 5 falhas de login em 2 minutos. (2) Triar 5 alertas: verdadeiro ou falso, e por quê. (3) 50 alertas, 5 reais, 6 minutos cada. Precisão e minutos por achado? [10% e 60 minutos.] (4) Uma regra procura "mimikatz" no nome do arquivo. Critique. [Basta renomear. Detecte o acesso ao lsass.] (5) Escreva a lógica: 5 falhas em 2 minutos **seguidas de sucesso** na mesma conta. [Contar 4625 por conta em janela de 2 minutos; se passar de 5 e houver 4624 da mesma conta logo depois, alerta alto.] (6) Uma regra nunca disparou em 6 meses. Boa notícia? [Talvez não. Teste no laboratório: o log pode não estar chegando.]
 
 **Depois, se quiser:** Splunk https://www.splunk.com/en_us/training/free-courses/overview.html · Microsoft SC-200 https://learn.microsoft.com/pt-br/training/courses/sc-200t00
+
+#### S4.3 Engenharia de detecção e caça
+▶ 1mf3De-UZkA · OFR8tPzwk_k
+**Aprofundamento.** Nível avançado. É o trabalho de N3.
+
+**Anotação completa**
+
+**Em uma frase:** detecção é um produto: tem requisito, teste, versão, dono e data para aposentar.
+
+**O ciclo**
+1. **Pedido:** de onde veio? Incidente, ameaça relevante, lacuna.
+2. **Pesquisa:** como a técnica funciona? O que ela **obriga** a acontecer?
+3. **Dado:** o log existe, chega e tem o campo?
+4. **Regra**, em Sigma ou na linguagem do SIEM.
+5. **Teste positivo e negativo**, automáticos.
+6. **Publicar** com guia de resposta.
+7. **Medir** e ajustar, ou aposentar.
+
+**Achar o ponto obrigatório.** Para roubar credenciais do lsass há dezenas de ferramentas, mas quase todas precisam **abrir o processo com direito de leitura**. Sysmon 10 mostra isso. Uma regra no ponto obrigatório vale por vinte regras de ferramenta. Exceções: antivírus e EDR fazem o mesmo, e precisam ser conhecidos.
+
+**Escada de capacidade**
+
+| Nível | Você sabe |
+| --- | --- |
+| 1 | que o log existe |
+| 2 | que ele chega e está normalizado |
+| 3 | que a regra dispara no teste |
+| 4 | que alguém sabe o que fazer |
+| 5 | que o teste roda sozinho toda semana |
+
+Pinte o ATT&CK com esses níveis, não com "tenho uma regra". Ferramentas: DeTT&CK e ATT&CK Navigator.
+
+**Teste como código**
+```python
+def regra_tarefa(ev):
+    cmd = ev.get("CommandLine", "").lower()
+    pastas = ("\\appdata\\", "\\temp\\", "\\users\\public\\")
+    return (ev.get("Image", "").lower().endswith("\\schtasks.exe")
+            and "/create" in cmd and any(p in cmd for p in pastas))
+
+mau = {"Image": r"C:\Windows\System32\schtasks.exe",
+       "CommandLine": r"schtasks /Create /TN x /TR C:\Users\ana\AppData\x.exe /SC ONLOGON"}
+bom = {"Image": r"C:\Windows\System32\schtasks.exe",
+       "CommandLine": r'schtasks /create /tn bkp /tr "C:\Program Files\Bkp\b.exe" /sc daily'}
+assert regra_tarefa(mau) and not regra_tarefa(bom)
+```
+Guarde os eventos de exemplo junto da regra. Mudou a regra, o teste roda no pull request.
+
+**Três jeitos de caçar**
+- **Por hipótese:** "se usassem RDP para se mover, eu veria estação falando com estação na 3389".
+- **Por inteligência:** um relatório descreve um grupo que ataca o seu setor.
+- **Por anomalia:** o que é raro?
+
+**Empilhar (stacking).** Pegue um campo, conte e olhe o fim da lista.
+```sql
+SELECT processo_pai, processo, COUNT(DISTINCT maquina) AS maquinas
+FROM processos WHERE dia >= current_date - 7
+GROUP BY processo_pai, processo
+HAVING COUNT(DISTINCT maquina) <= 2
+ORDER BY maquinas;
+```
+Raro não é mau, mas mau costuma ser raro. Se o invasor já está em 200 máquinas, ele deixou de ser raro: combine com outras visões.
+
+**Detectar batimento (beaconing).** Malware chama casa em intervalos parecidos. Pegue os tempos entre conexões de cada par origem-destino e calcule desvio/média (coeficiente de variação, do B10.1). 60, 61, 59, 60, 62 dá perto de 0,02: robô. Gente navegando dá acima de 1. Atualizador legítimo também é robô: cheque o destino.
+```python
+import statistics as st
+def cv(ts):
+    d = [b - a for a, b in zip(ts, ts[1:])]
+    return st.pstdev(d) / st.mean(d)
+print(round(cv([0, 60, 121, 180, 240, 302]), 3))
+```
+
+**DNS que carrega dados.** Sinais: nomes muito longos, muitos subdomínios **únicos** do mesmo domínio, texto com cara de sorteio, tipos TXT em volume. Entropia ajuda, mas CDN também tem nome estranho.
+
+**Encadear por risco.** Em vez de um alerta por regra, some pontos por conta e máquina em 24 h: script codificado 20, tarefa nova 20, login de país novo 30. Passou de 60, vira caso. Sinais fracos juntos contam uma história, e a fila cai.
+
+**Exercício conjunto (purple team).** Ataque e defesa na mesma mesa: executa uma técnica combinada, vê o que apareceu, corrige, repete. Atomic Red Team tem testes pequenos por técnica. Só em ambiente autorizado, com limpeza no final.
+
+**Relatório de caça:** hipótese, dados e período, consultas, achados, lacunas de log e o que virou regra. Lacuna achada é resultado.
+
+**Especialista: quando a IA ajuda.** Bom: escrever o rascunho da regra, explicar um comando, agrupar alertas. Ruim: decidir sozinha sobre texto que o atacante escreveu. Trate log como entrada hostil e peça sempre o id do evento que sustenta cada afirmação.
+
+**Erros comuns:** contar regras em vez de testar; caçar sem saber quanto tempo de log existe; limiar copiado de outra empresa.
+
+**Cartões**
+- Melhor lugar para uma regra? → no passo que a técnica é obrigada a fazer
+- O que é empilhar na caça? → contar e olhar o que é raro
+- Intervalos muito regulares sugerem? → batimento de malware ou automação
+- Purple team? → ataque e defesa trabalhando juntos na mesma técnica
+- Falta de log encontrada na caça é? → um resultado
+
+**Fontes:** Sigma https://sigmahq.io/docs/ · Atomic Red Team https://atomicredteam.io/ · ThreatHunter-Playbook https://threathunterplaybook.com/ · Palantir, estrutura de alertas https://github.com/palantir/alerting-detection-strategy-framework
+
+**Exercícios:** (1) Calcule desvio/média dos intervalos 30, 30, 30, 90. [Cerca de 0,58. Média 45, desvio 26.] (2) Escreva uma hipótese testável sobre uso indevido de ferramenta de acesso remoto. [Exemplo: se alguém instalou acesso remoto sem aprovação, verei processo ou DNS dessa ferramenta em máquina fora da lista.] (3) Uma técnica tem regra, mas ninguém nunca testou. Que nível da escada é? [2: o log chega. Sem teste, não chega ao 3.] (4) Script codificado vale 20, admin novo 40 e login de país novo 30, com limite de 60. Quais pares viram caso? [Só admin com país novo, que soma 70. Admin com script dá 60, e a regra pede mais de 60.] (5) Por que guardar um evento "bom" junto do teste da regra? [Para garantir que ela não volte a alertar no que é legítimo.]
 
 ### S5. Ameaças e resposta a incidentes (12h)
 📖 3b24e8bf244581619723df21d6d61084 · 3b24e8bf24458161b42ee455d8ed2f08 · 3b24e8bf2445815ea5d5d3ed2594c50f
@@ -8051,14 +8624,158 @@ Referências: https://attack.mitre.org/ · https://csrc.nist.gov/pubs/sp/800/61/
 
 **Erros comuns:** formatar antes de investigar; conversar sobre o incidente no e-mail invadido; hipótese vaga como "procurar hackers".
 
+**Exemplo resolvido: mapear uma história no ATT&CK**
+
+| O que houve | Tática | Técnica |
+| --- | --- | --- |
+| e-mail com anexo | acesso inicial | T1566.001 |
+| Word abriu PowerShell | execução | T1059.001 |
+| tarefa agendada criada | persistência | T1053.005 |
+| leitura do lsass | acesso a credenciais | T1003.001 |
+| RDP para o servidor | movimento lateral | T1021.001 |
+| arquivos cifrados | impacto | T1486 |
+
+Pergunte em cada linha: teríamos visto? Com que log? Teríamos bloqueado? O mapa mostra onde o próximo real deve ir.
+
+**Exemplo resolvido: as decisões da primeira hora.** 14:20, um servidor de arquivos começou a renomear tudo.
+1. **Isolar da rede**, sem desligar. Pelo EDR ou pelo switch.
+2. **Quem mais?** Mesmo processo, mesma conta, mesmo destino em outras máquinas.
+3. **Conta usada:** desativar e derrubar sessões.
+4. **Backup:** confirmar que está fora de alcance **agora**.
+5. **Memória** do servidor, antes de qualquer limpeza.
+6. **Avisar:** liderança e jurídico, por canal fora da rede afetada.
+7. **Anotar** hora e autor de cada ação.
+
+**Papéis.** Um **comandante** decide e não mexe em teclado. Um cuida da técnica, um da comunicação, um do registro. Sem isso, cinco pessoas fazem a mesma coisa e ninguém avisa o jurídico.
+
+**Escala de gravidade, escrita antes**
+
+| Nível | Exemplo | Resposta |
+| --- | --- | --- |
+| 1 | domínio ou dado sensível comprometido | todos, agora |
+| 2 | servidor importante | equipe em 30 min |
+| 3 | uma estação | no expediente |
+
+**Erradicar de verdade.** Liste todo acesso que o invasor teve ou **poderia** ter: contas, chaves, tokens, tarefas, regras de e-mail, acesso remoto. Derrube tudo na mesma janela. Depois, 2 a 4 semanas de vigilância reforçada.
+
+**Aprofundamento: modelo do diamante.** Todo evento liga adversário, infraestrutura, capacidade e vítima. Conhece um canto? Pule para o outro: deste IP, que outros domínios? Deste malware, que outras vítimas?
+
+**Aprofundamento: atribuição.** Dizer "foi o grupo tal" exige muito mais que um IP ou uma ferramenta que todos usam. Bandeira falsa existe. Para a defesa, saber **como** quase sempre vale mais que saber **quem**.
+
 **Cartões**
 - Tática e técnica? → objetivo e jeito
 - O que se perde ao desligar? → memória e conexões
 - Hunting começa com quê? → hipótese
+- Papel do comandante do incidente? → decidir e coordenar, sem mexer no teclado
+- Cantos do modelo do diamante? → adversário, infraestrutura, capacidade e vítima
+- T1486 é? → dados cifrados para impacto
+- Avisar a equipe por qual canal? → um fora da rede afetada
 
 **Fontes:** ATT&CK https://attack.mitre.org/ · NIST SP 800-61r3 https://csrc.nist.gov/pubs/sp/800/61/r3/final · CISA, roteiros https://www.cisa.gov/resources-tools/resources/federal-government-cybersecurity-incident-and-vulnerability-response-playbooks
 
-**Exercícios:** (1) Escrever um roteiro de resposta a phishing em uma página.
+**Exercícios:** (1) Escrever um roteiro de resposta a phishing em uma página. (2) "Serviço novo criado no servidor às 02:10 por conta de administrador." Que tática? [Persistência, ou execução remota em movimento lateral. O contexto decide.] (3) O gestor pede para formatar tudo já. O que você responde? [Sem coletar memória e imagem, não se sabe por onde entraram, e pode acontecer de novo. Proponha coletar os críticos primeiro.] (4) Um usuário digitou a senha em um site falso há 10 minutos. Três ações em ordem. [Trocar a senha e derrubar sessões; rever MFA e regras de e-mail; olhar logins desde então.] (5) Escreva uma boa ação de "lições aprendidas". [Exemplo: ligar o registro de linha de comando em todos os servidores; dono Bia; até 30/06; conferido por consulta no SIEM.]
+
+#### S5.2 Análise de malware, primeiros passos
+▶ 75fPonYZ_wA · iU3WZBWuYO4 · QL0kt8uQ8M0
+**Aprofundamento.** Nível avançado. Só em laboratório isolado, com amostras de treino. Nunca na sua máquina.
+
+**Anotação completa**
+
+**Em uma frase:** a pergunta não é "como ele foi escrito?", e sim "o que ele faz, onde deixa rastro e como acho em outras máquinas?".
+
+**Laboratório seguro**
+1. VM sem pastas compartilhadas, sem área de transferência e com ferramentas de convidado reduzidas.
+2. Rede só interna. INetSim ou FakeNet fingem a internet.
+3. Snapshot limpo. Volte a ele depois de cada amostra.
+4. Amostras em ZIP com senha, e nunca com a extensão que executa.
+5. Hospedeiro atualizado. Escapar de VM é raro, mas existe.
+
+FLARE-VM (Windows) e REMnux (Linux) já vêm com as ferramentas.
+
+**Quatro degraus.** Pare quando a pergunta estiver respondida.
+
+| Degrau | Tempo | Responde |
+| --- | --- | --- |
+| Estática básica | minutos | o que parece ser |
+| Dinâmica básica | uma hora | o que faz |
+| Estática avançada | dias | como faz, e o que esconde |
+| Dinâmica avançada | dias | valores em execução |
+
+**Estática básica**
+- **Hash** e busca por ele
+- **Tipo real** do arquivo
+- **Textos:** `strings`, ou FLOSS, que resolve parte dos escondidos
+- **Importações:** o que pede ao Windows
+
+| Função importada | Pode indicar |
+| --- | --- |
+| `VirtualAllocEx`, `WriteProcessMemory`, `CreateRemoteThread` | injeção em outro processo |
+| `RegSetValueEx` | persistência pelo Registro |
+| `InternetOpenUrl`, `URLDownloadToFile` | baixar algo |
+| `CryptEncrypt` | cifrar |
+| `IsDebuggerPresent` | perceber análise |
+
+Programa legítimo também usa várias delas. É o **conjunto** que conta. Quase nenhuma importação, com entropia alta, sugere empacotado.
+
+**Entropia.** Mede a desordem, de 0 a 8 bits por byte. Texto fica perto de 4 a 5; código, perto de 6; compactado ou cifrado, acima de 7.
+```python
+from collections import Counter
+from math import log2
+def entropia(b):
+    n = len(b)
+    return sum(-c / n * log2(c / n) for c in Counter(b).values())
+print(entropia(b"aaaa"), entropia(bytes(range(256))))   # 0.0 8.0
+```
+
+**Dinâmica básica.** Antes: Procmon, Process Explorer, Wireshark, Autoruns e Regshot (foto do Registro). Execute. Depois compare. Procure: processos criados, arquivos gravados, persistência, nomes de DNS, endereços.
+
+Nada aconteceu? Ele pode ter percebido a VM, esperar uma data, precisar de um parâmetro ou ter ficado sem servidor.
+
+**Documentos do Office.** São ZIP (docx) ou OLE (doc). `oleid` e `olevba`, do oletools, extraem macros sem abrir o documento. Sinais: `AutoOpen`, `Shell`, textos quebrados em pedaços.
+
+**Scripts ofuscados.** Não leia letra por letra. Troque o comando que **executa** por um que **mostra** e vá descascando. Em laboratório isolado, sempre.
+
+**Escrever YARA que dura**
+```
+rule Treino_Baixador {
+  meta:
+    autor = "estudo"
+    descricao = "amostra de laboratorio"
+  strings:
+    $url = "/gate.php?id=" ascii
+    $mutex = "Global\\treino_7731" wide
+    $api1 = "URLDownloadToFileA" ascii
+  condition:
+    uint16(0) == 0x5A4D and filesize < 2MB and
+    ($mutex or ($url and $api1))
+}
+```
+`uint16(0) == 0x5A4D` lê MZ em little-endian. Boas pistas: mutex, caminho de compilação, chave, formato do pedido. Ruins: texto de biblioteca comum. Teste contra uma pasta grande de arquivos **limpos** antes de usar.
+
+**Entregar resultado que a defesa usa**
+1. Resumo em três linhas.
+2. Capacidades, com técnica do ATT&CK.
+3. Indicadores: hashes, domínios, caminhos, chaves, mutex.
+4. Regras YARA e Sigma, testadas.
+5. Como remover e como saber que saiu.
+6. O que não foi possível determinar.
+
+**Especialista: engenharia reversa.** Ghidra (gratuito) mostra o código em C aproximado. Comece pelos **textos e chamadas interessantes** e siga quem os usa; não leia do começo. Renomeie funções conforme entende. Para desempacotar, deixe o programa se abrir na memória e capture ali. Base necessária: C, pilha, registradores e a tabela PE.
+
+**Legal e ético.** Não distribua amostras. Não acesse o servidor do criminoso. Não envie documento da empresa a site público.
+
+**Erros comuns:** esquecer o snapshot; pasta compartilhada ligada; concluir por uma função importada; parar no hash.
+
+**Cartões**
+- Entropia acima de 7 sugere? → compactado ou cifrado
+- Amostra não fez nada na VM: possível motivo? → percebeu a análise ou falta uma condição
+- Ferramenta para macro sem abrir o documento? → olevba
+- Boa pista para YARA? → algo raro e próprio, como o mutex
+- Quando parar a análise? → quando a pergunta foi respondida
+
+**Fontes:** REMnux https://remnux.org/ · FLARE-VM https://github.com/mandiant/flare-vm · YARA https://yara.readthedocs.io/ · oletools https://github.com/decalage2/oletools
+
+**Exercícios:** (1) Um executável importa só LoadLibrary e GetProcAddress, com entropia de 7,8. O que você supõe? [Está empacotado: carrega o resto em execução.] (2) Entropia de um arquivo com metade dos bytes A e metade B? [1 bit por byte.] (3) Uma YARA com a condição "any of them" e o texto "Microsoft" é boa? [Não. Vai acusar quase todo programa do Windows.] (4) Relacione: chave Run criada; domínio consultado a cada 60 s; vssadmin delete shadows. [Persistência; comando e controle; impacto, impedindo a recuperação.] (5) O chefe quer enviar um contrato suspeito ao VirusTotal. O que propor? [Buscar só o hash. O envio torna o conteúdo acessível a terceiros.]
 
 ### S6. Forense de Windows (24h)
 📖 3b24e8bf2445817187d1ce894694f70d · 3b24e8bf244581dbb7ebdc7e64fa66cd · 3b24e8bf244581f1a8e4dbe9d36623a2 · 3b24e8bf2445814fa42ef6b9c89629a1 · 3b24e8bf244581489b4cccc131b3ac46
@@ -8110,14 +8827,44 @@ registradores e cache → RAM, processos e conexões → arquivos temporários �
 
 **Erros comuns:** abrir arquivos no original "só para ver"; não anotar o fuso; hash calculado depois de mexer.
 
+**Exemplo resolvido: aquisição no Linux**
+```
+lsblk -o NAME,SIZE,MODEL,SERIAL          # qual é o disco?
+blockdev --setro /dev/sdb                # só leitura por software
+sha256sum /dev/sdb | tee antes.txt
+dc3dd if=/dev/sdb of=item01.dd hash=sha256 log=item01.log
+sha256sum item01.dd
+sha256sum /dev/sdb | tee depois.txt
+```
+Três hashes iguais: original antes, imagem, original depois. Conferir o disco **duas vezes** com `lsblk` evita o pior erro: trocar `if` e `of`. O `setro` não substitui um bloqueador físico.
+
+**Exemplo resolvido: hash diferente.** SSD: imagem com hash A; uma semana depois, o disco dá hash B. Fraude? Não necessariamente: a limpeza interna continua sempre que há energia. O que vale é a imagem, com hash calculado na hora, registro e testemunha. Explique isso no relatório **antes** que perguntem.
+
+**Checklist de chegada**
+- [Fotos] sala, tela, cabos e conexões
+- [Hora] relógio da máquina e relógio de referência, com a diferença
+- [Estado] ligado, bloqueado, criptografia, rede
+- [Pessoas] quem estava, quem teve acesso
+- [Embalar] saco antiestático, lacre numerado, etiqueta
+
+**E celulares?** Isole do sinal: modo avião ou bolsa de Faraday, para evitar apagamento remoto. Mantenha com energia: desligado, pede a senha e fica bem mais fechado.
+
+**Aprofundamento: o que é um arquivo apagado.** Três situações: registro e conteúdo intactos (recupera com nome e data); registro perdido e conteúdo no espaço livre (**carving**, por assinatura, sem nome); conteúdo sobrescrito ou limpo pelo TRIM (perdido). **Slack** é a sobra do último bloco: um arquivo de 5.000 bytes em blocos de 4.096 ocupa 8.192 e deixa 3.192 de sobra.
+
+**Aprofundamento: perito e assistente técnico.** No Brasil, o perito oficial ou nomeado serve ao juízo; assistentes técnicos são indicados pelas partes. Todos precisam de método que o outro consiga refazer. Leis mudam: confira o texto atual antes de citar.
+
 **Cartões**
 - O que coletar primeiro? → o mais volátil
 - Hash igual prova o quê? → que a cópia é idêntica
 - Por que SSD é delicado? → TRIM pode apagar dados sozinho
+- Os três hashes iguais são de quê? → original antes, imagem e original depois
+- Celular apreendido: isolar como? → modo avião ou bolsa de Faraday, com energia
+- Recuperar por assinatura, sem nome? → carving
+- O que anotar do relógio da máquina? → a diferença para uma referência
 
 **Fontes:** RFC 3227, ordem de volatilidade https://www.rfc-editor.org/rfc/rfc3227 · NIST SP 800-86 https://csrc.nist.gov/pubs/sp/800/86/final
 
-**Exercícios:** (1) Copiar um pendrive de teste, conferir o hash e preencher a cadeia de custódia.
+**Exercícios:** (1) Copiar um pendrive de teste, conferir o hash e preencher a cadeia de custódia. (2) Um arquivo de 10.000 bytes em blocos de 4.096. Quanto de slack? [2.288 bytes. 3 · 4.096 = 12.288.] (3) O computador está ligado e o disco usa BitLocker. Desligar? [Não antes de coletar a memória e, se autorizado, a cópia dos dados abertos e a chave.] (4) Alguém copiou os arquivos arrastando para um pendrive. Cite duas perdas. [Datas alteradas e nada do espaço livre ou dos apagados; também falta hash do original.] (5) Escreva a linha de custódia para "HD entregue por Ana a Bruno". [Data e hora com fuso, item e lacre, de Ana para Bruno, motivo, hash e assinatura dos dois.]
 
 #### S6.2 Arquivos e atividade do usuário
 ▶ OTea54BelTg · wu4-nREmzGM · YvVemshnpKQ · Gkir-wGqG2c · 1mwiShxREm8
@@ -8163,14 +8910,52 @@ Prefetch costuma vir desligado em Windows Server.
 
 **Erros comuns:** tratar Shimcache como prova de execução; esquecer o fuso; concluir com um artefato só.
 
+**Exemplo resolvido: pendrive e arquivo.** Pergunta: "o arquivo projeto.xlsx foi aberto a partir de um pendrive?"
+1. **USBSTOR:** modelo e número de série; primeira e última conexão.
+2. **MountedDevices** e MountPoints2: a letra E: e o usuário que viu o dispositivo.
+3. **LNK** de projeto.xlsx: caminho `E:\projeto.xlsx`, volume removível e número de série **do volume**.
+4. **Jump List** do Excel: mesma abertura, horário.
+5. **ShellBags:** pasta `E:\` visitada.
+
+Conclusão honesta: "a conta ana abriu `E:\projeto.xlsx` em 03/03/2026 às 14:02 UTC, em um volume removível de série X, compatível com o dispositivo Y, conectado das 13:58 às 14:20." Não diz que Ana copiou, nem que era Ana.
+
+**Datas: o que cada ação costuma mudar**
+
+| Ação | Criação | Modificação |
+| --- | --- | --- |
+| Criar | agora | agora |
+| Editar | mantém | agora |
+| Copiar | agora | mantém |
+| Mover no mesmo volume | mantém | mantém |
+| Mover para outro volume | varia com a ferramenta | mantém |
+
+Versões do Windows e programas mudam detalhes. **Teste na mesma versão** antes de afirmar.
+
+**Exemplo resolvido: suspeita de data forjada.** $STANDARD_INFORMATION diz criação em 2019; $FILE_NAME, 03/03/2026; frações de segundo zeradas no primeiro; USN Journal mostra criação em 2026; e o executável foi compilado em 2025. Quatro sinais independentes sustentam a hipótese.
+
+**Navegadores em SQLite.** Copie o banco e consulte a cópia. Chrome guarda tempo em microssegundos desde 1601; Firefox, em microssegundos desde 1970.
+```sql
+SELECT datetime(last_visit_time/1000000 - 11644473600, 'unixepoch') AS utc, url, title
+FROM urls ORDER BY last_visit_time DESC LIMIT 20;
+```
+Leve também os arquivos `-wal`: visitas recentes podem estar só lá.
+
+**Aprofundamento: contadores de tempo.** FILETIME: blocos de 100 ns desde 01/01/1601. Unix: segundos desde 01/01/1970. A diferença é 11.644.473.600 segundos. Um horário estranho em 1601 ou 1970 quase sempre é campo zerado, não viagem no tempo.
+
+**Aprofundamento: Shimcache, Amcache e execução.** Shimcache mostra que o sistema viu o arquivo, e no Windows 10 e 11 a ordem ajuda, mas não prova execução sozinha. Amcache traz hash e caminho, também sem garantir execução em todos os casos. Prefetch é mais forte. Sem Prefetch, junte SRUM, UserAssist, 4688 e Sysmon.
+
 **Cartões**
 - Artefato clássico de execução? → Prefetch
 - Pastas visitadas? → ShellBags
 - NTFS grava hora em quê? → UTC
+- Copiar um arquivo muda qual data? → a criação; a modificação se mantém
+- Diferença entre FILETIME e Unix? → 11.644.473.600 segundos
+- Data em 1601 costuma ser? → campo zerado
+- "A conta abriu" prova que a pessoa abriu? → não
 
 **Fontes:** Eric Zimmerman https://ericzimmerman.github.io/ · Autopsy https://www.autopsy.com/ · 13Cubed https://www.youtube.com/@13Cubed
 
-**Exercícios:** (1) No seu PC, provar que você abriu um arquivo usando 2 artefatos.
+**Exercícios:** (1) No seu PC, provar que você abriu um arquivo usando 2 artefatos. (2) Criação em 10/03 e modificação em 02/03. O que é provável? [O arquivo foi copiado para ali em 10/03.] (3) Prefetch mostra 5 execuções e guarda 8 horários no máximo. Quantos horários você espera ver? [Até 5, um por execução.] (4) Converta o tempo Unix 86.400 para data. [02/01/1970, 00:00 UTC.] (5) Só o Shimcache cita ferramenta.exe. Escreva a frase correta para o relatório. [Há registro de que o arquivo existiu nesse caminho; isso, sozinho, não demonstra execução.] (6) Que dois artefatos mostram uma pasta de pendrive que já não está conectado? [ShellBags e LNK.]
 
 #### S6.3 Eventos e persistência
 ▶ YvMg3p7O6ro · myzG11BP3Sk · ImGaqVHAbCk
@@ -8220,14 +9005,53 @@ Prefetch costuma vir desligado em Windows Server.
 
 **Erros comuns:** esquecer que o log é circular e apaga o antigo; olhar só Security; achar que 4624 é sempre uma pessoa, quando a maioria vem de serviços.
 
+**Exemplo resolvido: reconstruir um acesso por RDP**
+
+| Hora (UTC) | Log | Evento | Leitura |
+| --- | --- | --- | --- |
+| 02:11:03 | RemoteConnectionManager | 1149, conta svc_ti, IP 10.0.5.9 | autenticou na rede |
+| 02:11:04 | Security | 4624, tipo 10 | sessão aberta |
+| 02:11:06 | LocalSessionManager | 21 | sessão iniciada |
+| 02:14:40 | System | 7045, serviço "UpdSvc" | serviço instalado |
+| 02:15:02 | Security | 1102 | log apagado |
+| 02:15:30 | LocalSessionManager | 24 | desconectou |
+
+Próximo passo: ir à máquina 10.0.5.9 e perguntar o mesmo. O 1102 apagou o Security, mas os outros logs contaram a história. É por isso que se olham vários.
+
+**Ligar os pontos com o LogonId.** O 4624 traz um LogonId, como 0x3E7A1. Os 4688 da mesma sessão têm o mesmo número. Filtre por ele: aparece tudo o que aquela sessão executou.
+
+**Decodificar sem executar**
+```python
+import base64
+print(base64.b64decode("RwBlAHQALQBEAGEAdABlAA==").decode("utf-16-le"))
+```
+Mostra `Get-Date`. O padrão de letras com muito `A` denuncia UTF-16.
+
+**Assinatura WMI, as três peças.** Filtro (quando), consumidor (o que fazer) e ligação entre eles. Sobrevive a reinício e não aparece na pasta Inicializar. Sysmon 19, 20 e 21 registram a criação.
+```powershell
+Get-CimInstance -Namespace root/subscription -ClassName __EventFilter
+Get-CimInstance -Namespace root/subscription -ClassName CommandLineEventConsumer
+Get-CimInstance -Namespace root/subscription -ClassName __FilterToConsumerBinding
+```
+
+**Muitos .evtx? Ferramentas com Sigma.** Hayabusa e Chainsaw leem a pasta inteira, aplicam regras e devolvem uma linha do tempo com prioridades. Ótimo começo, não substitui olhar em volta.
+
+**Aprofundamento: serviço legítimo, uso estranho.** Invasores usam o que já existe: PsExec instala o serviço PSEXESVC (7045); WMI remoto gera processo filho de `wmiprvse.exe`; WinRM, filho de `wsmprovhost.exe`; tarefa remota gera 4698. O programa é bom; pergunte **quem, de onde e a que hora**.
+
+**Aprofundamento: preencher buracos.** Log sobrescrito? Tente cópias de sombra, o SIEM, a imagem de memória, arquivos .evtx apagados por carving e o outro lado da conexão. O **EventRecordID** é sequencial: um salto mostra que falta algo.
+
 **Cartões**
 - Serviço instalado? → 7045
 - Log de segurança limpo? → 1102
 - Ferramenta para ver o que inicia com o Windows? → Autoruns
+- Ligar um processo à sessão de logon? → pelo LogonId
+- Processo filho de wmiprvse.exe sugere? → execução por WMI
+- PsExec deixa que serviço? → PSEXESVC
+- Salto no EventRecordID indica? → registros faltando
 
 **Fontes:** Autoruns https://learn.microsoft.com/pt-br/sysinternals/downloads/autoruns · CyberChef https://gchq.github.io/CyberChef/ · ATT&CK, persistência https://attack.mitre.org/tactics/TA0003/
 
-**Exercícios:** (1) Listar o que inicia com o seu Windows e explicar cada item.
+**Exercícios:** (1) Listar o que inicia com o seu Windows e explicar cada item. (2) 4624 tipo 3 às 03:00 e, em seguida, 7045 com nome aleatório. Que hipótese? [Execução remota por serviço, ao estilo PsExec, em movimento lateral.] (3) Um programa no Run aponta para `C:\ProgramData\svch0st.exe`, sem assinatura. Três sinais ruins. [Nome imitando svchost, pasta incomum e sem assinatura.] (4) O Security só tem 6 horas, e o incidente foi há 3 dias. Onde procurar? [Outros logs, SIEM, cópias de sombra, memória e a máquina de origem.] (5) O texto codificado começa com "SQBFAFgA". O que são as três primeiras letras, em UTF-16? [IEX, de Invoke-Expression, que executa texto.]
 
 ### S7. Forense de memória (14h)
 📖 3b24e8bf2445811db191cd1eadc2206c
@@ -8285,14 +9109,125 @@ Aparece no psscan e não no pslist? Pode ter terminado, ou estar se escondendo.
 
 **Erros comuns:** desligar antes de coletar; confiar só no pslist; chamar todo malfind de malware; esquecer de comparar com uma máquina limpa.
 
+**Exemplo resolvido: do processo ao arquivo.** Imagem de treino. Saída resumida do `pstree`:
+```
+explorer.exe (2240)
+  WINWORD.EXE (3180)
+    powershell.exe (3412)
+      rundll32.exe (3540)
+```
+1. **Estranho:** Word não abre PowerShell em uso comum.
+2. `windows.cmdline --pid 3412`: `-w hidden -enc …`. Decodifique.
+3. `windows.netscan`: 3540 com conexão estabelecida para IP externo, porta 443.
+4. `windows.malfind --pid 3540`: região com leitura, escrita e execução, começando em MZ.
+5. `windows.handles --pid 3540`: arquivos, chaves e **mutex** abertos.
+6. `windows.dumpfiles --pid 3180`: recuperar o documento.
+7. Cruzar com o disco: LNK do documento, Prefetch, Zone.Identifier.
+
+A história: documento → macro → PowerShell → código em memória → comunicação. Cada seta tem uma evidência.
+
+**Linha do tempo da memória.** `timeliner` junta as datas que os outros plugins conhecem. Combine com a do disco.
+
+**Buscar texto na imagem.** `windows.strings` ou `yarascan` com sua regra. Também dá para achar pedaços de conversa, URL e senha digitada. Cuidado com o tamanho e com dado pessoal que não faz parte do pedido.
+
+**Quando nada funciona.** Símbolos: o Volatility 3 precisa das tabelas do kernel exato, e baixa as do Windows quando há internet. Imagem corrompida: a máquina mudava durante a coleta (*smear*). Formato errado: confira se é bruta, hiberfil.sys ou de VM.
+
+**Outras fontes de memória.** `hiberfil.sys` (hibernação), `pagefile.sys` (paginação), despejos de falha e snapshots de VM (.vmem). Às vezes é a única RAM que sobrou.
+
+**Aprofundamento: como o pslist é enganado.** O Windows liga os processos em uma lista duplamente ligada (EPROCESS). Retirar um nó da lista o esconde do pslist, mas ele continua rodando, porque quem é escalonado são as threads. O psscan procura a **estrutura** na memória, sem seguir a lista. É a lista ligada do B3.2 em um caso real.
+
 **Cartões**
 - Quantos lsass.exe são normais? → um, em regra
 - Plugin de conexões? → netscan
 - psscan mostra o que o pslist pode não mostrar? → processos ocultos ou encerrados
+- pslist segue o quê, e psscan, o quê? → a lista do kernel; varre a memória
+- hiberfil.sys contém? → a memória gravada na hibernação
+- O que é smear? → incoerência porque a memória mudava durante a coleta
+- Mutex serve à análise como? → indicador para achar outras máquinas
 
 **Fontes:** Volatility 3 https://volatility3.readthedocs.io/ · MemLabs https://github.com/stuxnet999/MemLabs · SANS, pôster "Hunt Evil" https://www.sans.org/posters/hunt-evil/
 
-**Exercícios:** (1) Dump de treino: listar processos e apontar o suspeito com justificativa.
+**Exercícios:** (1) Dump de treino: listar processos e apontar o suspeito com justificativa. (2) services.exe com pai explorer.exe. O que há de errado? [O pai deveria ser wininit.exe. Provável impostor.] (3) Dois lsass.exe, um em `C:\Users\Public`. Qual investigar, e por quê? [O de Public: o verdadeiro fica em System32 e, em regra, é único.] (4) O malfind acusou o navegador. É malware? [Não por si só. Navegadores geram código em execução. Veja se há MZ, a origem e as conexões.] (5) Escreva a ordem de comandos para um IP suspeito visto no firewall. [netscan para achar o PID; pstree e cmdline; malfind e handles; dumpfiles; cruzar com o disco.]
+
+#### S7.2 Memória avançada
+▶ R1X8V9yy_Y4
+➕ McZjZBEbaSA
+**Aprofundamento.** Nível avançado. O primeiro vídeo é em inglês. Pratique com imagens de treino.
+
+**Anotação completa**
+
+**Em uma frase:** quem ataca em memória tenta parecer normal; você procura a contradição entre o que o sistema diz e o que está lá.
+
+**Da memória virtual à perícia.** Cada processo tem uma árvore de regiões (VAD), com permissão e arquivo de origem. DLL normal: região ligada a um arquivo no disco. Código injetado: região **privada**, executável, sem arquivo.
+
+**Técnicas e a contradição que deixam**
+
+| Técnica | O que acontece | Onde aparece |
+| --- | --- | --- |
+| Injeção clássica | escreve e executa em outro processo | malfind; thread que começa fora de módulo |
+| DLL refletida | carrega DLL sem passar pelo sistema | MZ em memória privada, ausente do dlllist |
+| Processo oco (hollowing) | abre um programa bom e troca o miolo | código em memória diferente do arquivo; VAD estranha |
+| Ganchos (hooks) | desvia funções | começo da função diferente do original |
+| Driver malicioso | roda no kernel | modules contra modscan; assinatura |
+
+**Comparar visões** é a regra geral: lista oficial contra varredura; memória contra disco; o que o processo diz ser contra o caminho real.
+```
+vol -f mem.raw windows.ldrmodules --pid 3540
+vol -f mem.raw windows.vadinfo --pid 3540
+vol -f mem.raw windows.modules
+vol -f mem.raw windows.modscan
+vol -f mem.raw windows.svcscan
+vol -f mem.raw windows.registry.printkey --key "Software\Microsoft\Windows\CurrentVersion\Run"
+```
+No ldrmodules, um módulo mapeado que não aparece em nenhuma das três listas do carregador é suspeito.
+
+**Credenciais na memória.** Um atacante que leu o lsass pode ter: hashes NTLM, tíquetes Kerberos e, em sistemas mal configurados, senhas em texto. Para a resposta, isso define **que contas trocar**: todas as que tinham sessão na máquina.
+
+**Linux na memória**
+```
+vol -f mem.lime linux.pslist
+vol -f mem.lime linux.bash
+vol -f mem.lime linux.sockstat
+vol -f mem.lime linux.check_syscall
+```
+É preciso ter a tabela de símbolos **daquele kernel**. Gere antes do incidente, para os seus servidores. `linux.bash` recupera comandos mesmo quando apagaram o histórico.
+
+**Exemplo resolvido: montar a tabela de evidências**
+
+| Afirmação | Evidência | Força |
+| --- | --- | --- |
+| rundll32 tem código sem arquivo | malfind, vadinfo | forte |
+| veio do Word | pstree, horários | forte |
+| fala com X:443 | netscan, firewall | forte |
+| é da família Y | uma regra YARA | média: confirmar |
+| roubou credenciais | acesso ao lsass no Sysmon 10 | média: sem prova de uso |
+
+Separar por força evita prometer demais no relatório.
+
+**Automatizar com critério.** Rode os plugins e salve como JSON; compare com uma imagem **limpa** da mesma versão do Windows. A diferença é onde olhar.
+```python
+def novos(limpa, suspeita, chaves=("ImageFileName", "PPID_nome")):
+    base = {tuple(p[c] for c in chaves) for p in limpa}
+    return [p for p in suspeita if tuple(p[c] for c in chaves) not in base]
+limpa = [{"ImageFileName": "lsass.exe", "PPID_nome": "wininit.exe"}]
+sus = limpa + [{"ImageFileName": "lsass.exe", "PPID_nome": "explorer.exe"}]
+print(novos(limpa, sus))
+```
+
+**Especialista: antiforense e limites.** Há malware que cifra o próprio código enquanto dorme e só o abre por instantes: uma coleta pode não ver nada. Proteções por virtualização (VBS, Credential Guard) deixam regiões que a coleta comum não lê. "Não encontrei" nunca é "não havia". Diga que horário, que ferramenta e que limites.
+
+**Erros comuns:** rodar todos os plugins e não formular pergunta; confiar em uma única assinatura; não guardar versão da ferramenta e dos símbolos.
+
+**Cartões**
+- Região executável, privada e sem arquivo sugere? → código injetado
+- Processo oco: que contradição? → memória diferente do arquivo no disco
+- Regra geral para achar o escondido? → comparar duas visões
+- Comandos do bash apagados do histórico: onde ver? → linux.bash
+- O que preparar antes para Linux? → os símbolos do kernel
+
+**Fontes:** Volatility 3 https://volatility3.readthedocs.io/ · MemLabs https://github.com/stuxnet999/MemLabs · ATT&CK, injeção em processo https://attack.mitre.org/techniques/T1055/
+
+**Exercícios:** (1) Um módulo está no modscan e não no modules. O que pode ser? [Driver descarregado ou escondido. Verifique o caminho, a assinatura e o horário.] (2) svchost.exe sem o parâmetro -k, filho de cmd.exe, em System32. Que técnica combina? [Processo oco ou imitação. Compare a memória com o arquivo.] (3) A máquina tinha sessões de ana, svc_sql e adm_dom, e o lsass foi lido. Que contas trocar? [As três, começando pela adm_dom.] (4) A busca YARA achou a regra em 14 processos, incluindo o antivírus. O que pensar? [O antivírus carrega assinaturas parecidas, e a regra pode ser genérica. Refine e confirme por outro meio.]
 
 ### S8. Linha do tempo e relatório (16h)
 📖 3b24e8bf2445810b80bcf0f94592f0d5 · 3b24e8bf2445819a98ffc7893f845be1 · 3b24e8bf244581deb658f3f2686d5f9a
@@ -8358,14 +9293,222 @@ rule Exemplo_Treino {
 
 **Erros comuns:** misturar fusos; relatório que só o autor entende; afirmar mais do que a evidência sustenta; esconder limite.
 
+**Exemplo resolvido: de alerta a relatório em uma página**
+
+**Resumo.** Em 03/03/2026, uma conta de usuário abriu um documento malicioso recebido por e-mail. O programa instalado manteve comunicação externa por 26 minutos. Não há sinal de acesso a outros computadores nos registros disponíveis. Recomenda-se trocar as credenciais usadas no PC-07 e bloquear macros vindas da internet.
+
+**Achados**
+1. Às 14:01:55 UTC, a conta ana abriu `fatura.docm` (LNK, Jump List). Confiança alta.
+2. Às 14:02:03, o Word iniciou o PowerShell (Sysmon 1, registro 55120). Alta.
+3. Das 14:02:10 às 14:28:41, houve conexão com 203.0.113.10:443 (firewall). Alta.
+4. Volume enviado: 4,2 MB. O conteúdo é cifrado e **não pôde ser determinado**.
+
+**Limites.** O registro de linha de comando estava desligado no servidor de arquivos. Não é possível excluir leitura de arquivos por essa conta.
+
+Repare: hora, conta, fonte e grau de certeza em cada linha, e nenhuma palavra sobre intenção.
+
+**Escala de confiança para usar sempre igual**
+
+| Nível | Critério |
+| --- | --- |
+| Alta | duas ou mais fontes independentes |
+| Média | uma fonte confiável, sem contradição |
+| Baixa | indício, com outra explicação plausível |
+
+**Teste das hipóteses concorrentes.** Linhas: evidências. Colunas: histórias possíveis. Marque o que **contradiz** cada uma. Fica a que tem menos contradição, não a que tem mais apoio.
+
+| Evidência | Phishing | Funcionário mal-intencionado |
+| --- | --- | --- |
+| E-mail externo minutos antes | combina | combina pouco |
+| Macro ofuscada | combina | neutro |
+| Conta sem outra ação incomum | combina | contradiz |
+
+**Filtrar a linha do tempo.** Do ponto de partida, vá 10 minutos para cada lado. Marque só o que muda a história. Repita com cada novo ponto. Uma linha final tem 15 a 40 eventos, não 40 mil.
+
+**Apresentar a quem não é da área.** Uma figura com 5 eventos, uma frase por achado, uma comparação do dia a dia e o que fazer segunda-feira. Treine responder "não sei" e "não dá para afirmar".
+
+**Aprofundamento: revisão por pares.** Outra pessoa recebe a imagem e o relatório e tenta refazer dois achados. O que ela não conseguir, você corrige. É a melhor preparação para ser questionado.
+
 **Cartões**
 - Por onde começar a linha do tempo? → por um evento conhecido
 - Consultar hash ou enviar arquivo? → hash primeiro
 - Primeira página do relatório é para quem? → para quem decide
+- Confiança alta exige? → duas ou mais fontes independentes
+- Nas hipóteses concorrentes, conta mais o quê? → o que contradiz
+- Uma linha do tempo final tem quantos eventos? → algumas dezenas
+- Conteúdo cifrado enviado: o que escrever? → volume e destino; o conteúdo não foi determinado
 
 **Fontes:** Plaso https://plaso.readthedocs.io/ · Timesketch https://timesketch.org/ · YARA https://yara.readthedocs.io/ · CyberDefenders https://cyberdefenders.org/blueteam-ctf-challenges/
 
-**Exercícios:** (1) Resolver 1 caso e publicar o relatório sem dados reais.
+**Exercícios:** (1) Resolver 1 caso e publicar o relatório sem dados reais. (2) Reescreva: "o hacker invadiu e roubou tudo". [Exemplo: há registro de acesso não autorizado às 02:11 UTC e envio de 4,2 MB a endereço externo; o conteúdo não pôde ser determinado.] (3) Um evento está em horário de São Paulo e outro em UTC, com 3 h de diferença. O que fazer? [Converter tudo para UTC e dizer isso no método.] (4) Monte duas hipóteses para "arquivos apagados às 18h de sexta" e uma evidência que separe as duas. [Exemplo: limpeza de rotina ou ocultação; a tarefa agendada, com histórico semanal, separa.] (5) Que três perguntas o advogado da outra parte faria sobre a sua imagem de disco? [Quem coletou e quando? O hash confere? Quem teve acesso até hoje?]
+
+### S9. Especialista: nuvem, Linux e celulares (14h)
+
+#### S9.1 Nuvem e contêineres
+▶ NqYGSLorfvk · 66kmHhbrPfg
+➕ suMtqZXqqvI (em inglês)
+**Aprofundamento.** Nível especialista. Exemplos da AWS; a ideia vale para Azure e Google Cloud.
+
+**Anotação completa**
+
+**Em uma frase:** na nuvem, a identidade é o novo perímetro e o registro de API é a principal testemunha.
+
+**Quem cuida do quê.** O provedor protege prédio, máquinas e a camada de virtualização. Você protege contas, permissões, dados e configuração. Quase todo incidente está no seu lado: chave vazada, armazenamento aberto, permissão ampla.
+
+**Os registros que você vai pedir**
+
+| Fonte | Conta | Ligado por padrão? |
+| --- | --- | --- |
+| CloudTrail, gestão | quem chamou qual API | histórico de 90 dias; guardar mais pede uma trilha |
+| CloudTrail, dados | leitura de objetos no S3 | não |
+| VPC Flow Logs | quem falou com quem | não |
+| GuardDuty | alertas prontos | não |
+
+A pergunta "os arquivos foram lidos?" só tem resposta se o registro de dados estava ligado **antes**.
+
+**Ler um evento do CloudTrail**
+```json
+{
+  "eventTime": "2026-03-03T02:14:09Z",
+  "eventName": "CreateAccessKey",
+  "sourceIPAddress": "203.0.113.44",
+  "userAgent": "aws-cli/2.15",
+  "userIdentity": {"type": "IAMUser", "userName": "deploy"},
+  "requestParameters": {"userName": "backup-admin"}
+}
+```
+Leia: a conta `deploy`, de fora, criou uma chave **para outro usuário**. É persistência. Pergunte: esse IP já apareceu? `deploy` costuma usar a linha de comando de madrugada? O que `backup-admin` fez depois?
+
+**Exemplo resolvido: chave vazada em repositório público**
+1. **Desativar** a chave. Não apague: o histórico ajuda.
+2. CloudTrail por `accessKeyId`, desde a data do vazamento. Atenção: regiões que você não usa.
+3. O que criou? Usuários, chaves, funções, máquinas, regras de acesso.
+4. Tokens temporários continuam valendo depois da troca: bloqueie sessões antigas com política por horário de emissão.
+5. Máquinas caras em região estranha: mineração.
+6. Remova o que foi criado, troque segredos lidos e conserte a causa: o pipeline deve usar credencial curta.
+
+**Coletar uma máquina.** Isole com um grupo de segurança sem saída (e lembre que conexões já abertas podem continuar); faça **snapshot** do disco; coleta de memória por agente; copie o snapshot para uma **conta de perícia** separada; analise em cópia só leitura. Marque os itens com etiqueta de caso e registre os hashes do que exportar.
+
+**Tudo é temporário.** Contêiner que caiu levou o disco junto. Escala automática pode apagar a sua evidência: tire a máquina do grupo antes. Planeje o que coletar **antes** do incidente.
+
+**Contêiner e Kubernetes**
+- Imagem: veio de onde? `docker diff ID` mostra o que mudou desde o começo.
+- `docker inspect`: modo privilegiado, pastas do hospedeiro montadas, soquete do Docker.
+- `docker export` guarda os arquivos; a memória do processo é do hospedeiro.
+- No Kubernetes, o **audit log** do servidor de API é o CloudTrail de lá. Procure `exec` em pods, leitura de *secrets* e ligação ao papel `cluster-admin`.
+- Contêiner privilegiado é quase o mesmo que administrador do hospedeiro.
+
+**Configuração mínima**
+1. MFA em pessoas e **nenhuma chave** da conta raiz.
+2. Papéis temporários em vez de chaves fixas.
+3. Trilha em todas as regiões, para uma conta que os administradores comuns não apagam.
+4. Bloqueio de acesso público no armazenamento, na conta inteira.
+5. Metadados da instância só na versão 2 (IMDSv2), contra SSRF.
+6. Alertas: login raiz, trilha desligada, política nova com `*`, chave criada.
+7. Infraestrutura como código, com revisão.
+
+**Permissão que vira administrador.** Quem pode anexar política, criar versão de política, ou passar um papel forte a uma máquina nova pode subir sozinho. Procure `iam:PassRole` com recurso `*`.
+
+**Lei e contrato.** Onde os dados estão? Quem pode autorizar a coleta? O provedor entrega o quê, e em quanto tempo? Registre a hora em UTC e o pedido exato feito à API: isso é a sua cadeia de custódia.
+
+**Erros comuns:** apagar a máquina invadida e perder tudo; olhar só a região principal; esquecer os tokens temporários; coletar para a mesma conta comprometida.
+
+**Cartões**
+- Leitura de objetos do S3 fica registrada por padrão? → não, é preciso ligar os eventos de dados
+- Chave vazada: desativar ou apagar primeiro? → desativar
+- IMDSv2 protege contra? → roubo de credencial por SSRF
+- Onde guardar os snapshots da perícia? → em conta separada
+- Equivalente do CloudTrail no Kubernetes? → audit log do servidor de API
+
+**Fontes:** AWS, guia de resposta a incidentes https://docs.aws.amazon.com/security-ir/latest/userguide/security-incident-response-guide.html · flaws.cloud, treino gratuito http://flaws.cloud/ · CIS Benchmarks https://www.cisecurity.org/cis-benchmarks
+
+**Exercícios:** (1) Evento StopLogging na trilha às 03:02. O que significa e o que fazer? [Alguém desligou o registro. Religar, tratar como incidente e olhar o que a mesma identidade fez antes e depois.] (2) Você trocou a chave, mas o invasor continua. Por quê? [Tokens temporários válidos ou outra persistência criada por ele.] (3) Um pod foi reiniciado e o malware sumiu. Que fontes ainda restam? [Imagem, logs centralizados, audit log, registros do nó e fluxo de rede.] (4) Uma política permite "Action": "*" e "Resource": "*" a um pipeline. Que risco há, e como melhorar? [Quem toma o pipeline toma a conta. Dar só as ações e os recursos usados, com credencial curta.] (5) 50 máquinas grandes em uma região que a empresa não usa. Qual a primeira hipótese? [Mineração com credencial roubada.]
+
+#### S9.2 Linux e celulares
+▶ Oldch6idJ6M · whH4Jj2E80c
+**Aprofundamento.** Nível especialista. Só em aparelhos seus, imagens de treino ou com autorização.
+
+**Anotação completa**
+
+**Em uma frase:** no Linux a verdade está em texto espalhado; no celular, está em bancos SQLite atrás de criptografia.
+
+**Linux: onde está cada resposta**
+
+| Pergunta | Onde |
+| --- | --- |
+| Quem entrou? | `last` (wtmp), `lastb` (btmp), auth.log ou secure, journal |
+| O que digitou? | `.bash_history`, sudo no auth.log, auditd |
+| O que persiste? | cron, systemd, `authorized_keys`, `.bashrc`, `ld.so.preload` |
+| O que mudou? | datas dos arquivos, log do gerenciador de pacotes |
+| O que está rodando? | `/proc/PID/exe`, `cmdline`, `environ`, `fd` |
+
+O histórico do bash é gravado **ao sair** e, sem ajuste, não tem hora. É fácil de apagar: sua ausência também é dado.
+
+**Coleta ao vivo, na ordem.** Use ferramentas suas, de mídia externa: as da máquina podem mentir.
+```
+date -u; uptime
+ss -tunap
+ps auxwwf
+ls -la /proc/*/exe 2>/dev/null | grep deleted
+last -Faiw | head -50
+find / -xdev -type f -mtime -3 -printf '%TY-%Tm-%Td %TH:%TM %u %m %p\n' 2>/dev/null
+find / -xdev -perm -4000 -newermt '2026-03-01' 2>/dev/null
+```
+Memória primeiro, com AVML. Depois a imagem do disco. O **UAC** (Unix-like Artifacts Collector) automatiza a triagem.
+
+**Conferir os programas do sistema.** `debsums -c` no Debian, `rpm -Va` no Red Hat. Mostram arquivo diferente do pacote original. Se o rootkit for do kernel, desconfie de tudo o que a máquina responde: analise a imagem **de fora**.
+
+**Datas no ext4.** acesso, modificação, mudança e criação. `touch` falsifica a modificação, mas a **mudança** (ctime) registra a hora da falsificação. ctime muito depois do mtime em um executável merece atenção; atualização de pacote também causa isso.
+
+**Exemplo resolvido: servidor web invadido**
+1. Log de acesso: `POST /uploads/img.php` às 03:12, resposta 200, de um IP só.
+2. `/var/www/uploads/img.php`, dono www-data, criado às 03:10. Um PHP em pasta de imagens é um webshell.
+3. `ps`: processo de www-data chamado `kworkerd`, com executável em `/tmp`, já apagado.
+4. `/proc/PID/exe` copiado para a mídia de coleta.
+5. `crontab -u www-data -l`: volta a baixar a cada 10 minutos.
+6. Causa: upload que confere só a extensão. Volte ao S3.1.
+
+**Celular: por que é outro mundo.** Criptografia por arquivo, ligada à senha e a um chip seguro. Dois estados:
+- **BFU**, antes do primeiro desbloqueio: quase tudo fechado.
+- **AFU**, depois do primeiro: chaves na memória, bem mais acessível.
+
+Por isso não se deixa descarregar nem reiniciar. Novos sistemas reiniciam sozinhos depois de um tempo bloqueados.
+
+**Tipos de extração**
+
+| Tipo | Traz |
+| --- | --- |
+| Manual | o que se fotografa na tela |
+| Lógica ou backup | dados que o sistema oferece |
+| Sistema de arquivos | bancos completos, inclusive registros apagados ainda não limpos |
+| Física | todos os bits; quase inútil com criptografia atual |
+
+**Android e iPhone, o que há dentro.** Aplicativos guardam dados em SQLite. Apagar uma linha pode deixá-la no espaço livre do banco ou no `-wal`, até a limpeza. Android: `/data/data/<pacote>/databases`. iPhone: backup cifrado pelo computador traz **mais** coisas que o sem senha, como senhas salvas e saúde.
+```
+sqlite3 'file:msgs_copia.db?mode=ro' "SELECT * FROM mensagens ORDER BY data DESC LIMIT 10;"
+```
+Trabalhe em cópia e só leitura: abrir o original pode incorporar o `-wal` e mudar o arquivo.
+
+**Ferramentas abertas:** ALEAPP (Android) e iLEAPP (iPhone) transformam uma extração em relatório; MVT procura sinais de espionagem; Autopsy também lê Android.
+
+**Contas e nuvem.** Hoje muito do celular está fora dele: cópias, fotos, localização. Precisa de autorização **própria** para isso; ter o aparelho não autoriza entrar na conta.
+
+**Especialista: localização e tempo.** Fontes têm precisões diferentes: satélite, metros; Wi-Fi, dezenas; antena, centenas de metros ou quilômetros. "Conectou à antena X" não é "estava na casa Y". Diga o raio. Aplicativos usam épocas diferentes: Unix em segundos ou milissegundos, e a da Apple, segundos desde 2001 (978.307.200 a mais no Unix).
+
+**Privacidade.** Um celular é a vida de alguém. Limite a busca ao que foi autorizado, separe o que é pessoal e registre o que foi visto.
+
+**Erros comuns:** rodar comandos da máquina invadida e confiar; reiniciar o celular; abrir o banco original; tratar antena como GPS.
+
+**Cartões**
+- BFU e AFU? → antes e depois do primeiro desbloqueio
+- `touch` engana qual data, e qual o denuncia? → o mtime; o ctime
+- PHP na pasta de uploads sugere? → webshell
+- Época da Apple começa em? → 01/01/2001
+- Por que levar o arquivo -wal? → pode ter registros recentes que faltam no banco
+
+**Fontes:** UAC https://github.com/tclahr/uac · ALEAPP https://github.com/abrignoni/ALEAPP · NIST SP 800-101r1, dispositivos móveis https://csrc.nist.gov/pubs/sp/800/101/r1/final
+
+**Exercícios:** (1) Um processo aparece com executável "(deleted)". Como recuperar? [Copiar /proc/PID/exe antes de encerrar o processo.] (2) Celular ligado e bloqueado, que já foi usado hoje. O que fazer, e o que não fazer? [Isolar do sinal, manter com energia e levar logo. Não reiniciar.] (3) Valor 700.000.000 em um banco de iPhone, em segundos desde 2001. Some a diferença para o Unix. [1.678.307.200, que é março de 2023.] (4) .bash_history vazio com o usuário em uso diário. O que registrar? [A ausência, o contexto e outras fontes: sudo, auditd e memória.] (5) Uma antena de raio de 2 km registrou o aparelho às 21h. Escreva a frase correta. [O aparelho se conectou a uma antena que cobre aproximadamente aquela área; não é possível indicar o endereço.]
 
 ---
 
