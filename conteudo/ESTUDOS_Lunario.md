@@ -1588,7 +1588,7 @@ Se são tangentes por fora, d = R + r, e a externa vira 2√(Rr). Para provar, t
 **Exercícios:** (1) Volume do cone com r = 3 e geratriz 5. [12π] (2) Volume da esfera inscrita num cubo de aresta 6. [36π] (3) Raio da esfera circunscrita a uma caixa 2 × 3 × 6. [7/2. A diagonal é √49 = 7.] (4) Uma esfera de raio 3 é derretida e vira cones de raio 1 e altura 3. Quantos? [36. 36π dividido por π.] (5) Um tronco de cone tem raios 2 e 4 e altura 3. Qual o volume? [28π. π · 3/3 · (16 + 4 + 8).] (6) Um setor de 120° e raio 9 vira um cone. Qual o raio da base e a altura? [3 e 6√2. O arco mede 6π; altura √(81 − 9).] (7) Uma pirâmide quadrada tem todas as arestas iguais a 2. Qual o volume? [4√2/3. A meia diagonal da base é √2, altura √(4 − 2) = √2.] (8) Um plano corta uma esfera de raio 5 a 3 do centro. Qual a área da seção? [16π.]
 
 #### 6.4 Poliedros regulares, planificações e cortes
-▶ 8E_M85hLVdM · urEUESb2dN0 · O8y9VZVBmq0
+▶ 8E_M85hLVdM · urEUESb2dN0 · QrOa2jUk5SQ
 ➕ 0Ek1SjAe5kI
 **Essencial.** Diagonais de poliedro, sólidos dentro do cubo e figuras para dobrar são assuntos repetidos na prova.
 
@@ -10920,7 +10920,7 @@ Um comando, em vez de carregar 50 mil objetos. `clearAutomatically` evita ler ve
 **Exercícios:** (1) Ligar a API ao PostgreSQL e criar um relacionamento. (2) 1 consulta de 50 pedidos, e cada um carrega cliente e itens sob demanda. Quantas consultas, no pior caso? [101. 1 + 50 + 50.] (3) Um método @Transactional chama outro @Transactional(REQUIRES_NEW) da mesma classe. O que acontece? [A anotação do segundo é ignorada, porque a chamada não passa pelo proxy.] (4) Dois usuários editam a mesma tarefa com @Version. O que o segundo recebe, e que código HTTP você devolve? [Exceção de trava otimista; 409.] (5) Escreva um método derivado: tarefas de um dono, não feitas, por data de criação, da mais nova para a mais antiga. [findByDonoIdAndFeitaFalseOrderByCriadaEmDesc(Long donoId)] (6) Um e-mail é enviado dentro da transação, e a gravação falha no fim. Que problema há, e que saída usar? [O e-mail saiu para algo que não existe. Enviar depois do commit, com evento ou outbox.]
 
 #### J4.3 Spring avançado: cache, eventos e resiliência
-▶ YcI9b-lgi7w · 8nsQMDL75pQ
+▶ YcI9b-lgi7w · 6VjlrLVQMEA
 ➕ NNYaknokxeI (em inglês) · QVTTHNgpFd8 (em inglês)
 **Aprofundamento.** Nível avançado. Continua o B9.2, de sistemas distribuídos.
 
@@ -11672,7 +11672,7 @@ Uma página que evita a mesma discussão daqui a um ano.
 **Exercícios:** (1) Endereço de entrega: entidade ou objeto de valor? [Em geral, objeto de valor: dois iguais são o mesmo endereço.] (2) Renomeie para a língua do negócio: setStatus(2), processar(), dados. [Exemplo: aprovar(), emitirNota(), pedidosPendentes.] (3) O evento "ClienteAtualizado" traz a linha inteira do banco. Critique. [Não diz o que houve e amarra os outros à sua tabela. Prefira EnderecoAlterado, com o necessário.] (4) Uma loja pequena quer 8 microsserviços com 3 pessoas. O que você propõe? [Monólito modular, com contextos separados por pacote e contrato, e divisão só com motivo medido.] (5) Para reservar estoque e cobrar em serviços diferentes, o que fazer se a cobrança falhar? [Saga: liberar a reserva como compensação, e tudo idempotente.] (6) Escreva a porta de saída para gravar e buscar incidentes, sem citar JPA. [interface IncidenteRepositorio { Optional<Incidente> buscar(UUID id); void salvar(Incidente i); }]
 
 #### J7.2 Kafka com Spring
-▶ 97TF2xZgAhU · qOqXz5Qv_-8 · -DMZJSGKOq4
+▶ 97TF2xZgAhU · qOqXz5Qv_-8 · lU7IxE2ivis
 ➕ JWRK54Y-a9M
 **Aprofundamento.** Nível avançado. Não é preciso para a prova.
 
