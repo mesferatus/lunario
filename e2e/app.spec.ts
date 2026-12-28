@@ -29,12 +29,12 @@ test('mudar as noites de aula remonta a semana; mover um bloco vale só nesta se
 test('tópico inteiro: vídeo, anotação, cartões, exercício errado no caderno, minhas anotações e concluir', async ({ page }) => {
   await abrir(page, 'topico/ita-1.1')
   for (const n of ['Vídeos', 'Anotação', 'Cartões', 'Exercícios', 'Minhas anotações']) await expect(page.getByRole('heading', { name: n, exact: true })).toBeVisible()
-  await page.getByRole('checkbox', { name: /Já vi: Vídeo 1/ }).click()
+  await page.getByRole('checkbox', { name: /^Já vi:/ }).first().click()
   await page.getByRole('button', { name: 'Virar o cartão' }).click(); await page.getByRole('button', { name: 'Não lembrei' }).click()
   await page.getByRole('button', { name: 'Ver a resposta' }).first().click(); await page.getByRole('button', { name: 'Errei', exact: true }).first().click()
   await page.getByRole('textbox', { name: 'Minhas anotações' }).fill('refazer o diagrama'); await page.waitForTimeout(700)
   await page.getByRole('button', { name: /Concluir/ }).click(); await expect(page.getByRole('dialog')).toBeVisible()
-  await recarregar(page); await expect(page.getByRole('textbox', { name: 'Minhas anotações' })).toHaveText('refazer o diagrama'); await expect(page.getByRole('checkbox', { name: /Já vi: Vídeo 1/ })).toBeChecked()
+  await recarregar(page); await expect(page.getByRole('textbox', { name: 'Minhas anotações' })).toHaveText('refazer o diagrama'); await expect(page.getByRole('checkbox', { name: /^Já vi:/ }).first()).toBeChecked()
   await page.goto('/#/ita/erros'); await expect(page.getByText(/volta em 09\/02/)).toBeVisible()
 })
 test('treino: preparo, bonecos, carga, próximo da fila', async ({ page }) => {
