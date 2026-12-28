@@ -20,5 +20,5 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete rascunho-links --yes 2>/dev/null || true
-          gh release create rascunho-links --draft --title "Relatório de vídeos e links" --notes "$GITHUB_SHA" links.json
+          gh release delete rascunho-links-${{ github.event.number || 0 }} --yes 2>/dev/null || true
+          gh release create rascunho-links-${{ github.event.number || 0 }} --draft --title "Relatório de vídeos e links" --notes "$GITHUB_SHA" links.json

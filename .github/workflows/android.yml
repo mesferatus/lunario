@@ -32,8 +32,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir saida && cp android/app/build/outputs/apk/release/app-release-unsigned.apk saida/Lunario-sem-assinatura.apk && tar czf saida/web.tgz -C dist .
-          gh release delete rascunho-android --yes 2>/dev/null || true
-          gh release create rascunho-android --draft --title "Lunário para Android (rascunho)" --notes "Montado de $GITHUB_SHA. Falta assinar." saida/*
+          gh release delete rascunho-android-${{ github.event.number || 0 }} --yes 2>/dev/null || true
+          gh release create rascunho-android-${{ github.event.number || 0 }} --draft --title "Lunário para Android (rascunho)" --notes "Montado de $GITHUB_SHA. Falta assinar." saida/*
       - name: App e versões de teste, com chave descartável
         run: |
           VITE_ATUALIZA_URL=http://10.0.2.2:8123/ bash .github/pacotes-teste.sh teste
@@ -71,4 +71,4 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: for f in saida/*; do [ -s "$f" ] && gh release upload rascunho-android "$f" --clobber || true; done
+        run: for f in saida/*; do [ -s "$f" ] && gh release upload rascunho-android-${{ github.event.number || 0 }} "$f" --clobber || true; done

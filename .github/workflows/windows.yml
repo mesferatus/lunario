@@ -38,5 +38,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete rascunho-windows --yes 2>/dev/null || true
-          gh release create rascunho-windows --draft --title "Lunário para Windows (rascunho)" --notes "Montado de $GITHUB_SHA. Sem assinatura da Microsoft: o Windows avisa ao abrir." pc/saida/Lunario-Setup-*.exe
+          gh release delete rascunho-windows-${{ github.event.number || 0 }} --yes 2>/dev/null || true
+          gh release create rascunho-windows-${{ github.event.number || 0 }} --draft --title "Lunário para Windows (rascunho)" --notes "Montado de $GITHUB_SHA. Sem assinatura da Microsoft: o Windows avisa ao abrir." pc/saida/Lunario-Setup-*.exe
