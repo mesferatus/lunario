@@ -1,0 +1,131 @@
+<h1 align="center">
+  ☾ Lunário ☽
+</h1>
+
+<p align="center">
+  Almanaque encantado da rotina: dia, semana, estudos e treino guiados pela lua. Abre sem internet e guarda tudo no seu aparelho.
+</p>
+
+<p align="center">
+  <img src="public/luma.svg" alt="Luma, a lua que acompanha o app" width="150"/>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/React-18-1f2a44?style=flat-square&logo=react&logoColor=white" alt="React 18"/>
+  <img src="https://img.shields.io/badge/TypeScript-5.6-222244?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5.6"/>
+  <img src="https://img.shields.io/badge/Vite-5-252525?style=flat-square&logo=vite&logoColor=white" alt="Vite 5"/>
+  <img src="https://img.shields.io/badge/Android-Capacitor-1f2a44?style=flat-square&logo=capacitor&logoColor=white" alt="Android Capacitor"/>
+  <img src="https://img.shields.io/badge/Windows-Electron-252525?style=flat-square&logo=electron&logoColor=white" alt="Windows Electron"/>
+</p>
+
+---
+
+## ✦ Sumário
+
+- [Sobre o Projeto](#-sobre-o-projeto)
+- [Telas](#-telas)
+- [Temas](#-temas)
+- [Conteúdo de Estudo](#-conteúdo-de-estudo)
+- [Privacidade](#-privacidade)
+- [Como Rodar](#-como-rodar)
+- [Android e Windows](#-android-e-windows)
+- [Estrutura](#-estrutura)
+
+---
+
+## ✦ Sobre o Projeto
+
+O Lunário abre no dia de hoje e responde uma pergunta: o que vem agora. A semana se monta sozinha a partir das noites de aula, os estudos já vêm com vídeos, anotações, cartões e exercícios, e o treino segue uma fila que não pune quem falta.
+
+A Luma, uma muda de lua, cresce e troca de fase com o céu de verdade. Não existe nível, ponto nem sequência para perder.
+
+---
+
+## ✦ Telas
+
+| Tela | O que faz |
+|---|---|
+| Hoje | Blocos do dia com check em um toque, pendências, modo "dia corrido" e o que ficou para trás |
+| Semana | Sete dias montados pelas noites de aula, com troca de bloco só naquela semana |
+| ITA | Plano de estudo, provas anteriores, caderno de erros, fórmulas e leituras da pesquisa |
+| Estudos | Trilhas de base, inteligência artificial, segurança e Java |
+| Treino | Fichas A, B e C com pré-ativação, boneco animado por exercício, cargas, descanso e medidas |
+| Faculdade | Matérias, entregas e provas |
+| Cuidados | Tarefas que voltam contando da última vez |
+| Espiritualidade | Lua, tarô, cristais e diário |
+| Metas | Objetivos em passos e datas do ano |
+| Meu céu | Cada módulo concluído acende uma constelação |
+
+Os bonecos do treino são desenhados pelo próprio app em SVG: a pose vem de um esqueleto articulado e os músculos trabalhados ficam em destaque.
+
+---
+
+## ✦ Temas
+
+Sete temas escuros e sete claros, cada um com letra, céu e ornamento próprios. O app acompanha o claro e escuro do aparelho ou fica fixo no tema escolhido.
+
+**Escuros:** Bosque da lua, Noite de tarô, Grimório, Hibisco, Aurora, Eclipse e Maré alta.
+**Claros:** Ametista, Herbário, Alvorada, Névoa, Papiro, Lavanda e Orvalho.
+
+---
+
+## ✦ Conteúdo de Estudo
+
+O texto de origem fica em `conteudo/ESTUDOS_Lunario.md`. O comando `npm run conteudo` gera os arquivos que o app lê, e os testes comparam os dois lados para nada se perder.
+
+| Item | Quantidade |
+|---|---|
+| Tópicos | 90 |
+| Vídeos principais | 391 |
+| Cartões de revisão | 270 |
+| Exercícios | 130 |
+
+A revisão dos cartões volta em 1, 3, 7, 16 e 35 dias. O fluxo `Vídeos e links` confere todo mês o que ainda abre.
+
+---
+
+## ✦ Privacidade
+
+- Sem servidor, sem conta e sem rastreio. Os dados moram no IndexedDB do aparelho.
+- O app só usa a internet para vídeos, links e para avisar de versão nova.
+- Peso, medidas e fotos são digitados no app e nunca passam por este repositório.
+- O backup é um arquivo JSON que você exporta e guarda onde quiser.
+
+---
+
+## ✦ Como Rodar
+
+```bash
+npm ci
+npm run dev        # abre no navegador
+npm run check      # lint, testes e build
+npx playwright install chromium
+npm run e2e        # testes de tela, com acessibilidade
+```
+
+---
+
+## ✦ Android e Windows
+
+```bash
+npm run android                          # leva o app para a pasta android/
+cd android && ./gradlew assembleRelease  # APK sem assinatura
+
+npm run build && cp -r dist pc/app
+cd pc && npm ci && npm run dist          # instalador do Windows
+```
+
+Os fluxos `App Android` e `App de Windows` fazem isso no GitHub e abrem o app de verdade antes de guardar o arquivo. A chave de assinatura não fica no repositório.
+
+---
+
+## ✦ Estrutura
+
+| Pasta | Conteúdo |
+|---|---|
+| `src/telas/` | Uma tela por arquivo |
+| `src/pecas/` | Peças de interface: Luma, céu, boneco, cartões e gráficos |
+| `src/lib/` | Regras: semana, revisão, treino, lua, backup e avisos |
+| `src/dados/` | Rotina, temas, treinos e conteúdo gerado |
+| `src/testes/` e `e2e/` | Testes de regra e de tela |
+| `android/` e `pc/` | Partes nativas |
