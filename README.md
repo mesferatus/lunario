@@ -1,5 +1,5 @@
 # Lunário para baixar
 
-[Baixar o APK do Android](https://github.com/mesferatus/lunario/raw/publicado/Lunario.apk) (versão 0.5.2)
+[Baixar o APK do Android](https://github.com/mesferatus/lunario/raw/publicado/Lunario.apk) (versão 0.6.0)
 
 Se já tem o app instalado, instale por cima, sem desinstalar: os dados continuam.
