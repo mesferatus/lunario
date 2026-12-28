@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { FICHAS, PREPARO } from '../dados/treino'
 import { MOVIMENTOS } from '../dados/movimentos'
 import { corpo, T } from '../lib/boneco'
-import { deveSubir, ehLeve, faixaMeta, marcos, montar, proximaLetra, rapidoDemais, semanaDeTreino, seriesDe, tendencia, ultimaVez } from '../lib/treino'
+import { deveSubir, ehLeve, faixaMeta, fichasDe, gluteoPorSemana, marcos, montar, proximaLetra, rapidoDemais, semanaDeTreino, seriesDe, tendencia, ultimaVez } from '../lib/treino'
 import { proximaRevisao, paraHoje } from '../lib/revisao'
 import { proximaVez } from '../lib/cuidados'
 import type { Treino } from '../lib/tipos'
@@ -17,6 +17,11 @@ describe('treino', () => {
   })
   test('A, B, C seguem o último feito; o D não conta', () => { expect(proximaLetra([])).toBe('A'); expect(proximaLetra([t('A', '2027-01-12'), t('D', '2027-01-13')])).toBe('B'); expect(proximaLetra([t('C', '2027-01-12')])).toBe('A') })
   test('semanas 1 e 2 com 2 séries; a 8 é leve', () => { const ts = [t('A', '2027-01-12')]; expect(semanaDeTreino(ts, '2027-01-18')).toBe(2); expect(seriesDe(x, 2)).toBe(2); expect(seriesDe(x, 3)).toBe(4); expect(ehLeve(8)).toBe(true); expect(seriesDe(x, 8)).toBe(2) })
+  test('no limite espera, com muita força sobrando sobe antes do topo', () => { const s = (reps: number, sobra: number) => Array.from({ length: 4 }, () => ({ reps, sobra, ok: true })); expect(deveSubir(x, s(10, 0))).toBe(false); expect(deveSubir(x, s(8, 4))).toBe(true); expect(deveSubir(x, s(8, 2))).toBe(false) })
+  test('conta só as séries feitas de glúteo, por semana, e aceita ficha mudada', () => {
+    const meu = { ...x, id: 'meu-1', nome: 'Sumô' }, e = { treinos: [t('A', '2027-01-12'), { ...t('B', '2027-01-19'), ex: { 'meu-1': { nome: 'Sumô', series: [{ ok: true }, { ok: true }, {}] }, y: { nome: 'Remada baixa', series: [{ ok: true }] } } }], minhasFichas: { A: [meu] } }
+    expect(gluteoPorSemana(e, '2027-01-20', 2).map(s => s.v)).toEqual([1, 2]); expect(fichasDe(e)[0].ex).toEqual([meu]); expect(Object.keys(montar('A', 3, '2027-02-01', 'z', false, fichasDe(e)).ex)).toEqual(['meu-1'])
+  })
   test('versão curta tem 3 exercícios', () => expect(Object.keys(montar('B', 3, '2027-02-01', 'z', true).ex)).toHaveLength(3))
   test('sugere subir só com tudo no topo', () => { const s = (r: number) => Array.from({ length: 4 }, () => ({ reps: r, ok: true })); expect(deveSubir(x, s(10))).toBe(true); expect(deveSubir(x, s(9))).toBe(false); expect(ultimaVez([t('A', '2027-01-12')], x.id, 'outro nome')).toBeUndefined() })
   test('marcos, faixa e ritmo com números inventados', () => {

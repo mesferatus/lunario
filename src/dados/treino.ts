@@ -3,10 +3,10 @@ export interface Ficha { letra: string; nome: string; ex: Exercicio[] }
 const e = (id: string, nome: string, desenho: string, series: number, min: number, max: number, descanso: number, dica: string, alternativa: [string, string], extra: Partial<Exercicio> = {}): Exercicio => ({ id, nome, desenho, series, min, max, descanso, dica, alternativa: { nome: alternativa[0], desenho: alternativa[1] }, ...extra })
 
 /** antes de todo treino: acorda o glúteo e prepara os pés, sem cansar */
-export interface Preparo { id: string; nome: string; desenho: string; quanto: string }
+export interface Preparo { id: string; nome: string; desenho: string; quanto: string; /** segundos e vezes para o cronômetro */ seg?: number; vezes?: number }
 export const PREPARO: Preparo[] = [
-  { id: 'pr-sola', nome: 'Alongar a sola do pé', desenho: 'sola', quanto: '5 × 10 s cada pé' },
-  { id: 'pr-parede', nome: 'Alongar a panturrilha', desenho: 'parede', quanto: '2 × 30 s cada lado' },
+  { id: 'pr-sola', nome: 'Alongar a sola do pé', desenho: 'sola', quanto: '5 × 10 s cada pé', seg: 10, vezes: 10 },
+  { id: 'pr-parede', nome: 'Alongar a panturrilha', desenho: 'parede', quanto: '2 × 30 s cada lado', seg: 30, vezes: 4 },
   { id: 'pr-ponte', nome: 'Ponte de glúteo', desenho: 'ponte', quanto: '2 × 12, segurando 2 s' },
   { id: 'pr-lado', nome: 'Abdução deitada de lado', desenho: 'abducaolado', quanto: '2 × 12 cada lado' },
   { id: 'pr-coice', nome: 'Coice ajoelhado', desenho: 'coice', quanto: '1 × 12 cada lado' },

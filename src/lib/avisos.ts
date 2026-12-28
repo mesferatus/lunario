@@ -36,13 +36,23 @@ export async function permitir(): Promise<boolean> {
   if (nativo) return (await (await import('@capacitor/local-notifications')).LocalNotifications.requestPermissions()).display === 'granted'
   return typeof Notification !== 'undefined' && await Notification.requestPermission() === 'granted'
 }
+const DESCANSO = 9001
+/** toca no fim do descanso mesmo com a tela apagada; zero cancela */
+export async function avisarDescanso(fim: number) {
+  if (!nativo) return
+  const { LocalNotifications: L } = await import('@capacitor/local-notifications')
+  await L.cancel({ notifications: [{ id: DESCANSO }] })
+  if (!fim || fim < Date.now() + 1500 || (await L.checkPermissions()).display !== 'granted') return
+  await L.createChannel({ id: 'descanso', name: 'Fim do descanso', description: 'Entre as séries do treino', importance: 4, vibration: true })
+  await L.schedule({ notifications: [{ id: DESCANSO, title: 'Descanso terminado', body: 'Próxima série!', channelId: 'descanso', extra: { ir: 'treino' }, schedule: { at: new Date(fim), allowWhileIdle: true } }] })
+}
 let ultimo = ''
 export async function agendar(e: Estado) {
   if (!nativo) return
   const xs = planejar(e), marca = JSON.stringify(xs); if (marca === ultimo) return
   ultimo = marca
   const { LocalNotifications: L } = await import('@capacitor/local-notifications'), { notifications: v } = await L.getPending()
-  if (v.length) await L.cancel({ notifications: v.map(n => ({ id: n.id })) })
+  const meus = v.filter(n => n.id < DESCANSO); if (meus.length) await L.cancel({ notifications: meus.map(n => ({ id: n.id })) })
   if (!xs.length || (await L.checkPermissions()).display !== 'granted') return
   await L.createChannel({ id: 'rotina', name: 'Rotina', description: 'Os lembretes do dia', importance: 4 })
   await L.schedule({ notifications: xs.map(x => ({ id: x.id, title: x.titulo, body: x.texto, channelId: 'rotina', extra: { ir: x.ir }, schedule: { at: x.quando, allowWhileIdle: true } })) })

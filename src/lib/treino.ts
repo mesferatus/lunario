@@ -1,7 +1,10 @@
 import type { Estado, Serie, Treino } from './tipos'
-import { FICHAS, type Exercicio } from '../dados/treino'
-import { entre, segunda } from './datas'
+import { MOVIMENTOS } from '../dados/movimentos'
+import { FICHAS, type Exercicio, type Ficha } from '../dados/treino'
+import { entre, mais, segunda } from './datas'
 
+/** as fichas como a pessoa deixou */
+export const fichasDe = (e: Pick<Estado, 'minhasFichas'>): Ficha[] => FICHAS.map(f => e.minhasFichas[f.letra] ? { ...f, ex: e.minhasFichas[f.letra] } : f)
 export const proximaLetra = (ts: Treino[]) => {
   const u = ts.filter(t => t.fim && t.letra !== 'D').at(-1)
   return u ? 'ABC'[('ABC'.indexOf(u.letra) + 1) % 3] : 'A'
@@ -11,8 +14,8 @@ export const semanaDeTreino = (ts: Treino[], hoje: string) => { const p = ts.fin
 export const ehLeve = (semana: number) => semana > 2 && semana % 8 === 0
 export const seriesDe = (x: Exercicio, semana: number) => semana <= 2 ? 2 : ehLeve(semana) ? Math.max(1, Math.round(x.series / 2)) : x.series
 
-export function montar(letra: string, semana: number, hoje: string, id: string, curto = false): Treino {
-  const f = FICHAS.find(x => x.letra === letra)
+export function montar(letra: string, semana: number, hoje: string, id: string, curto = false, fichas = FICHAS): Treino {
+  const f = fichas.find(x => x.letra === letra)
   const ex: Treino['ex'] = {}
   for (const x of (f?.ex ?? []).slice(0, curto ? 3 : undefined)) ex[x.id] = { nome: x.nome, series: Array.from({ length: seriesDe(x, semana) }, () => ({})) }
   return { id, letra, data: hoje, ...(curto ? { curto } : {}), ex }
@@ -20,9 +23,17 @@ export function montar(letra: string, semana: number, hoje: string, id: string, 
 const temCarga = (s: Serie[]) => s.some(x => x.carga || x.reps)
 /** última vez que fez este exercício (com o mesmo nome, porque a alternativa tem outra carga) */
 export const ultimaVez = (ts: Treino[], id: string, nome: string) => ts.filter(t => t.fim && t.ex[id]?.nome === nome && temCarga(t.ex[id].series)).at(-1)
-/** todas as séries no topo da faixa: hora de subir */
+/** todas as séries no topo da faixa, ou com muita força sobrando: hora de subir. Se alguma foi no limite, espera mais um treino */
 export function deveSubir(x: Exercicio, series: Serie[] | undefined) {
-  return !!series?.length && series.length >= Math.min(x.series, 2) && series.every(s => s.ok && (s.reps ?? 0) >= x.max)
+  if (!series?.length || series.length < Math.min(x.series, 2) || !series.every(s => s.ok) || series.some(s => s.sobra === 0)) return false
+  return series.every(s => (s.reps ?? 0) >= x.max) || series.every(s => (s.reps ?? 0) >= x.min && (s.sobra ?? 0) >= 4)
+}
+/** séries feitas de glúteo em cada uma das últimas semanas, da mais antiga para a atual */
+export function gluteoPorSemana(e: Pick<Estado, 'treinos' | 'treinoAberto' | 'minhasFichas'>, hoje: string, semanas = 6) {
+  const desenho = new Map<string, string>()
+  for (const f of [...FICHAS, ...fichasDe(e)]) for (const x of f.ex) { desenho.set(x.nome, x.desenho); desenho.set(x.alternativa.nome, x.alternativa.desenho) }
+  const conta = (seg: string) => [...e.treinos.filter(t => t.fim), ...(e.treinoAberto ? [e.treinoAberto] : [])].filter(t => segunda(t.data) === seg).flatMap(t => Object.values(t.ex)).filter(x => MOVIMENTOS[desenho.get(x.nome) ?? '']?.forte.some(m => m === 'gluteo' || m === 'medio')).reduce((n, x) => n + x.series.filter(s => s.ok).length, 0)
+  return Array.from({ length: semanas }, (_, i) => { const data = mais(segunda(hoje), (i - semanas + 1) * 7); return { data, v: conta(data) } })
 }
 export const historico = (ts: Treino[], id: string, nome: string) => ts.filter(t => t.fim && t.ex[id]?.nome === nome).map(t => ({ data: t.data, v: Math.max(0, ...t.ex[id].series.map(s => s.carga ?? 0)) })).filter(p => p.v > 0)
 

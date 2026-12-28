@@ -102,3 +102,10 @@ input:not([type=checkbox], [type=file], [type=color]), select, textarea { min-he
   .folha { margin: 10vh auto auto; border-radius: 26px } .sete { display: grid; grid-template-columns: 1fr 1fr } .abas { margin: 0; padding-inline: 0; flex-wrap: wrap } .abas.seg { align-self: flex-start; padding: 4px } .abas.seg button { padding: 7px 18px } .secao .abas:not(.seg) { margin: 0; padding-inline: 0 }
   .leque { bottom: auto; top: 30vh }
 }
+
+/* treino: cronômetro, força que sobrou, ficha e fotos */
+.contagem { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 8px 6px 16px; border-radius: 16px; background: var(--papel2); isolation: isolate } .contagem > i { position: absolute; inset: 0 auto 0 0; z-index: -1; background: color-mix(in srgb, var(--acento2) 28%, transparent); transition: width .2s linear } .contagem b { font: 700 1.6rem 'Sora Variable', sans-serif; font-variant-numeric: tabular-nums; min-width: 2ch } .contagem span { flex: 1 }
+.series .sobra { grid-column: 2 / -1; display: flex; align-items: center; gap: 6px } .sobra small { white-space: nowrap; color: var(--tinta2); margin-right: 4px } .sobra button { min-width: 40px; height: 36px; border-radius: 11px; border: 1px solid var(--linha); color: var(--tinta) } .sobra button[aria-pressed=true] { background: var(--acento); color: var(--sobre); border-color: transparent }
+.series li.feito { opacity: 1 } .quatro { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px }
+.ficha-ed { list-style: none } .ficha-ed li { display: flex; align-items: center; border-top: 1px solid var(--linha); padding: 6px 0 } .ficha-ed li:first-child { border-top: 0 } .ficha-ed .icone { width: 40px } .ficha-ed .icone:disabled { opacity: .3 }
+.lado-a-lado { display: grid; grid-template-columns: 1fr 1fr; gap: 10px } .lado-a-lado > div { display: flex; flex-direction: column; gap: 8px; min-width: 0 } .lado-a-lado img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px }
