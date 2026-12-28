@@ -9575,14 +9575,75 @@ A forma com seta não precisa de `break`.
 
 **Erros comuns:** `;` depois do `if`; comparar texto com `==`; nome da classe pública diferente do arquivo; estourar `int` acima de 2.147.483.647.
 
+**Exemplo resolvido: calculadora que não quebra**
+```java
+import java.util.Scanner;
+
+public class Calculadora {
+    static double calcular(double a, String op, double b) {
+        return switch (op) {
+            case "+" -> a + b;
+            case "-" -> a - b;
+            case "*" -> a * b;
+            case "/" -> {
+                if (b == 0) throw new IllegalArgumentException("Divisão por zero");
+                yield a / b;
+            }
+            default -> throw new IllegalArgumentException("Operação desconhecida: " + op);
+        };
+    }
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        System.out.print("Conta (ex.: 7 / 2): ");
+        String[] p = in.nextLine().trim().split("\\s+");
+        try {
+            System.out.println(calcular(Double.parseDouble(p[0]), p[1], Double.parseDouble(p[2])));
+        } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
+            System.out.println("Escreva: número operação número");
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+```
+A conta ficou separada da tela: dá para testar `calcular` sem digitar nada. `yield` devolve o valor de um bloco no `switch`.
+
+**Texto na prática**
+
+| Quero | Uso |
+| --- | --- |
+| tirar espaços das pontas | `s.strip()` |
+| vazio ou só espaço? | `s.isBlank()` |
+| pedaço | `s.substring(0, 3)`: do 0 ao 2 |
+| separar | `s.split(",")` |
+| juntar | `String.join(", ", lista)` |
+| formatar | `"%s: %.2f".formatted(nome, valor)` |
+
+**Bloco de texto**
+```java
+String json = """
+    {"nome": "Ana"}
+    """;
+```
+
+**Dois inteiros iguais que são diferentes.** `Integer a = 127, b = 127;` dá `a == b` verdadeiro; com 128, em geral, falso. A JVM guarda um cache de −128 a 127. Compare com `equals`.
+
+**Aprofundamento: estouro silencioso.** `Integer.MAX_VALUE + 1` vira −2.147.483.648, sem aviso. `Math.addExact(a, b)` lança exceção. `long mil = 1000 * 1000 * 10000;` também estoura, porque a conta é feita em `int` antes de virar `long`. Escreva `1000L * 1000 * 10000`.
+
+**Aprofundamento: Java sem cerimônia.** Desde o Java 25, um arquivo pode ter só `void main() { IO.println("Olá"); }`. Bom para estudar. E `java Ola.java` compila e roda direto, sem `javac`.
+
 **Cartões**
 - `10 / 4` com int? → 2
 - Comparar textos? → equals
 - Quem executa o bytecode? → a JVM
+- `Integer` 128 comparado com `==`? → em geral falso; use equals
+- Somar sem estouro silencioso? → Math.addExact
+- "banana".substring(0, 3)? → ban
+- O que `yield` faz? → devolve o valor de um bloco do switch
 
 **Fontes:** Dev.java https://dev.java/learn/
 
-**Exercícios:** (1) Quanto é 7 / 2 com int? [3] (2) Calculadora no terminal. Correções: pfI20o_lyRA
+**Exercícios:** (1) Quanto é 7 / 2 com int? [3] (2) Calculadora no terminal. Correções: pfI20o_lyRA (3) Quanto dá 5 + 3 + "a" + 5 + 3? [8a53. Da esquerda para a direita: soma até encontrar texto.] (4) Quanto dá -7 % 3 em Java? [-1. O resto tem o sinal do primeiro número.] (5) Quanto vale (int) 'A' + 1? E (char) ('A' + 1)? [66 e B.] (6) Diga se um número é primo, com um laço. [Se n < 2, não. Teste d de 2 enquanto d * d <= n; se n % d == 0, não é.] (7) x = 5; y = x++ + ++x. Quanto vale y? [12. 5 + 7. Evite escrever assim.]
 
 #### J1.2 Arrays e recursão
 ▶ HxRb5KLofcI · P66G0rxdL-k · 2ndBbnsqBXQ · X56_FjmbmE4
@@ -9642,12 +9703,56 @@ Ou guarde resultados já feitos: isso é **memoização**.
 
 **Erros comuns:** `<=` no lugar de `<`; dividir ints e perder a vírgula; esquecer o caso base; achar que array tem `.length()`.
 
+**Exemplo resolvido: busca binária e contagem**
+```java
+static int busca(int[] v, int x) {
+    int lo = 0, hi = v.length - 1;
+    while (lo <= hi) {
+        int m = lo + (hi - lo) / 2;      // evita estouro de lo + hi
+        if (v[m] == x) return m;
+        if (v[m] < x) lo = m + 1; else hi = m - 1;
+    }
+    return -1;
+}
+static int[] contarLetras(String s) {
+    int[] c = new int[26];
+    for (char ch : s.toLowerCase().toCharArray())
+        if (ch >= 'a' && ch <= 'z') c[ch - 'a']++;
+    return c;
+}
+```
+`ch - 'a'` transforma letra em índice. Esse truque aparece em metade dos desafios.
+
+**Exemplo resolvido: anagrama.** "roma" e "amor": conte as letras de cada um e compare com `Arrays.equals`. O(n), sem ordenar.
+
+**Recursão com pastas**
+```java
+static long tamanho(java.io.File f) {
+    if (f.isFile()) return f.length();
+    long soma = 0;
+    java.io.File[] filhos = f.listFiles();
+    if (filhos != null) for (var x : filhos) soma += tamanho(x);
+    return soma;
+}
+```
+O `null` acontece quando não há permissão. Quem esquece descobre em produção.
+
+**Girar matriz 90° para a direita.** O elemento (i, j) vai para (j, n − 1 − i). Teste com uma matriz 2 × 2 no papel antes de programar.
+
+**Aprofundamento: desenhar a árvore de chamadas.** fib(5) chama fib(4) e fib(3); fib(3) aparece 2 vezes; fib(2), 3 vezes. São 15 chamadas ao todo. Com memoização, cada valor é calculado uma vez. Desenhar a árvore mostra o custo melhor que qualquer fórmula.
+
+**Aprofundamento: varargs e cópia profunda.** `int soma(int... v)` recebe um array. `matriz.clone()` copia só a lista de linhas: as linhas continuam compartilhadas. Copie cada uma.
+
 **Cartões**
 - Último índice de `v`? → `v.length - 1`
 - `b = a` copia o array? → não
 - Recursão sem base gera? → StackOverflowError
+- `ch - 'a'` dá o quê? → a posição da letra, de 0 a 25
+- Meio sem risco de estouro? → lo + (hi - lo) / 2
+- `matriz.clone()` copia as linhas? → não, só a lista delas
+- Girar 90° à direita: (i, j) vai para? → (j, n − 1 − i)
 
-**Exercícios:** (1) Média e maior valor de um array. (2) Fibonacci. Correções: UN6ZJBSTR0M · 2YyJ3CZBlAI
+**Exercícios:** (1) Média e maior valor de um array. (2) Fibonacci. Correções: UN6ZJBSTR0M · 2YyJ3CZBlAI (3) Inverta um array sem criar outro. [Dois índices, i no começo e j no fim; troque e aproxime até i >= j.] (4) Quantas chamadas faz fib(4), com fib(0) e fib(1) como base? [9.] (5) `int[] v = new int[3]; System.out.println(v[3]);` O que ocorre? [ArrayIndexOutOfBoundsException. O último índice é 2.] (6) Some os dígitos de um número por recursão. [Se n < 10, devolve n; senão, n % 10 + soma(n / 10).] (7) Compare `a == b` e `Arrays.equals(a, b)` para dois arrays com o mesmo conteúdo. [Falso e verdadeiro.]
 
 ### J2. Orientação a objetos (16h)
 📖 3b24e8bf244581b198aec6633296485e
@@ -9715,12 +9820,64 @@ Já vem com construtor, acesso, `equals`, `hashCode` e `toString`.
 
 **Erros comuns:** atributo público; set que aceita qualquer coisa; usar `static` para tudo; esquecer o `this` e atribuir o parâmetro a ele mesmo.
 
+**Exemplo resolvido: do atributo solto ao objeto que se defende.** Versão ruim: `pedido.setStatus("ENTREGUE")` em qualquer lugar. Versão boa:
+```java
+public class Pedido {
+    public enum Status { ABERTO, PAGO, ENVIADO }
+    private Status status = Status.ABERTO;
+    private final java.util.List<String> itens = new java.util.ArrayList<>();
+
+    public void adicionar(String item) {
+        exigir(Status.ABERTO, "Só se altera pedido aberto");
+        itens.add(item);
+    }
+    public void pagar() {
+        exigir(Status.ABERTO, "Pedido já foi pago");
+        if (itens.isEmpty()) throw new IllegalStateException("Pedido vazio");
+        status = Status.PAGO;
+    }
+    public void enviar() {
+        exigir(Status.PAGO, "Só se envia pedido pago");
+        status = Status.ENVIADO;
+    }
+    public java.util.List<String> itens() { return java.util.List.copyOf(itens); }
+    public Status status() { return status; }
+    private void exigir(Status s, String msg) {
+        if (status != s) throw new IllegalStateException(msg);
+    }
+}
+```
+Os métodos têm nome de **ação do negócio**. `List.copyOf` impede que alguém de fora mude a lista por dentro: devolver a lista original seria um furo no encapsulamento.
+
+**Record com regra**
+```java
+public record Cpf(String numero) {
+    public Cpf {
+        numero = numero.replaceAll("\\D", "");
+        if (numero.length() != 11) throw new IllegalArgumentException("CPF deve ter 11 dígitos");
+    }
+}
+```
+Um `Cpf` que existe é sempre bem formado. Troque textos soltos por tipos assim e metade das validações some. Falta ainda conferir os dígitos verificadores.
+
+**Muitos parâmetros?** Builder: `Relatorio.novo().titulo("X").de(inicio).ate(fim).criar()`. Melhor que um construtor com oito textos em ordem fácil de trocar.
+
+**Fábrica estática.** `Cor.deHex("#fff")` tem nome, pode devolver um objeto já existente e validar antes.
+
+**Aprofundamento: diga, não pergunte.** Em vez de `if (conta.getSaldo() >= v) conta.setSaldo(...)`, chame `conta.sacar(v)`. A regra mora com o dado.
+
+**Aprofundamento: imutável de verdade.** Classe final, campos privados e finais, sem métodos que alteram, e cópia na entrada e na saída de listas. Ganha: segurança entre threads, chave estável em `HashMap` e menos surpresa.
+
 **Cartões**
 - Por que não criar setSaldo? → a mudança precisa passar pelas regras
 - static pertence a quem? → à classe
 - Classe curta para dados imutáveis? → record
+- Devolver a lista interna é problema por quê? → quem recebe pode alterá-la
+- Onde validar em um record? → no construtor compacto
+- "Diga, não pergunte"? → peça a ação ao objeto, que tem o dado e a regra
+- Construtor com muitos parâmetros: que alternativa? → builder
 
-**Exercícios:** (1) Conta bancária que não aceita saque acima do saldo.
+**Exercícios:** (1) Conta bancária que não aceita saque acima do saldo. (2) Um contador `static int total` em Conta: quantas cópias existem com 5 contas? [Uma só, da classe.] (3) No método trocar(Ponto p) { p = new Ponto(9, 9); }, o Ponto de fora muda? [Não. Só a cópia da referência mudou.] (4) Que está errado em `public Aluno(String nome) { nome = nome; }`? [Falta this.nome = nome; o atributo fica nulo.] (5) Crie um tipo Dinheiro que não aceite valor negativo. [Record com BigDecimal; no construtor compacto, se signum() < 0, lançar exceção.] (6) Uma classe tem 25 atributos e 40 métodos. Que cheiro é, e que saída há? [Faz coisas demais. Separar por assunto, com alta coesão.]
 
 #### J2.2 Herança, interface e polimorfismo
 ▶ edXQiFAdH2c · MOXLCjL4Ik4 · pMPlngyWHLM · Oibb-17nD14 · 6uLLfRNgRA4 · dAGvL88bO9o
@@ -9773,12 +9930,60 @@ if (f instanceof Circulo c) System.out.println(c.r());
 
 **Erros comuns:** herdar só para reaproveitar código; esquecer `@Override` e criar outro método sem querer; filha que quebra a promessa da mãe, como o Quadrado que estende Retângulo.
 
+**Exemplo resolvido: `if` por tipo vira polimorfismo**
+```java
+sealed interface Pagamento permits Pix, Cartao, Boleto {}
+record Pix(String chave) implements Pagamento {}
+record Cartao(String bandeira, int parcelas) implements Pagamento {}
+record Boleto(int dias) implements Pagamento {}
+
+static double taxa(Pagamento p, double valor) {
+    return switch (p) {
+        case Pix x -> 0;
+        case Cartao(var bandeira, var parcelas) when parcelas > 6 -> valor * 0.05;
+        case Cartao c -> valor * 0.03;
+        case Boleto b -> 2.50;
+    };
+}
+```
+Dois estilos válidos. **Método em cada classe:** bom quando surgem tipos novos. **Sealed com `switch`:** bom quando surgem operações novas; ao criar outro tipo, o compilador aponta todos os `switch` que faltam.
+
+**Exemplo resolvido: o Quadrado que quebra.** Se `Quadrado extends Retangulo` e `setLargura` muda também a altura, este teste falha: largura 5, altura 4, área esperada 20. O código que confiava em Retângulo quebrou. É a violação do L do SOLID. Saída: os dois implementam `Forma`.
+
+**equals escrito à mão**
+```java
+@Override public boolean equals(Object o) {
+    return o instanceof Livro l && isbn.equals(l.isbn);
+}
+@Override public int hashCode() { return isbn.hashCode(); }
+```
+Contrato: reflexivo, simétrico, transitivo, consistente e falso para `null`. Em entidade JPA, evite usar todos os campos.
+
+**Aprofundamento: PECS.** Produz? `extends`. Consome? `super`.
+```java
+static double somar(java.util.List<? extends Number> l) {
+    double s = 0;
+    for (Number n : l) s += n.doubleValue();
+    return s;
+}
+static void encher(java.util.List<? super Integer> l) { l.add(42); }
+```
+`List<Integer>` **não** é `List<Number>`: se fosse, daria para pôr um `Double` ali.
+
+**Aprofundamento: apagamento.** Os genéricos somem depois de compilar: em execução, `List<String>` é `List`. Por isso não existe `new T()` nem `instanceof List<String>` a partir de um `Object`.
+
+**Aprofundamento: despacho.** Sobrecarga é escolhida pelo tipo **declarado**, na compilação; sobrescrita, pelo tipo **real**, na execução. `Object o = "x"; imprime(o)` chama `imprime(Object)`, mesmo existindo `imprime(String)`.
+
 **Cartões**
 - "Tem um" pede o quê? → composição
 - Mudou equals, muda também? → hashCode
 - Quantas classes posso estender? → uma
+- PECS? → produz, extends; consome, super
+- List de Integer é subtipo de List de Number? → não
+- Sobrecarga usa qual tipo do argumento? → o declarado
+- Vantagem de sealed com switch? → o compilador aponta casos que faltam
 
-**Exercícios:** (1) Formas com área, usando interface.
+**Exercícios:** (1) Formas com área, usando interface. (2) Animal a = new Gato(); a.som(). Qual som sai, se Gato sobrescreve? [O do Gato. Vale o tipo real.] (3) Uma interface e uma classe-mãe têm o mesmo método pronto. Quem ganha? [A classe.] (4) Objetos iguais por equals com hashCode diferente, postos em um HashSet. O que pode acontecer? [O conjunto guarda os dois, como se fossem diferentes.] (5) Pilha extends ArrayList é boa ideia? [Não. Herda métodos que quebram a regra da pilha, como remover do meio. Use composição.] (6) Escreva a assinatura de um método que devolve o maior de uma lista de qualquer tipo comparável. [static <T extends Comparable<? super T>> T maior(List<? extends T> l)]
 
 ### J3. Java do dia a dia (16h)
 📖 3b24e8bf244581588928c3509366bf9d
@@ -9846,12 +10051,59 @@ Melhor que texto solto: `"Alta"` e `"alta"` não se confundem. No banco, guarde 
 
 **Erros comuns:** `catch (Exception e) {}` vazio; usar exceção para fluxo normal; mostrar stack trace ao usuário.
 
+**Exemplo resolvido: importar um arquivo sem parar no primeiro erro**
+```java
+record Falha(int linha, String motivo) {}
+record Resultado(java.util.List<Integer> notas, java.util.List<Falha> falhas) {}
+
+static Resultado importar(java.util.List<String> linhas) {
+    var notas = new java.util.ArrayList<Integer>();
+    var falhas = new java.util.ArrayList<Falha>();
+    for (int i = 0; i < linhas.size(); i++) {
+        try {
+            int n = Integer.parseInt(linhas.get(i).strip());
+            if (n < 0 || n > 10) throw new IllegalArgumentException("fora de 0 a 10");
+            notas.add(n);
+        } catch (IllegalArgumentException e) {
+            falhas.add(new Falha(i + 1, e.getMessage()));
+        }
+    }
+    return new Resultado(notas, falhas);
+}
+```
+`NumberFormatException` é filha de `IllegalArgumentException`, então um `catch` pega as duas. A pessoa recebe a lista inteira do que corrigir, com o número da linha.
+
+**Onde capturar?** Só onde você pode **fazer algo**: tentar de novo, usar outro caminho, traduzir para quem pediu. Senão, deixe subir. Capturar, registrar **e** lançar de novo em cada camada enche o log com cinco cópias do mesmo erro.
+
+**Fuso horário, os três enganos**
+```java
+import java.time.*;
+Instant agora = Instant.parse("2026-03-03T14:02:00Z");
+ZoneId sp = ZoneId.of("America/Sao_Paulo");
+System.out.println(agora.atZone(sp));                       // 11:02 em São Paulo
+System.out.println(LocalDate.of(2026, 1, 31).plusMonths(1)); // 2026-02-28
+System.out.println(Duration.between(agora, agora.plusSeconds(90)).toSeconds());
+```
+1. Gravar `LocalDateTime.now()` do servidor: qual fuso era? Grave `Instant`.
+2. Compromisso **futuro** é o contrário: guarde data, hora local e fuso, porque a regra do horário pode mudar.
+3. `Period` conta anos, meses e dias; `Duration`, segundos.
+
+**Testar o tempo.** Receba um `Clock` no construtor e use `Instant.now(clock)`. No teste, `Clock.fixed(...)`.
+
+**Arredondar dinheiro.** 10,00 dividido por 3: `divide(new BigDecimal("3"), 2, RoundingMode.HALF_EVEN)` dá 3,33. Três parcelas somam 9,99: ponha o centavo que falta na primeira. HALF_EVEN arredonda o meio para o par, o que evita viés em muitas contas.
+
+**Aprofundamento: enum com comportamento.** `EnumMap` e `EnumSet` são rápidos e compactos. Um enum pode ter método abstrato implementado em cada constante. É também o jeito mais simples e seguro de ter um objeto único.
+
 **Cartões**
 - Fechar arquivo sozinho? → try-with-resources
 - Comparar BigDecimal? → compareTo
 - Momento exato para gravar? → Instant
+- Onde capturar uma exceção? → onde dá para fazer algo a respeito
+- Gravar um momento que já ocorreu? → Instant
+- 31 de janeiro mais 1 mês? → último dia de fevereiro
+- Como testar código que usa a hora? → injetar um Clock
 
-**Exercícios:** (1) Exceção própria para saldo insuficiente.
+**Exercícios:** (1) Exceção própria para saldo insuficiente. (2) O bloco try tem return 1 e o finally tem return 2. O que sai? [2. Por isso não se usa return no finally.] (3) new BigDecimal("2.0").equals(new BigDecimal("2.00"))? E compareTo? [Falso, e compareTo dá 0.] (4) Divida R$ 100,00 em 3 parcelas sem perder centavos. [33,34, 33,33 e 33,33.] (5) Um log mostra NullPointerException dentro de "Caused by", depois de 40 linhas do framework. Que linha você procura? [A primeira do seu pacote no último Caused by.] (6) Por que `catch (Exception e) { return null; }` é ruim? [Esconde a causa e empurra um NullPointerException para longe dali.]
 
 #### J3.2 Coleções, lambdas e streams
 ▶ eUUWq0uwPng · 2oQXiY1Cskw · iovHVVwgfYo
@@ -9920,14 +10172,71 @@ Map<String, Long> porCidade = pessoas.stream()
 
 **Erros comuns:** remover item dentro de `for-each` (`ConcurrentModificationException`; use `removeIf`); contar com ordem no `HashMap`; mudar variável de fora dentro do lambda; usar objeto que muda como chave.
 
+**Exemplo resolvido: relatório de vendas**
+```java
+import java.util.*;
+import java.util.stream.*;
+record Venda(String loja, String produto, int qtd, double preco) {
+    double total() { return qtd * preco; }
+}
+var vendas = List.of(new Venda("Centro", "caneta", 10, 2.5),
+                     new Venda("Centro", "caderno", 2, 20),
+                     new Venda("Norte", "caneta", 4, 2.5));
+Map<String, Double> porLoja = vendas.stream()
+    .collect(Collectors.groupingBy(Venda::loja, TreeMap::new, Collectors.summingDouble(Venda::total)));
+System.out.println(porLoja);                       // {Centro=65.0, Norte=10.0}
+var maior = vendas.stream().max(Comparator.comparingDouble(Venda::total)).orElseThrow();
+System.out.println(maior.produto());               // caderno
+Map<Boolean, List<Venda>> grandes = vendas.stream()
+    .collect(Collectors.partitioningBy(v -> v.total() >= 20));
+System.out.println(grandes.get(true).size());      // 2
+```
+Agrupar com três partes: por quê, em que mapa e o que fazer com cada grupo.
+
+**Contar palavras e pegar as 3 mais comuns**
+```java
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+String texto = "o gato viu o rato e o rato fugiu";
+var top = Arrays.stream(texto.split("\\s+"))
+    .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+    .entrySet().stream()
+    .sorted(Map.Entry.<String, Long>comparingByValue().reversed().thenComparing(Map.Entry.comparingByKey()))
+    .limit(3).toList();
+System.out.println(top);                           // [o=3, rato=2, e=1]
+```
+
+**Quanto custa**
+
+| Operação | ArrayList | HashMap | TreeMap |
+| --- | --- | --- | --- |
+| Buscar | por índice O(1), por valor O(n) | O(1) em média | O(log n) |
+| Inserir | no fim O(1) amortizado | O(1) em média | O(log n) |
+| Em ordem? | de inserção | nenhuma | da chave |
+
+`LinkedList` quase nunca vale a pena: `ArrayDeque` é melhor como fila e pilha.
+
+**Dentro do HashMap.** O hash escolhe uma gaveta. Gaveta com muitos itens vira árvore. Passou de 75% de ocupação, dobra de tamanho. Se você mudar um campo usado no `hashCode` **depois** de pôr a chave, ela fica na gaveta errada e some.
+
+**toMap reclama de repetido.** `Collectors.toMap(k, v)` lança exceção com chave repetida. Passe a regra: `toMap(k, v, (a, b) -> a)`.
+
+**Aprofundamento: stream paralelo.** `parallel()` só ajuda com muito dado, conta pesada, fonte fácil de dividir e sem estado dividido. Usa um grupo de threads comum a toda a aplicação: chamada de rede ali dentro trava os outros. Meça antes.
+
+**Aprofundamento: SequencedCollection.** Desde o Java 21, `getFirst()`, `getLast()` e `reversed()` funcionam em listas, deques e `LinkedHashSet`.
+
 **Cartões**
 - Coleção sem repetidos? → Set
 - Escolher itens num stream? → filter
 - Remover enquanto percorre? → removeIf
+- Separar em dois grupos, sim e não? → partitioningBy
+- toMap com chave repetida? → exceção, se não houver regra de junção
+- Mudar campo da chave depois de inserir no HashMap? → a chave "some"
+- Fila ou pilha: que classe? → ArrayDeque
 
 **Fontes:** Coleções https://dev.java/learn/api/collections-framework/ · Streams https://dev.java/learn/api/streams/
 
-**Exercícios:** (1) De uma lista de pessoas, os nomes das maiores de 18, em ordem alfabética.
+**Exercícios:** (1) De uma lista de pessoas, os nomes das maiores de 18, em ordem alfabética. (2) De uma lista de listas de números, a soma de todos. [ls.stream().flatMap(List::stream).mapToInt(Integer::intValue).sum()] (3) Média das notas por turma, em um Map. [groupingBy(Aluno::turma, averagingDouble(Aluno::nota))] (4) lista.stream().filter(x -> { System.out.println(x); return true; }); O que imprime? [Nada. Falta a etapa final.] (5) Tire repetidos de uma lista mantendo a ordem. [new ArrayList<>(new LinkedHashSet<>(lista)), ou stream().distinct().toList().] (6) Que coleção usar para "as 10 maiores notas de um fluxo sem fim"? [PriorityQueue mínima de tamanho 10.]
 
 #### J3.3 Threads
 ▶ v5l30QMKv6c · oWoU0uTEaA0 · uR0zWNqJ5a8 · _GJpaxk-QHY
@@ -9981,12 +10290,136 @@ try (var ex = Executors.newVirtualThreadPerTaskExecutor()) {
 
 **Erros comuns:** chamar `run()` em vez de `start()`; travar por mais tempo que o necessário; testar uma vez, funcionar e achar que está certo.
 
+**Exemplo resolvido: buscar em vários lugares com tempo limite**
+```java
+import java.util.*;
+import java.util.concurrent.*;
+static String buscar(String fonte) throws InterruptedException {
+    Thread.sleep(100);                     // finge a rede
+    return fonte + " ok";
+}
+static List<String> todas(List<String> fontes) throws Exception {
+    try (var ex = Executors.newVirtualThreadPerTaskExecutor()) {
+        var tarefas = fontes.stream().map(f -> (Callable<String>) () -> buscar(f)).toList();
+        var saida = new ArrayList<String>();
+        for (Future<String> f : ex.invokeAll(tarefas, 2, TimeUnit.SECONDS))
+            saida.add(f.isCancelled() ? "sem resposta" : f.get());
+        return saida;
+    }
+}
+```
+Vinte fontes levam cerca de 0,1 s, não 2 s. Quem passa do limite é cancelado, e o resto continua útil.
+
+**Proteger o vizinho.** Threads virtuais são baratas; as conexões do banco, não. Limite com um `Semaphore`:
+```java
+import java.util.concurrent.*;
+static final Semaphore vagas = new Semaphore(10);
+static String consultar(Callable<String> c) throws Exception {
+    vagas.acquire();
+    try { return c.call(); } finally { vagas.release(); }
+}
+```
+
+**Conferir e agir precisa ser um passo só.** `if (!mapa.containsKey(k)) mapa.put(k, v)` corre, mesmo em `ConcurrentHashMap`. Use `putIfAbsent`, `computeIfAbsent` ou `merge`.
+
+**Diagnosticar travamento.** `jstack PID` ou `jcmd PID Thread.print` mostra o que cada thread faz, e acusa deadlock entre travas. Tire três, com 5 segundos entre elas: quem está sempre no mesmo lugar é o suspeito.
+
+**Aprofundamento: modelo de memória.** Sem sincronização, uma thread pode não ver o que a outra escreveu, ou ver em outra ordem. A garantia se chama **acontece-antes**: soltar uma trava acontece antes de outra thread pegá-la; escrever em `volatile` acontece antes da leitura que vê o valor; `start()` acontece antes do que a thread faz.
+
+**Aprofundamento: quantas threads?** Conta pesada: perto do número de núcleos. Espera: núcleos · (1 + espera/conta). Com 8 núcleos, 90 ms de espera e 10 de conta: 80. Com threads virtuais, você cria uma por tarefa e limita o **recurso**.
+
+**Aprofundamento: thread virtual presa.** No Java 21, uma thread virtual dentro de `synchronized` que espera rede pode prender a thread real. A partir do Java 24, isso foi resolvido na maior parte dos casos.
+
 **Cartões**
 - start ou run cria a thread? → start
 - volatile resolve n++? → não
 - Como evitar deadlock? → pegar as travas na mesma ordem
+- `containsKey` seguido de `put` é seguro? → não; use computeIfAbsent
+- Ver o que as threads fazem agora? → jstack ou jcmd
+- Limitar acesso a 10 por vez? → Semaphore
+- Escrever em volatile garante o quê à leitura seguinte? → ver o valor novo
 
-**Exercícios:** (1) Contador com 2 threads, com e sem `synchronized`.
+**Exercícios:** (1) Contador com 2 threads, com e sem `synchronized`. (2) 4 núcleos, tarefa com 30 ms de espera e 10 ms de conta. Quantas threads, pela regra? [16. 4 · (1 + 3).] (3) Um service do Spring tem o atributo private Usuario atual. O que dá errado? [O objeto é único: um usuário vê o dado de outro.] (4) Conte palavras com várias threads em um mapa só. Que linha é segura? [mapa.merge(p, 1, Integer::sum), com ConcurrentHashMap.] (5) Thread 1: trava A e depois B. Thread 2: B e depois A. Cite duas correções. [Mesma ordem nas duas, ou tryLock com tempo e nova tentativa.] (6) Por que `while (!pronto) {}` pode nunca terminar, mesmo com outra thread fazendo pronto = true? [Sem volatile, a mudança pode não ser vista.]
+
+#### J3.4 JVM por dentro e desempenho
+▶ i_rs_m5oGZ8 · 6zr4h7a7ALA
+➕ d2u8OIEg-pA (em inglês)
+**Aprofundamento.** Nível avançado. Ritmo leve: não é preciso para a prova.
+
+**Anotação completa**
+
+**Em uma frase:** a JVM otimiza melhor que você, desde que você meça antes de mexer.
+
+**Do bytecode à máquina.** No começo, interpreta. O que roda muito é compilado para a máquina pelo **JIT**, em dois níveis: rápido (C1) e caprichado (C2). Por isso o programa **aquece**: as primeiras chamadas são lentas. `javap -c Classe` mostra o bytecode.
+
+**Memória**
+
+| Área | Guarda |
+| --- | --- |
+| Heap | objetos |
+| Pilha de cada thread | chamadas e variáveis locais |
+| Metaspace | informações das classes |
+| Memória direta | buffers de rede e arquivo |
+
+**Coletor de lixo.** Objeto sem caminho a partir das raízes (pilhas, campos estáticos) é lixo. **A maioria morre jovem**, então a parte nova é limpa muitas vezes e rápido; quem sobrevive é promovido.
+
+| Coletor | Para |
+| --- | --- |
+| G1, padrão em servidores | equilíbrio |
+| ZGC | pausas muito curtas, memória grande |
+| Parallel | mais vazão, aceitando pausas |
+| Serial | máquina pequena, um núcleo |
+
+**Vazamento em Java existe.** Não é memória perdida: é objeto que você **esqueceu de soltar**. Suspeitos: mapa estático que só cresce, cache sem limite, `ThreadLocal` sem `remove`, ouvinte nunca retirado.
+
+**Exemplo resolvido: `OutOfMemoryError` em produção**
+1. Deixe ligado: `-XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/dados`.
+2. Abra o arquivo no Eclipse MAT e veja o relatório de suspeitos e a árvore de dominadores.
+3. 85% da memória em um `HashMap` dentro de `CacheDePrecos`.
+4. O caminho até a raiz: campo `static`, sem limite.
+5. Correção: cache com tamanho e validade (Caffeine). Prova: o gráfico depois da coleta volta ao mesmo nível.
+
+Gráfico em **dente de serra** com a base estável é saudável. Base subindo é vazamento. O heap dump tem dados pessoais e senhas: trate como sigiloso.
+
+**Medir onde o tempo vai**
+```
+jcmd PID JFR.start duration=60s filename=caso.jfr
+jcmd PID GC.heap_info
+jcmd PID Thread.print
+```
+O **Java Flight Recorder** pesa pouco e pode rodar em produção. Abra no JDK Mission Control: métodos quentes, alocações, travas, pausas.
+
+**Microbenchmark só com JMH.** Um laço com `System.nanoTime()` mente: o JIT ainda não aqueceu, ou apagou a conta porque ninguém usa o resultado.
+
+**Ajustes que valem a pena**
+- Em contêiner: `-XX:MaxRAMPercentage=75`. A JVM também usa memória fora do heap; se der tudo ao heap, o sistema mata o processo (código 137).
+- Tamanho das conexões do banco: poucas. 10 costuma ganhar de 100.
+- Registro assíncrono, sem montar texto caro que não será gravado: `log.debug("x={}", x)`.
+
+Quase sempre o problema é uma consulta ao banco, não a JVM. Olhe lá primeiro.
+
+**Exemplo resolvido: ordem de investigação.** "A API está lenta."
+1. p50 e p95: todos lentos ou alguns?
+2. CPU alta? Perfil com JFR. CPU baixa? Alguém espera: banco, rede ou trava.
+3. Pausas do coletor longas? Veja alocação e tamanho do heap.
+4. Fila de conexões cheia? Alguém segura transação aberta fazendo chamada de rede.
+
+**Especialista: partida rápida.** Compilar para nativo com GraalVM dá início em milissegundos e menos memória, com compilação lenta, cuidado com reflexão e, em geral, menos vazão no pico. CDS e o cache AOT das versões novas aceleram a partida sem trocar de mundo.
+
+**Escapar da alocação.** O JIT percebe que um objeto não sai do método e nem o cria no heap. Escreva código claro, com objetos pequenos: isso ajuda o compilador.
+
+**Erros comuns:** chamar `System.gc()`; copiar da internet vinte opções da JVM; otimizar o que não aparece no perfil; medir no computador sem carga.
+
+**Cartões**
+- Por que Java aquece? → o JIT compila o que roda muito
+- Base do dente de serra subindo indica? → vazamento
+- Ferramenta leve de perfil em produção? → Java Flight Recorder
+- Contêiner morto com código 137? → faltou memória
+- Benchmark pequeno se faz com? → JMH
+
+**Fontes:** Dev.java, JFR https://dev.java/learn/jvm/jfr/ · Guia do coletor https://docs.oracle.com/en/java/javase/21/gctuning/ · JMH https://github.com/openjdk/jmh
+
+**Exercícios:** (1) Contêiner de 1 GB com -Xmx1g morre às vezes. Por quê? [A JVM usa memória além do heap. Deixe folga, como 75%.] (2) CPU em 5% e respostas de 4 s. Onde procurar? [Espera: banco, rede, travas ou fila de conexões.] (3) Um cache é um static Map sem limite. Que sintoma aparece em semanas, e que correção fazer? [Memória cresce até o OutOfMemoryError. Cache com tamanho máximo e validade.] (4) Cada requisição usa a conexão por 50 ms, e o grupo tem 10 conexões. Qual o máximo por segundo? [200. 10/0,05.] (5) Um laço de teste diz que uma função leva 0 ns. O que houve? [O resultado não era usado, e o JIT eliminou a conta. Use JMH.]
 
 ### J4. API com Spring Boot (20h)
 📖 3b24e8bf244581b58e91c26c0d84fd1d · 3b24e8bf2445811f84f9fb6f811941d8
@@ -10060,14 +10493,69 @@ class Erros {
 
 **Erros comuns:** regra no controller; `@Autowired` em atributo em vez de construtor; esquecer `@Valid` e a validação não rodar; responder 200 para tudo.
 
+**Exemplo resolvido: o service da API de tarefas**
+```java
+@Service
+class TarefaService {
+    private final TarefaRepository repo;
+    TarefaService(TarefaRepository repo) { this.repo = repo; }
+
+    @Transactional(readOnly = true)
+    TarefaDto buscar(Long id) {
+        return repo.findById(id).map(TarefaDto::de)
+                   .orElseThrow(() -> new NaoEncontrado("Tarefa " + id + " não existe"));
+    }
+
+    @Transactional
+    TarefaDto concluir(Long id) {
+        Tarefa t = repo.findById(id).orElseThrow(() -> new NaoEncontrado("Tarefa " + id + " não existe"));
+        t.concluir();                 // a regra mora na entidade
+        return TarefaDto.de(t);
+    }
+}
+```
+
+**Erro de validação que ajuda quem chama**
+```java
+@ExceptionHandler(MethodArgumentNotValidException.class)
+ProblemDetail invalido(MethodArgumentNotValidException e) {
+    var p = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Dados inválidos");
+    p.setProperty("campos", e.getFieldErrors().stream()
+        .collect(Collectors.toMap(FieldError::getField, f -> String.valueOf(f.getDefaultMessage()), (a, b) -> a)));
+    return p;
+}
+```
+Devolve `{"campos": {"titulo": "não deve estar em branco"}}`. A tela mostra a mensagem ao lado do campo certo.
+
+**Como o Spring decide.** Ao subir, procura classes anotadas a partir do pacote da aplicação, cria um objeto único de cada (**bean**) e liga pelos construtores. Classe fora desse pacote não é achada: motivo número um de "bean não encontrado".
+
+**Autoconfiguração.** Viu o driver do PostgreSQL e a URL? Cria o acesso ao banco. Você pode substituir declarando o seu `@Bean`. `--debug` mostra o que foi ligado e por quê.
+
+**Configuração com tipo**
+```java
+@ConfigurationProperties("app.envio")
+public record EnvioProps(@NotBlank String remetente, Duration espera, int tentativas) {}
+```
+Melhor que `@Value` espalhado: valida ao subir e agrupa. Habilite com `@ConfigurationPropertiesScan`.
+
+**PUT ou PATCH, na prática.** No PUT, campo ausente significa apagar. No PATCH, ausente é "não mexa", e é preciso separar ausente de `null`. Muitas APIs preferem ações claras: `POST /tarefas/5/conclusao`.
+
+**Aprofundamento: idempotência.** O cliente manda `Idempotency-Key: <uuid>`. O servidor guarda a chave com a resposta, com índice único. Repetiu? Devolve a mesma resposta, sem criar de novo.
+
+**Aprofundamento: chamar outra API.** `RestClient` com **tempo limite de conexão e de leitura**. O padrão pode ser esperar muito. Sem limite, um parceiro lento ocupa todas as suas threads.
+
 **Cartões**
 - Onde fica a regra de negócio? → service
 - O que ativa a validação do DTO? → @Valid
 - Código ao criar? → 201
+- Bean não encontrado: primeira suspeita? → a classe está fora do pacote da aplicação
+- Um bean comum tem quantos objetos? → um só, dividido por todos
+- Configuração com validação ao subir? → @ConfigurationProperties
+- Chamar outra API exige sempre? → tempo limite
 
 **Fontes:** Spring Guides https://spring.io/guides · Referência https://docs.spring.io/spring-boot/reference/
 
-**Exercícios:** (1) API de tarefas com criar, listar, editar e apagar.
+**Exercícios:** (1) API de tarefas com criar, listar, editar e apagar. (2) Que código e corpo devolver para título em branco? [400, com o campo e o motivo.] (3) Onde você põe a regra "tarefa concluída não pode ser editada"? [Na entidade ou no service, nunca no controller.] (4) O POST respondeu 200 com {"erro": "já existe"}. Corrija. [409, com ProblemDetail.] (5) Desenhe a rota para listar tarefas do projeto 7, pendentes, página 2. [GET /projetos/7/tarefas?feita=false&page=1, se a contagem começar em 0.] (6) Escreva a validação de um cadastro: e-mail válido, senha de 12 a 64, idade a partir de 18. [@Email @NotBlank; @Size(min = 12, max = 64); @Min(18).]
 
 #### J4.2 Banco com JPA e documentação
 ▶ vr2_rCtbOQI · 8PXIQ6L_WWM · vsri7np-T-k · iMMm93r_baI
@@ -10120,14 +10608,172 @@ interface TarefaRepository extends JpaRepository<Tarefa, Long> {
 
 **Erros comuns:** enum gravado por posição; `ddl-auto=create` no banco errado; devolver entidade no JSON; `findAll()` em tabela enorme.
 
+**Exemplo resolvido: trazer só o que a tela precisa**
+```java
+record ResumoProjeto(Long id, String nome, long pendentes) {}
+
+@Query("""
+    select new com.exemplo.ResumoProjeto(p.id, p.nome, count(t))
+    from Projeto p left join Tarefa t on t.projeto = p and t.feita = false
+    group by p.id, p.nome
+    order by p.nome
+    """)
+List<ResumoProjeto> resumo();
+```
+Uma consulta, só três colunas, sem entidade gerenciada. Para **ler listas**, prefira projeção; para **alterar**, entidade.
+
+**A vida de uma entidade**
+
+| Estado | O que é |
+| --- | --- |
+| nova | criada com `new`; o banco não sabe |
+| gerenciada | dentro da transação; mudança é gravada |
+| desligada | a transação acabou; mudar não grava |
+| removida | sai no fim da transação |
+
+`save` em entidade gerenciada é desnecessário. Em desligada, faz `merge` e devolve **outro** objeto: use o que voltou.
+
+**Chaves e desempenho.** `IDENTITY` obriga uma ida ao banco por inserção. `SEQUENCE` com `allocationSize = 50` permite lote. Ligue `hibernate.jdbc.batch_size` para inserir muitos.
+
+**Alterar em massa**
+```java
+@Modifying(clearAutomatically = true)
+@Query("update Tarefa t set t.arquivada = true where t.feita = true and t.concluidaEm < :corte")
+int arquivarAntigas(Instant corte);
+```
+Um comando, em vez de carregar 50 mil objetos. `clearAutomatically` evita ler versões velhas da memória.
+
+**`open-in-view`.** Vem ligado: mantém a conexão até a resposta terminar e esconde o N+1. Desligue com `spring.jpa.open-in-view=false` e monte o DTO no service.
+
+**Aprofundamento: duas coleções de uma vez.** `join fetch` em duas listas multiplica linhas: 10 tarefas e 10 comentários dão 100. Busque uma por consulta, ou use `@BatchSize`. E `join fetch` de coleção com paginação faz o Hibernate paginar **na memória**: busque primeiro os ids da página.
+
+**Aprofundamento: propagação.** `REQUIRED`: entra na transação que houver. `REQUIRES_NEW`: abre outra, útil para gravar auditoria mesmo se a principal desfizer; ocupa **duas** conexões. Exceção verificada não desfaz, a não ser com `rollbackFor`.
+
+**Aprofundamento: migração sem parar.** Renomear coluna em três versões: criar a nova e gravar nas duas; copiar e ler da nova; remover a velha. Índice grande no PostgreSQL: `CREATE INDEX CONCURRENTLY`, fora de transação.
+
 **Cartões**
 - Uma consulta por item? → N+1
 - Onde vai @Transactional? → no service
 - ddl-auto em produção? → validate
+- Para ler listas: entidade ou projeção? → projeção
+- `merge` devolve o mesmo objeto? → não, outro, que é o gerenciado
+- join fetch em duas listas causa? → multiplicação de linhas
+- REQUIRES_NEW usa quantas conexões ao mesmo tempo? → duas
 
 **Fontes:** Spring Data JPA https://docs.spring.io/spring-data/jpa/reference/ · Vlad Mihalcea https://vladmihalcea.com/
 
-**Exercícios:** (1) Ligar a API ao PostgreSQL e criar um relacionamento.
+**Exercícios:** (1) Ligar a API ao PostgreSQL e criar um relacionamento. (2) 1 consulta de 50 pedidos, e cada um carrega cliente e itens sob demanda. Quantas consultas, no pior caso? [101. 1 + 50 + 50.] (3) Um método @Transactional chama outro @Transactional(REQUIRES_NEW) da mesma classe. O que acontece? [A anotação do segundo é ignorada, porque a chamada não passa pelo proxy.] (4) Dois usuários editam a mesma tarefa com @Version. O que o segundo recebe, e que código HTTP você devolve? [Exceção de trava otimista; 409.] (5) Escreva um método derivado: tarefas de um dono, não feitas, por data de criação, da mais nova para a mais antiga. [findByDonoIdAndFeitaFalseOrderByCriadaEmDesc(Long donoId)] (6) Um e-mail é enviado dentro da transação, e a gravação falha no fim. Que problema há, e que saída usar? [O e-mail saiu para algo que não existe. Enviar depois do commit, com evento ou outbox.]
+
+#### J4.3 Spring avançado: cache, eventos e resiliência
+▶ YcI9b-lgi7w · 8nsQMDL75pQ
+➕ NNYaknokxeI (em inglês) · QVTTHNgpFd8 (em inglês)
+**Aprofundamento.** Nível avançado. Continua o B9.2, de sistemas distribuídos.
+
+**Anotação completa**
+
+**Em uma frase:** Spring avançado é entender o que acontece entre a sua chamada e o seu método, e o que fazer quando o vizinho cai.
+
+**O proxy explica quase tudo.** `@Transactional`, `@Cacheable`, `@Async` e `@PreAuthorize` funcionam porque o Spring entrega um **embrulho** do seu objeto. O embrulho abre a transação, chama o método e fecha. Consequências:
+- Chamada de dentro da própria classe **não passa** pelo embrulho.
+- Método privado não é interceptado.
+- Saída: mova o método para outra classe.
+
+**Aspecto próprio**
+```java
+@Aspect @Component
+class Auditoria {
+    @Around("@annotation(auditado)")
+    Object registrar(ProceedingJoinPoint p, Auditado auditado) throws Throwable {
+        long t0 = System.nanoTime();
+        try { return p.proceed(); }
+        finally { log.info("{} em {} ms", auditado.value(), (System.nanoTime() - t0) / 1_000_000); }
+    }
+    private static final Logger log = LoggerFactory.getLogger(Auditoria.class);
+}
+```
+Use para o que atravessa tudo: medição, auditoria. Não esconda regra de negócio aí.
+
+**Cache**
+```java
+@Cacheable(cacheNames = "cursos", key = "#id")
+public CursoDto buscar(Long id) { ... }
+
+@CacheEvict(cacheNames = "cursos", key = "#id")
+public void alterar(Long id, NovoCurso c) { ... }
+```
+Perguntas antes de usar: posso mostrar dado de 1 minuto atrás? A chave inclui **o usuário**, quando a resposta depende dele? Esquecer isso mostra dado de uma pessoa para outra. Caffeine guarda na memória de cada servidor; Redis é comum a todos.
+
+**Eventos dentro da aplicação**
+```java
+record PedidoPago(Long pedidoId) {}
+
+@Transactional
+public void pagar(Long id) {
+    repo.findById(id).orElseThrow().pagar();
+    eventos.publishEvent(new PedidoPago(id));
+}
+
+@TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+void avisar(PedidoPago e) { emails.confirmacao(e.pedidoId()); }
+```
+O e-mail só sai se a gravação valeu. Mas, se o servidor cair entre os dois, o e-mail se perde. Quando não pode perder, use **outbox**.
+
+**Resiliência com Resilience4j**
+
+| Peça | Protege de |
+| --- | --- |
+| Tempo limite | espera sem fim |
+| Repetição | falha passageira |
+| Disjuntor | insistir em quem caiu |
+| Compartimento (bulkhead) | um vizinho lento ocupar tudo |
+| Limite de taxa | exagero de chamadas |
+
+```java
+@CircuitBreaker(name = "frete", fallbackMethod = "fretePadrao")
+@Retry(name = "frete")
+public BigDecimal calcular(String cep) { return cliente.frete(cep); }
+
+BigDecimal fretePadrao(String cep, Throwable t) { return new BigDecimal("25.00"); }
+```
+Só repita o que é **idempotente**, com espera crescente e sorteio. O plano B precisa ser aceitável para o negócio: pergunte.
+
+**No Spring Boot 4**, `@Retryable` e `@ConcurrencyLimit` já vêm no próprio Spring (`org.springframework.resilience.annotation`), ligados com `@EnableResilientMethods`. O disjuntor continua vindo do Resilience4j.
+
+**Exemplo resolvido: três camadas que repetem.** Tela, API e cliente HTTP tentam 3 vezes cada. Um clique vira até 27 chamadas ao serviço já doente. Repita em **um** lugar só.
+
+**Tarefas agendadas.** `@Scheduled(cron = "0 0 2 * * *", zone = "America/Sao_Paulo")`. No Spring, são seis campos, começando pelos segundos. Com dois servidores, roda duas vezes: use uma trava no banco (ShedLock).
+
+**Assíncrono.** `@Async` devolve `CompletableFuture`. Defina o executor e trate o erro: exceção em método `void` assíncrono some no log. O contexto de segurança e o identificador do pedido **não** vão junto sozinhos.
+
+**Mensagens com Kafka, o mínimo**
+```java
+@KafkaListener(topics = "pedidos-pagos", groupId = "notas")
+void emitir(PedidoPago e) {
+    if (!feitos.registrar(e.pedidoId())) return;   // já tratado
+    notas.emitir(e.pedidoId());
+}
+```
+- A ordem só é garantida **dentro da partição**: use o id do pedido como chave.
+- Consumidores do mesmo grupo dividem as partições. Mais consumidores que partições: sobra gente parada.
+- A entrega pode repetir: registre o que já fez, na mesma transação da ação.
+- Mensagem que sempre falha vai para um tópico de mortas, com alarme.
+
+**WebFlux ou MVC?** Com threads virtuais (`spring.threads.virtual.enabled=true`), o MVC comum aguenta muita espera com código simples. Reativo continua útil em fluxo contínuo de dados e onde tudo ao redor já é reativo.
+
+**Especialista: autoconfiguração própria.** Vários serviços com o mesmo log, segurança e métricas? Faça um *starter*: classe com `@AutoConfiguration`, `@ConditionalOnMissingBean` para deixar o time trocar, e registro em `META-INF/spring/`. Mantenha pequeno: starter gigante vira prisão.
+
+**Erros comuns:** cache sem validade; repetir POST de cobrança; transação aberta durante chamada de rede; `@Transactional` em método privado.
+
+**Cartões**
+- Por que chamada interna ignora @Transactional? → não passa pelo proxy
+- Enviar e-mail só depois de gravar? → evento em AFTER_COMMIT
+- Kafka garante ordem onde? → dentro da partição
+- @Scheduled com dois servidores? → roda duas vezes sem uma trava
+- O que repetir automaticamente? → só operações idempotentes
+
+**Fontes:** Spring, transações https://docs.spring.io/spring-framework/reference/data-access/transaction.html · Resilience4j https://resilience4j.readme.io/ · Kafka com Spring https://docs.spring.io/spring-kafka/reference/
+
+**Exercícios:** (1) Um tópico tem 4 partições, e o grupo tem 6 consumidores. Quantos trabalham? [4. Dois ficam parados.] (2) @Cacheable em minhasNotas(), sem parâmetros, usa o usuário da sessão por dentro. Qual o risco? [Todos recebem as notas do primeiro. Inclua o usuário na chave.] (3) Camadas com 2, 3 e 4 tentativas. Até quantas chamadas por clique? [24.] (4) Escreva o cron do Spring para dias úteis às 7h30. [0 30 7 * * MON-FRI] (5) O disjuntor está aberto. O que acontece com a próxima chamada? [Nem tenta: vai direto ao plano B, até a hora de testar de novo.]
 
 ### J5. Segurança e testes (16h)
 📖 3b24e8bf2445813ea516e960e4e083f9 · 3b24e8bf2445819b8524e4c4cd85a445
@@ -10200,14 +10846,179 @@ class TarefaServiceTest {
 
 **Erros comuns:** segredo no Git; JWT de 30 dias; testar o mock em vez da regra; só testar o caminho feliz.
 
+**Exemplo resolvido: emitir e validar o token.** Com chave pública e privada, só quem emite tem a privada, e qualquer serviço confere com a pública.
+```java
+String emitir(Usuario u) {
+    Instant agora = Instant.now(clock);
+    var dados = JwtClaimsSet.builder()
+        .issuer("https://api.exemplo.com")
+        .audience(List.of("tarefas"))
+        .subject(u.getId().toString())
+        .issuedAt(agora)
+        .expiresAt(agora.plus(10, ChronoUnit.MINUTES))
+        .claim("scope", u.escopos())
+        .build();
+    return encoder.encode(JwtEncoderParameters.from(dados)).getTokenValue();
+}
+```
+O `subject` é o id, não o e-mail: e-mail muda. Não ponha nada pessoal nos dados.
+
+**Renovação que resiste a roubo.** O token de renovação é aleatório, guardado **como hash** no banco e usado uma vez só: cada uso gera outro. Se um já usado aparecer de novo, alguém copiou: cancele a família inteira.
+
+**Teste de web, com identidade falsa**
+```java
+@WebMvcTest(TarefaController.class)
+@Import(SegurancaConfig.class)
+class TarefaControllerTest {
+    @Autowired MockMvc mvc;
+    @MockitoBean TarefaService service;
+    @MockitoBean JwtDecoder decoder;
+
+    @Test void semLoginDa401() throws Exception {
+        mvc.perform(get("/tarefas/1")).andExpect(status().isUnauthorized());
+    }
+    @Test void tituloVazioDa400() throws Exception {
+        mvc.perform(post("/tarefas").with(jwt().jwt(j -> j.subject("7")))
+                .contentType(MediaType.APPLICATION_JSON).content("{\"titulo\": \"\"}"))
+           .andExpect(status().isBadRequest())
+           .andExpect(jsonPath("$.campos.titulo").exists());
+    }
+}
+```
+
+**Spring Boot 4 mudou pacotes de teste.** O `@WebMvcTest` passou para `org.springframework.boot.webmvc.test.autoconfigure`. Se o `import` de uma aula antiga não funcionar, é isso.
+
+**Permissão no método.** `@EnableMethodSecurity` e `@PreAuthorize("hasRole('LIDER')")`. É a segunda camada: se alguém criar outra rota para o mesmo service, a regra vai junto.
+
+**Login sem dar pistas.** Mesma mensagem e **tempo parecido** para usuário inexistente e senha errada. Se o usuário não existe, compare assim mesmo com um hash qualquer. Limite tentativas por conta **e** por IP.
+
+**Aprofundamento: que teste escrever?** Um bom teste falha quando o comportamento quebra e **não** falha quando você só arruma o código. Se trocar um `for` por stream derruba dez testes, eles testam o jeito, e não o resultado.
+
+**Aprofundamento: teste de mutação.** O PIT muda o seu código (troca `>` por `>=`) e vê se algum teste reclama. Mutante vivo é buraco no teste. Mostra o que a cobertura esconde.
+
 **Cartões**
 - JWT é secreto? → não, só assinado
 - Sem token, qual código? → 401
 - Banco real em teste? → Testcontainers
+- Token de renovação deve ser guardado como? → hash, e trocado a cada uso
+- Token de renovação já usado reaparece: o que fazer? → cancelar a família inteira
+- O que vai no subject do JWT? → o id do usuário
+- Trocar > por >= e ver se o teste falha? → teste de mutação
 
 **Fontes:** Spring Security https://docs.spring.io/spring-security/reference/ · OWASP JWT https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html · Testcontainers https://java.testcontainers.org/
 
-**Exercícios:** (1) Garantir com teste que um usuário não lê dado de outro.
+**Exercícios:** (1) Garantir com teste que um usuário não lê dado de outro. (2) Um token vale 15 minutos, e o usuário foi bloqueado agora. Até quando ele entra, sem outra medida? [Até 15 minutos. Negue a renovação e, se for grave, use lista de bloqueio.] (3) O login demora 5 ms para e-mail inexistente e 200 ms para senha errada. O que um atacante aprende? [Quais e-mails têm conta.] (4) O teste usa verify(repo).findById(1L) e nada mais. Critique. [Só confere que chamou. Falta verificar o resultado.] (5) Quais testes de acesso escrever para DELETE /tarefas/{id}? [Sem token, 401; de outro dono, 404, e a tarefa continua; dono, 204; papel sem permissão, 403.] (6) Para regra "nota de 0 a 10, com uma casa decimal", que valores testar? [-0,1; 0; 10; 10,1; 7,55; vazio.]
+
+#### J5.2 OAuth 2.0, testes de verdade e qualidade
+▶ vV2NdanynpA
+➕ ggCIkR5zHHQ (em inglês)
+**Aprofundamento.** Nível avançado. Une com o S3.2, de desenvolvimento seguro.
+
+**Anotação completa**
+
+**Em uma frase:** não escreva login do zero quando pode delegar, e não confie em teste que nunca viu o banco de verdade.
+
+**Papéis no OAuth 2.0**
+
+| Papel | Quem é |
+| --- | --- |
+| Dono do recurso | a pessoa |
+| Cliente | o aplicativo |
+| Servidor de autorização | quem faz o login: Keycloak, Entra ID |
+| Servidor de recursos | a sua API |
+
+**O fluxo certo: código com PKCE**
+1. O app sorteia um segredo e manda só o **hash** dele no pedido de login.
+2. A pessoa entra na página do servidor de autorização. O app nunca vê a senha.
+3. Volta um **código** curto, na URL.
+4. O app troca o código pelo token, mostrando o segredo original.
+
+Quem roubar o código não tem o segredo. O fluxo implícito e o de senha não devem ser usados em projetos novos. `state` protege contra pedido forjado; `nonce`, contra token reaproveitado.
+
+**Token de acesso não é identidade.** O de acesso é para a **API**; o **ID token** (OpenID Connect) é para o **cliente** saber quem entrou. Trocar os dois é falha comum.
+
+**A API como servidor de recursos**
+```yaml
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://login.exemplo.com/realms/app
+          audiences: tarefas-api
+```
+O Spring busca as chaves públicas, confere assinatura, validade e emissor. **Confira também o destinatário** (`aud`): sem isso, um token feito para outra API serve na sua.
+
+**Papéis do Keycloak** vêm em `realm_access.roles`, e o Spring olha `scope`. É preciso um conversor:
+```java
+@Bean
+JwtAuthenticationConverter conversor() {
+    var c = new JwtAuthenticationConverter();
+    c.setJwtGrantedAuthoritiesConverter(jwt -> {
+        Map<String, Object> r = jwt.getClaimAsMap("realm_access");
+        if (r == null || !(r.get("roles") instanceof Collection<?> papeis)) return List.of();
+        return papeis.stream()
+            .map(p -> (GrantedAuthority) new SimpleGrantedAuthority("ROLE_" + p)).toList();
+    });
+    return c;
+}
+```
+
+**Aplicação de navegador.** O caminho mais seguro é um **BFF**: o servidor guarda os tokens e o navegador só tem um cookie `HttpOnly`. Aí, CSRF volta a importar.
+
+**De serviço para serviço.** *Client credentials*: o próprio serviço se identifica. Para agir **em nome** de alguém, troca de token, sem repassar o token da pessoa por toda parte.
+
+**Integração com Testcontainers**
+```java
+@SpringBootTest
+@Testcontainers
+class TarefaRepositoryIT {
+    @Container @ServiceConnection
+    static PostgreSQLContainer<?> banco = new PostgreSQLContainer<>("postgres:17");
+
+    @Autowired TarefaRepository repo;
+
+    @Test void naoTrazTarefaDeOutroDono() {
+        var t = repo.save(new Tarefa("estudar", 7L));
+        assertThat(repo.findByIdAndDonoId(t.getId(), 99L)).isEmpty();
+    }
+}
+```
+**Versões.** O código acima segue o Spring Boot 3. No Spring Boot 4, com Testcontainers 2, use a classe `org.testcontainers.postgresql.PostgreSQLContainer`, sem o `<?>`.
+
+H2 em memória aceita coisas que o PostgreSQL recusa, e o contrário. Teste no mesmo banco da produção, com as migrações de verdade.
+
+**Que tipo de teste para quê?**
+
+| Dúvida | Teste |
+| --- | --- |
+| A conta está certa? | unitário |
+| A consulta traz o certo? | integração com banco |
+| A rota exige login? | de web |
+| O parceiro mudou a resposta? | de contrato |
+| Aguenta 500 por segundo? | de carga (k6, Gatling) |
+| Quem compra consegue comprar? | poucos de ponta a ponta |
+
+**Teste por propriedades.** Em vez de exemplos, uma regra: "ler o que escrevi devolve o mesmo", "ordenar não muda o tamanho". O jqwik gera centenas de casos e acha o menor que falha.
+
+**Regras de arquitetura como teste.** O ArchUnit quebra o build se um controller usar um repositório direto. Regra que ninguém confere some em três meses.
+
+**Teste instável** (passa e falha sem mudança) destrói a confiança no conjunto. Causas: hora, ordem, espera fixa, dado dividido. Troque `sleep` por espera com condição (Awaitility). Conserte ou tire da fila principal, com prazo.
+
+**Especialista: autorização fina.** Quando "líder do projeto pode ver as tarefas dos subprojetos" aparece em dez lugares, separe a política do código: modelo por **relações** (OpenFGA, no estilo do Zanzibar) ou por **atributos** (OPA, Cedar). E lembre das listas: filtrar **na consulta**, não depois.
+
+**Erros comuns:** aceitar token sem conferir `aud`; usar ID token para chamar a API; mock do repositório para testar consulta; 200 testes de ponta a ponta que levam uma hora.
+
+**Cartões**
+- PKCE protege contra o quê? → uso de um código de autorização roubado
+- ID token serve para chamar a API? → não, para o cliente saber quem entrou
+- Conferir `aud` evita? → aceitar token feito para outra API
+- Serviço chamando serviço, sem pessoa: que fluxo? → client credentials
+- Por que não testar consulta em H2? → ele se comporta diferente do banco real
+
+**Fontes:** OAuth 2.0, boas práticas de segurança (RFC 9700) https://www.rfc-editor.org/rfc/rfc9700 · Spring, servidor de recursos https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/ · Testcontainers https://java.testcontainers.org/
+
+**Exercícios:** (1) Um token válido, do mesmo emissor, mas com aud = "loja", chega à sua API de notas. O que responder? [401. Não foi feito para ela.] (2) Escreva uma propriedade para testar uma função que codifica e decodifica texto. [Para todo texto t, decodificar(codificar(t)) é igual a t.] (3) O teste falha só à noite. Que suspeita você tem? [Data ou fuso. Use um Clock fixo.] (4) Um repositório de 10 linhas tem 6 testes com mock. Vale trocar? [Sim, por 2 de integração com Testcontainers, que conferem a consulta real.] (5) A lista devolve 20 tarefas e o código remove as 15 sem permissão. Quais os problemas? [Página fica vazia, a contagem vaza informação e gasta à toa. Filtre na consulta.]
 
 ### J6. Colocar no ar (14h)
 📖 3b24e8bf2445815d8b79e7ad6564d53e · 3b24e8bf2445810e8dfec8647f847865 · 3b24e8bf244581ba8d26db4050f0b29d
@@ -10307,16 +11118,303 @@ Junta tudo: Java, banco, segurança e o olhar de Blue Team. É o projeto para mo
 
 **Erros comuns:** `latest` na imagem; senha no Dockerfile, que fica gravada na camada; banco sem volume; container como root.
 
+**Exemplo resolvido: "na minha máquina funciona".** A API sobe e não acha o banco no Compose.
+1. `docker compose ps`: o banco está *healthy*?
+2. `docker compose logs api`: "Connection refused: localhost:5432".
+3. Dentro do contêiner, localhost é a própria API. Troque pelo nome do serviço, `banco`.
+4. Continua? `docker compose exec api env | grep SPRING`: a variável chegou?
+
+Leia a mensagem antes de mudar a configuração. Uma mudança por vez.
+
+**Comandos do dia a dia**
+
+| Quero | Comando |
+| --- | --- |
+| subir e reconstruir | `docker compose up -d --build` |
+| ver o log ao vivo | `docker compose logs -f api` |
+| entrar | `docker compose exec api sh` |
+| parar, mantendo dados | `docker compose down` |
+| parar e **apagar** dados | `docker compose down -v` |
+| quem ocupa espaço? | `docker system df` |
+
+**Cache das camadas.** Cada instrução é uma camada. Mudou uma, refaz dela para baixo. Ponha em cima o que muda pouco. Um `.dockerignore` com `target`, `.git` e `.env` deixa a construção rápida e evita levar segredo para dentro.
+
+**Exemplo resolvido: regra de estados do projeto final**
+```java
+enum Estado {
+    ABERTO, EM_ANALISE, CONTIDO, ENCERRADO;
+    boolean podeIrPara(Estado novo) {
+        return switch (this) {
+            case ABERTO -> novo == EM_ANALISE;
+            case EM_ANALISE -> novo == CONTIDO || novo == ENCERRADO;
+            case CONTIDO -> novo == ENCERRADO || novo == EM_ANALISE;
+            case ENCERRADO -> false;
+        };
+    }
+}
+```
+E a auditoria: tabela só de inserção, com quem, quando, de, para e motivo, gravada **na mesma transação**. O usuário do banco da aplicação não tem permissão de UPDATE nem DELETE nela.
+
+**README que abre portas:** o problema, um desenho, como rodar em um comando, três decisões com o porquê, o que faria diferente. Quem avalia lê isso antes do código.
+
+**Aprofundamento: publicar sem parar.** **Rolling:** troca aos poucos. **Blue-green:** dois ambientes, vira a chave. **Canário:** 5% primeiro. Nos três, versão velha e nova convivem com o **mesmo banco**: por isso migração só acrescenta, e a remoção fica para depois.
+
+**Aprofundamento: feature flag.** Publicar não é o mesmo que ligar. O código vai desligado e é ativado para poucos. Toda flag tem data para sumir, senão viram dezenas de caminhos que ninguém testa.
+
 **Cartões**
 - Dados do banco somem ao recriar? → faltou volume
 - Por que duas etapas? → imagem menor e com menos superfície de ataque
 - Entre containers, uso localhost? → não, o nome do serviço
+- `docker compose down -v` faz o quê a mais? → apaga os volumes, com os dados
+- Por que copiar o pom.xml antes do src? → aproveitar o cache das dependências
+- Tabela de auditoria aceita quais operações? → só inserção
+- Versão velha e nova juntas exigem que migração? → uma que só acrescenta
 
 **Fontes:** Docker https://docs.docker.com/get-started/ · GitHub Actions https://docs.github.com/pt/actions · The Twelve-Factor App https://12factor.net/pt_br/
 
-**Exercícios:** (1) Projeto final: API segura de gestão de incidentes, com login, PostgreSQL, testes, Docker e README. Junta Java com Blue Team.
+**Exercícios:** (1) Projeto final: API segura de gestão de incidentes, com login, PostgreSQL, testes, Docker e README. Junta Java com Blue Team. (2) Mudou uma linha em src. Que camadas do Dockerfile de duas etapas são refeitas? [Da cópia do src em diante: compilação e, na segunda etapa, a cópia do jar e as seguintes.] (3) A senha foi posta com ENV no Dockerfile e removida na linha seguinte. Está segura? [Não. Fica gravada na camada e no histórico. Troque a senha.] (4) Um incidente ENCERRADO precisa voltar. Como tratar sem quebrar a regra? [Abrir outro ligado a ele, ou criar o estado REABERTO com papel de líder e motivo na auditoria.] (5) Liste 4 coisas que o CI deve recusar. [Teste falhando, segredo no código, dependência com falha grave e código que não compila; também estilo.]
 
 **Provas gratuitas:** https://www.hackerrank.com/skills-verification/java_basic · https://www.hackerrank.com/skills-verification/rest_api_intermediate
+
+#### J6.2 Observabilidade e Kubernetes
+▶ zuZemCJb1YE · A8CPeIKzvy0
+**Aprofundamento.** Nível avançado. Primeiro ponha o projeto do J6.1 no ar com Compose.
+
+**Anotação completa**
+
+**Em uma frase:** observar é conseguir responder perguntas que você não previu; orquestrar é deixar a máquina refazer o que caiu.
+
+**Métricas, logs e rastros**
+
+| Sinal | Responde | Ferramenta |
+| --- | --- | --- |
+| Métrica | quanto, e desde quando? | Prometheus |
+| Log | o que houve neste caso? | Loki, Elasticsearch |
+| Rastro | em que serviço demorou? | Tempo, Jaeger |
+
+Ligue os três com o **traceId**: do gráfico para o rastro, do rastro para o log. **OpenTelemetry** é o padrão para gerar.
+
+**Expor métricas no Spring**
+```yaml
+management:
+  server.port: 9090
+  endpoints.web.exposure.include: health,prometheus
+  metrics.distribution.percentiles-histogram.http.server.requests: true
+```
+Porta separada, fechada para a internet. E uma métrica do negócio:
+```java
+Counter abertos = Counter.builder("incidentes.abertos")
+    .tag("gravidade", "alta").register(registro);
+abertos.increment();
+```
+**Cuidado com etiquetas.** Cada combinação vira uma série guardada. `gravidade` tem 4 valores; `usuarioId` tem 100 mil e derruba o Prometheus.
+
+**Consultas para começar**
+```
+sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+  / sum(rate(http_server_requests_seconds_count[5m]))
+
+histogram_quantile(0.95,
+  sum by (le, uri) (rate(http_server_requests_seconds_bucket[5m])))
+```
+A primeira é a taxa de erro; a segunda, o p95 por rota. **Não tire média de percentis**: some os baldes e calcule de novo.
+
+**O que vigiar.** Em serviço, **RED**: taxa de pedidos, erros, duração. Em recurso, **USE**: uso, saturação, erros.
+
+**SLO e orçamento de erro.** Meta: 99,9% dos pedidos bons em 30 dias. Com 10 milhões de pedidos, podem falhar 10 mil. Sobrou? Lance coisas novas. Acabou? Pare e estabilize. Alarme pelo **ritmo de gasto**: se em 1 hora gastou 2% do mês (14,4 vezes o normal), acorde alguém.
+
+**Alerta bom** diz o que o usuário sente, tem dono, roteiro e urgência real. "CPU em 90%" sozinho raramente merece acordar alguém.
+
+**Kubernetes em peças**
+
+| Peça | Faz |
+| --- | --- |
+| Pod | um ou mais contêineres juntos |
+| Deployment | mantém N cópias e troca de versão |
+| Service | nome e endereço fixos para os pods |
+| Ingress ou Gateway | entrada de fora |
+| ConfigMap e Secret | configuração e segredo |
+| Namespace | separação lógica |
+
+Você declara o que **quer**; os controladores comparam com o que **há** e corrigem, sem parar.
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: api }
+spec:
+  replicas: 3
+  selector: { matchLabels: { app: api } }
+  template:
+    metadata: { labels: { app: api } }
+    spec:
+      containers:
+        - name: api
+          image: registro.exemplo.com/api:1.4.2
+          ports: [{ containerPort: 8080 }]
+          resources:
+            requests: { cpu: 250m, memory: 512Mi }
+            limits: { memory: 768Mi }
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: 9090 }
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: 9090 }
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+```
+
+**Pronto ou vivo?** *Readiness* falhou: tira do atendimento, sem reiniciar. *Liveness* falhou: reinicia. **Nunca** ponha o banco no liveness: banco fora do ar por 1 minuto faria todos os pods reiniciarem juntos.
+
+**Desligar com educação.** Kubernetes manda SIGTERM e espera 30 s. Com `server.shutdown: graceful`, a API termina os pedidos em curso. Sem isso, cada publicação derruba alguns usuários.
+
+**Exemplo resolvido: pod em CrashLoopBackOff**
+```
+kubectl get pods
+kubectl describe pod api-7d9f        # eventos no fim
+kubectl logs api-7d9f --previous     # log da vez que caiu
+```
+Códigos: 137, morto, quase sempre por memória; 1, erro da aplicação; `ImagePullBackOff`, nome ou permissão da imagem.
+
+**Secret não é cofre.** É só Base64. Ligue a cifragem no armazenamento, limite quem lê (RBAC) e prefira segredos vindos de um cofre externo.
+
+**Você precisa de Kubernetes?** Um ou dois serviços: máquina com Compose, ou plataforma pronta. Kubernetes resolve muitos serviços e times, e cobra em operação.
+
+**Especialista: escalar pelo que importa.** O HPA usa CPU por padrão, mas API que espera banco tem CPU baixa. Escale pela fila ou por pedidos em curso (KEDA). E confira o gargalo: 20 pods com 10 conexões são 200 conexões no banco. Você pode derrubá-lo ao escalar.
+
+**GitOps.** O estado desejado mora no Git; Argo CD ou Flux aplicam e avisam quando alguém mexeu por fora. Voltar é reverter um commit.
+
+**Erros comuns:** `latest` em produção; sem `requests`; log com senha; painel com 60 gráficos e nenhum alerta útil.
+
+**Cartões**
+- Readiness e liveness? → tira do atendimento; reinicia
+- Por que não usar usuarioId como etiqueta de métrica? → cria séries demais
+- O que liga log, métrica e rastro? → o traceId
+- Ver o log do pod que caiu? → kubectl logs --previous
+- Orçamento de erro de 99,9% em 1 milhão de pedidos? → mil falhas
+
+**Fontes:** Google SRE Workbook https://sre.google/workbook/table-of-contents/ · Kubernetes, em português https://kubernetes.io/pt-br/docs/home/ · OpenTelemetry https://opentelemetry.io/docs/ · Actuator https://docs.spring.io/spring-boot/reference/actuator/
+
+**Exercícios:** (1) SLO de 99,5% em 30 dias. Quantas horas pode ficar fora? [3,6 h. 0,5% de 720 h.] (2) O p95 de dois servidores é 100 ms e 300 ms. O p95 geral é 200 ms? [Não se sabe. É preciso juntar os histogramas.] (3) 12 pods com 15 conexões e banco com limite de 100. O que acontece? [Pedem até 180 e faltam conexões. Reduza por pod ou use um intermediário, como o PgBouncer.] (4) O pod responde ao liveness, mas o cache ainda carrega por 40 s. O que configurar? [Readiness só pronta depois do cache e, se a partida é lenta, uma startupProbe.] (5) Escreva um alerta melhor que "CPU acima de 80%". [Exemplo: mais de 2% dos pedidos com erro 5xx por 10 minutos, com link para o roteiro.]
+
+### J7. Especialista: desenho de sistemas (12h)
+
+#### J7.1 DDD, arquitetura hexagonal e serviços
+▶ 3U09ez40oSw · 9hlRHZ4Pfyo · -9XpvHWDcOo · f1w6u4ngz0Q · dITqvVB34ys
+**Aprofundamento.** Nível especialista. Só vale depois de um projeto completo feito.
+
+**Anotação completa**
+
+**Em uma frase:** a parte cara de um sistema é entender o negócio; a arquitetura existe para que essa parte não dependa do banco nem do framework.
+
+**Falar a mesma língua.** O código usa as palavras de quem trabalha com aquilo. Se a equipe diz "conter o incidente", existe `incidente.conter()`, não `updateStatus(3)`. Quando duas áreas usam a mesma palavra com sentidos diferentes, você achou uma **fronteira**.
+
+**Contextos delimitados.** "Usuário" para o login é e-mail e senha; para o RH, é cargo e férias. Um modelo único para os dois vira um monstro. Cada contexto tem o seu e se fala por contrato.
+
+**Onde investir**
+
+| Parte | Exemplo | O que fazer |
+| --- | --- | --- |
+| Núcleo | a regra que diferencia | melhor gente, melhor desenho |
+| Apoio | cadastro interno | simples |
+| Genérica | login, pagamento, e-mail | comprar ou usar pronto |
+
+**Peças do modelo**
+- **Entidade:** tem identidade. Dois incidentes iguais em tudo ainda são dois.
+- **Objeto de valor:** vale pelo conteúdo e não muda. `Dinheiro`, `Periodo`. Prefira este.
+- **Agregado:** grupo que muda junto, com uma raiz que guarda as regras. **Uma transação, um agregado.**
+- **Evento de domínio:** algo que ocorreu, no passado: `IncidenteContido`.
+- **Serviço de domínio:** regra que não cabe em um só objeto.
+
+**Exemplo resolvido: um agregado**
+```java
+import java.time.Instant;
+import java.util.*;
+
+public class Incidente {
+    public enum Estado { ABERTO, CONTIDO, ENCERRADO }
+    public record Contido(UUID id, String por, Instant em) {}
+
+    private final UUID id;
+    private Estado estado = Estado.ABERTO;
+    private final List<String> evidencias = new ArrayList<>();
+    private final List<Object> eventos = new ArrayList<>();
+
+    public Incidente(UUID id) { this.id = Objects.requireNonNull(id); }
+
+    public void anexar(String hash) {
+        if (estado == Estado.ENCERRADO) throw new IllegalStateException("Incidente encerrado");
+        evidencias.add(hash);
+    }
+    public void conter(String por, Instant em) {
+        if (estado != Estado.ABERTO) throw new IllegalStateException("Só se contém incidente aberto");
+        if (evidencias.isEmpty()) throw new IllegalStateException("Anexe ao menos uma evidência");
+        estado = Estado.CONTIDO;
+        eventos.add(new Contido(id, por, em));
+    }
+    public Estado estado() { return estado; }
+    public List<Object> eventosPendentes() {
+        var copia = List.copyOf(eventos); eventos.clear(); return copia;
+    }
+}
+```
+Sem Spring, sem JPA. O teste é Java puro e roda em milissegundos.
+
+**Agregado pequeno.** Referencie outros por **id**, não por objeto. Se `Projeto` contém todas as tarefas, duas pessoas em tarefas diferentes brigam pela mesma trava.
+
+**Hexagonal: portas e adaptadores.** O miolo define **portas** (interfaces). O mundo se liga por **adaptadores**.
+```
+adaptador web  ->  porta de entrada  ->  [ aplicação e domínio ]  ->  porta de saída  ->  adaptador JPA
+                   ConterIncidente                                    IncidenteRepositorio
+```
+As dependências apontam **para dentro**. Prova: dá para trocar JPA por memória no teste sem tocar no domínio.
+
+**Quando não usar.** Cadastro simples não precisa de quatro camadas de conversão. CRUD direto está certo. Aplique onde há **regra**, e só ali.
+
+**Quebrar em serviços.** Bom corte: por contexto, com dados próprios. Mau corte: por camada ("serviço de banco") ou por entidade. Sinal de erro: toda mudança mexe em três serviços e eles precisam subir juntos. É o **monólito distribuído**, o pior dos dois mundos.
+
+**Conversar entre serviços**
+
+| Jeito | Quando | Preço |
+| --- | --- | --- |
+| Chamada direta | preciso da resposta agora | se ele cai, eu sinto |
+| Evento | conto o que houve | dado atrasado, repetição |
+| Cópia local do dado | leio muito | manter atualizado |
+
+**Evento é contrato.** Acrescentar campo opcional é seguro. Renomear ou mudar o sentido quebra quem você nem conhece. Versione e confira a compatibilidade no CI.
+
+**CQRS e event sourcing.** **CQRS:** um modelo para gravar, outro para ler. Útil quando as leituras são muito diferentes. **Event sourcing:** guarda os eventos, e o estado é a soma deles. Dá histórico perfeito e viagem no tempo; cobra em versão de eventos, em refazer projeções e em **apagar dado pessoal** pela LGPD. Quase sempre, uma tabela de auditoria basta.
+
+**Legado: figueira estranguladora.** Ponha uma fachada na frente, mova uma função por vez e desligue o velho aos poucos. Reescrever tudo de uma vez costuma atrasar anos.
+
+**Exemplo resolvido: uma decisão registrada**
+```
+ADR 7: Avisos por evento, e não por chamada direta
+Contexto: abrir incidente não pode falhar se o e-mail estiver fora.
+Decisão: gravar evento na outbox; um processo publica; avisos consome.
+Consequências: aviso pode atrasar alguns segundos e se repetir;
+  o consumidor guarda ids já tratados. Precisamos vigiar a fila.
+Alternativas: chamada direta com nova tentativa (some se o servidor cair).
+```
+Uma página que evita a mesma discussão daqui a um ano.
+
+**Especialista: lei de Conway.** O sistema copia o jeito como as pessoas se falam. Três equipes farão três pedaços, mesmo que dois bastassem. Desenhe os times junto com a arquitetura.
+
+**Pensar em trocas.** Não há melhor arquitetura, há a menos ruim para **estas** forças. Pergunte: o que muda mais? O que não pode falhar? Quem vai manter? Quanto custa voltar atrás? Decisão fácil de reverter se toma rápido.
+
+**Erros comuns:** pastas com nome de DDD e regras no controller; agregado com o sistema todo dentro; microsserviço para time de duas pessoas; evento que é só "linha alterada".
+
+**Cartões**
+- Entidade e objeto de valor? → tem identidade; vale pelo conteúdo
+- Regra de transação com agregados? → uma transação, um agregado
+- Na hexagonal, para onde apontam as dependências? → para dentro, para o domínio
+- Serviços que só sobem juntos? → monólito distribuído
+- Trocar legado aos poucos? → figueira estranguladora
+
+**Fontes:** Domain-Driven Design Reference, gratuito https://www.domainlanguage.com/ddd/reference/ · Martin Fowler, arquitetura https://martinfowler.com/architecture/ · microservices.io https://microservices.io/patterns/
+
+**Exercícios:** (1) Endereço de entrega: entidade ou objeto de valor? [Em geral, objeto de valor: dois iguais são o mesmo endereço.] (2) Renomeie para a língua do negócio: setStatus(2), processar(), dados. [Exemplo: aprovar(), emitirNota(), pedidosPendentes.] (3) O evento "ClienteAtualizado" traz a linha inteira do banco. Critique. [Não diz o que houve e amarra os outros à sua tabela. Prefira EnderecoAlterado, com o necessário.] (4) Uma loja pequena quer 8 microsserviços com 3 pessoas. O que você propõe? [Monólito modular, com contextos separados por pacote e contrato, e divisão só com motivo medido.] (5) Para reservar estoque e cobrar em serviços diferentes, o que fazer se a cobrança falhar? [Saga: liberar a reserva como compensação, e tudo idempotente.] (6) Escreva a porta de saída para gravar e buscar incidentes, sem citar JPA. [interface IncidenteRepositorio { Optional<Incidente> buscar(UUID id); void salvar(Incidente i); }]
 
 ---
 

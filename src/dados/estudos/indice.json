@@ -12001,6 +12001,26 @@
          "id": "J1.1:1evxhol",
          "f": "Quem executa o bytecode?",
          "v": "a JVM"
+        },
+        {
+         "id": "J1.1:69ovny",
+         "f": "`Integer` 128 comparado com `==`?",
+         "v": "em geral falso; use equals"
+        },
+        {
+         "id": "J1.1:wfj9wi",
+         "f": "Somar sem estouro silencioso?",
+         "v": "Math.addExact"
+        },
+        {
+         "id": "J1.1:1l1g348",
+         "f": "\"banana\".substring(0, 3)?",
+         "v": "ban"
+        },
+        {
+         "id": "J1.1:1y82rjo",
+         "f": "O que `yield` faz?",
+         "v": "devolve o valor de um bloco do switch"
         }
        ],
        "exercicios": [
@@ -12017,6 +12037,31 @@
            "id": "pfI20o_lyRA"
           }
          ]
+        },
+        {
+         "id": "J1.1:1vzerym",
+         "p": "Quanto dá 5 + 3 + \"a\" + 5 + 3?",
+         "r": "8a53. Da esquerda para a direita: soma até encontrar texto."
+        },
+        {
+         "id": "J1.1:1jv0nyv",
+         "p": "Quanto dá -7 % 3 em Java?",
+         "r": "-1. O resto tem o sinal do primeiro número."
+        },
+        {
+         "id": "J1.1:1n1gls4",
+         "p": "Quanto vale (int) 'A' + 1? E (char) ('A' + 1)?",
+         "r": "66 e B."
+        },
+        {
+         "id": "J1.1:zs67xb",
+         "p": "Diga se um número é primo, com um laço.",
+         "r": "Se n < 2, não. Teste d de 2 enquanto d * d <= n; se n % d == 0, não é."
+        },
+        {
+         "id": "J1.1:b7n2br",
+         "p": "x = 5; y = x++ + ++x. Quanto vale y?",
+         "r": "12. 5 + 7. Evite escrever assim."
         }
        ],
        "fontes": "Dev.java https://dev.java/learn/",
@@ -12061,6 +12106,26 @@
          "id": "J1.2:saqtqh",
          "f": "Recursão sem base gera?",
          "v": "StackOverflowError"
+        },
+        {
+         "id": "J1.2:6zermh",
+         "f": "`ch - 'a'` dá o quê?",
+         "v": "a posição da letra, de 0 a 25"
+        },
+        {
+         "id": "J1.2:1pm0yof",
+         "f": "Meio sem risco de estouro?",
+         "v": "lo + (hi - lo) / 2"
+        },
+        {
+         "id": "J1.2:cdfdgw",
+         "f": "`matriz.clone()` copia as linhas?",
+         "v": "não, só a lista delas"
+        },
+        {
+         "id": "J1.2:mjgczm",
+         "f": "Girar 90° à direita: (i, j) vai para?",
+         "v": "(j, n − 1 − i)"
         }
        ],
        "exercicios": [
@@ -12079,6 +12144,31 @@
            "id": "2YyJ3CZBlAI"
           }
          ]
+        },
+        {
+         "id": "J1.2:4a9ywq",
+         "p": "Inverta um array sem criar outro.",
+         "r": "Dois índices, i no começo e j no fim; troque e aproxime até i >= j."
+        },
+        {
+         "id": "J1.2:r219gw",
+         "p": "Quantas chamadas faz fib(4), com fib(0) e fib(1) como base?",
+         "r": "9."
+        },
+        {
+         "id": "J1.2:dz1jfw",
+         "p": "`int[] v = new int[3]; System.out.println(v[3]);` O que ocorre?",
+         "r": "ArrayIndexOutOfBoundsException. O último índice é 2."
+        },
+        {
+         "id": "J1.2:1w08p11",
+         "p": "Some os dígitos de um número por recursão.",
+         "r": "Se n < 10, devolve n; senão, n % 10 + soma(n / 10)."
+        },
+        {
+         "id": "J1.2:1c2pr5f",
+         "p": "Compare `a == b` e `Arrays.equals(a, b)` para dois arrays com o mesmo conteúdo.",
+         "r": "Falso e verdadeiro."
         }
        ],
        "fontes": "",
@@ -12142,12 +12232,57 @@
          "id": "J2.1:djwctu",
          "f": "Classe curta para dados imutáveis?",
          "v": "record"
+        },
+        {
+         "id": "J2.1:1ulghye",
+         "f": "Devolver a lista interna é problema por quê?",
+         "v": "quem recebe pode alterá-la"
+        },
+        {
+         "id": "J2.1:d3jvaa",
+         "f": "Onde validar em um record?",
+         "v": "no construtor compacto"
+        },
+        {
+         "id": "J2.1:13p1txx",
+         "f": "\"Diga, não pergunte\"?",
+         "v": "peça a ação ao objeto, que tem o dado e a regra"
+        },
+        {
+         "id": "J2.1:2s88a2",
+         "f": "Construtor com muitos parâmetros: que alternativa?",
+         "v": "builder"
         }
        ],
        "exercicios": [
         {
          "id": "J2.1:1vcwjp7",
          "p": "Conta bancária que não aceita saque acima do saldo."
+        },
+        {
+         "id": "J2.1:mgl6nx",
+         "p": "Um contador `static int total` em Conta: quantas cópias existem com 5 contas?",
+         "r": "Uma só, da classe."
+        },
+        {
+         "id": "J2.1:fob1gp",
+         "p": "No método trocar(Ponto p) { p = new Ponto(9, 9); }, o Ponto de fora muda?",
+         "r": "Não. Só a cópia da referência mudou."
+        },
+        {
+         "id": "J2.1:1dh6ra2",
+         "p": "Que está errado em `public Aluno(String nome) { nome = nome; }`?",
+         "r": "Falta this.nome = nome; o atributo fica nulo."
+        },
+        {
+         "id": "J2.1:1ll3145",
+         "p": "Crie um tipo Dinheiro que não aceite valor negativo.",
+         "r": "Record com BigDecimal; no construtor compacto, se signum() < 0, lançar exceção."
+        },
+        {
+         "id": "J2.1:quuo8z",
+         "p": "Uma classe tem 25 atributos e 40 métodos. Que cheiro é, e que saída há?",
+         "r": "Faz coisas demais. Separar por assunto, com alta coesão."
         }
        ],
        "fontes": "",
@@ -12202,12 +12337,57 @@
          "id": "J2.2:1xfpbc5",
          "f": "Quantas classes posso estender?",
          "v": "uma"
+        },
+        {
+         "id": "J2.2:3tks67",
+         "f": "PECS?",
+         "v": "produz, extends; consome, super"
+        },
+        {
+         "id": "J2.2:follld",
+         "f": "List de Integer é subtipo de List de Number?",
+         "v": "não"
+        },
+        {
+         "id": "J2.2:1fiokbi",
+         "f": "Sobrecarga usa qual tipo do argumento?",
+         "v": "o declarado"
+        },
+        {
+         "id": "J2.2:zbelkh",
+         "f": "Vantagem de sealed com switch?",
+         "v": "o compilador aponta casos que faltam"
         }
        ],
        "exercicios": [
         {
          "id": "J2.2:m5ppma",
          "p": "Formas com área, usando interface."
+        },
+        {
+         "id": "J2.2:1yrzaab",
+         "p": "Animal a = new Gato(); a.som(). Qual som sai, se Gato sobrescreve?",
+         "r": "O do Gato. Vale o tipo real."
+        },
+        {
+         "id": "J2.2:7yiyrh",
+         "p": "Uma interface e uma classe-mãe têm o mesmo método pronto. Quem ganha?",
+         "r": "A classe."
+        },
+        {
+         "id": "J2.2:313y96",
+         "p": "Objetos iguais por equals com hashCode diferente, postos em um HashSet. O que pode acontecer?",
+         "r": "O conjunto guarda os dois, como se fossem diferentes."
+        },
+        {
+         "id": "J2.2:1ticzpp",
+         "p": "Pilha extends ArrayList é boa ideia?",
+         "r": "Não. Herda métodos que quebram a regra da pilha, como remover do meio. Use composição."
+        },
+        {
+         "id": "J2.2:15iwedk",
+         "p": "Escreva a assinatura de um método que devolve o maior de uma lista de qualquer tipo comparável.",
+         "r": "static <T extends Comparable<? super T>> T maior(List<? extends T> l)"
         }
        ],
        "fontes": "",
@@ -12274,12 +12454,57 @@
          "id": "J3.1:1r9nbw1",
          "f": "Momento exato para gravar?",
          "v": "Instant"
+        },
+        {
+         "id": "J3.1:1rex6g1",
+         "f": "Onde capturar uma exceção?",
+         "v": "onde dá para fazer algo a respeito"
+        },
+        {
+         "id": "J3.1:d7t4ol",
+         "f": "Gravar um momento que já ocorreu?",
+         "v": "Instant"
+        },
+        {
+         "id": "J3.1:80j59a",
+         "f": "31 de janeiro mais 1 mês?",
+         "v": "último dia de fevereiro"
+        },
+        {
+         "id": "J3.1:14auljr",
+         "f": "Como testar código que usa a hora?",
+         "v": "injetar um Clock"
         }
        ],
        "exercicios": [
         {
          "id": "J3.1:14shds9",
          "p": "Exceção própria para saldo insuficiente."
+        },
+        {
+         "id": "J3.1:1ss3y30",
+         "p": "O bloco try tem return 1 e o finally tem return 2. O que sai?",
+         "r": "2. Por isso não se usa return no finally."
+        },
+        {
+         "id": "J3.1:y81270",
+         "p": "new BigDecimal(\"2.0\").equals(new BigDecimal(\"2.00\"))? E compareTo?",
+         "r": "Falso, e compareTo dá 0."
+        },
+        {
+         "id": "J3.1:1mw8ebz",
+         "p": "Divida R$ 100,00 em 3 parcelas sem perder centavos.",
+         "r": "33,34, 33,33 e 33,33."
+        },
+        {
+         "id": "J3.1:1l3mibk",
+         "p": "Um log mostra NullPointerException dentro de \"Caused by\", depois de 40 linhas do framework. Que linha você procura?",
+         "r": "A primeira do seu pacote no último Caused by."
+        },
+        {
+         "id": "J3.1:3toxge",
+         "p": "Por que `catch (Exception e) { return null; }` é ruim?",
+         "r": "Esconde a causa e empurra um NullPointerException para longe dali."
         }
        ],
        "fontes": "",
@@ -12321,12 +12546,57 @@
          "id": "J3.2:1tyhgm3",
          "f": "Remover enquanto percorre?",
          "v": "removeIf"
+        },
+        {
+         "id": "J3.2:12739at",
+         "f": "Separar em dois grupos, sim e não?",
+         "v": "partitioningBy"
+        },
+        {
+         "id": "J3.2:agzk2n",
+         "f": "toMap com chave repetida?",
+         "v": "exceção, se não houver regra de junção"
+        },
+        {
+         "id": "J3.2:xt0for",
+         "f": "Mudar campo da chave depois de inserir no HashMap?",
+         "v": "a chave \"some\""
+        },
+        {
+         "id": "J3.2:yrm11q",
+         "f": "Fila ou pilha: que classe?",
+         "v": "ArrayDeque"
         }
        ],
        "exercicios": [
         {
          "id": "J3.2:eibzns",
          "p": "De uma lista de pessoas, os nomes das maiores de 18, em ordem alfabética."
+        },
+        {
+         "id": "J3.2:5aazql",
+         "p": "De uma lista de listas de números, a soma de todos.",
+         "r": "ls.stream().flatMap(List::stream).mapToInt(Integer::intValue).sum()"
+        },
+        {
+         "id": "J3.2:1w34ixs",
+         "p": "Média das notas por turma, em um Map.",
+         "r": "groupingBy(Aluno::turma, averagingDouble(Aluno::nota))"
+        },
+        {
+         "id": "J3.2:1dgfmg7",
+         "p": "lista.stream().filter(x -> { System.out.println(x); return true; }); O que imprime?",
+         "r": "Nada. Falta a etapa final."
+        },
+        {
+         "id": "J3.2:8sfuez",
+         "p": "Tire repetidos de uma lista mantendo a ordem.",
+         "r": "new ArrayList<>(new LinkedHashSet<>(lista)), ou stream().distinct().toList()."
+        },
+        {
+         "id": "J3.2:1y6j7w0",
+         "p": "Que coleção usar para \"as 10 maiores notas de um fluxo sem fim\"?",
+         "r": "PriorityQueue mínima de tamanho 10."
         }
        ],
        "fontes": "Coleções https://dev.java/learn/api/collections-framework/ · Streams https://dev.java/learn/api/streams/",
@@ -12371,15 +12641,140 @@
          "id": "J3.3:1kftl0m",
          "f": "Como evitar deadlock?",
          "v": "pegar as travas na mesma ordem"
+        },
+        {
+         "id": "J3.3:1mssi14",
+         "f": "`containsKey` seguido de `put` é seguro?",
+         "v": "não; use computeIfAbsent"
+        },
+        {
+         "id": "J3.3:14ncel1",
+         "f": "Ver o que as threads fazem agora?",
+         "v": "jstack ou jcmd"
+        },
+        {
+         "id": "J3.3:1pn1gj4",
+         "f": "Limitar acesso a 10 por vez?",
+         "v": "Semaphore"
+        },
+        {
+         "id": "J3.3:5zjy9m",
+         "f": "Escrever em volatile garante o quê à leitura seguinte?",
+         "v": "ver o valor novo"
         }
        ],
        "exercicios": [
         {
          "id": "J3.3:1xht17a",
          "p": "Contador com 2 threads, com e sem `synchronized`."
+        },
+        {
+         "id": "J3.3:ybfdgt",
+         "p": "4 núcleos, tarefa com 30 ms de espera e 10 ms de conta. Quantas threads, pela regra?",
+         "r": "16. 4 · (1 + 3)."
+        },
+        {
+         "id": "J3.3:8vqs48",
+         "p": "Um service do Spring tem o atributo private Usuario atual. O que dá errado?",
+         "r": "O objeto é único: um usuário vê o dado de outro."
+        },
+        {
+         "id": "J3.3:3evm3j",
+         "p": "Conte palavras com várias threads em um mapa só. Que linha é segura?",
+         "r": "mapa.merge(p, 1, Integer::sum), com ConcurrentHashMap."
+        },
+        {
+         "id": "J3.3:dypsrx",
+         "p": "Thread 1: trava A e depois B. Thread 2: B e depois A. Cite duas correções.",
+         "r": "Mesma ordem nas duas, ou tryLock com tempo e nova tentativa."
+        },
+        {
+         "id": "J3.3:1rcwqp9",
+         "p": "Por que `while (!pronto) {}` pode nunca terminar, mesmo com outra thread fazendo pronto = true?",
+         "r": "Sem volatile, a mudança pode não ser vista."
         }
        ],
        "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "J3.4",
+       "cod": "J3.4",
+       "nome": "JVM por dentro e desempenho",
+       "videos": [
+        {
+         "id": "i_rs_m5oGZ8"
+        },
+        {
+         "id": "6zr4h7a7ALA"
+        }
+       ],
+       "extras": [
+        {
+         "id": "d2u8OIEg-pA",
+         "nota": "em inglês"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Ritmo leve: não é preciso para a prova.",
+       "checks": [],
+       "frase": "a JVM otimiza melhor que você, desde que você meça antes de mexer.",
+       "cartoes": [
+        {
+         "id": "J3.4:1uh1e0c",
+         "f": "Por que Java aquece?",
+         "v": "o JIT compila o que roda muito"
+        },
+        {
+         "id": "J3.4:1h0s71o",
+         "f": "Base do dente de serra subindo indica?",
+         "v": "vazamento"
+        },
+        {
+         "id": "J3.4:1vizmsr",
+         "f": "Ferramenta leve de perfil em produção?",
+         "v": "Java Flight Recorder"
+        },
+        {
+         "id": "J3.4:1tep5x8",
+         "f": "Contêiner morto com código 137?",
+         "v": "faltou memória"
+        },
+        {
+         "id": "J3.4:16103si",
+         "f": "Benchmark pequeno se faz com?",
+         "v": "JMH"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "J3.4:1u66lsi",
+         "p": "Contêiner de 1 GB com -Xmx1g morre às vezes. Por quê?",
+         "r": "A JVM usa memória além do heap. Deixe folga, como 75%."
+        },
+        {
+         "id": "J3.4:3zf9el",
+         "p": "CPU em 5% e respostas de 4 s. Onde procurar?",
+         "r": "Espera: banco, rede, travas ou fila de conexões."
+        },
+        {
+         "id": "J3.4:1wh10pf",
+         "p": "Um cache é um static Map sem limite. Que sintoma aparece em semanas, e que correção fazer?",
+         "r": "Memória cresce até o OutOfMemoryError. Cache com tamanho máximo e validade."
+        },
+        {
+         "id": "J3.4:131lj86",
+         "p": "Cada requisição usa a conexão por 50 ms, e o grupo tem 10 conexões. Qual o máximo por segundo?",
+         "r": "200. 10/0,05."
+        },
+        {
+         "id": "J3.4:16ir7ge",
+         "p": "Um laço de teste diz que uma função leva 0 ns. O que houve?",
+         "r": "O resultado não era usado, e o JIT eliminou a conta. Use JMH."
+        }
+       ],
+       "fontes": "Dev.java, JFR https://dev.java/learn/jvm/jfr/ · Guia do coletor https://docs.oracle.com/en/java/javase/21/gctuning/ · JMH https://github.com/openjdk/jmh",
        "depois": ""
       }
      ]
@@ -12442,12 +12837,57 @@
          "id": "J4.1:1b01h1m",
          "f": "Código ao criar?",
          "v": "201"
+        },
+        {
+         "id": "J4.1:1pl1cay",
+         "f": "Bean não encontrado: primeira suspeita?",
+         "v": "a classe está fora do pacote da aplicação"
+        },
+        {
+         "id": "J4.1:1c5luiu",
+         "f": "Um bean comum tem quantos objetos?",
+         "v": "um só, dividido por todos"
+        },
+        {
+         "id": "J4.1:vi5f5d",
+         "f": "Configuração com validação ao subir?",
+         "v": "@ConfigurationProperties"
+        },
+        {
+         "id": "J4.1:othwh",
+         "f": "Chamar outra API exige sempre?",
+         "v": "tempo limite"
         }
        ],
        "exercicios": [
         {
          "id": "J4.1:1q33qdt",
          "p": "API de tarefas com criar, listar, editar e apagar."
+        },
+        {
+         "id": "J4.1:1w97jlp",
+         "p": "Que código e corpo devolver para título em branco?",
+         "r": "400, com o campo e o motivo."
+        },
+        {
+         "id": "J4.1:1fo5c3h",
+         "p": "Onde você põe a regra \"tarefa concluída não pode ser editada\"?",
+         "r": "Na entidade ou no service, nunca no controller."
+        },
+        {
+         "id": "J4.1:1d4cfyd",
+         "p": "O POST respondeu 200 com {\"erro\": \"já existe\"}. Corrija.",
+         "r": "409, com ProblemDetail."
+        },
+        {
+         "id": "J4.1:qhekle",
+         "p": "Desenhe a rota para listar tarefas do projeto 7, pendentes, página 2.",
+         "r": "GET /projetos/7/tarefas?feita=false&page=1, se a contagem começar em 0."
+        },
+        {
+         "id": "J4.1:h5hd4t",
+         "p": "Escreva a validação de um cadastro: e-mail válido, senha de 12 a 64, idade a partir de 18.",
+         "r": "@Email @NotBlank; @Size(min = 12, max = 64); @Min(18)."
         }
        ],
        "fontes": "Spring Guides https://spring.io/guides · Referência https://docs.spring.io/spring-boot/reference/",
@@ -12494,15 +12934,144 @@
          "id": "J4.2:14tcjij",
          "f": "ddl-auto em produção?",
          "v": "validate"
+        },
+        {
+         "id": "J4.2:oppiq0",
+         "f": "Para ler listas: entidade ou projeção?",
+         "v": "projeção"
+        },
+        {
+         "id": "J4.2:150tmh6",
+         "f": "`merge` devolve o mesmo objeto?",
+         "v": "não, outro, que é o gerenciado"
+        },
+        {
+         "id": "J4.2:rpo28q",
+         "f": "join fetch em duas listas causa?",
+         "v": "multiplicação de linhas"
+        },
+        {
+         "id": "J4.2:1wwklnp",
+         "f": "REQUIRES_NEW usa quantas conexões ao mesmo tempo?",
+         "v": "duas"
         }
        ],
        "exercicios": [
         {
          "id": "J4.2:x68uxc",
          "p": "Ligar a API ao PostgreSQL e criar um relacionamento."
+        },
+        {
+         "id": "J4.2:1bhl9uj",
+         "p": "1 consulta de 50 pedidos, e cada um carrega cliente e itens sob demanda. Quantas consultas, no pior caso?",
+         "r": "101. 1 + 50 + 50."
+        },
+        {
+         "id": "J4.2:a91982",
+         "p": "Um método @Transactional chama outro @Transactional(REQUIRES_NEW) da mesma classe. O que acontece?",
+         "r": "A anotação do segundo é ignorada, porque a chamada não passa pelo proxy."
+        },
+        {
+         "id": "J4.2:njvdxo",
+         "p": "Dois usuários editam a mesma tarefa com @Version. O que o segundo recebe, e que código HTTP você devolve?",
+         "r": "Exceção de trava otimista; 409."
+        },
+        {
+         "id": "J4.2:ab16f7",
+         "p": "Escreva um método derivado: tarefas de um dono, não feitas, por data de criação, da mais nova para a mais antiga.",
+         "r": "findByDonoIdAndFeitaFalseOrderByCriadaEmDesc(Long donoId)"
+        },
+        {
+         "id": "J4.2:19e6uh9",
+         "p": "Um e-mail é enviado dentro da transação, e a gravação falha no fim. Que problema há, e que saída usar?",
+         "r": "O e-mail saiu para algo que não existe. Enviar depois do commit, com evento ou outbox."
         }
        ],
        "fontes": "Spring Data JPA https://docs.spring.io/spring-data/jpa/reference/ · Vlad Mihalcea https://vladmihalcea.com/",
+       "depois": ""
+      },
+      {
+       "id": "J4.3",
+       "cod": "J4.3",
+       "nome": "Spring avançado: cache, eventos e resiliência",
+       "videos": [
+        {
+         "id": "YcI9b-lgi7w"
+        },
+        {
+         "id": "8nsQMDL75pQ"
+        }
+       ],
+       "extras": [
+        {
+         "id": "NNYaknokxeI",
+         "nota": "em inglês"
+        },
+        {
+         "id": "QVTTHNgpFd8",
+         "nota": "em inglês"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Continua o B9.2, de sistemas distribuídos.",
+       "checks": [],
+       "frase": "Spring avançado é entender o que acontece entre a sua chamada e o seu método, e o que fazer quando o vizinho cai.",
+       "cartoes": [
+        {
+         "id": "J4.3:wucvd7",
+         "f": "Por que chamada interna ignora @Transactional?",
+         "v": "não passa pelo proxy"
+        },
+        {
+         "id": "J4.3:yp6220",
+         "f": "Enviar e-mail só depois de gravar?",
+         "v": "evento em AFTER_COMMIT"
+        },
+        {
+         "id": "J4.3:1na046f",
+         "f": "Kafka garante ordem onde?",
+         "v": "dentro da partição"
+        },
+        {
+         "id": "J4.3:129vuxr",
+         "f": "@Scheduled com dois servidores?",
+         "v": "roda duas vezes sem uma trava"
+        },
+        {
+         "id": "J4.3:32um9e",
+         "f": "O que repetir automaticamente?",
+         "v": "só operações idempotentes"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "J4.3:r88xj3",
+         "p": "Um tópico tem 4 partições, e o grupo tem 6 consumidores. Quantos trabalham?",
+         "r": "4. Dois ficam parados."
+        },
+        {
+         "id": "J4.3:jsv4bg",
+         "p": "@Cacheable em minhasNotas(), sem parâmetros, usa o usuário da sessão por dentro. Qual o risco?",
+         "r": "Todos recebem as notas do primeiro. Inclua o usuário na chave."
+        },
+        {
+         "id": "J4.3:w78ze1",
+         "p": "Camadas com 2, 3 e 4 tentativas. Até quantas chamadas por clique?",
+         "r": "24."
+        },
+        {
+         "id": "J4.3:1h4pg6w",
+         "p": "Escreva o cron do Spring para dias úteis às 7h30.",
+         "r": "0 30 7 * * MON-FRI"
+        },
+        {
+         "id": "J4.3:58w9t0",
+         "p": "O disjuntor está aberto. O que acontece com a próxima chamada?",
+         "r": "Nem tenta: vai direto ao plano B, até a hora de testar de novo."
+        }
+       ],
+       "fontes": "Spring, transações https://docs.spring.io/spring-framework/reference/data-access/transaction.html · Resilience4j https://resilience4j.readme.io/ · Kafka com Spring https://docs.spring.io/spring-kafka/reference/",
        "depois": ""
       }
      ]
@@ -12558,15 +13127,137 @@
          "id": "J5.1:14z81wa",
          "f": "Banco real em teste?",
          "v": "Testcontainers"
+        },
+        {
+         "id": "J5.1:sgs2m5",
+         "f": "Token de renovação deve ser guardado como?",
+         "v": "hash, e trocado a cada uso"
+        },
+        {
+         "id": "J5.1:zbo7lx",
+         "f": "Token de renovação já usado reaparece: o que fazer?",
+         "v": "cancelar a família inteira"
+        },
+        {
+         "id": "J5.1:9y0qid",
+         "f": "O que vai no subject do JWT?",
+         "v": "o id do usuário"
+        },
+        {
+         "id": "J5.1:pyfn33",
+         "f": "Trocar > por >= e ver se o teste falha?",
+         "v": "teste de mutação"
         }
        ],
        "exercicios": [
         {
          "id": "J5.1:161uf56",
          "p": "Garantir com teste que um usuário não lê dado de outro."
+        },
+        {
+         "id": "J5.1:u1drcs",
+         "p": "Um token vale 15 minutos, e o usuário foi bloqueado agora. Até quando ele entra, sem outra medida?",
+         "r": "Até 15 minutos. Negue a renovação e, se for grave, use lista de bloqueio."
+        },
+        {
+         "id": "J5.1:vwk1k3",
+         "p": "O login demora 5 ms para e-mail inexistente e 200 ms para senha errada. O que um atacante aprende?",
+         "r": "Quais e-mails têm conta."
+        },
+        {
+         "id": "J5.1:11v1blo",
+         "p": "O teste usa verify(repo).findById(1L) e nada mais. Critique.",
+         "r": "Só confere que chamou. Falta verificar o resultado."
+        },
+        {
+         "id": "J5.1:79yu7d",
+         "p": "Quais testes de acesso escrever para DELETE /tarefas/{id}?",
+         "r": "Sem token, 401; de outro dono, 404, e a tarefa continua; dono, 204; papel sem permissão, 403."
+        },
+        {
+         "id": "J5.1:e2p5d5",
+         "p": "Para regra \"nota de 0 a 10, com uma casa decimal\", que valores testar?",
+         "r": "-0,1; 0; 10; 10,1; 7,55; vazio."
         }
        ],
        "fontes": "Spring Security https://docs.spring.io/spring-security/reference/ · OWASP JWT https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html · Testcontainers https://java.testcontainers.org/",
+       "depois": ""
+      },
+      {
+       "id": "J5.2",
+       "cod": "J5.2",
+       "nome": "OAuth 2.0, testes de verdade e qualidade",
+       "videos": [
+        {
+         "id": "vV2NdanynpA"
+        }
+       ],
+       "extras": [
+        {
+         "id": "ggCIkR5zHHQ",
+         "nota": "em inglês"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Une com o S3.2, de desenvolvimento seguro.",
+       "checks": [],
+       "frase": "não escreva login do zero quando pode delegar, e não confie em teste que nunca viu o banco de verdade.",
+       "cartoes": [
+        {
+         "id": "J5.2:v1pcm5",
+         "f": "PKCE protege contra o quê?",
+         "v": "uso de um código de autorização roubado"
+        },
+        {
+         "id": "J5.2:twzopg",
+         "f": "ID token serve para chamar a API?",
+         "v": "não, para o cliente saber quem entrou"
+        },
+        {
+         "id": "J5.2:17gpcb1",
+         "f": "Conferir `aud` evita?",
+         "v": "aceitar token feito para outra API"
+        },
+        {
+         "id": "J5.2:1n56rl2",
+         "f": "Serviço chamando serviço, sem pessoa: que fluxo?",
+         "v": "client credentials"
+        },
+        {
+         "id": "J5.2:1o741ha",
+         "f": "Por que não testar consulta em H2?",
+         "v": "ele se comporta diferente do banco real"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "J5.2:1vq9uby",
+         "p": "Um token válido, do mesmo emissor, mas com aud = \"loja\", chega à sua API de notas. O que responder?",
+         "r": "401. Não foi feito para ela."
+        },
+        {
+         "id": "J5.2:1dvxk2n",
+         "p": "Escreva uma propriedade para testar uma função que codifica e decodifica texto.",
+         "r": "Para todo texto t, decodificar(codificar(t)) é igual a t."
+        },
+        {
+         "id": "J5.2:1tr2g82",
+         "p": "O teste falha só à noite. Que suspeita você tem?",
+         "r": "Data ou fuso. Use um Clock fixo."
+        },
+        {
+         "id": "J5.2:xj09qy",
+         "p": "Um repositório de 10 linhas tem 6 testes com mock. Vale trocar?",
+         "r": "Sim, por 2 de integração com Testcontainers, que conferem a consulta real."
+        },
+        {
+         "id": "J5.2:vgb8xw",
+         "p": "A lista devolve 20 tarefas e o código remove as 15 sem permissão. Quais os problemas?",
+         "r": "Página fica vazia, a contagem vaza informação e gasta à toa. Filtre na consulta."
+        }
+       ],
+       "fontes": "OAuth 2.0, boas práticas de segurança (RFC 9700) https://www.rfc-editor.org/rfc/rfc9700 · Spring, servidor de recursos https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/ · Testcontainers https://java.testcontainers.org/",
        "depois": ""
       }
      ]
@@ -12624,16 +13315,231 @@
          "id": "J6.1:12xaxpq",
          "f": "Entre containers, uso localhost?",
          "v": "não, o nome do serviço"
+        },
+        {
+         "id": "J6.1:1yamgv8",
+         "f": "`docker compose down -v` faz o quê a mais?",
+         "v": "apaga os volumes, com os dados"
+        },
+        {
+         "id": "J6.1:1na3mgu",
+         "f": "Por que copiar o pom.xml antes do src?",
+         "v": "aproveitar o cache das dependências"
+        },
+        {
+         "id": "J6.1:111l451",
+         "f": "Tabela de auditoria aceita quais operações?",
+         "v": "só inserção"
+        },
+        {
+         "id": "J6.1:1skkdx3",
+         "f": "Versão velha e nova juntas exigem que migração?",
+         "v": "uma que só acrescenta"
         }
        ],
        "exercicios": [
         {
          "id": "J6.1:1axbo3d",
          "p": "Projeto final: API segura de gestão de incidentes, com login, PostgreSQL, testes, Docker e README. Junta Java com Blue Team."
+        },
+        {
+         "id": "J6.1:1rqdlvb",
+         "p": "Mudou uma linha em src. Que camadas do Dockerfile de duas etapas são refeitas?",
+         "r": "Da cópia do src em diante: compilação e, na segunda etapa, a cópia do jar e as seguintes."
+        },
+        {
+         "id": "J6.1:fu96ab",
+         "p": "A senha foi posta com ENV no Dockerfile e removida na linha seguinte. Está segura?",
+         "r": "Não. Fica gravada na camada e no histórico. Troque a senha."
+        },
+        {
+         "id": "J6.1:wu55ts",
+         "p": "Um incidente ENCERRADO precisa voltar. Como tratar sem quebrar a regra?",
+         "r": "Abrir outro ligado a ele, ou criar o estado REABERTO com papel de líder e motivo na auditoria."
+        },
+        {
+         "id": "J6.1:1utv2qz",
+         "p": "Liste 4 coisas que o CI deve recusar.",
+         "r": "Teste falhando, segredo no código, dependência com falha grave e código que não compila; também estilo."
         }
        ],
        "fontes": "Docker https://docs.docker.com/get-started/ · GitHub Actions https://docs.github.com/pt/actions · The Twelve-Factor App https://12factor.net/pt_br/",
        "depois": "**Provas gratuitas:** https://www.hackerrank.com/skills-verification/java_basic · https://www.hackerrank.com/skills-verification/rest_api_intermediate"
+      },
+      {
+       "id": "J6.2",
+       "cod": "J6.2",
+       "nome": "Observabilidade e Kubernetes",
+       "videos": [
+        {
+         "id": "zuZemCJb1YE"
+        },
+        {
+         "id": "A8CPeIKzvy0"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Primeiro ponha o projeto do J6.1 no ar com Compose.",
+       "checks": [],
+       "frase": "observar é conseguir responder perguntas que você não previu; orquestrar é deixar a máquina refazer o que caiu.",
+       "cartoes": [
+        {
+         "id": "J6.2:1qrd4ky",
+         "f": "Readiness e liveness?",
+         "v": "tira do atendimento; reinicia"
+        },
+        {
+         "id": "J6.2:bpbrk0",
+         "f": "Por que não usar usuarioId como etiqueta de métrica?",
+         "v": "cria séries demais"
+        },
+        {
+         "id": "J6.2:1fdp4ai",
+         "f": "O que liga log, métrica e rastro?",
+         "v": "o traceId"
+        },
+        {
+         "id": "J6.2:5n3ohr",
+         "f": "Ver o log do pod que caiu?",
+         "v": "kubectl logs --previous"
+        },
+        {
+         "id": "J6.2:j5jviq",
+         "f": "Orçamento de erro de 99,9% em 1 milhão de pedidos?",
+         "v": "mil falhas"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "J6.2:1rzkhrw",
+         "p": "SLO de 99,5% em 30 dias. Quantas horas pode ficar fora?",
+         "r": "3,6 h. 0,5% de 720 h."
+        },
+        {
+         "id": "J6.2:10wz0ti",
+         "p": "O p95 de dois servidores é 100 ms e 300 ms. O p95 geral é 200 ms?",
+         "r": "Não se sabe. É preciso juntar os histogramas."
+        },
+        {
+         "id": "J6.2:14ebcwp",
+         "p": "12 pods com 15 conexões e banco com limite de 100. O que acontece?",
+         "r": "Pedem até 180 e faltam conexões. Reduza por pod ou use um intermediário, como o PgBouncer."
+        },
+        {
+         "id": "J6.2:a3mmn3",
+         "p": "O pod responde ao liveness, mas o cache ainda carrega por 40 s. O que configurar?",
+         "r": "Readiness só pronta depois do cache e, se a partida é lenta, uma startupProbe."
+        },
+        {
+         "id": "J6.2:1of36c4",
+         "p": "Escreva um alerta melhor que \"CPU acima de 80%\".",
+         "r": "Exemplo: mais de 2% dos pedidos com erro 5xx por 10 minutos, com link para o roteiro."
+        }
+       ],
+       "fontes": "Google SRE Workbook https://sre.google/workbook/table-of-contents/ · Kubernetes, em português https://kubernetes.io/pt-br/docs/home/ · OpenTelemetry https://opentelemetry.io/docs/ · Actuator https://docs.spring.io/spring-boot/reference/actuator/",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "J7",
+     "cod": "J7",
+     "nome": "Especialista: desenho de sistemas",
+     "horas": 12,
+     "intro": "",
+     "checks": [],
+     "notion": [],
+     "topicos": [
+      {
+       "id": "J7.1",
+       "cod": "J7.1",
+       "nome": "DDD, arquitetura hexagonal e serviços",
+       "videos": [
+        {
+         "id": "3U09ez40oSw"
+        },
+        {
+         "id": "9hlRHZ4Pfyo"
+        },
+        {
+         "id": "-9XpvHWDcOo"
+        },
+        {
+         "id": "f1w6u4ngz0Q"
+        },
+        {
+         "id": "dITqvVB34ys"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível especialista. Só vale depois de um projeto completo feito.",
+       "checks": [],
+       "frase": "a parte cara de um sistema é entender o negócio; a arquitetura existe para que essa parte não dependa do banco nem do framework.",
+       "cartoes": [
+        {
+         "id": "J7.1:1q4jek3",
+         "f": "Entidade e objeto de valor?",
+         "v": "tem identidade; vale pelo conteúdo"
+        },
+        {
+         "id": "J7.1:uvjhqe",
+         "f": "Regra de transação com agregados?",
+         "v": "uma transação, um agregado"
+        },
+        {
+         "id": "J7.1:bgzwt8",
+         "f": "Na hexagonal, para onde apontam as dependências?",
+         "v": "para dentro, para o domínio"
+        },
+        {
+         "id": "J7.1:1f5jg6s",
+         "f": "Serviços que só sobem juntos?",
+         "v": "monólito distribuído"
+        },
+        {
+         "id": "J7.1:5j4rfz",
+         "f": "Trocar legado aos poucos?",
+         "v": "figueira estranguladora"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "J7.1:1x0j6uk",
+         "p": "Endereço de entrega: entidade ou objeto de valor?",
+         "r": "Em geral, objeto de valor: dois iguais são o mesmo endereço."
+        },
+        {
+         "id": "J7.1:1efwcz0",
+         "p": "Renomeie para a língua do negócio: setStatus(2), processar(), dados.",
+         "r": "Exemplo: aprovar(), emitirNota(), pedidosPendentes."
+        },
+        {
+         "id": "J7.1:913am5",
+         "p": "O evento \"ClienteAtualizado\" traz a linha inteira do banco. Critique.",
+         "r": "Não diz o que houve e amarra os outros à sua tabela. Prefira EnderecoAlterado, com o necessário."
+        },
+        {
+         "id": "J7.1:y3sjth",
+         "p": "Uma loja pequena quer 8 microsserviços com 3 pessoas. O que você propõe?",
+         "r": "Monólito modular, com contextos separados por pacote e contrato, e divisão só com motivo medido."
+        },
+        {
+         "id": "J7.1:cd38jz",
+         "p": "Para reservar estoque e cobrar em serviços diferentes, o que fazer se a cobrança falhar?",
+         "r": "Saga: liberar a reserva como compensação, e tudo idempotente."
+        },
+        {
+         "id": "J7.1:9m5dz3",
+         "p": "Escreva a porta de saída para gravar e buscar incidentes, sem citar JPA.",
+         "r": "interface IncidenteRepositorio { Optional<Incidente> buscar(UUID id); void salvar(Incidente i); }"
+        }
+       ],
+       "fontes": "Domain-Driven Design Reference, gratuito https://www.domainlanguage.com/ddd/reference/ · Martin Fowler, arquitetura https://martinfowler.com/architecture/ · microservices.io https://microservices.io/patterns/",
+       "depois": ""
       }
      ]
     }
