@@ -6,9 +6,11 @@ test-results/
 playwright-report/
 pc/app
 pc/saida
+teste/
 # nada pessoal entra no repositório
 PROMPT_*.md
 *particular*.json
 lunario-backup*.json
 *.jks
 *.keystore
+*.pem

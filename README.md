@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="public/luma.svg" alt="Luma, a lua que acompanha o app" width="150"/>
+  <img src="public/logo.svg" alt="Ícone do Lunário: lua cor de cobre e estrela creme" width="120"/>
 </p>
 
 <p align="center">
@@ -29,6 +29,7 @@
 - [Privacidade](#-privacidade)
 - [Como Rodar](#-como-rodar)
 - [Android e Windows](#-android-e-windows)
+- [Atualização](#-atualização)
 - [Estrutura](#-estrutura)
 
 ---
@@ -45,15 +46,16 @@ A Luma, uma muda de lua, cresce e troca de fase com o céu de verdade. Não exis
 
 | Tela | O que faz |
 |---|---|
-| Hoje | Blocos do dia com check em um toque, pendências, modo "dia corrido" e o que ficou para trás |
-| Semana | Sete dias montados pelas noites de aula, com troca de bloco só naquela semana |
-| ITA | Plano de estudo, provas anteriores, caderno de erros, fórmulas e leituras da pesquisa |
-| Estudos | Trilhas de base, inteligência artificial, segurança e Java |
-| Treino | Fichas A, B e C com pré-ativação, boneco animado por exercício, cargas, descanso e medidas |
-| Faculdade | Matérias, entregas e provas |
-| Cuidados | Tarefas que voltam contando da última vez |
-| Espiritualidade | Lua, tarô, cristais e diário |
-| Metas | Objetivos em passos e datas do ano |
+| Início | A semana no topo, blocos do dia com check em um toque, pendências que se repetem e avisam na hora, modo "dia corrido" e o que ficou para trás |
+| Semana | Sete dias montados pelas noites de aula, com troca de bloco só naquela semana, feriados e, se você ligar, os eventos do Google Agenda |
+| ITA | Plano de estudo que se refaz quando sai a data da prova, simulado com relógio e correção, caderno de erros, fórmulas em PDF e leituras da pesquisa |
+| Estudos | Trilhas de base, inteligência artificial, segurança e Java; cada aula em abas: vídeos, anotações, cartões, exercícios e minhas notas |
+| Treino | Fichas A, B e C com pré-ativação, boneco animado por exercício, cargas, cronômetro, fichas editáveis e medidas |
+| Faculdade | Matérias com mais de um dia, provas, entregas, média e quanto falta para passar |
+| Cuidados | Tarefas que voltam contando da última vez, com histórico e horário marcado |
+| Ciclo | Ciclo menstrual ao lado das fases da lua, com senha opcional e fora da sincronização até você ligar |
+| Espiritualidade | Calendário da lua, rituais por fase, tarô com vários tipos de tiragem e diário |
+| Metas | Objetivos em passos, com prazo, que podem ir para o dia de hoje |
 | Meu céu | Cada módulo concluído acende uma constelação |
 
 Os bonecos do treino são desenhados pelo próprio app em SVG: a pose vem de um esqueleto articulado e os músculos trabalhados ficam em destaque.
@@ -62,10 +64,12 @@ Os bonecos do treino são desenhados pelo próprio app em SVG: a pose vem de um 
 
 ## ✦ Temas
 
-Sete temas escuros e sete claros, cada um com letra, céu e ornamento próprios. O app acompanha o claro e escuro do aparelho ou fica fixo no tema escolhido.
+São 59 temas prontos em oito pastas: Bosque e ervas, Lua e astros, Bruxaria, Sombrios, Águas, Flores, Fantasias da Luma e Alto contraste. Cada um muda cores, letra, cenário, desenho de fundo, o que flutua no ar e a roupinha da Luma.
 
-**Escuros:** Bosque da lua, Noite de tarô, Grimório, Hibisco, Aurora, Eclipse e Maré alta.
-**Claros:** Ametista, Herbário, Alvorada, Névoa, Papiro, Lavanda e Orvalho.
+- **Quando trocar:** junto com o aparelho, pelo horário, pela fase da lua ou sempre o mesmo.
+- **Meu tema:** escolha as cores, a paisagem, o desenho e a roupa. O app ajusta o tom se algo ficar difícil de ler.
+- **Guarda-roupa:** 41 roupinhas para a Luma, que pula com um toque e dança com três.
+- **Toques:** deslizar uma pendência para a direita conclui e para a esquerda passa para amanhã. Sons, vibração e movimento podem ser desligados.
 
 ---
 
@@ -75,10 +79,10 @@ O texto de origem fica em `conteudo/ESTUDOS_Lunario.md`. O comando `npm run cont
 
 | Item | Quantidade |
 |---|---|
-| Tópicos | 90 |
-| Vídeos principais | 391 |
-| Cartões de revisão | 270 |
-| Exercícios | 130 |
+| Tópicos | 139 |
+| Vídeos principais | 518 |
+| Cartões de revisão | 864 |
+| Exercícios | 847 |
 
 A revisão dos cartões volta em 1, 3, 7, 16 e 35 dias. O fluxo `Vídeos e links` confere todo mês o que ainda abre.
 
@@ -87,9 +91,11 @@ A revisão dos cartões volta em 1, 3, 7, 16 e 35 dias. O fluxo `Vídeos e links
 ## ✦ Privacidade
 
 - Sem servidor, sem conta e sem rastreio. Os dados moram no IndexedDB do aparelho.
-- O app só usa a internet para vídeos, links e para avisar de versão nova.
+- O app só usa a internet para vídeos, links, a agenda que você ligar e para avisar de versão nova.
 - Peso, medidas e fotos são digitados no app e nunca passam por este repositório.
-- O backup é um arquivo JSON que você exporta e guarda onde quiser.
+- Celular e computador se igualam direto um com o outro, no mesmo Wi‑Fi. A conversa vai cifrada com AES‑GCM e a chave só existe no código que o computador mostra.
+- Corpo, ciclo, sono e humor só entram na sincronização se você ligar nos dois lados.
+- O backup é um arquivo JSON que você exporta e guarda onde quiser. Se você ligar, o app também grava uma cópia por dia em `Documentos/Lunario`.
 
 ---
 
@@ -119,13 +125,28 @@ Os fluxos `App Android` e `App de Windows` fazem isso no GitHub e abrem o app de
 
 ---
 
+## ✦ Atualização
+
+O app procura versão nova sozinho, baixa só os arquivos que mudaram e troca quando você sai da tela. Os dados ficam onde estão. Se a versão nova não abrir, ele volta para a anterior.
+
+Cada pacote é assinado e conferido antes do uso. O pacote fica no ramo `publicado` e é montado assim:
+
+```bash
+npm run build
+node scripts/pacote.mjs dist <versão> <APK mínimo> <chave.pem> <saída>
+```
+
+Só é preciso instalar um APK de novo quando muda a parte nativa do Android, e o app avisa quando isso acontece.
+
+---
+
 ## ✦ Estrutura
 
 | Pasta | Conteúdo |
 |---|---|
 | `src/telas/` | Uma tela por arquivo |
 | `src/pecas/` | Peças de interface: Luma, céu, boneco, cartões e gráficos |
-| `src/lib/` | Regras: semana, revisão, treino, lua, backup e avisos |
+| `src/lib/` | Regras: semana, revisão, treino, lua, sincronização, backup e avisos |
 | `src/dados/` | Rotina, temas, treinos e conteúdo gerado |
 | `src/testes/` e `e2e/` | Testes de regra e de tela |
 | `android/` e `pc/` | Partes nativas |

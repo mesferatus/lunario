@@ -1,0 +1,17 @@
+{
+  "appId": "com.lunario.app",
+  "appName": "Lunário",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#0b0806"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_aviso",
+      "iconColor": "#8fc49a"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+name: App de Windows
+# Monta o instalador, abre o .exe de verdade e guarda num rascunho de release, que só quem tem acesso ao repositório vê.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['pc/**', 'src/lib/versao.ts', 'scripts/pacote.mjs', '.github/workflows/windows.yml']
+permissions:
+  contents: write
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run: { shell: bash }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npm run build && cp -r dist pc/app
+      - run: npm ci && npm version "$(node -p "require('../package.json').version")" --no-git-tag-version --allow-same-version && npm run dist
+        working-directory: pc
+      - name: Versões de teste, com chave descartável
+        run: bash .github/pacotes-teste.sh teste
+      - name: Abrir o .exe, atualizar e voltar da versão que não abre
+        shell: pwsh
+        run: |
+          $env:LUNARIO_TESTE = (Resolve-Path 'teste\teste.json').Path
+          $servidor = Start-Process python -ArgumentList '-m', 'http.server', '8123', '--bind', '127.0.0.1', '--directory', 'teste' -PassThru
+          $out = Join-Path $env:RUNNER_TEMP 'fumaca.txt'
+          $p = Start-Process -FilePath 'pc\saida\win-unpacked\Lunario.exe' -ArgumentList "--teste-fumaca=$out" -PassThru -Wait
+          if (Test-Path $out) { Get-Content $out } else { Write-Output 'sem resultado' }
+          Stop-Process $servidor
+          exit $p.ExitCode
+      - name: Guardar o instalador num rascunho de release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete rascunho-windows-${{ github.event.number || 0 }} --yes 2>/dev/null || true
+          gh release create rascunho-windows-${{ github.event.number || 0 }} --draft --title "Lunário para Windows (rascunho)" --notes "Montado de $GITHUB_SHA. Sem assinatura da Microsoft: o Windows avisa ao abrir." pc/saida/Lunario-Setup-*.exe

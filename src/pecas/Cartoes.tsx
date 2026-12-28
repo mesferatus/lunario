@@ -1,0 +1,38 @@
+import { useState } from 'react'
+import { CARTOES, EXERCICIOS, type Cartao } from '../lib/conteudo'
+import { linha } from '../lib/texto'
+import { mudar, useEstado } from '../lib/estado'
+import { ESCADA, responder } from '../lib/revisao'
+import { hoje } from '../lib/datas'
+import { vibrar } from '../lib/nativo'
+import { ir } from '../lib/rota'
+
+export function CartaoVirar({ frente, verso, aoResponder, rotulo }: { frente: string; verso: string; aoResponder: (lembrei: boolean) => void; rotulo?: string }) {
+  const [virado, setV] = useState(false)
+  return <div className="cartao-area">
+    <button type="button" className={`cartao${virado ? ' virado' : ''}`} onClick={() => { setV(v => !v); vibrar(8) }} aria-label={virado ? 'Ver a pergunta' : 'Virar o cartão'}>
+      <span className="cartao-lado frente" aria-hidden={virado}><small>{rotulo ?? 'Pergunta'}</small><b>{linha(frente)}</b><i>toque para virar</i></span>
+      <span className="cartao-lado verso" aria-hidden={!virado}><small>Resposta</small><b>{linha(verso)}</b></span>
+    </button>
+    <div className="par" data-visivel={virado}><button type="button" className="botao-2" disabled={!virado} onClick={() => aoResponder(false)}>Não lembrei</button><button type="button" className="botao" disabled={!virado} onClick={() => aoResponder(true)}>Lembrei</button></div>
+  </div>
+}
+const volta = (n: number) => n === 1 ? 'amanhã' : `em ${n} dias`
+
+export function Cartoes({ cartoes }: { cartoes: Cartao[] }) {
+  const e = useEstado(), [i, setI] = useState(0), [certos, setC] = useState(0)
+  if (i >= cartoes.length) return <div className="fim-cartoes"><p>{certos === cartoes.length ? 'Lembrou de todos!' : `Lembrou de ${certos} de ${cartoes.length}. O que faltou volta amanhã.`}</p><button type="button" className="botao-2" onClick={() => { setI(0); setC(0) }}>Ver de novo</button></div>
+  const c = cartoes[i], r = e.revisao[c.id]
+  return <div><CartaoVirar key={c.id + i} frente={c.f} verso={c.v} rotulo={`${i + 1} de ${cartoes.length}`} aoResponder={l => { mudar(x => responder(x, c.id, l, hoje(), false)); if (l) setC(n => n + 1); setI(n => n + 1) }} />
+    <p className="nota-p">{r ? `Este cartão está marcado para voltar ${volta(ESCADA[r.passo])}.` : 'O que você responder aqui entra na revisão.'}</p></div>
+}
+
+/** a fila do dia: cartões e exercícios errados, misturados */
+export function Revisao({ ids, aoFim }: { ids: string[]; aoFim: () => void }) {
+  const [i, setI] = useState(0), id = ids[i], c = CARTOES.get(id), x = EXERCICIOS.get(id)
+  if (i >= ids.length) return <div className="fim-cartoes"><p>Pronto, a revisão de hoje acabou.</p><button type="button" className="botao" onClick={aoFim}>Fechar</button></div>
+  const o = c ?? x, prox = (l: boolean) => { mudar(e => responder(e, id, l, hoje())); setI(n => n + 1) }
+  if (!o) return <div className="fim-cartoes"><p>Este cartão saiu do conteúdo.</p><button type="button" className="botao" onClick={() => { mudar(e => { delete e.revisao[id] }); setI(n => n + 1) }}>Próximo</button></div>
+  return <div><CartaoVirar key={id} rotulo={`${i + 1} de ${ids.length} · ${o.t.nome}`} frente={c ? c.c.f : x!.x.p} verso={c ? c.c.v : x!.x.r ?? 'Confira com a sua resolução no tópico.'} aoResponder={prox} />
+    <button type="button" className="texto-botao" onClick={() => { aoFim(); ir(`topico/${o.t.id}`) }}>Abrir o tópico</button></div>
+}

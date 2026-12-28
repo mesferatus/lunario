@@ -1,0 +1,63 @@
+import { Check, ChevronDown, Shuffle } from 'lucide-react'
+import { useState, type CSSProperties } from 'react'
+import { Paisagem } from '../pecas/Ceu'
+import { Luma } from '../pecas/Luma'
+import { Abas, Campo, Chave, Folha, Secao } from '../pecas/Ui'
+import { ARES, CENAS, DA_LUA, FONTES, MEU, montar, MOTIVOS, PASTAS, ROUPAS, TEMAS, temaDe, type Fonte, type MeuTema, type Tema } from '../dados/temas'
+import { mudar, useEstado } from '../lib/estado'
+import { fase } from '../lib/lua'
+import { tocar } from '../lib/som'
+import { useTema, variaveis } from '../lib/tema'
+import { LETRAS } from './Topico'
+
+function Quadro({ t, on, aoEscolher }: { t: Tema; on: boolean; aoEscolher: () => void }) {
+  return <button type="button" className="tema" aria-pressed={on} onClick={aoEscolher} style={variaveis(t) as CSSProperties}><span className="tema-cena"><Paisagem cena={t.cena} escuro={t.escuro} /><Luma roupa={t.roupa} tamanho={62} /></span><b style={{ fontFamily: FONTES[t.fonte].familia, fontSize: `${FONTES[t.fonte].escala * 1.15}rem` }}>{t.nome}{on && <Check size={17} />}</b><small>{t.frase}</small></button>
+}
+/** Uma pasta de temas. Os quadros só são desenhados quando ela abre. */
+function PastaDeTemas({ nome, temas, atual, aoEscolher }: { nome: string; temas: Tema[]; atual: string; aoEscolher: (id: string) => void }) {
+  const [on, setOn] = useState(() => temas.some(t => t.id === atual))
+  if (!temas.length) return null
+  return <div className="pasta"><button type="button" className="pasta-topo" aria-expanded={on} onClick={() => setOn(v => !v)}><span>{nome}<small>{temas.length} {temas.length === 1 ? 'tema' : 'temas'}</small></span><span className="pasta-cores" aria-hidden="true">{temas.slice(0, 5).map(t => <i key={t.id} style={{ background: `linear-gradient(135deg, ${t.cor.fundo} 50%, ${t.cor.acento} 50%)` }} />)}</span><ChevronDown size={20} /></button>
+    {on && <div className="temas">{temas.map(t => <Quadro key={t.id} t={t} on={t.id === atual} aoEscolher={() => aoEscolher(t.id)} />)}</div>}</div>
+}
+
+const sorteia = <T,>(xs: readonly T[]) => xs[Math.floor(Math.random() * xs.length)]
+function Oficina({ aoFechar, aoUsar }: { aoFechar: () => void; aoUsar: () => void }) {
+  const m: MeuTema = { ...MEU, ...useEstado().config.meuTema }, t = montar(m)
+  const muda = (p: Partial<MeuTema>) => mudar(x => { x.config.meuTema = { ...m, ...p } })
+  const Lista = <K extends 'cena' | 'motivo' | 'ar' | 'roupa'>({ k, nome, itens }: { k: K; nome: string; itens: [MeuTema[K], string][] }) => <Campo nome={nome}><select value={m[k]} onChange={x => muda({ [k]: x.target.value } as Partial<MeuTema>)}>{itens.map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select></Campo>
+  const surpresa = () => { const a = sorteia(TEMAS.filter(x => x.pasta !== 'acesso')), b = sorteia(TEMAS.filter(x => x.escuro === a.escuro)); muda({ fundo: a.cor.fundo, tinta: a.cor.tinta, acento: b.cor.acento, segundo: b.cor.acento2, fonte: sorteia(Object.keys(FONTES)) as Fonte, cena: sorteia(CENAS)[0], motivo: sorteia(MOTIVOS)[0], ar: sorteia(ARES)[0], roupa: sorteia(ROUPAS)[0] }) }
+  return <Folha titulo="Meu tema" aoFechar={aoFechar} larga>
+    <div className="oficina" style={variaveis(t) as CSSProperties}><Paisagem cena={t.cena} escuro={t.escuro} /><Luma roupa={t.roupa} tamanho={104} /><p style={{ fontFamily: 'var(--magico)', fontSize: 'calc(1.5rem * var(--escala-m))' }}>Boa noite, lua</p></div>
+    <div className="cores">{([['fundo', 'Fundo'], ['tinta', 'Texto'], ['acento', 'Destaque'], ['segundo', 'Detalhe']] as const).map(([k, n]) => <label key={k}><input type="color" value={m[k]} onChange={x => muda({ [k]: x.target.value })} />{n}</label>)}</div>
+    <p className="nota-p">Se alguma cor ficar difícil de ler, o app ajusta o tom sozinho.</p>
+    <div className="dois"><Campo nome="Letra dos títulos"><select value={m.fonte} onChange={x => muda({ fonte: x.target.value as Fonte })}>{Object.entries(FONTES).map(([k, f]) => <option key={k} value={k}>{f.nome}</option>)}</select></Campo>{Lista({ k: 'cena', nome: 'Paisagem', itens: CENAS })}{Lista({ k: 'motivo', nome: 'Desenho de fundo', itens: MOTIVOS })}{Lista({ k: 'ar', nome: 'No ar', itens: ARES })}{Lista({ k: 'roupa', nome: 'Roupa da Luma', itens: ROUPAS })}</div>
+    <div className="linha-botoes"><button type="button" className="botao-2" onClick={surpresa}><Shuffle size={18} />Me surpreenda</button><button type="button" className="botao" onClick={aoUsar}>Usar este tema</button></div></Folha>
+}
+
+const MODOS: [string, string][] = [['fixo', 'Sempre o mesmo'], ['sistema', 'Com o aparelho'], ['horario', 'Pelo horário'], ['lua', 'Pela lua']]
+const DIZ: Record<string, string> = { fixo: 'Um tema só, até você trocar.', sistema: 'Um tema para o modo claro do aparelho e outro para o escuro.', horario: 'O claro das 6h às 18h, o escuro no resto.', lua: 'O tema muda sozinho a cada fase da lua de verdade.' }
+
+export function Aparencia() {
+  const c = useEstado().config, atual = useTema(), [parte, setParte] = useState<'escuro' | 'claro'>(atual.escuro ? 'escuro' : 'claro'), [oficina, setO] = useState(false), [guarda, setG] = useState(false)
+  const conf = (f: (x: typeof c) => void) => mudar(x => { f(x.config) }), fixo = c.temaModo === 'fixo', meu = temaDe('meu', c.meuTema)
+  const chave = fixo ? 'tema' : parte === 'escuro' ? 'temaEscuro' : 'temaClaro', escolhido = c[chave], cabe = (t: Tema) => fixo || t.escuro === (parte === 'escuro')
+  const escolher = (id: string) => conf(x => { x[chave] = id })
+  return <><Secao titulo="Tema" id="tema"><Abas nome="Como o tema muda" atual={c.temaModo} aoMudar={k => conf(x => { x.temaModo = k as typeof c.temaModo; if (k === 'fixo') x.tema = atual.id })} itens={MODOS} /><p className="nota-p">{DIZ[c.temaModo]}</p>
+    {c.temaModo === 'lua' ? <ol className="fases">{DA_LUA.map((id, i) => { const t = temaDe(id), on = Math.round(fase(new Date()).giro * 8) % 8 === i; return <li key={id} aria-current={on || undefined} style={variaveis(t) as CSSProperties}><Luma cheia={1 - Math.abs(i - 4) / 4} roupa={t.roupa} tamanho={50} /><span>{t.nome}<small>{['nova', 'crescente', 'quarto crescente', 'crescente gibosa', 'cheia', 'minguante gibosa', 'quarto minguante', 'minguante'][i]}{on && ', agora'}</small></span></li> })}</ol>
+      : <>{!fixo && <Abas nome="Qual deles escolher" atual={parte} aoMudar={k => setParte(k as typeof parte)} itens={[['escuro', `Escuro: ${temaDe(c.temaEscuro, c.meuTema).nome}`], ['claro', `Claro: ${temaDe(c.temaClaro, c.meuTema).nome}`]]} />}
+        <div className="pastas" key={chave}>{PASTAS.map(([k, n]) => <PastaDeTemas key={k} nome={n} temas={TEMAS.filter(t => t.pasta === k && cabe(t))} atual={escolhido} aoEscolher={escolher} />)}
+          <div className="pasta meu"><h3>Feito por você</h3><div className="temas"><Quadro t={meu} on={escolhido === 'meu'} aoEscolher={() => { escolher('meu'); setO(true) }} /></div><button type="button" className="botao-2" onClick={() => setO(true)}>Montar as cores e a roupa</button></div></div></>}
+    <Chave nome="Títulos com a letra do tema" sub="Cada tema tem uma letra própria. Desligado, todos usam a mesma" on={!!c.letraTema} aoMudar={v => conf(x => { x.letraTema = v })} />
+    <Campo nome="Letra das anotações"><select value={c.letra} onChange={x => conf(y => { y.letra = +x.target.value })}>{LETRAS.map((n, i) => <option key={n} value={n}>{['Pequena', 'Normal', 'Grande', 'Bem grande'][i]}</option>)}</select></Campo></Secao>
+    <Secao titulo={c.nomeLuma} id="luma"><p className="nota-p">Toque nela para ouvir um recado. Três toques rápidos e ela dança.</p>
+      <Campo nome="Nome"><input defaultValue={c.nomeLuma} maxLength={20} onBlur={x => conf(y => { y.nomeLuma = x.target.value.trim() || 'Luma' })} /></Campo>
+      <button type="button" className="pasta-topo" aria-expanded={guarda} onClick={() => setG(v => !v)}><span>Guarda-roupa<small>{c.roupa === 'tema' ? 'Veste a roupa de cada tema' : ROUPAS.find(r => r[0] === c.roupa)?.[1]}</small></span><Luma roupa={(c.roupa === 'tema' ? atual.roupa : c.roupa) as Tema['roupa']} tamanho={54} nome={c.nomeLuma} /><ChevronDown size={20} /></button>
+      {guarda && <div className="armario">{[['tema', 'A do tema'] as const, ...ROUPAS].map(([k, n]) => <button type="button" key={k} aria-pressed={c.roupa === k} onClick={() => conf(x => { x.roupa = k })}><Luma roupa={k === 'tema' ? atual.roupa : k} tamanho={64} />{n}</button>)}</div>}
+      <Chave nome="Esconder em Hoje" on={c.esconderLuma} aoMudar={v => conf(x => { x.esconderLuma = v })} /></Secao>
+    <Secao titulo="Movimento, som e toque"><Campo nome="Vaga-lumes, pétalas e estrelas no ar"><select value={c.ar} onChange={x => conf(y => { y.ar = x.target.value as typeof c.ar })}><option value="ceu">Só no céu de Hoje</option><option value="tudo">Em todas as telas</option><option value="nada">Desligado</option></select></Campo>
+      <Chave nome="Sons" sub="Um sininho ao marcar, baixinho" on={c.sons} aoMudar={v => { conf(x => { x.sons = v }); if (v) tocar('feito') }} />
+      <Chave nome="Vibrar de leve" on={c.vibra} aoMudar={v => conf(x => { x.vibra = v })} />
+      <Chave nome="Reduzir movimento" sub="O app também respeita a opção do aparelho" on={c.pouco} aoMudar={v => conf(x => { x.pouco = v })} /></Secao>
+    {oficina && <Oficina aoFechar={() => setO(false)} aoUsar={() => { escolher('meu'); setO(false) }} />}</>
+}
