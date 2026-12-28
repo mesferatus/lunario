@@ -72,18 +72,6 @@ Mestrado na área de Informática, com entrada esperada no 2º semestre de 2027.
 
 **Truque:** "E" é interseção, "OU" é união. No OU da matemática, os dois também valem.
 
-**Aprofundamento: conjunto das partes.** P(A) é o conjunto de todos os subconjuntos de A. Seus elementos são conjuntos. Se A = {1, 2}, então P(A) = {∅, {1}, {2}, {1, 2}}. Repare: {1} ∈ P(A), mas {1} ⊂ A. E ∅ é ao mesmo tempo elemento de P(A) e subconjunto de P(A).
-
-**Aprofundamento: diferença simétrica.** A Δ B = (A − B) ∪ (B − A): quem está em exatamente um dos dois. Conta: |A Δ B| = |A| + |B| − 2|A ∩ B|. Aqui a interseção sai duas vezes, porque não interessa nenhuma vez.
-
-**Aprofundamento: máximo e mínimo da interseção.** Com |A| = a, |B| = b e universo n:
-- A interseção é no máximo o menor entre a e b (um dentro do outro).
-- A interseção é no mínimo a + b − n, quando isso é positivo; senão, 0.
-
-Em 100 pessoas, 70 leem e 80 cozinham: pelo menos 70 + 80 − 100 = 50 fazem os dois, e no máximo 70. Esse tipo de pergunta aparece com "necessariamente" ou "no mínimo" no enunciado.
-
-**Aprofundamento: como provar que dois conjuntos são iguais.** Mostre as duas inclusões: todo x de X está em Y, e todo x de Y está em X. Exemplo: A − (B ∪ C) = (A − B) ∩ (A − C). Se x está na esquerda, x está em A e não está em B nem em C. Logo está em A − B e em A − C. O caminho de volta é o mesmo, lido ao contrário.
-
 **Exemplo resolvido com três conjuntos.** Entre 200 alunos, 90 estudam A, 80 B, 70 C; 30 A e B, 25 A e C, 20 B e C; 10 os três. Quantos estudam exatamente um?
 1. Centro: 10.
 2. Só dois: A e B 30 − 10 = 20; A e C 25 − 10 = 15; B e C 20 − 10 = 10.
@@ -96,6 +84,18 @@ Confira pela fórmula: 90 + 80 + 70 − 30 − 25 − 20 + 10 = 175, e 200 − 1
 - "A e B" inclui quem está nos três? Quase sempre, sim. "Só A e B" não inclui.
 - O enunciado deu o universo? Se não deu, talvez não dê para achar "nenhum".
 - A soma de todas as regiões bate com o total?
+
+**Aprofundamento: conjunto das partes.** P(A) é o conjunto de todos os subconjuntos de A. Seus elementos são conjuntos. Se A = {1, 2}, então P(A) = {∅, {1}, {2}, {1, 2}}. Repare: {1} ∈ P(A), mas {1} ⊂ A. E ∅ é ao mesmo tempo elemento de P(A) e subconjunto de P(A).
+
+**Aprofundamento: diferença simétrica.** A Δ B = (A − B) ∪ (B − A): quem está em exatamente um dos dois. Conta: |A Δ B| = |A| + |B| − 2|A ∩ B|. Aqui a interseção sai duas vezes, porque não interessa nenhuma vez.
+
+**Aprofundamento: máximo e mínimo da interseção.** Com |A| = a, |B| = b e universo n:
+- A interseção é no máximo o menor entre a e b (um dentro do outro).
+- A interseção é no mínimo a + b − n, quando isso é positivo; senão, 0.
+
+Em 100 pessoas, 70 leem e 80 cozinham: pelo menos 70 + 80 − 100 = 50 fazem os dois, e no máximo 70. Esse tipo de pergunta aparece com "necessariamente" ou "no mínimo" no enunciado.
+
+**Aprofundamento: como provar que dois conjuntos são iguais.** Mostre as duas inclusões: todo x de X está em Y, e todo x de Y está em X. Exemplo: A − (B ∪ C) = (A − B) ∩ (A − C). Se x está na esquerda, x está em A e não está em B nem em C. Logo está em A − B e em A − C. O caminho de volta é o mesmo, lido ao contrário.
 
 **Cartões**
 - Quantos subconjuntos tem um conjunto de n elementos? → 2ⁿ
@@ -139,6 +139,20 @@ Confira pela fórmula: 90 + 80 + 70 − 30 − 25 − 20 + 10 = 175, e 200 − 1
 
 **Erros comuns:** achar que MDC é maior que MMC; esquecer que primos entre si têm MDC 1, mesmo sem serem primos, como 8 e 15.
 
+**Exemplo resolvido: algarismo das unidades.** Qual é o último algarismo de 7²⁰²⁷? As unidades das potências de 7 são 7, 9, 3, 1 e repetem de 4 em 4. O resto de 2027 por 4 é 3, então é a terceira: 3.
+
+**Exemplo resolvido: restos iguais.** Qual o menor número maior que 1 que deixa resto 1 na divisão por 4, por 5 e por 6? Se n deixa resto 1 em todos, n − 1 é múltiplo dos três. MMC(4, 5, 6) = 60, então n = 61. O truque é tirar o resto e cair em MMC.
+
+**Como escolher o caminho**
+
+| Pedido | Ferramenta |
+| --- | --- |
+| Último algarismo, resto de potência | ciclo de restos |
+| Zeros no fim de n! | expoente do 5 |
+| "Deixa resto r em todos" | n − r é múltiplo do MMC |
+| "Quantos divisores" | fatoração e expoentes + 1 |
+| ax + by = c inteiro | MDC divide c? |
+
 **Aprofundamento: por que Euclides funciona.** Se a = bq + r, todo divisor comum de a e b também divide r = a − bq, e todo divisor comum de b e r divide a. Os dois pares têm os mesmos divisores comuns, então têm o mesmo MDC. Cada passo troca o problema por um menor.
 
 **Aprofundamento: Bézout.** Sempre existem inteiros x e y com ax + by = MDC(a, b). Para achar, volte pelas contas de Euclides. Com 30 e 21:
@@ -155,20 +169,6 @@ Consequência: ax + by = c tem solução inteira só se o MDC(a, b) divide c. Po
 - A quantidade é ímpar só quando n é quadrado perfeito, porque os divisores formam pares d e n/d, e só no quadrado um deles faz par consigo mesmo.
 
 **Aprofundamento: expoente de um primo em n!** Some n/p, n/p², n/p³…, sempre só a parte inteira. Zeros no fim de 100!: contam os fatores 5. 100/5 = 20 e 100/25 = 4, total 24 zeros. Fatores 2 sobram, então quem manda é o 5.
-
-**Exemplo resolvido: algarismo das unidades.** Qual é o último algarismo de 7²⁰²⁷? As unidades das potências de 7 são 7, 9, 3, 1 e repetem de 4 em 4. O resto de 2027 por 4 é 3, então é a terceira: 3.
-
-**Exemplo resolvido: restos iguais.** Qual o menor número maior que 1 que deixa resto 1 na divisão por 4, por 5 e por 6? Se n deixa resto 1 em todos, n − 1 é múltiplo dos três. MMC(4, 5, 6) = 60, então n = 61. O truque é tirar o resto e cair em MMC.
-
-**Como escolher o caminho**
-
-| Pedido | Ferramenta |
-| --- | --- |
-| Último algarismo, resto de potência | ciclo de restos |
-| Zeros no fim de n! | expoente do 5 |
-| "Deixa resto r em todos" | n − r é múltiplo do MMC |
-| "Quantos divisores" | fatoração e expoentes + 1 |
-| ax + by = c inteiro | MDC divide c? |
 
 **Cartões**
 - MDC de números primos entre si? → 1
@@ -216,14 +216,14 @@ Consequência: ax + by = c tem solução inteira só se o MDC(a, b) divide c. Po
 
 **Misturas.** Conte a substância pura. 10 L a 20% com 5 L a 50%: 2 + 2,5 = 4,5 L em 15 L, 30%.
 
-**Aprofundamento: juros compostos e taxa equivalente.** 2% ao mês dá 1,02¹² ≈ 1,268 no ano: 26,8%, não 24%.
-
 **Erros comuns**
 - Somar tempos em vez de taxas.
 - Somar porcentagens sucessivas.
 - Calcular a porcentagem sobre a base errada. Pergunte sempre: por cento **de quê**?
 
 **Truque:** invente um total fácil. Porcentagem? Suponha 100. Trabalho em 6 h e 4 h? Suponha 12 tarefas: 2 por hora e 3 por hora.
+
+**Aprofundamento: juros compostos e taxa equivalente.** 2% ao mês dá 1,02¹² ≈ 1,268 no ano: 26,8%, não 24%.
 
 **Cartões**
 - A faz em a horas e B em b horas. Juntas? → ab/(a + b)
@@ -270,11 +270,11 @@ Para mostrar que **não** é sempre inteira, basta um contraexemplo. Teste n = 1
 - 1/x + 1/y = 1/6 em positivos: (x − 6)(y − 6) = 36, e 36 tem 9 divisores: 9 pares.
 - x² + y² = 2027 não tem solução: 2027 deixa resto 3 por 4, e soma de dois quadrados só deixa 0, 1 ou 2.
 
-**Aprofundamento: teorema chinês dos restos.** n deixa resto 2 por 3 e resto 3 por 5. Liste os de resto 3 por 5: 3, 8, 13… O 8 deixa 2 por 3. As soluções são 8, 23, 38…, de 15 em 15.
-
 **Erros comuns:** dividir congruência sem olhar o MDC; usar Fermat com módulo que não é primo; testar poucos casos e chamar de prova.
 
 **Cuidado com contraexemplo:** n² + n + 41 é primo para n de 0 a 39 e falha em 40. Padrão não é demonstração.
+
+**Aprofundamento: teorema chinês dos restos.** n deixa resto 2 por 3 e resto 3 por 5. Liste os de resto 3 por 5: 3, 8, 13… O 8 deixa 2 por 3. As soluções são 8, 23, 38…, de 15 em 15.
 
 **Cartões**
 - a ≡ b (mod m) quer dizer? → m divide a − b
@@ -398,16 +398,6 @@ Para mostrar que **não** é sempre inteira, basta um contraexemplo. Teste n = 1
 - √(a + b) = √a + √b. Teste com 9 e 16: 5 não é 7.
 - Cortar parcelas em fração: em (x + 2)/2, o 2 não corta.
 
-**Aprofundamento: contas com raízes e expoentes, em ordem.** Passe tudo para potência, some ou subtraia expoentes e só então volte para raiz. Exemplo: √2 · ³√4 = 2^(1/2) · 2^(2/3) = 2^(7/6).
-
-**Aprofundamento: comparar potências sem calculadora.** Iguale os expoentes. Quem é maior, 2³⁰⁰ ou 3²⁰⁰? 2³⁰⁰ = (2³)¹⁰⁰ = 8¹⁰⁰ e 3²⁰⁰ = (3²)¹⁰⁰ = 9¹⁰⁰. Ganha 3²⁰⁰.
-
-**Aprofundamento: fatorações que resolvem prova**
-- x⁴ + 4 = (x² + 2)² − 4x² = (x² + 2x + 2)(x² − 2x + 2). Some e subtraia o termo que falta para virar diferença de quadrados.
-- a³ + b³ + c³ − 3abc = (a + b + c)(a² + b² + c² − ab − bc − ca). Se a + b + c = 0, então a³ + b³ + c³ = 3abc.
-- xⁿ − yⁿ sempre tem o fator x − y. xⁿ + yⁿ tem o fator x + y quando n é ímpar.
-- ab + a + b + 1 = (a + 1)(b + 1). Somar 1 para fatorar é um truque clássico em equações com inteiros.
-
 **Exemplo resolvido: inteiros escondidos.** Ache os pares de inteiros positivos com ab + a + b = 14. Some 1: (a + 1)(b + 1) = 15. Como cada fator é pelo menos 2, só servem 3 · 5 e 5 · 3. Pares: (2, 4) e (4, 2).
 
 **Exemplo resolvido: simetria.** x + y = 5 e xy = 3. Quanto é x³ + y³? Use x³ + y³ = (x + y)³ − 3xy(x + y) = 125 − 45 = 80. Você nunca precisou achar x nem y. Em prova de tempo curto, evite resolver o que não foi pedido.
@@ -420,6 +410,16 @@ Para mostrar que **não** é sempre inteira, basta um contraexemplo. Teste n = 1
 Com k = 3: 7, 18 e 47.
 
 **Racionalizar com raiz cúbica.** Use a³ − b³. Para 1/(³√2 − 1), multiplique por ³√4 + ³√2 + 1: o denominador vira 2 − 1 = 1.
+
+**Aprofundamento: contas com raízes e expoentes, em ordem.** Passe tudo para potência, some ou subtraia expoentes e só então volte para raiz. Exemplo: √2 · ³√4 = 2^(1/2) · 2^(2/3) = 2^(7/6).
+
+**Aprofundamento: comparar potências sem calculadora.** Iguale os expoentes. Quem é maior, 2³⁰⁰ ou 3²⁰⁰? 2³⁰⁰ = (2³)¹⁰⁰ = 8¹⁰⁰ e 3²⁰⁰ = (3²)¹⁰⁰ = 9¹⁰⁰. Ganha 3²⁰⁰.
+
+**Aprofundamento: fatorações que resolvem prova**
+- x⁴ + 4 = (x² + 2)² − 4x² = (x² + 2x + 2)(x² − 2x + 2). Some e subtraia o termo que falta para virar diferença de quadrados.
+- a³ + b³ + c³ − 3abc = (a + b + c)(a² + b² + c² − ab − bc − ca). Se a + b + c = 0, então a³ + b³ + c³ = 3abc.
+- xⁿ − yⁿ sempre tem o fator x − y. xⁿ + yⁿ tem o fator x + y quando n é ímpar.
+- ab + a + b + 1 = (a + 1)(b + 1). Somar 1 para fatorar é um truque clássico em equações com inteiros.
 
 **Cartões**
 - a² − b²? → (a + b)(a − b)
@@ -459,6 +459,12 @@ Com k = 3: 7, 18 e 47.
 - Trocar o sinal da soma: é −b/a.
 - Não testar na equação irracional.
 
+**Exemplo resolvido: parâmetro.** Para que valores de m a equação x² − 2(m + 1)x + m² + 7 = 0 tem raízes reais? Δ/4 = (m + 1)² − (m² + 7) = 2m − 6 ≥ 0, então m ≥ 3. Com b par, usar Δ/4 = (b/2)² − ac economiza conta.
+
+**Exemplo resolvido: duas raízes quadradas.** √(2x + 1) − √x = 1. Isole uma: √(2x + 1) = 1 + √x. Eleve: 2x + 1 = 1 + 2√x + x, logo x = 2√x. Eleve de novo: x² = 4x, x = 0 ou x = 4. Teste: x = 0 dá 1 − 0 = 1, certo; x = 4 dá 3 − 2 = 1, certo. As duas valem.
+
+**Produto igual a zero.** Se A · B = 0, então A = 0 ou B = 0, desde que os dois existam. Em (x − 3)√(x − 5) = 0, x = 3 não serve, porque √(−2) não é real. Só x = 5.
+
 **Aprofundamento: soma e produto sem achar as raízes.** Com S = r + s e P = rs:
 - r² + s² = S² − 2P
 - r³ + s³ = S³ − 3PS
@@ -479,12 +485,6 @@ Em x² − 5x + 3 = 0, S = 5 e P = 3. Então r² + s² = 19 e 1/r + 1/s = 5/3.
 | zero | qualquer | ao menos uma nula |
 
 **Aprofundamento: raiz em comum.** Se duas equações têm uma raiz em comum r, ela zera as duas e também a diferença delas. Para x² + ax + 6 = 0 ter raiz comum com x² − 5x + 4 = 0, r é 1 ou 4. Com r = 1: a = −7. Com r = 4: 16 + 4a + 6 = 0, a = −11/2. Não esqueça a segunda.
-
-**Exemplo resolvido: parâmetro.** Para que valores de m a equação x² − 2(m + 1)x + m² + 7 = 0 tem raízes reais? Δ/4 = (m + 1)² − (m² + 7) = 2m − 6 ≥ 0, então m ≥ 3. Com b par, usar Δ/4 = (b/2)² − ac economiza conta.
-
-**Exemplo resolvido: duas raízes quadradas.** √(2x + 1) − √x = 1. Isole uma: √(2x + 1) = 1 + √x. Eleve: 2x + 1 = 1 + 2√x + x, logo x = 2√x. Eleve de novo: x² = 4x, x = 0 ou x = 4. Teste: x = 0 dá 1 − 0 = 1, certo; x = 4 dá 3 − 2 = 1, certo. As duas valem.
-
-**Produto igual a zero.** Se A · B = 0, então A = 0 ou B = 0, desde que os dois existam. Em (x − 3)√(x − 5) = 0, x = 3 não serve, porque √(−2) não é real. Só x = 5.
 
 **Cartões**
 - Soma e produto das raízes? → −b/a e c/a
@@ -529,9 +529,16 @@ Em x² − 5x + 6 ≤ 0, as raízes são 2 e 3 e a parábola abre para cima. Que
 - Incluir na resposta o número que zera o denominador.
 - Concluir "x > ±2" de x² > 4. O certo é x < −2 ou x > 2.
 
-**Aprofundamento: trinômio sempre positivo.** ax² + bx + c > 0 para todo x real quando a > 0 e Δ < 0. Para ≥ 0, troque por Δ ≤ 0. Se o coeficiente a depende de um parâmetro, teste também a = 0 separado.
-
 **Exemplo resolvido.** Para que m a expressão mx² + 4x + m é positiva para todo x? Se m = 0, sobra 4x, que não serve. Com m > 0: Δ = 16 − 4m² < 0, então m² > 4. Resposta: m > 2.
+
+**Exemplo resolvido.** √(x + 3) > x + 1.
+1. Se x + 1 < 0, basta x + 3 ≥ 0: −3 ≤ x < −1.
+2. Se x ≥ −1: x + 3 > x² + 2x + 1, x² + x − 2 < 0, −2 < x < 1. Com x ≥ −1: −1 ≤ x < 1.
+3. Unindo: −3 ≤ x < 1.
+
+**Módulo em inequação.** |A| < |B| pode ser elevado ao quadrado, porque os dois lados são não negativos. |x − 1| < |x + 3| vira x² − 2x + 1 < x² + 6x + 9, x > −1. Leitura geométrica: x está mais perto de 1 que de −3.
+
+**Aprofundamento: trinômio sempre positivo.** ax² + bx + c > 0 para todo x real quando a > 0 e Δ < 0. Para ≥ 0, troque por Δ ≤ 0. Se o coeficiente a depende de um parâmetro, teste também a = 0 separado.
 
 **Aprofundamento: desigualdade das médias.** Para a e b positivos, (a + b)/2 ≥ √(ab), com igualdade só quando a = b. Vem de (√a − √b)² ≥ 0. Consequências que caem muito:
 - x + 1/x ≥ 2 para x > 0.
@@ -542,14 +549,7 @@ Exemplo: mínimo de 4x + 9/x, com x > 0. As parcelas têm produto 36, então a s
 
 **Aprofundamento: inequação com raiz.** Para √A < B é preciso A ≥ 0, B > 0 e A < B². Para √A > B há dois casos: B < 0 com A ≥ 0; ou B ≥ 0 com A > B².
 
-**Exemplo resolvido.** √(x + 3) > x + 1.
-1. Se x + 1 < 0, basta x + 3 ≥ 0: −3 ≤ x < −1.
-2. Se x ≥ −1: x + 3 > x² + 2x + 1, x² + x − 2 < 0, −2 < x < 1. Com x ≥ −1: −1 ≤ x < 1.
-3. Unindo: −3 ≤ x < 1.
-
 **Aprofundamento: inverter dos dois lados.** Se a e b têm o **mesmo sinal**, a < b equivale a 1/a > 1/b. Com sinais diferentes, não vale. Por isso 1/x < 2 não vira x > 1/2: a resposta certa é x < 0 ou x > 1/2.
-
-**Módulo em inequação.** |A| < |B| pode ser elevado ao quadrado, porque os dois lados são não negativos. |x − 1| < |x + 3| vira x² − 2x + 1 < x² + 6x + 9, x > −1. Leitura geométrica: x está mais perto de 1 que de −3.
 
 **Cartões**
 - Quando o sinal inverte? → ao multiplicar ou dividir por negativo
@@ -601,11 +601,11 @@ Fórmula geral: √(A ± √B) = √((A + C)/2) ± √((A − C)/2), com C = √
 
 **Raiz infinita.** x = √(2 + √(2 + …)): x² = 2 + x, x = 2. Só a positiva serve.
 
-**Aprofundamento: cúbica dentro de cúbica.** x = ³√(2 + √5) + ³√(2 − √5). Eleve ao cubo: x³ = 4 + 3 · ³√(4 − 5) · x = 4 − 3x. x³ + 3x − 4 = 0, x = 1. Números feios podem somar um inteiro.
-
 **Erros comuns:** contar {2, 3} como uma solução quando pedem pares ordenados; esquecer s = −5; escrever √(3 − 2√2) = 1 − √2, que é negativo. O certo é √2 − 1.
 
 **Truque:** antes de tudo, teste números pequenos. Muitos sistemas de prova têm solução inteira visível, e o trabalho é provar que não há outra.
+
+**Aprofundamento: cúbica dentro de cúbica.** x = ³√(2 + √5) + ³√(2 − √5). Eleve ao cubo: x³ = 4 + 3 · ³√(4 − 5) · x = 4 − 3x. x³ + 3x − 4 = 0, x = 1. Números feios podem somar um inteiro.
 
 **Cartões**
 - x² + y² com s e p? → s² − 2p
@@ -646,6 +646,12 @@ Fórmula geral: √(A ± √B) = √((A + C)/2) ± √((A − C)/2), com C = √
 
 **Truque:** viu 4 e 2, ou 9 e 3, na mesma equação? É segundo grau disfarçado.
 
+**Exemplo resolvido: meia-vida.** Uma substância tem meia-vida de 6 h. Em quanto tempo sobra 1/32? 1/32 = (1/2)⁵, então 5 meias-vidas: 30 h.
+
+**Exemplo resolvido: inequação com troca.** 9ˣ − 4 · 3ˣ + 3 ≤ 0. Com y = 3ˣ: (y − 1)(y − 3) ≤ 0, 1 ≤ y ≤ 3. Voltando: 0 ≤ x ≤ 1.
+
+**Crescimento contínuo.** N = N₀ · eᵏᵗ. O tempo para dobrar é (ln 2)/k. Regra prática dos 70: a 7% ao ano, dobra em cerca de 70/7 = 10 anos.
+
 **Aprofundamento: equação homogênea.** Em 4ˣ + 6ˣ = 2 · 9ˣ, as bases são 2², 2 · 3 e 3². Divida tudo por 9ˣ: (2/3)²ˣ + (2/3)ˣ − 2 = 0. Com y = (2/3)ˣ: y² + y − 2 = 0, y = 1 ou y = −2. Só y = 1 serve: x = 0. Reconheça pelo padrão a², ab, b².
 
 **Aprofundamento: bases inversas.** (2 + √3)(2 − √3) = 1, então uma é o inverso da outra. Em (2 + √3)ˣ + (2 − √3)ˣ = 4, faça y = (2 + √3)ˣ: y + 1/y = 4, y² − 4y + 1 = 0, y = 2 ± √3. Logo x = 1 ou x = −1.
@@ -658,12 +664,6 @@ Fórmula geral: √(A ± √B) = √((A + C)/2) ± √((A − C)/2), com C = √
 Soluções: −3, 1 e 3.
 
 **Aprofundamento: quantas soluções?** Nem toda equação se resolve por conta. 2ˣ = x + 2: esboce os gráficos. A exponencial é convexa, então corta uma reta no máximo 2 vezes. x = 2 serve (4 = 4). Há outra entre −2 e −1, porque em −2 temos 1/4 > 0 e em −1 temos 1/2 < 1. Total: 2.
-
-**Exemplo resolvido: meia-vida.** Uma substância tem meia-vida de 6 h. Em quanto tempo sobra 1/32? 1/32 = (1/2)⁵, então 5 meias-vidas: 30 h.
-
-**Exemplo resolvido: inequação com troca.** 9ˣ − 4 · 3ˣ + 3 ≤ 0. Com y = 3ˣ: (y − 1)(y − 3) ≤ 0, 1 ≤ y ≤ 3. Voltando: 0 ≤ x ≤ 1.
-
-**Crescimento contínuo.** N = N₀ · eᵏᵗ. O tempo para dobrar é (ln 2)/k. Regra prática dos 70: a 7% ao ano, dobra em cerca de 70/7 = 10 anos.
 
 **Cartões**
 - Imagem de aˣ? → reais positivos
@@ -714,6 +714,14 @@ Soluções: −3, 1 e 3.
 - Escrever log(x²) = 2 log x sem cuidado: se x pode ser negativo, é 2 log|x|.
 - Esquecer a condição de existência.
 
+**Exemplo resolvido: quantos algarismos?** 2¹⁰⁰ tem quantos algarismos? log 2¹⁰⁰ = 100 · 0,30103 = 30,1. A quantidade é a parte inteira mais 1: 31.
+
+**Exemplo resolvido: base variável.** log_x (x + 6) = 2. Condições: x > 0, x ≠ 1 e x + 6 > 0. Passe para potência: x² = x + 6, x = 3 ou x = −2. Só 3 serve.
+
+**Inequação com base desconhecida.** Se a base é x, separe dois casos: x > 1 mantém o sentido; 0 < x < 1 inverte. Una as respostas no final.
+
+**Erro fino:** log₂ x² = 6 tem duas soluções, 8 e −8, porque x² = 64. Quem escreve 2 log₂ x = 6 perde o −8.
+
 **Aprofundamento: cadeia de logaritmos.** log_a b · log_b c = log_a c. A base de um cancela com o número do outro. Assim, log₂ 3 · log₃ 4 · log₄ 8 = log₂ 8 = 3.
 
 **Aprofundamento: passar tudo para uma base.** log₂ x + log₄ x + log₈ x = 11. Como log₄ x = (1/2) log₂ x e log₈ x = (1/3) log₂ x: log₂ x · (1 + 1/2 + 1/3) = 11, (11/6) log₂ x = 11, log₂ x = 6, x = 64.
@@ -723,14 +731,6 @@ Soluções: −3, 1 e 3.
 **Aprofundamento: incógnita na base e no expoente.** x^(log x) = 100x. Aplique log dos dois lados: (log x)² = 2 + log x. Com y = log x: y² − y − 2 = 0, y = 2 ou y = −1. Então x = 100 ou x = 1/10. As duas são positivas e valem.
 
 **Aprofundamento: comparar logaritmos.** Compare com frações simples. log₂ 3 ou log₃ 5? Veja contra 3/2: 2^(3/2) = √8 < 3, então log₂ 3 > 3/2. E 3^(3/2) = √27 > 5, então log₃ 5 < 3/2. Ganha log₂ 3.
-
-**Exemplo resolvido: quantos algarismos?** 2¹⁰⁰ tem quantos algarismos? log 2¹⁰⁰ = 100 · 0,30103 = 30,1. A quantidade é a parte inteira mais 1: 31.
-
-**Exemplo resolvido: base variável.** log_x (x + 6) = 2. Condições: x > 0, x ≠ 1 e x + 6 > 0. Passe para potência: x² = x + 6, x = 3 ou x = −2. Só 3 serve.
-
-**Inequação com base desconhecida.** Se a base é x, separe dois casos: x > 1 mantém o sentido; 0 < x < 1 inverte. Una as respostas no final.
-
-**Erro fino:** log₂ x² = 6 tem duas soluções, 8 e −8, porque x² = 64. Quem escreve 2 log₂ x = 6 perde o −8.
 
 **Cartões**
 - log_b 1? → 0
@@ -841,18 +841,6 @@ Teste em f(x) = x³ + x: f(−x) = −x³ − x = −f(x). Ímpar. Se a ímpar e
 - Achar que f(x + 3) anda para a direita.
 - Dizer que toda função é par ou ímpar.
 
-**Aprofundamento: achar a imagem.** Isole x em função de y e veja que valores de y são possíveis. Em f(x) = x/(x² + 1): yx² − x + y = 0. Para y ≠ 0 existe x real quando 1 − 4y² ≥ 0. Então −1/2 ≤ y ≤ 1/2, e y = 0 acontece em x = 0.
-
-**Aprofundamento: domínio de composições.** Em √(log(x − 1)), exija de fora para dentro: log(x − 1) ≥ 0, isto é, x − 1 ≥ 1. O domínio é x ≥ 2. Essa condição já inclui x − 1 > 0.
-
-**Aprofundamento: par mais ímpar.** Toda função com domínio simétrico é soma de uma par com uma ímpar:
-- parte par: [f(x) + f(−x)]/2
-- parte ímpar: [f(x) − f(−x)]/2
-
-Aplicada a eˣ, essa separação dá o cosseno e o seno hiperbólicos.
-
-**Aprofundamento: periódica.** f(x + T) = f(x) para todo x. Se f tem período T, f(kx) tem período T/|k|. A soma de funções de períodos 2 e 3 tem período 6, o MMC, quando os períodos têm razão racional.
-
 **Exemplo resolvido: equação funcional.** f(x + y) = f(x) + f(y) para todos os reais e f(3) = 12. Então f(1) = 4, porque f(3) = 3f(1), e f(1/2) = 2, porque f(1) = 2f(1/2). Estratégia: teste valores fáceis, como x = y = 0, y = −x e y = x.
 
 **Exemplo resolvido: recorrência com troca.** f(x) + 2f(1/x) = 3x, para x ≠ 0. Troque x por 1/x: f(1/x) + 2f(x) = 3/x. Agora é um sistema. Multiplique a segunda por 2 e subtraia a primeira: 3f(x) = 6/x − 3x, f(x) = 2/x − x.
@@ -866,6 +854,18 @@ Aplicada a eˣ, essa separação dá o cosseno e o seno hiperbólicos.
 | par · ímpar | ímpar |
 | ímpar + ímpar | ímpar |
 | f(\|x\|) | par |
+
+**Aprofundamento: achar a imagem.** Isole x em função de y e veja que valores de y são possíveis. Em f(x) = x/(x² + 1): yx² − x + y = 0. Para y ≠ 0 existe x real quando 1 − 4y² ≥ 0. Então −1/2 ≤ y ≤ 1/2, e y = 0 acontece em x = 0.
+
+**Aprofundamento: domínio de composições.** Em √(log(x − 1)), exija de fora para dentro: log(x − 1) ≥ 0, isto é, x − 1 ≥ 1. O domínio é x ≥ 2. Essa condição já inclui x − 1 > 0.
+
+**Aprofundamento: par mais ímpar.** Toda função com domínio simétrico é soma de uma par com uma ímpar:
+- parte par: [f(x) + f(−x)]/2
+- parte ímpar: [f(x) − f(−x)]/2
+
+Aplicada a eˣ, essa separação dá o cosseno e o seno hiperbólicos.
+
+**Aprofundamento: periódica.** f(x + T) = f(x) para todo x. Se f tem período T, f(kx) tem período T/|k|. A soma de funções de períodos 2 e 3 tem período 6, o MMC, quando os períodos têm razão racional.
 
 **Cartões**
 - Domínio de log(x − 1)? → x > 1
@@ -912,6 +912,12 @@ O domínio de f⁻¹ é a imagem de f. Aqui, f nunca vale 2, e por isso x ≠ 2 
 
 **Erros comuns:** confundir f⁻¹(x) com 1/f(x); compor na ordem errada; inverter função que não é injetora sem restringir o domínio.
 
+**Exemplo resolvido: iterar.** f(x) = 1/(1 − x). f(f(x)) = 1/(1 − 1/(1 − x)) = (x − 1)/x. f(f(f(x))) = x. O ciclo tem tamanho 3, então f aplicada 100 vezes é igual a f aplicada 1 vez, porque 100 = 3 · 33 + 1.
+
+**Exemplo resolvido: inversa da quadrática.** f(x) = x² − 4x + 7, com x ≥ 2. Complete o quadrado: y = (x − 2)² + 3, x − 2 = √(y − 3) (raiz positiva, porque x ≥ 2). f⁻¹(x) = 2 + √(x − 3), com x ≥ 3.
+
+**Onde f e f⁻¹ se cruzam?** Se f é **crescente**, os cruzamentos estão todos em y = x: basta resolver f(x) = x. Se não é crescente, pode haver outros.
+
 **Aprofundamento: contar funções.** De um conjunto com m elementos em um com n:
 - Todas: nᵐ. Cada entrada escolhe uma saída.
 - Injetoras: n(n − 1)…(n − m + 1), se m ≤ n. Senão, 0.
@@ -929,12 +935,6 @@ De 4 elementos em 3: 81 − 3 · 16 + 3 · 1 = 36 sobrejetoras.
 Pense assim: quem age primeiro não pode juntar entradas; quem age por último precisa cobrir tudo.
 
 **Aprofundamento: involução.** Quando f(f(x)) = x, a função é a própria inversa, e o gráfico é simétrico em relação a y = x. Exemplos: 1/x, −x, a − x. Para (ax + b)/(cx + d), isso acontece quando d = −a.
-
-**Exemplo resolvido: iterar.** f(x) = 1/(1 − x). f(f(x)) = 1/(1 − 1/(1 − x)) = (x − 1)/x. f(f(f(x))) = x. O ciclo tem tamanho 3, então f aplicada 100 vezes é igual a f aplicada 1 vez, porque 100 = 3 · 33 + 1.
-
-**Exemplo resolvido: inversa da quadrática.** f(x) = x² − 4x + 7, com x ≥ 2. Complete o quadrado: y = (x − 2)² + 3, x − 2 = √(y − 3) (raiz positiva, porque x ≥ 2). f⁻¹(x) = 2 + √(x − 3), com x ≥ 3.
-
-**Onde f e f⁻¹ se cruzam?** Se f é **crescente**, os cruzamentos estão todos em y = x: basta resolver f(x) = x. Se não é crescente, pode haver outros.
 
 **Cartões**
 - Qual função tem inversa? → a bijetora
@@ -983,6 +983,12 @@ Pensando em distância: a soma das distâncias até 1 e até −2 é 5. Como ele
 
 **Erros comuns:** escrever |x| > 3 como −3 > x > 3; não conferir se a solução cai no intervalo analisado; achar que y_v é −b/2a.
 
+**Exemplo resolvido: área máxima com cerca.** 40 m de cerca, um lado encostado no muro. Lados x, x e 40 − 2x. A = x(40 − 2x), com raízes 0 e 20, vértice em x = 10. Área 10 · 20 = 200 m².
+
+**Exemplo resolvido: soma de módulos mínima.** O mínimo de |x − 1| + |x − 4| + |x − 9| ocorre na **mediana** dos pontos: x = 4, com valor 3 + 0 + 5 = 8. Com número par de pontos, qualquer x entre os dois centrais serve.
+
+**Trocar x² por |x|².** x² − 5|x| + 6 = 0 vira y² − 5y + 6 = 0 com y = |x|: y = 2 ou 3, então x = ±2 ou ±3. São 4 soluções.
+
 **Aprofundamento: máximo e mínimo em intervalo.** Se o vértice está dentro do intervalo, um extremo é nele e o outro é na ponta mais distante. Se está fora, os dois extremos são as pontas. Em x² − 4x + 1 em [0, 5]: o vértice x = 2 dá −3; as pontas dão 1 e 6. Mínimo −3, máximo 6.
 
 **Aprofundamento: posição das raízes em relação a um número k.** Para f(x) = ax² + bx + c:
@@ -1002,12 +1008,6 @@ Exemplo: para que m o número 1 fica entre as raízes de x² − mx + 3? f(1) = 
 | 0 < k < 4 | 4 |
 | k = 4 | 3 |
 | k > 4 | 2 |
-
-**Exemplo resolvido: área máxima com cerca.** 40 m de cerca, um lado encostado no muro. Lados x, x e 40 − 2x. A = x(40 − 2x), com raízes 0 e 20, vértice em x = 10. Área 10 · 20 = 200 m².
-
-**Exemplo resolvido: soma de módulos mínima.** O mínimo de |x − 1| + |x − 4| + |x − 9| ocorre na **mediana** dos pontos: x = 4, com valor 3 + 0 + 5 = 8. Com número par de pontos, qualquer x entre os dois centrais serve.
-
-**Trocar x² por |x|².** x² − 5|x| + 6 = 0 vira y² − 5y + 6 = 0 com y = |x|: y = 2 ou 3, então x = ±2 ou ±3. São 4 soluções.
 
 **Cartões**
 - x do vértice? → −b/2a
@@ -1065,6 +1065,12 @@ Exemplo: para que m o número 1 fica entre as raízes de x² − mx + 3? f(1) = 
 
 **Truque:** "seno, sem sono": o seno está de pé, no eixo vertical. O cosseno está com sono, deitado no horizontal.
 
+**Exemplo resolvido: ângulo entre ponteiros.** Às 3h20, o ponteiro dos minutos está em 120° e o das horas em 90° + 20 · 0,5° = 100°. Ângulo: 20°. Fórmula geral: |30h − 5,5m|.
+
+**Exemplo resolvido: altura inacessível.** De um ponto, o topo é visto sob 30°; andando 20 m em direção à torre, sob 60°. Se h é a altura, h/tg 30° − h/tg 60° = 20, h√3 − h/√3 = 20, h · 2/√3 = 20, h = 10√3 m. Atalho: o triângulo entre os dois pontos e o topo é isósceles, com lado 20.
+
+**Gráfico a partir da fórmula.** y = 2 + 3 sen(2x − π/2): centro 2, amplitude 3 (vai de −1 a 5), período π, deslocado π/4 para a direita. Para o deslocamento, coloque o 2 em evidência: 2(x − π/4).
+
 **Aprofundamento: arcos côngruos e expressão geral.** Dois arcos são côngruos se diferem por voltas inteiras. Para achar a primeira determinação, tire múltiplos de 360° (ou 2π). 1000° = 2 · 360° + 280°: fica no 4º quadrante. −100° equivale a 260°, 3º quadrante.
 
 **Aprofundamento: do quadrante para os sinais, por simetria**
@@ -1082,12 +1088,6 @@ Exemplo com fração dupla: (1 + tg²x)/(1 + cotg²x) = sec²x/cossec²x = sen²
 **Aprofundamento: maior e menor valor.**
 - a sen x + b cos x varia de −√(a² + b²) até √(a² + b²). 3 sen x + 4 cos x vai de −5 a 5.
 - sen²x + 2 sen x + 3: troque y = sen x, com −1 ≤ y ≤ 1. (y + 1)² + 2 vai de 2 a 6. Não use o vértice sem olhar o intervalo.
-
-**Exemplo resolvido: ângulo entre ponteiros.** Às 3h20, o ponteiro dos minutos está em 120° e o das horas em 90° + 20 · 0,5° = 100°. Ângulo: 20°. Fórmula geral: |30h − 5,5m|.
-
-**Exemplo resolvido: altura inacessível.** De um ponto, o topo é visto sob 30°; andando 20 m em direção à torre, sob 60°. Se h é a altura, h/tg 30° − h/tg 60° = 20, h√3 − h/√3 = 20, h · 2/√3 = 20, h = 10√3 m. Atalho: o triângulo entre os dois pontos e o topo é isósceles, com lado 20.
-
-**Gráfico a partir da fórmula.** y = 2 + 3 sen(2x − π/2): centro 2, amplitude 3 (vai de −1 a 5), período π, deslocado π/4 para a direita. Para o deslocamento, coloque o 2 em evidência: 2(x − π/4).
 
 **Cartões**
 - 240° em radianos? → 4π/3
@@ -1133,6 +1133,12 @@ Exemplo com fração dupla: (1 + tg²x)/(1 + cotg²x) = sec²x/cossec²x = sen²
 - Dividir por sen x ou cos x e perder soluções. Fatore.
 - Elevar ao quadrado e não testar.
 
+**Exemplo resolvido: dois argumentos.** cos 3x = cos x. Então 3x = x + 2kπ, x = kπ; ou 3x = −x + 2kπ, x = kπ/2. A segunda família contém a primeira. Resposta: x = kπ/2.
+
+**Exemplo resolvido: seno igual a cosseno.** sen x = cos 2x. Escreva o cosseno como seno, ou use cos 2x = 1 − 2sen²x: 2y² + y − 1 = 0, y = 1/2 ou −1. Em uma volta: π/6, 5π/6 e 3π/2.
+
+**Conferência rápida:** coloque a solução na equação original usando ângulos conhecidos. Se elevou ao quadrado, isso é obrigatório.
+
 **Aprofundamento: fatorar antes de tudo.** sen x cos x = sen x: não divida por sen x. Fatore: sen x (cos x − 1) = 0. sen x = 0 dá x = kπ, que já inclui cos x = 1. Quem dividiu perdeu x = π.
 
 **Aprofundamento: equação do 2º grau homogênea.** sen²x − 3 sen x cos x + 2cos²x = 0. Se cos x fosse 0, sobraria sen²x = 0, impossível. Então divida por cos²x: tg²x − 3 tg x + 2 = 0, tg x = 1 ou tg x = 2.
@@ -1142,12 +1148,6 @@ Exemplo com fração dupla: (1 + tg²x)/(1 + cotg²x) = sec²x/cossec²x = sen²
 **Aprofundamento: inequação no ciclo.** sen x > 1/2 em uma volta: marque a altura 1/2 no eixo vertical e pegue o arco acima dela: π/6 < x < 5π/6. cos x < √2/2: os pontos à esquerda de √2/2: π/4 < x < 7π/4. Desenhe sempre; decorar aqui dá errado.
 
 **Aprofundamento: limites do seno e do cosseno resolvem sozinhos.** sen x + cos 4x = 2 exige sen x = 1 **e** cos 4x = 1. x = π/2 + 2kπ dá cos 4x = cos 2π = 1. Serve. Já sen x + cos x = 2 é impossível, porque o máximo é √2.
-
-**Exemplo resolvido: dois argumentos.** cos 3x = cos x. Então 3x = x + 2kπ, x = kπ; ou 3x = −x + 2kπ, x = kπ/2. A segunda família contém a primeira. Resposta: x = kπ/2.
-
-**Exemplo resolvido: seno igual a cosseno.** sen x = cos 2x. Escreva o cosseno como seno, ou use cos 2x = 1 − 2sen²x: 2y² + y − 1 = 0, y = 1/2 ou −1. Em uma volta: π/6, 5π/6 e 3π/2.
-
-**Conferência rápida:** coloque a solução na equação original usando ângulos conhecidos. Se elevou ao quadrado, isso é obrigatório.
 
 **Cartões**
 - cos x = 1/2 em [0, 2π)? → π/3 e 5π/3
@@ -1195,6 +1195,14 @@ Exemplo com fração dupla: (1 + tg²x)/(1 + cotg²x) = sec²x/cossec²x = sen²
 - sen 2x = 2 sen x. Falta o cos x.
 - Escolher a forma errada de cos 2a: use a que deixa só a função que já existe na equação.
 
+**Exemplo resolvido: 15° e 75°.** tg 15° = tg(45° − 30°) = (1 − √3/3)/(1 + √3/3) = 2 − √3. E tg 75° = 2 + √3. O produto é 1, porque os ângulos são complementares.
+
+**Exemplo resolvido: triângulo.** Se A + B + C = 180°, então tg A + tg B + tg C = tg A · tg B · tg C, quando nenhum é reto. Vem de tg(A + B) = −tg C. Se tg A = 1 e tg B = 2, então 3 + c = 2c, tg C = 3.
+
+**Exemplo resolvido: sen⁴ + cos⁴.** (sen²x + cos²x)² − 2sen²x cos²x = 1 − (sen²2x)/2. Varia de 1/2 a 1.
+
+**Sinal no arco metade.** cos(a/2) = ±√((1 + cos a)/2). O sinal vem do quadrante de **a/2**, não de a.
+
 **Aprofundamento: arco triplo.** Escreva 3a = 2a + a e abra:
 - sen 3a = 3 sen a − 4 sen³a
 - cos 3a = 4cos³a − 3cos a
@@ -1216,14 +1224,6 @@ Transformam equação trigonométrica em algébrica. Cuidado: x = π fica de for
 São o caminho para integrar produtos como sen 3x cos x.
 
 **Aprofundamento: produto que se dobra.** Para P = cos 20° · cos 40° · cos 80°, multiplique por sen 20° e use o arco duplo três vezes: P · sen 20° = (sen 160°)/8 = (sen 20°)/8. Logo P = 1/8. Reconheça pela sequência de ângulos dobrando.
-
-**Exemplo resolvido: 15° e 75°.** tg 15° = tg(45° − 30°) = (1 − √3/3)/(1 + √3/3) = 2 − √3. E tg 75° = 2 + √3. O produto é 1, porque os ângulos são complementares.
-
-**Exemplo resolvido: triângulo.** Se A + B + C = 180°, então tg A + tg B + tg C = tg A · tg B · tg C, quando nenhum é reto. Vem de tg(A + B) = −tg C. Se tg A = 1 e tg B = 2, então 3 + c = 2c, tg C = 3.
-
-**Exemplo resolvido: sen⁴ + cos⁴.** (sen²x + cos²x)² − 2sen²x cos²x = 1 − (sen²2x)/2. Varia de 1/2 a 1.
-
-**Sinal no arco metade.** cos(a/2) = ±√((1 + cos a)/2). O sinal vem do quadrante de **a/2**, não de a.
 
 **Cartões**
 - sen 2a? → 2 sen a cos a
@@ -1274,6 +1274,14 @@ São o caminho para integrar produtos como sen 3x cos x.
 
 **Erros comuns:** combinar o lado com o ângulo errado; esquecer que cosseno de ângulo obtuso é negativo, o que faz o termo final somar; ignorar a segunda solução.
 
+**Exemplo resolvido: ângulo de um triângulo 3, 5, 7.** O maior ângulo é oposto ao 7: cos θ = (9 + 25 − 49)/30 = −1/2, θ = 120°.
+
+**Exemplo resolvido: ceviana.** No triângulo ABC, AB = 5, AC = 7 e BC = 8. D está em BC com BD = 3. AD? cos B = (25 + 64 − 49)/80 = 1/2. No triângulo ABD: AD² = 25 + 9 − 2 · 5 · 3 · 1/2 = 19, AD = √19. Calcule o ângulo comum no triângulo grande e use no pequeno.
+
+**Exemplo resolvido: duas direções.** Dois barcos saem do mesmo ponto a 60° um do outro, a 10 e 16 km/h. Após 1 h: d² = 100 + 256 − 160 = 196, d = 14 km. O trio 10, 14, 16 é o 5, 7, 8 dobrado.
+
+**Identidade útil.** Em todo triângulo, a = b cos C + c cos B. É a soma das projeções dos outros dois lados.
+
 **Aprofundamento: teorema da bissetriz, mediana e ceviana.**
 - Mediana: m_a² = (2b² + 2c² − a²)/4.
 - Stewart, para uma ceviana d que divide o lado a em m (junto de c) e n (junto de b): b²m + c²n = a(d² + mn).
@@ -1284,14 +1292,6 @@ Todas saem de aplicar a lei dos cossenos nos dois triângulos formados: os ângu
 **Aprofundamento: caso ambíguo, com números.** a = 6, b = 8, A = 30°. sen B = 8 · (1/2)/6 = 2/3. B pode ser cerca de 41,8° ou 138,2°. Somando 30°: 71,8° e 168,2°, ambos menores que 180°. Dois triângulos. Se a fosse 10, sen B = 0,4 e B seria 23,6° ou 156,4°; com 30°, o segundo dá 186,4°. Só um triângulo.
 
 **Aprofundamento: usar área para achar ângulo ou raio.** Área = (1/2)bc sen A = pr = abc/(4R). Lados 13, 14 e 15: p = 21, área = √(21 · 8 · 7 · 6) = 84. Então r = 84/21 = 4 e R = 13 · 14 · 15/336 = 8,125.
-
-**Exemplo resolvido: ângulo de um triângulo 3, 5, 7.** O maior ângulo é oposto ao 7: cos θ = (9 + 25 − 49)/30 = −1/2, θ = 120°.
-
-**Exemplo resolvido: ceviana.** No triângulo ABC, AB = 5, AC = 7 e BC = 8. D está em BC com BD = 3. AD? cos B = (25 + 64 − 49)/80 = 1/2. No triângulo ABD: AD² = 25 + 9 − 2 · 5 · 3 · 1/2 = 19, AD = √19. Calcule o ângulo comum no triângulo grande e use no pequeno.
-
-**Exemplo resolvido: duas direções.** Dois barcos saem do mesmo ponto a 60° um do outro, a 10 e 16 km/h. Após 1 h: d² = 100 + 256 − 160 = 196, d = 14 km. O trio 10, 14, 16 é o 5, 7, 8 dobrado.
-
-**Identidade útil.** Em todo triângulo, a = b cos C + c cos B. É a soma das projeções dos outros dois lados.
 
 **Cartões**
 - a/sen A é igual a quê, além das outras razões? → 2R
@@ -1401,6 +1401,18 @@ Por quê: y = arcsen x dá sen y = x, cos y · y' = 1 e y' = 1/cos y = 1/√(1 �
 
 **Truque:** decore os trios 3-4-5, 5-12-13, 8-15-17 e 7-24-25, e seus múltiplos.
 
+**Exemplo resolvido: quadrado inscrito.** Num triângulo de base 12 e altura 6, um quadrado tem um lado na base e dois vértices nos outros lados. O triângulo de cima é semelhante ao grande: x/12 = (6 − x)/6, 6x = 72 − 12x, x = 4. Em geral, x = b · h/(b + h).
+
+**Exemplo resolvido: trapézio.** Bases 4 e 10, altura 7. As diagonais formam dois triângulos semelhantes com razão 4/10. As alturas somam 7, então são 2 e 5. O ponto de encontro está a 2 da base menor.
+
+**Exemplo resolvido: 36°.** Num triângulo isósceles com ângulos 36°, 72° e 72°, a bissetriz de um ângulo de 72° cria um triângulo menor semelhante ao grande. Se o lado igual mede 1 e a base x: x/1 = (1 − x)/x, x² + x − 1 = 0, x = (√5 − 1)/2. É a razão áurea.
+
+**Estratégia de ataque**
+1. Marque ângulos iguais e lados iguais.
+2. Procure paralelas: elas dão semelhança.
+3. Procure 90°: Pitágoras ou diâmetro.
+4. Travou? Escreva a mesma área de dois jeitos.
+
 **Aprofundamento: áreas sem fórmula nova.** Triângulos com a mesma altura têm áreas na razão das bases. Triângulos com a mesma base, na razão das alturas. A mediana divide o triângulo em duas áreas iguais, e as três medianas, em seis áreas iguais.
 
 Se D está em BC com BD = 2 e DC = 3, então a área de ABD é 2/5 da total. Se ainda E está em AD com AE = ED, a área de ABE é 1/5 da total.
@@ -1415,18 +1427,6 @@ Se D está em BC com BD = 2 e DC = 3, então a área de ABD é 2/5 da total. Se 
 - Incentro I: ângulo BIC = 90° + A/2
 - Circuncentro O: ângulo BOC = 2A, com A agudo
 - Ortocentro H: ângulo BHC = 180° − A, com A agudo
-
-**Exemplo resolvido: quadrado inscrito.** Num triângulo de base 12 e altura 6, um quadrado tem um lado na base e dois vértices nos outros lados. O triângulo de cima é semelhante ao grande: x/12 = (6 − x)/6, 6x = 72 − 12x, x = 4. Em geral, x = b · h/(b + h).
-
-**Exemplo resolvido: trapézio.** Bases 4 e 10, altura 7. As diagonais formam dois triângulos semelhantes com razão 4/10. As alturas somam 7, então são 2 e 5. O ponto de encontro está a 2 da base menor.
-
-**Exemplo resolvido: 36°.** Num triângulo isósceles com ângulos 36°, 72° e 72°, a bissetriz de um ângulo de 72° cria um triângulo menor semelhante ao grande. Se o lado igual mede 1 e a base x: x/1 = (1 − x)/x, x² + x − 1 = 0, x = (√5 − 1)/2. É a razão áurea.
-
-**Estratégia de ataque**
-1. Marque ângulos iguais e lados iguais.
-2. Procure paralelas: elas dão semelhança.
-3. Procure 90°: Pitágoras ou diâmetro.
-4. Travou? Escreva a mesma área de dois jeitos.
 
 **Cartões**
 - Razão das áreas se os lados estão em 2:3? → 4:9
@@ -1477,6 +1477,14 @@ Se D está em BC com BD = 2 e DC = 3, então a área de ABD é 2/5 da total. Se 
 
 **Erros comuns:** usar só a parte de dentro da secante em vez da distância toda a partir de P; confundir ângulo central com inscrito; usar grau na fórmula com θ.
 
+**Exemplo resolvido: três círculos iguais.** Três círculos de raio 1 se tocam dois a dois. Área entre eles: os centros formam um triângulo equilátero de lado 2, área √3. Tire três setores de 60°, que juntos são meio círculo, π/2. Sobra √3 − π/2.
+
+**Exemplo resolvido: círculo no canto.** Um quarto de círculo de raio R contém um círculo que toca os dois raios e o arco. O centro está a r de cada raio, então a r√2 do vértice. E r√2 + r = R, r = R(√2 − 1). O padrão "distância do vértice ao centro, mais o raio" resolve muitos desenhos.
+
+**Exemplo resolvido: lente.** Dois círculos de raio 1 em que cada um passa pelo centro do outro. A região comum é a soma de dois segmentos circulares de 120°: 2 · (π/3 − √3/4) = 2π/3 − √3/2.
+
+**Área por diferença.** Região estranha é quase sempre "figura conhecida menos figuras conhecidas". Antes de calcular, escreva a conta em palavras: quadrado menos quatro setores, setor menos triângulo.
+
 **Aprofundamento: tangentes comuns a duas circunferências.** Com raios R e r e distância d entre os centros:
 - externa: comprimento √(d² − (R − r)²)
 - interna: comprimento √(d² − (R + r)²)
@@ -1496,14 +1504,6 @@ Se são tangentes por fora, d = R + r, e a externa vira 2√(Rr). Para provar, t
 | Hexágono | R | R√3/2 |
 
 Área de polígono regular: semiperímetro vezes apótema.
-
-**Exemplo resolvido: três círculos iguais.** Três círculos de raio 1 se tocam dois a dois. Área entre eles: os centros formam um triângulo equilátero de lado 2, área √3. Tire três setores de 60°, que juntos são meio círculo, π/2. Sobra √3 − π/2.
-
-**Exemplo resolvido: círculo no canto.** Um quarto de círculo de raio R contém um círculo que toca os dois raios e o arco. O centro está a r de cada raio, então a r√2 do vértice. E r√2 + r = R, r = R(√2 − 1). O padrão "distância do vértice ao centro, mais o raio" resolve muitos desenhos.
-
-**Exemplo resolvido: lente.** Dois círculos de raio 1 em que cada um passa pelo centro do outro. A região comum é a soma de dois segmentos circulares de 120°: 2 · (π/3 − √3/4) = 2π/3 − √3/2.
-
-**Área por diferença.** Região estranha é quase sempre "figura conhecida menos figuras conhecidas". Antes de calcular, escreva a conta em palavras: quadrado menos quatro setores, setor menos triângulo.
 
 **Cartões**
 - Ângulo inscrito num arco de 80°? → 40°
@@ -1554,6 +1554,14 @@ Se são tangentes por fora, d = R + r, e a externa vira 2√(Rr). Para provar, t
 
 **Erros comuns:** usar a geratriz como altura; esquecer o 1/3; errar se a esfera toca as faces, as arestas ou os vértices.
 
+**Exemplo resolvido: cone na esfera.** Cone de altura 8 e raio da base 4 inscrito numa esfera. O centro está no eixo, a R do vértice e a 8 − R da base: R² = (8 − R)² + 16, 16R = 80, R = 5.
+
+**Exemplo resolvido: água no cone.** Um cone de vértice para baixo tem água até metade da altura. A água ocupa (1/2)³ = 1/8 do volume. Para encher até a metade do **volume**, a altura precisa ser h/³√2, cerca de 79% de h.
+
+**Exemplo resolvido: setor que vira cone.** Um semicírculo de raio 10 é enrolado em cone. O arco 10π vira a circunferência da base: 2πr = 10π, r = 5. A geratriz é 10 e a altura, √75 = 5√3.
+
+**Seções do cubo.** Um plano pode cortar o cubo em triângulo, quadrado, retângulo, trapézio, pentágono ou hexágono, inclusive regular, passando pelos pontos médios de 6 arestas. O corte tem no máximo 6 lados, porque o cubo tem 6 faces.
+
 **Aprofundamento: seções e ângulos.** Desenhe o plano que contém o que você quer medir.
 - Ângulo entre reta e plano: entre a reta e a sua projeção no plano.
 - Ângulo entre planos: entre duas retas perpendiculares à interseção.
@@ -1567,14 +1575,6 @@ Se são tangentes por fora, d = R + r, e a externa vira 2√(Rr). Para provar, t
 **Aprofundamento: partes da esfera.** Calota de altura h: área 2πRh e volume πh²(3R − h)/3. Seção a uma distância d do centro: círculo de raio √(R² − d²).
 
 **Aprofundamento: caminho mais curto na superfície.** Planifique. Numa caixa 3 × 4 × 5, uma formiga vai de um vértice ao oposto pela superfície. As opções são √((3 + 4)² + 5²) = √74, √((3 + 5)² + 4²) = √80 e √((4 + 5)² + 3²) = √90. A menor é √74: some as duas menores dimensões.
-
-**Exemplo resolvido: cone na esfera.** Cone de altura 8 e raio da base 4 inscrito numa esfera. O centro está no eixo, a R do vértice e a 8 − R da base: R² = (8 − R)² + 16, 16R = 80, R = 5.
-
-**Exemplo resolvido: água no cone.** Um cone de vértice para baixo tem água até metade da altura. A água ocupa (1/2)³ = 1/8 do volume. Para encher até a metade do **volume**, a altura precisa ser h/³√2, cerca de 79% de h.
-
-**Exemplo resolvido: setor que vira cone.** Um semicírculo de raio 10 é enrolado em cone. O arco 10π vira a circunferência da base: 2πr = 10π, r = 5. A geratriz é 10 e a altura, √75 = 5√3.
-
-**Seções do cubo.** Um plano pode cortar o cubo em triângulo, quadrado, retângulo, trapézio, pentágono ou hexágono, inclusive regular, passando pelos pontos médios de 6 arestas. O corte tem no máximo 6 lados, porque o cubo tem 6 faces.
 
 **Cartões**
 - Diagonal do cubo? → a√3
@@ -1700,6 +1700,12 @@ O cubo tem 11 planificações. Duas faces opostas nunca ficam vizinhas; em linha
 
 **Erros comuns:** inverter x e y no m; esquecer a reta vertical, que não aparece quando se usa m; aplicar a distância com a reta na forma reduzida.
 
+**Exemplo resolvido: simétrico em reta qualquer.** P(3, 5) e r: x + y − 2 = 0. O deslocamento é na direção (1, 1): P' = P − 2 · [(3 + 5 − 2)/2] · (1, 1) = (3, 5) − (6, 6) = (−3, −1). Fórmula: P' = P − 2 · f(P)/(a² + b²) · (a, b). Confira: o ponto médio (0, 2) está na reta.
+
+**Exemplo resolvido: menor caminho com reflexão.** Sair de A(0, 3), tocar o eixo x e chegar a B(8, 3). Reflita B: B'(8, −3). O menor caminho é AB' = √(64 + 36) = 10. O toque é em (4, 0).
+
+**Área de polígono pelas coordenadas (cadarço).** Liste os vértices em ordem, multiplique em cruz, some, subtraia e tome metade do módulo. Vértices (0, 0), (4, 0), (5, 3), (1, 4): 0 + 12 + 20 + 0 = 32; menos 0 + 0 + 3 + 0 = 3; área 29/2.
+
 **Aprofundamento: vetores.** O vetor AB = B − A. Módulo √(x² + y²). Produto escalar: u · v = x₁x₂ + y₁y₂ = |u||v| cos θ. Se dá 0, são perpendiculares; positivo, ângulo agudo; negativo, obtuso. É a forma mais rápida de testar um triângulo retângulo pelas coordenadas.
 
 **Aprofundamento: feixe de retas.** Todas as retas pelo ponto de encontro de r: A = 0 e s: B = 0 têm a forma A + kB = 0. Serve para achar a reta que passa pela interseção sem calcular a interseção.
@@ -1711,12 +1717,6 @@ Reta pela interseção de x + y − 3 = 0 e 2x − y = 0 que passa por (0, 0): a
 **Aprofundamento: lugares geométricos.** Escreva a condição com coordenadas (x, y) e simplifique.
 - Mesma distância de duas retas concorrentes: as duas bissetrizes. |A|/√ = |B|/√ dá duas equações, pelo ±.
 - Distância até (0, 0) igual ao dobro da distância até (3, 0): x² + y² = 4[(x − 3)² + y²], isto é, x² + y² − 8x + 12 = 0. É a circunferência de centro (4, 0) e raio 2 (de Apolônio).
-
-**Exemplo resolvido: simétrico em reta qualquer.** P(3, 5) e r: x + y − 2 = 0. O deslocamento é na direção (1, 1): P' = P − 2 · [(3 + 5 − 2)/2] · (1, 1) = (3, 5) − (6, 6) = (−3, −1). Fórmula: P' = P − 2 · f(P)/(a² + b²) · (a, b). Confira: o ponto médio (0, 2) está na reta.
-
-**Exemplo resolvido: menor caminho com reflexão.** Sair de A(0, 3), tocar o eixo x e chegar a B(8, 3). Reflita B: B'(8, −3). O menor caminho é AB' = √(64 + 36) = 10. O toque é em (4, 0).
-
-**Área de polígono pelas coordenadas (cadarço).** Liste os vértices em ordem, multiplique em cruz, some, subtraia e tome metade do módulo. Vértices (0, 0), (4, 0), (5, 3), (1, 4): 0 + 12 + 20 + 0 = 32; menos 0 + 0 + 3 + 0 = 3; área 29/2.
 
 **Cartões**
 - Perpendicular a m = 3 tem qual m? → −1/3
@@ -1766,14 +1766,6 @@ Só é circunferência se o lado direito for positivo. Zero dá um ponto; negati
 
 **Erros comuns:** trocar o sinal do centro; dizer que r é 16 em vez de 4; esquecer de somar nos dois lados.
 
-**Aprofundamento: tangente em um ponto da curva.** Em x² + y² = r², a tangente em (x₀, y₀) é xx₀ + yy₀ = r². Em (x − a)² + (y − b)² = r²: (x − a)(x₀ − a) + (y − b)(y₀ − b) = r². Troque um x por x₀ e um y por y₀. Em (3, 4) de x² + y² = 25: 3x + 4y = 25.
-
-**Aprofundamento: potência de ponto com coordenadas.** Se C(x, y) = x² + y² + Dx + Ey + F, então C(P) = d² − r². Positivo: P está fora. O comprimento da tangente saindo de P é √C(P). De (5, 4) a x² + y² = 16: √(25 + 16 − 16) = 5.
-
-**Aprofundamento: eixo radical.** Subtraia as equações de duas circunferências: os quadrados somem e sobra uma reta. Se elas se cortam, é a reta da corda comum. Exemplo: x² + y² = 25 e (x − 6)² + y² = 25. Subtraindo: −12x + 36 = 0, x = 3. Interseções (3, 4) e (3, −4), corda 8.
-
-**Aprofundamento: família por dois pontos.** Todas as circunferências que passam pelas interseções de C₁ e C₂: C₁ + kC₂ = 0, com k ≠ −1.
-
 **Exemplo resolvido: circunferência por três pontos.** (0, 0), (6, 0) e (0, 8). O ângulo em (0, 0) é reto, então a hipotenusa é o diâmetro: centro (3, 4), raio 5. Sem ângulo reto, use x² + y² + Dx + Ey + F = 0 e resolva um sistema linear.
 
 **Exemplo resolvido: máximo e mínimo.** Entre os pontos de (x − 3)² + (y − 4)² = 4, qual o maior valor de x² + y²? É a distância ao quadrado até a origem: a maior distância é 5 + 2 = 7, então 49. E o maior valor de x + y? Retas x + y = k tangentes: |3 + 4 − k|/√2 = 2, k = 7 + 2√2.
@@ -1781,6 +1773,14 @@ Só é circunferência se o lado direito for positivo. Zero dá um ponto; negati
 **Exemplo resolvido: tangente a dois eixos.** Centro (r, r) no 1º quadrante. Passa por (1, 2): (1 − r)² + (2 − r)² = r², r² − 6r + 5 = 0, r = 1 ou r = 5. São duas circunferências.
 
 **Inequações.** (x − a)² + (y − b)² ≤ r² é o disco. Com duas desigualdades, desenhe e pinte. Área comum de disco e semiplano por um diâmetro: metade.
+
+**Aprofundamento: tangente em um ponto da curva.** Em x² + y² = r², a tangente em (x₀, y₀) é xx₀ + yy₀ = r². Em (x − a)² + (y − b)² = r²: (x − a)(x₀ − a) + (y − b)(y₀ − b) = r². Troque um x por x₀ e um y por y₀. Em (3, 4) de x² + y² = 25: 3x + 4y = 25.
+
+**Aprofundamento: potência de ponto com coordenadas.** Se C(x, y) = x² + y² + Dx + Ey + F, então C(P) = d² − r². Positivo: P está fora. O comprimento da tangente saindo de P é √C(P). De (5, 4) a x² + y² = 16: √(25 + 16 − 16) = 5.
+
+**Aprofundamento: eixo radical.** Subtraia as equações de duas circunferências: os quadrados somem e sobra uma reta. Se elas se cortam, é a reta da corda comum. Exemplo: x² + y² = 25 e (x − 6)² + y² = 25. Subtraindo: −12x + 36 = 0, x = 3. Interseções (3, 4) e (3, −4), corda 8.
+
+**Aprofundamento: família por dois pontos.** Todas as circunferências que passam pelas interseções de C₁ e C₂: C₁ + kC₂ = 0, com k ≠ −1.
 
 **Cartões**
 - Centro de (x + 1)² + (y − 5)² = 9? → (−1, 5)
@@ -1897,6 +1897,10 @@ A relação H = 3G − 2O evita calcular alturas.
 
 **Erros comuns:** usar n em vez de n − 1; esquecer o +1 na contagem; tratar como PA uma sequência cuja diferença muda.
 
+**Exemplo resolvido: interpolar.** Inserir 5 meios aritméticos entre 4 e 28: são 7 termos, 6 passos, r = 24/6 = 4.
+
+**Exemplo resolvido: tabela triangular.** Linha 1 tem 1 número, linha 2 tem 2, e assim por diante, com os naturais em sequência. Em que linha está o 100? Até a linha n há n(n + 1)/2 números: 13 linhas dão 91 e 14 dão 105. Está na 14ª, na 9ª posição.
+
 **Aprofundamento: soma máxima.** Numa PA decrescente que começa positiva, a soma cresce enquanto o termo é positivo. Em 23, 19, 15, …: aₙ = 27 − 4n > 0 até n = 6. S₆ = 6 · (23 + 3)/2 = 78 é a máxima.
 
 **Aprofundamento: PA de ordem 2.** Se as **diferenças** formam uma PA, o termo geral é um polinômio de grau 2. Em 2, 5, 10, 17, 26: diferenças 3, 5, 7, 9. O termo é n² + 1. Método: aₙ = a₁ + soma das n − 1 primeiras diferenças. Números triangulares: 1, 3, 6, 10, … = n(n + 1)/2.
@@ -1915,10 +1919,6 @@ A relação H = 3G − 2O evita calcular alturas.
 2. **Passo:** suponha que vale para n. Some o próximo ímpar: n² + (2n + 1) = (n + 1)². Vale para n + 1.
 
 Sem a base, não prova nada. Sem usar a hipótese no passo, também não.
-
-**Exemplo resolvido: interpolar.** Inserir 5 meios aritméticos entre 4 e 28: são 7 termos, 6 passos, r = 24/6 = 4.
-
-**Exemplo resolvido: tabela triangular.** Linha 1 tem 1 número, linha 2 tem 2, e assim por diante, com os naturais em sequência. Em que linha está o 100? Até a linha n há n(n + 1)/2 números: 13 linhas dão 91 e 14 dão 105. Está na 14ª, na 9ª posição.
 
 **Cartões**
 - aₙ a partir de aₖ? → aₖ + (n − k)r
@@ -1969,6 +1969,12 @@ qS − S = a₁qⁿ − a₁
 
 **Erros comuns:** usar a soma infinita com |q| ≥ 1; errar qⁿ por qⁿ⁻¹; esquecer que q pode ser negativo quando se tira raiz par.
 
+**Exemplo resolvido: achar o parâmetro.** 3 + 6/m + 12/m² + … = 9. Razão 2/m: 3/(1 − 2/m) = 9, 1 − 2/m = 1/3, m = 3. Confira a condição: |2/3| < 1.
+
+**Exemplo resolvido: PA e PG ao mesmo tempo.** Três números em PA somam 21. Somando 2, 3 e 9 a eles, vira PG. São 7 − r, 7, 7 + r; viram 9 − r, 10, 16 + r. 100 = (9 − r)(16 + r), r² + 7r − 44 = 0, r = 4 ou −11. Duas respostas: 3, 7, 11 ou 18, 7, −4.
+
+**Alternadas.** 1 − 1/2 + 1/4 − … tem q = −1/2: soma 1/(3/2) = 2/3. Cuidado com o sinal no denominador: 1 − (−1/2).
+
 **Aprofundamento: soma aritmético-geométrica.** S = 1 + 2x + 3x² + 4x³ + …, com |x| < 1. Faça S − xS = 1 + x + x² + … = 1/(1 − x). Então S = 1/(1 − x)². Com x = 1/2: 1 + 1 + 3/4 + 1/2 + … = 4. A técnica "multiplica por q e subtrai" resolve qualquer variação.
 
 **Aprofundamento: séries dentro de figuras.** Quadrado de lado 1; ligue os pontos médios, e de novo, sem parar. As áreas são 1, 1/2, 1/4, …, soma 2. Os lados têm razão 1/√2, e os perímetros somam 4/(1 − 1/√2) = 8 + 4√2. A razão das áreas é o quadrado da razão dos lados.
@@ -1978,12 +1984,6 @@ qS − S = a₁qⁿ − a₁
 **Aprofundamento: juros compostos e parcelas.** M = C(1 + i)ᵗ. Uma dívida D paga em n parcelas iguais p, com a primeira daqui a um mês: D = p/(1 + i) + p/(1 + i)² + …, soma de PG. Trazer cada parcela para o presente é a chave.
 
 **Aprofundamento: PG com razão complexa.** A fórmula da soma continua valendo. 1 + i + i² + … + i¹⁰⁰ = (i¹⁰¹ − 1)/(i − 1) = (i − 1)/(i − 1) = 1. A soma infinita vale se |q| < 1: 1 + i/2 + (i/2)² + … = 1/(1 − i/2) = (4 + 2i)/5.
-
-**Exemplo resolvido: achar o parâmetro.** 3 + 6/m + 12/m² + … = 9. Razão 2/m: 3/(1 − 2/m) = 9, 1 − 2/m = 1/3, m = 3. Confira a condição: |2/3| < 1.
-
-**Exemplo resolvido: PA e PG ao mesmo tempo.** Três números em PA somam 21. Somando 2, 3 e 9 a eles, vira PG. São 7 − r, 7, 7 + r; viram 9 − r, 10, 16 + r. 100 = (9 − r)(16 + r), r² + 7r − 44 = 0, r = 4 ou −11. Duas respostas: 3, 7, 11 ou 18, 7, −4.
-
-**Alternadas.** 1 − 1/2 + 1/4 − … tem q = −1/2: soma 1/(3/2) = 2/3. Cuidado com o sinal no denominador: 1 − (−1/2).
 
 **Cartões**
 - Condição da soma infinita? → |q| < 1
@@ -2105,6 +2105,17 @@ Troque x para achar somas: Σ 1/n! = e; 1 − 1/3 + 1/5 − … = π/4; Σ (−1
 
 **Truque:** teste com números pequenos, listando tudo. Se a fórmula falha com 3, falha com 30.
 
+**Exemplo resolvido: algarismos.** Quantos números de 4 algarismos distintos são pares? Separe pelo zero.
+- Termina em 0: 9 · 8 · 7 = 504.
+- Termina em 2, 4, 6 ou 8: 4 · 8 · 8 · 7 = 1792 (o primeiro não pode ser 0 nem o último).
+- Total: 2296.
+
+**Exemplo resolvido: soma dos números formados.** Com 1, 2, 3 e 4, sem repetir, formam-se 24 números. Cada algarismo aparece 6 vezes em cada casa: 6 · 10 · 1111 = 66660.
+
+**Exemplo resolvido: geometria.** 10 pontos, 4 deles alinhados. Triângulos: C(10, 3) − C(4, 3) = 116. Retas: C(10, 2) − C(4, 2) + 1 = 40.
+
+**Dois jeitos de contar.** Se a sua resposta parece alta, conte o mesmo de outro jeito. É a melhor conferência em combinatória.
+
 **Aprofundamento: quando a divisão em grupos é por nome ou sem nome.** Dividir 6 pessoas em 3 duplas:
 - Duplas com nome (A, B, C): C(6, 2) · C(4, 2) · C(2, 2) = 90.
 - Duplas sem nome: divida por 3!, dá 15.
@@ -2127,17 +2138,6 @@ Aqui k é o número de objetos e n, o de caixas. Com mínimo exigido, entregue o
 **Aprofundamento: sequências sem dois iguais juntos.** Quantas filas de p sinais + e q sinais − não têm dois − vizinhos? Coloque os + e escolha q dos p + 1 espaços: C(p + 1, q). Com 6 + e 3 −: C(7, 3) = 35.
 
 Sem fixar quantos são: sequências de tamanho n de 0 e 1 sem dois 1 juntos seguem Fibonacci: 2, 3, 5, 8, 13… porque termina em 0 (n − 1 livres) ou em 01 (n − 2 livres).
-
-**Exemplo resolvido: algarismos.** Quantos números de 4 algarismos distintos são pares? Separe pelo zero.
-- Termina em 0: 9 · 8 · 7 = 504.
-- Termina em 2, 4, 6 ou 8: 4 · 8 · 8 · 7 = 1792 (o primeiro não pode ser 0 nem o último).
-- Total: 2296.
-
-**Exemplo resolvido: soma dos números formados.** Com 1, 2, 3 e 4, sem repetir, formam-se 24 números. Cada algarismo aparece 6 vezes em cada casa: 6 · 10 · 1111 = 66660.
-
-**Exemplo resolvido: geometria.** 10 pontos, 4 deles alinhados. Triângulos: C(10, 3) − C(4, 3) = 116. Retas: C(10, 2) − C(4, 2) + 1 = 40.
-
-**Dois jeitos de contar.** Se a sua resposta parece alta, conte o mesmo de outro jeito. É a melhor conferência em combinatória.
 
 **Cartões**
 - Comissão sem cargos: arranjo ou combinação? → combinação
@@ -2192,6 +2192,12 @@ Sem fixar quantos são: sequências de tamanho n de 0 e 1 sem dois 1 juntos segu
 - Esquecer de elevar o coeficiente: em (2x)³ é 8x³.
 - Perder o sinal em (a − b)ⁿ: os termos de k ímpar são negativos.
 
+**Exemplo resolvido: produto por fator.** Coeficiente de x⁴ em (1 + 2x)(1 − x)⁶. Venha dos dois lados: x⁴ de (1 − x)⁶ é C(6, 4) = 15; x³ é −C(6, 3) = −20, multiplicado por 2. Total: 15 − 40 = −25.
+
+**Exemplo resolvido: termo racional.** Em (√2 + ³√3)⁶, quantos termos são racionais? C(6, k) · 2^((6 − k)/2) · 3^(k/3): k múltiplo de 3 e 6 − k par. k = 0 e k = 6. Dois termos.
+
+**Exemplo resolvido: resto com binômio.** Resto de 9¹⁰ por 64: 9 = 1 + 8. (1 + 8)¹⁰ = 1 + 10 · 8 + 45 · 64 + …: do terceiro em diante, tudo é múltiplo de 64. 81 deixa resto 17.
+
 **Aprofundamento: três ou mais parcelas.** Em (a + b + c)ⁿ, o coeficiente de aᵖbᵠcʳ, com p + q + r = n, é n!/(p! q! r!). Em (x + y + z)⁵, o de x²y²z é 5!/(2! 2! 1!) = 30. O número de termos é C(n + 2, 2): para n = 5, 21.
 
 **Aprofundamento: provar identidades contando.** C(n, 0)² + C(n, 1)² + … + C(n, n)² = C(2n, n). Conte grupos de n pessoas entre n mulheres e n homens: k mulheres e n − k homens dão C(n, k) · C(n, n − k) = C(n, k)². Some em k.
@@ -2201,12 +2207,6 @@ A versão geral é a de Vandermonde: Σ C(m, k) · C(n, p − k) = C(m + n, p).
 **Aprofundamento: derivar o binômio.** De (1 + x)ⁿ = Σ C(n, k)xᵏ, derive e coloque x = 1: Σ k · C(n, k) = n · 2ⁿ⁻¹. Integre de 0 a 1: Σ C(n, k)/(k + 1) = (2ⁿ⁺¹ − 1)/(n + 1).
 
 **Aprofundamento: maior termo.** Compare vizinhos: T(k+1)/T(k) = [(n − k + 1)/k] · (b/a). Enquanto for maior que 1, os termos crescem. Em (1 + 2)¹⁰: (11 − k)/k · 2 ≥ 1 dá k ≤ 22/3, então o maior tem k = 7: C(10, 7) · 2⁷ = 15360.
-
-**Exemplo resolvido: produto por fator.** Coeficiente de x⁴ em (1 + 2x)(1 − x)⁶. Venha dos dois lados: x⁴ de (1 − x)⁶ é C(6, 4) = 15; x³ é −C(6, 3) = −20, multiplicado por 2. Total: 15 − 40 = −25.
-
-**Exemplo resolvido: termo racional.** Em (√2 + ³√3)⁶, quantos termos são racionais? C(6, k) · 2^((6 − k)/2) · 3^(k/3): k múltiplo de 3 e 6 − k par. k = 0 e k = 6. Dois termos.
-
-**Exemplo resolvido: resto com binômio.** Resto de 9¹⁰ por 64: 9 = 1 + 8. (1 + 8)¹⁰ = 1 + 10 · 8 + 45 · 64 + …: do terceiro em diante, tudo é múltiplo de 64. 81 deixa resto 17.
 
 **Cartões**
 - Quantos termos tem (a + b)⁹? → 10
@@ -2254,14 +2254,6 @@ A versão geral é a de Vandermonde: Σ C(m, k) · C(n, p − k) = C(m + n, p).
 - Falácia do apostador: a moeda não lembra que deu cara 5 vezes.
 - Trocar P(A | B) por P(B | A). É o erro do teste acima.
 
-**Aprofundamento: árvore e probabilidade total.** Some os caminhos que levam ao evento. Urna A (2 brancas, 3 pretas) e B (4 brancas, 1 preta), escolhida por moeda: P(branca) = (1/2)(2/5) + (1/2)(4/5) = 3/5. Saiu branca: P(veio de B) = (2/5)/(3/5) = 2/3. Bayes é "o meu caminho sobre todos os caminhos".
-
-**Aprofundamento: variância.** Var(X) = E(X²) − [E(X)]². Dado comum: E(X²) = 91/6, E(X) = 7/2, Var = 91/6 − 49/4 = 35/12. Para independentes, variâncias somam. Binomial: média np, variância np(1 − p).
-
-**Aprofundamento: linearidade da esperança.** E(X + Y) = E(X) + E(Y) **mesmo sem independência**. Quantas pessoas, em média, recebem o próprio chapéu numa distribuição ao acaso de n chapéus? Cada uma tem chance 1/n; soma n · 1/n = 1, para qualquer n. Quando a conta parece horrível, quebre em variáveis de 0 ou 1.
-
-**Aprofundamento: esperar pelo sucesso.** Com chance p a cada tentativa, o número médio de tentativas é 1/p. Um 6 no dado: 6 lançamentos em média. P(primeiro sucesso na n-ésima) = (1 − p)ⁿ⁻¹ · p.
-
 **Exemplo resolvido: jogo em turnos.** A e B lançam uma moeda alternadamente; ganha quem tirar cara primeiro. A começa. P(A) = 1/2 + 1/8 + 1/32 + … = (1/2)/(1 − 1/4) = 2/3. Atalho: p = 1/2 + (1/4)p.
 
 **Exemplo resolvido: probabilidade geométrica com encontro.** Duas pessoas chegam ao acaso entre 12h e 13h e esperam 15 min. No quadrado de lado 60, a região |x − y| ≤ 15 tem área 3600 − 45² = 1575. P = 1575/3600 = 7/16.
@@ -2271,6 +2263,14 @@ A versão geral é a de Vandermonde: Σ C(m, k) · C(n, p − k) = C(m + n, p).
 **Exemplo resolvido: aniversários.** Em 23 pessoas, a chance de haver duas com o mesmo aniversário passa de 50%. Calcule pelo contrário: (365/365)(364/365)…(343/365) ≈ 0,493.
 
 **Independência de três eventos** exige as três duplas independentes **e** P(A ∩ B ∩ C) = P(A)P(B)P(C). Só as duplas não basta.
+
+**Aprofundamento: árvore e probabilidade total.** Some os caminhos que levam ao evento. Urna A (2 brancas, 3 pretas) e B (4 brancas, 1 preta), escolhida por moeda: P(branca) = (1/2)(2/5) + (1/2)(4/5) = 3/5. Saiu branca: P(veio de B) = (2/5)/(3/5) = 2/3. Bayes é "o meu caminho sobre todos os caminhos".
+
+**Aprofundamento: variância.** Var(X) = E(X²) − [E(X)]². Dado comum: E(X²) = 91/6, E(X) = 7/2, Var = 91/6 − 49/4 = 35/12. Para independentes, variâncias somam. Binomial: média np, variância np(1 − p).
+
+**Aprofundamento: linearidade da esperança.** E(X + Y) = E(X) + E(Y) **mesmo sem independência**. Quantas pessoas, em média, recebem o próprio chapéu numa distribuição ao acaso de n chapéus? Cada uma tem chance 1/n; soma n · 1/n = 1, para qualquer n. Quando a conta parece horrível, quebre em variáveis de 0 ou 1.
+
+**Aprofundamento: esperar pelo sucesso.** Com chance p a cada tentativa, o número médio de tentativas é 1/p. Um 6 no dado: 6 lançamentos em média. P(primeiro sucesso na n-ésima) = (1 − p)ⁿ⁻¹ · p.
 
 **Cartões**
 - P(A | B)? → P(A ∩ B)/P(B)
@@ -2375,6 +2375,14 @@ O tetraedro tem 4 vértices de grau 3: não dá para percorrer as 6 arestas. Tir
 
 **Erros comuns:** multiplicar entrada por entrada; colocar a inversa do lado errado; esquecer de inverter a ordem na transposta e na inversa do produto.
 
+**Exemplo resolvido: raízes de matriz.** Quantas matrizes A = [a b; 0 d] têm A² = [9 7; 0 4]? A² = [a² b(a + d); 0 d²]. a = ±3, d = ±2, b = 7/(a + d). Como a + d nunca é 0 aqui, são 4 matrizes. (Uma raiz quadrada dessa matriz é sempre triangular, porque os autovalores 9 e 4 são distintos.)
+
+**Exemplo resolvido: potência de triangular.** A = [2 1; 0 2] = 2I + N, com N² = 0. Aⁿ = 2ⁿI + n · 2ⁿ⁻¹N = [2ⁿ n2ⁿ⁻¹; 0 2ⁿ]. O binômio funciona aqui porque I comuta com N.
+
+**Exemplo resolvido: inversa sem calcular.** Se A² − 3A + I = 0, então A(3I − A) = I e A⁻¹ = 3I − A.
+
+**Inversa de ordem 3, por escalonamento.** Escreva [A | I] e faça operações em linhas até a esquerda virar I. O que aparecer na direita é A⁻¹.
+
 **Aprofundamento: matriz como transformação.** As colunas dizem para onde vão (1, 0) e (0, 1).
 - [0 −1; 1 0] gira 90°.
 - [1 0; 0 −1] reflete no eixo x.
@@ -2393,14 +2401,6 @@ O tetraedro tem 4 vértices de grau 3: não dá para percorrer as 6 arestas. Tir
 | Ortogonal | AAᵗ = I | A⁻¹ = Aᵗ; det é 1 ou −1 |
 
 **Aprofundamento: traço.** tr(A + B) = tr A + tr B e tr(AB) = tr(BA). Por isso AB − BA = I é impossível: o traço da esquerda é 0 e o da direita é n.
-
-**Exemplo resolvido: raízes de matriz.** Quantas matrizes A = [a b; 0 d] têm A² = [9 7; 0 4]? A² = [a² b(a + d); 0 d²]. a = ±3, d = ±2, b = 7/(a + d). Como a + d nunca é 0 aqui, são 4 matrizes. (Uma raiz quadrada dessa matriz é sempre triangular, porque os autovalores 9 e 4 são distintos.)
-
-**Exemplo resolvido: potência de triangular.** A = [2 1; 0 2] = 2I + N, com N² = 0. Aⁿ = 2ⁿI + n · 2ⁿ⁻¹N = [2ⁿ n2ⁿ⁻¹; 0 2ⁿ]. O binômio funciona aqui porque I comuta com N.
-
-**Exemplo resolvido: inversa sem calcular.** Se A² − 3A + I = 0, então A(3I − A) = I e A⁻¹ = 3I − A.
-
-**Inversa de ordem 3, por escalonamento.** Escreva [A | I] e faça operações em linhas até a esquerda virar I. O que aparecer na direita é A⁻¹.
 
 **Cartões**
 - (AB)⁻¹? → B⁻¹A⁻¹
@@ -2449,6 +2449,14 @@ O tetraedro tem 4 vértices de grau 3: não dá para percorrer as 6 arestas. Tir
 
 **Erros comuns:** det(2A) = 2 det A; aplicar Sarrus em ordem 4, que não funciona; errar o sinal do cofator.
 
+**Exemplo resolvido: ordem 4.** Linhas (1 1 1 1), (1 2 1 1), (1 1 3 1), (1 1 1 4). Subtraia a primeira das outras: diagonal 1, 1, 2, 3 e triangular. det = 6.
+
+**Exemplo resolvido: condição de sinal.** Para que valores de x o det de [x 2; 8 x] é positivo? x² − 16 > 0: x < −4 ou x > 4.
+
+**Exemplo resolvido: propriedades em cadeia.** A de ordem 3, det A = −2, B obtida de A trocando duas linhas e depois multiplicando uma coluna por 5. det B = 2 · 5 = 10. det(2A⁻¹B) = 8 · (−1/2) · 10 = −40.
+
+**Área com determinante.** Uma transformação de matriz M multiplica toda área por |det M|. Um círculo de área π vira uma elipse de área |det M| · π. Com M = [3 0; 0 2], área 6π, que é πab.
+
 **Aprofundamento: Chió e ordem 4.** Com 1 no canto superior esquerdo, zere o resto da primeira coluna por Jacobi e abaixe a ordem. Em geral, só some múltiplos de linhas até ficar triangular: é mais seguro que Laplace em ordem 4.
 
 **Aprofundamento: determinante com padrão.** Matriz de ordem n com a na diagonal e b no resto: det = (a − b)ⁿ⁻¹ · [a + (n − 1)b]. Motivo: some todas as linhas na primeira, ponha a + (n − 1)b em evidência e zere. Ordem 3, a = 4, b = 1: 3² · 6 = 54.
@@ -2458,14 +2466,6 @@ O tetraedro tem 4 vértices de grau 3: não dá para percorrer as 6 arestas. Tir
 **Aprofundamento: bloco.** Se a matriz é [A B; 0 D], com blocos quadrados A e D, det = det A · det D. Procure cantos de zeros em ordem 4.
 
 **Aprofundamento: adjunta.** A⁻¹ = adj(A)/det A, em que adj(A) é a transposta da matriz dos cofatores. E det(adj A) = (det A)ⁿ⁻¹.
-
-**Exemplo resolvido: ordem 4.** Linhas (1 1 1 1), (1 2 1 1), (1 1 3 1), (1 1 1 4). Subtraia a primeira das outras: diagonal 1, 1, 2, 3 e triangular. det = 6.
-
-**Exemplo resolvido: condição de sinal.** Para que valores de x o det de [x 2; 8 x] é positivo? x² − 16 > 0: x < −4 ou x > 4.
-
-**Exemplo resolvido: propriedades em cadeia.** A de ordem 3, det A = −2, B obtida de A trocando duas linhas e depois multiplicando uma coluna por 5. det B = 2 · 5 = 10. det(2A⁻¹B) = 8 · (−1/2) · 10 = −40.
-
-**Área com determinante.** Uma transformação de matriz M multiplica toda área por |det M|. Um círculo de área π vira uma elipse de área |det M| · π. Com M = [3 0; 0 2], área 6π, que é πab.
 
 **Cartões**
 - det(kA), ordem n? → kⁿ det A
@@ -2518,12 +2518,6 @@ L2 − 2L1: −3y − z = −9. L3 − L1: y − 2z = −4. Da última, y = 2z �
 
 **Truque:** no fim, troque a solução nas equações originais. Leva 10 segundos e pega quase todo erro.
 
-**Aprofundamento: forma escalonada e graus de liberdade.** Número de variáveis livres = incógnitas − posto. Exemplo: x + 2y − z = 1 e 2x + 4y + z = 5. L2 − 2L1: 3z = 3, z = 1. x = 2 − 2y, com y livre. Solução: (2 − 2t, t, 1). Um grau de liberdade: uma reta no espaço.
-
-**Aprofundamento: estrutura da solução.** Se AX = B tem uma solução particular P, todas são P + (soluções do homogêneo AX = 0). A diferença entre duas soluções sempre resolve o homogêneo.
-
-**Aprofundamento: geometria em três variáveis.** Três planos podem se encontrar em um ponto, em uma reta (como páginas de um livro) ou em um plano inteiro; ou não ter ponto comum, por dois serem paralelos ou por formarem um prisma triangular. "D = 0" cobre todos os casos menos o primeiro.
-
 **Exemplo resolvido: parâmetro em ordem 3.** x + y + z = 1, x + ky + z = 1, x + y + kz = k.
 1. L2 − L1: (k − 1)y = 0. L3 − L1: (k − 1)z = k − 1.
 2. k ≠ 1: y = 0, z = 1, x = 0. Solução única.
@@ -2536,6 +2530,12 @@ L2 − 2L1: −3y − z = −9. L3 − L1: y − 2z = −4. Da última, y = 2z �
 **Exemplo resolvido: soluções inteiras.** Moedas de 5 e 10 centavos somam 85 centavos com 12 moedas: x + y = 12 e 5x + 10y = 85, y = 5, x = 7. Com uma equação só, 3x + 5y = 41 em naturais: teste y com 41 − 5y múltiplo de 3: y = 1 (x = 12), y = 4 (x = 7), y = 7 (x = 2). Três soluções.
 
 **Mais equações que incógnitas** não é sinal de impossível, e menos não é sinal de infinitas: x + y = 1 e x + y = 2 tem 2 equações, 2 incógnitas e nenhuma solução. Quem decide é o posto.
+
+**Aprofundamento: forma escalonada e graus de liberdade.** Número de variáveis livres = incógnitas − posto. Exemplo: x + 2y − z = 1 e 2x + 4y + z = 5. L2 − 2L1: 3z = 3, z = 1. x = 2 − 2y, com y livre. Solução: (2 − 2t, t, 1). Um grau de liberdade: uma reta no espaço.
+
+**Aprofundamento: estrutura da solução.** Se AX = B tem uma solução particular P, todas são P + (soluções do homogêneo AX = 0). A diferença entre duas soluções sempre resolve o homogêneo.
+
+**Aprofundamento: geometria em três variáveis.** Três planos podem se encontrar em um ponto, em uma reta (como páginas de um livro) ou em um plano inteiro; ou não ter ponto comum, por dois serem paralelos ou por formarem um prisma triangular. "D = 0" cobre todos os casos menos o primeiro.
 
 **Cartões**
 - D = 0 garante impossível? → não
@@ -2597,9 +2597,9 @@ Use para conferir e para eliminar alternativas.
 
 **Onde aparece.** PCA usa autovetores da matriz de covariância; o PageRank é o autovetor de λ = 1; Fibonacci cresce com o autovalor (1 + √5)/2 de [1 1; 1 0].
 
-**Aprofundamento: independência e base.** Vetores são independentes quando nenhum é combinação dos outros. Em ℝⁿ, n vetores são base quando o determinante formado por eles não é zero. Posto é o número de linhas independentes; posto + dimensão do núcleo = número de colunas.
-
 **Erros comuns:** aceitar o vetor nulo; achar que (2, 2) e (1, 1) são autovetores "diferentes", quando são a mesma direção; esquecer que autovalor repetido pode ter uma ou mais direções.
+
+**Aprofundamento: independência e base.** Vetores são independentes quando nenhum é combinação dos outros. Em ℝⁿ, n vetores são base quando o determinante formado por eles não é zero. Posto é o número de linhas independentes; posto + dimensão do núcleo = número de colunas.
 
 **Cartões**
 - Como testar se v é autovetor? → ver se Av é múltiplo de v
@@ -2646,14 +2646,6 @@ Quociente x² + 2x + 2, resto 9. Confere: P(2) = 8 − 4 + 5 = 9.
 - Usar 2 quando o divisor é (x + 2). O certo é −2.
 - Achar que o resto por grau 2 é um número. É até grau 1.
 
-**Aprofundamento: divisão pelo método dos coeficientes.** Para achar a e b em x³ + ax + b divisível por (x − 1)²: escreva (x − 1)²(x + c) = x³ + (c − 2)x² + (1 − 2c)x + c. O termo x² é zero, então c = 2, a = −3 e b = 2. Outra saída: P(1) = 0 e P'(1) = 0.
-
-**Aprofundamento: resto por divisor com raízes conhecidas.** Resto de x¹⁰⁰ por x² − 1: é ax + b. Em x = 1: a + b = 1. Em x = −1: −a + b = 1. Então a = 0 e b = 1. Resto 1. Se a raiz é dupla, use também a derivada: resto de xⁿ por (x − 1)² é n(x − 1) + 1.
-
-**Aprofundamento: resto por x² + 1.** Troque x² por −1. x⁵ + 3x³ + 2 vira x − 3x + 2 = −2x + 2. Vale para qualquer relação: por x² + x + 1, use x³ = 1.
-
-**Aprofundamento: interpolação de Lagrange.** Por n + 1 pontos passa um único polinômio de grau até n. Truque frequente: se P tem grau 2 e P(1) = P(2) = 5, então P(x) − 5 = a(x − 1)(x − 2).
-
 **Exemplo resolvido: esconder a constante.** P tem grau 3, coeficiente líder 1, P(1) = 1, P(2) = 2 e P(3) = 3. P(x) − x tem raízes 1, 2, 3: P(x) = (x − 1)(x − 2)(x − 3) + x. P(4) = 6 + 4 = 10.
 
 **Exemplo resolvido: frações parciais com raiz repetida.** (3x + 5)/(x + 1)² = 3/(x + 1) + 2/(x + 1)². Escreva 3x + 5 = 3(x + 1) + 2.
@@ -2661,6 +2653,14 @@ Quociente x² + 2x + 2, resto 9. Confere: P(2) = 8 − 4 + 5 = 9.
 **Exemplo resolvido: soma de coeficientes por partes.** P(x) = (x² − x + 1)¹⁰. Soma de todos: P(1) = 1. Dos de expoente par: [P(1) + P(−1)]/2 = (1 + 3¹⁰)/2 = 29525.
 
 **MDC de polinômios.** O algoritmo de Euclides também vale. As raízes comuns de P e Q são as raízes do MDC. Se P e P' têm MDC de grau maior que 0, P tem raiz múltipla.
+
+**Aprofundamento: divisão pelo método dos coeficientes.** Para achar a e b em x³ + ax + b divisível por (x − 1)²: escreva (x − 1)²(x + c) = x³ + (c − 2)x² + (1 − 2c)x + c. O termo x² é zero, então c = 2, a = −3 e b = 2. Outra saída: P(1) = 0 e P'(1) = 0.
+
+**Aprofundamento: resto por divisor com raízes conhecidas.** Resto de x¹⁰⁰ por x² − 1: é ax + b. Em x = 1: a + b = 1. Em x = −1: −a + b = 1. Então a = 0 e b = 1. Resto 1. Se a raiz é dupla, use também a derivada: resto de xⁿ por (x − 1)² é n(x − 1) + 1.
+
+**Aprofundamento: resto por x² + 1.** Troque x² por −1. x⁵ + 3x³ + 2 vira x − 3x + 2 = −2x + 2. Vale para qualquer relação: por x² + x + 1, use x³ = 1.
+
+**Aprofundamento: interpolação de Lagrange.** Por n + 1 pontos passa um único polinômio de grau até n. Truque frequente: se P tem grau 2 e P(1) = P(2) = 5, então P(x) − 5 = a(x − 1)(x − 2).
 
 **Cartões**
 - Resto por (x + 1)? → P(−1)
@@ -2703,6 +2703,14 @@ Os sinais alternam, começando por menos. Em grau 4: −b/a, c/a, −d/a, e/a.
 
 **Erros comuns:** errar os sinais de Girard; usar o par conjugado quando os coeficientes não são todos reais; esquecer de dividir por a.
 
+**Exemplo resolvido: raízes em PA.** x³ − 9x² + 23x − 15 = 0 tem raízes em PA. A do meio é 9/3 = 3. Divida por x − 3: x² − 6x + 5, raízes 1 e 5. Em PG, o produto dá o cubo da do meio.
+
+**Exemplo resolvido: uma raiz é o dobro.** x² − 6x + c com raízes r e 2r: 3r = 6, r = 2, c = 8.
+
+**Exemplo resolvido: quantas raízes reais?** x³ − 3x + 1 = 0. f' = 0 em x = ±1. f(−1) = 3 e f(1) = −1 têm sinais opostos: três raízes reais. Para x³ − 3x + k, há três raízes distintas quando −2 < k < 2.
+
+**Recíproca, até o fim.** 2x⁴ − 5x³ + 4x² − 5x + 2 = 0. Divida por x²: 2(x² + 1/x²) − 5(x + 1/x) + 4 = 0. Com y = x + 1/x: 2(y² − 2) − 5y + 4 = 0, 2y² − 5y = 0, y = 0 ou 5/2. y = 5/2 dá x = 2 ou 1/2; y = 0 dá x = ±i.
+
 **Aprofundamento: somas simétricas.** Com e₁ = soma, e₂ = produtos dois a dois e e₃ = produto das três raízes:
 - r² + s² + t² = e₁² − 2e₂
 - 1/r + 1/s + 1/t = e₂/e₃
@@ -2719,14 +2727,6 @@ Os sinais alternam, começando por menos. Em grau 4: −b/a, c/a, −d/a, e/a.
 **Aprofundamento: regra de Descartes.** O número de raízes positivas é igual às trocas de sinal nos coeficientes, ou menor por um número par. Em x³ − x² + x − 1: 3 trocas, 3 ou 1 positivas. Trocando x por −x: nenhuma troca, zero raízes negativas.
 
 **Aprofundamento: raízes irracionais em par.** Com coeficientes **racionais**, se 2 + √3 é raiz, 2 − √3 também é. O fator é x² − 4x + 1.
-
-**Exemplo resolvido: raízes em PA.** x³ − 9x² + 23x − 15 = 0 tem raízes em PA. A do meio é 9/3 = 3. Divida por x − 3: x² − 6x + 5, raízes 1 e 5. Em PG, o produto dá o cubo da do meio.
-
-**Exemplo resolvido: uma raiz é o dobro.** x² − 6x + c com raízes r e 2r: 3r = 6, r = 2, c = 8.
-
-**Exemplo resolvido: quantas raízes reais?** x³ − 3x + 1 = 0. f' = 0 em x = ±1. f(−1) = 3 e f(1) = −1 têm sinais opostos: três raízes reais. Para x³ − 3x + k, há três raízes distintas quando −2 < k < 2.
-
-**Recíproca, até o fim.** 2x⁴ − 5x³ + 4x² − 5x + 2 = 0. Divida por x²: 2(x² + 1/x²) − 5(x + 1/x) + 4 = 0. Com y = x + 1/x: 2(y² − 2) − 5y + 4 = 0, 2y² − 5y = 0, y = 0 ou 5/2. y = 5/2 dá x = 2 ou 1/2; y = 0 dá x = ±i.
 
 **Cartões**
 - Produto das raízes em grau 3? → −d/a
@@ -2775,6 +2775,14 @@ Os sinais alternam, começando por menos. Em grau 4: −b/a, c/a, −d/a, e/a.
 
 **Erros comuns:** calcular θ sem olhar o quadrante; dar só uma raiz n-ésima; √(−4) · √(−9) = √36. O certo é 2i · 3i = −6.
 
+**Exemplo resolvido: raiz quadrada.** √(3 + 4i): (a + bi)² = 3 + 4i, a² − b² = 3, 2ab = 4 e a² + b² = 5. a² = 4, b² = 1, mesmo sinal: 2 + i ou −2 − i.
+
+**Exemplo resolvido: raízes quartas de −4.** −4 = 4(cos 180° + i sen 180°). Módulo √2, ângulos 45°, 135°, 225° e 315°: 1 + i, −1 + i, −1 − i e 1 − i. Combina com x⁴ + 4 = (x² + 2x + 2)(x² − 2x + 2).
+
+**Exemplo resolvido: potência com expoente grande.** (√3 + i)¹² = 2¹²(cos 360° + i sen 360°) = 4096. Para (1 + √3 i)ⁿ ser real, n · 60° precisa ser múltiplo de 180°: n múltiplo de 3.
+
+**Rotação.** Girar z de θ em torno de z₀: z' = z₀ + (z − z₀)e^(iθ). Três vértices de triângulo equilátero saem um do outro com θ = 60°.
+
 **Aprofundamento: argumento sem erro de quadrante.** Desenhe o ponto. Para −1 + √3 i: módulo 2, 2º quadrante, ângulo 180° − 60° = 120°. A conta tg θ = −√3 sozinha daria −60°, que está errado.
 
 **Aprofundamento: forma exponencial.** z = r · e^(iθ). Produto soma expoentes; conjugado troca o sinal do ângulo; inverso é (1/r)e^(−iθ). Daí saem
@@ -2786,14 +2794,6 @@ Os sinais alternam, começando por menos. Em grau 4: −b/a, c/a, −d/a, e/a.
 **Aprofundamento: quando z é real ou imaginário puro.** z é real se z = z̄; imaginário puro se z = −z̄ e z ≠ 0. Se |z| = 1, então z + 1/z = 2cos θ é sempre real.
 
 **Aprofundamento: somas com cosseno.** 1 + cos θ + cos 2θ + … é a parte real de uma PG de razão e^(iθ). Caso útil: cos 72° + cos 144° + cos 216° + cos 288° = −1, porque as raízes quintas de 1 somam zero.
-
-**Exemplo resolvido: raiz quadrada.** √(3 + 4i): (a + bi)² = 3 + 4i, a² − b² = 3, 2ab = 4 e a² + b² = 5. a² = 4, b² = 1, mesmo sinal: 2 + i ou −2 − i.
-
-**Exemplo resolvido: raízes quartas de −4.** −4 = 4(cos 180° + i sen 180°). Módulo √2, ângulos 45°, 135°, 225° e 315°: 1 + i, −1 + i, −1 − i e 1 − i. Combina com x⁴ + 4 = (x² + 2x + 2)(x² − 2x + 2).
-
-**Exemplo resolvido: potência com expoente grande.** (√3 + i)¹² = 2¹²(cos 360° + i sen 360°) = 4096. Para (1 + √3 i)ⁿ ser real, n · 60° precisa ser múltiplo de 180°: n múltiplo de 3.
-
-**Rotação.** Girar z de θ em torno de z₀: z' = z₀ + (z − z₀)e^(iθ). Três vértices de triângulo equilátero saem um do outro com θ = 60°.
 
 **Cartões**
 - i¹⁰⁰? → 1
@@ -2895,14 +2895,6 @@ Trocar q por −q troca o sinal das raízes: x³ − 6x + 9 = 0 tem raiz −3.
 - Parar de escrever "lim" antes de substituir.
 - Concluir que o limite não existe só porque f(a) não existe.
 
-**Aprofundamento: usar a definição com ε e δ.** Prove que lim (3x − 1) = 5 em x → 2. |3x − 1 − 5| = 3|x − 2| < ε quando |x − 2| < ε/3. Escolha δ = ε/3. O caminho é sempre: simplifique |f(x) − L| até aparecer |x − a|.
-
-**Aprofundamento: racionalizar em cima e embaixo.** lim (√(x + 7) − 3)/(√(x + 2) − 2), em x → 2. Multiplique pelos dois conjugados: [(x − 2)(√(x + 2) + 2)]/[(x − 2)(√(x + 7) + 3)] → 4/6 = 2/3.
-
-**Aprofundamento: trocar a variável.** lim (³√x − 1)/(√x − 1), em x → 1. Faça x = t⁶: (t² − 1)/(t³ − 1) = (t + 1)/(t² + t + 1) → 2/3. Escolha o expoente que mata todas as raízes.
-
-**Aprofundamento: reconhecer uma derivada.** lim [f(a + h) − f(a)]/h é f'(a). Então lim (2ʰ − 1)/h é a derivada de 2ˣ em 0, ln 2. E lim (√(9 + h) − 3)/h é a derivada de √x em 9, 1/6. Muita indeterminação vira uma linha.
-
 **Exemplo resolvido: parâmetros.** Ache a e b para que lim (x² + ax + b)/(x − 1) = 5, em x → 1. O numerador precisa zerar: 1 + a + b = 0. Então ele é (x − 1)(x − b), limite 1 − b = 5: b = −4, a = 3.
 
 **Exemplo resolvido: laterais com módulo.** lim |x − 2|/(x² − 4), em x → 2. Pela direita: 1/(x + 2) → 1/4. Pela esquerda: −1/4. Não existe.
@@ -2918,6 +2910,14 @@ Trocar q por −q troca o sinal das raízes: x³ − 6x + 9 = 0 tem raiz −3.
 | raízes de índices diferentes | trocar x por potência |
 | seno ou tangente perto de 0 | sen u/u |
 | número sobre 0 | sinal pelos lados |
+
+**Aprofundamento: usar a definição com ε e δ.** Prove que lim (3x − 1) = 5 em x → 2. |3x − 1 − 5| = 3|x − 2| < ε quando |x − 2| < ε/3. Escolha δ = ε/3. O caminho é sempre: simplifique |f(x) − L| até aparecer |x − a|.
+
+**Aprofundamento: racionalizar em cima e embaixo.** lim (√(x + 7) − 3)/(√(x + 2) − 2), em x → 2. Multiplique pelos dois conjugados: [(x − 2)(√(x + 2) + 2)]/[(x − 2)(√(x + 7) + 3)] → 4/6 = 2/3.
+
+**Aprofundamento: trocar a variável.** lim (³√x − 1)/(√x − 1), em x → 1. Faça x = t⁶: (t² − 1)/(t³ − 1) = (t + 1)/(t² + t + 1) → 2/3. Escolha o expoente que mata todas as raízes.
+
+**Aprofundamento: reconhecer uma derivada.** lim [f(a + h) − f(a)]/h é f'(a). Então lim (2ʰ − 1)/h é a derivada de 2ˣ em 0, ln 2. E lim (√(9 + h) − 3)/h é a derivada de √x em 9, 1/6. Muita indeterminação vira uma linha.
 
 **Cartões**
 - Limite existe quando? → laterais iguais e finitas
@@ -2969,6 +2969,14 @@ Trocar q por −q troca o sinal das raízes: x³ − 6x + 9 = 0 tem raiz −3.
 
 **Erros comuns:** esquecer o módulo em −∞; achar que 1^∞ é 1; usar sen x/x → 1 com x → ∞, em que o limite é 0.
 
+**Exemplo resolvido: juntar pedaços.** f(x) = ax + 1 para x ≤ 2 e x² − a para x > 2. Continuidade: 2a + 1 = 4 − a, a = 1.
+
+**Exemplo resolvido: assíntota oblíqua.** f(x) = (x² + 3x)/(x − 1). Divida: x + 4 + 4/(x − 1). Assíntotas y = x + 4 e x = 1.
+
+**Exemplo resolvido: ponto fixo.** cos x = x tem solução entre 0 e 1. g(x) = cos x − x é contínua, g(0) = 1 e g(1) = 0,54 − 1 < 0. Pelo valor intermediário, há raiz. Como g decresce ali, é única.
+
+**Potências no infinito com expoente.** (2ⁿ + 3ⁿ)^(1/n) → 3: coloque o maior em evidência, 3 · ((2/3)ⁿ + 1)^(1/n).
+
 **Aprofundamento: 1^∞ em uma linha.** Se f → 1 e g → ∞, então lim f^g = e^L, com L = lim g · (f − 1). Exemplo: ((x + 2)/(x − 1))ˣ no infinito. f − 1 = 3/(x − 1), vezes x → 3. Limite e³.
 
 **Aprofundamento: comparar por equivalentes.** Perto de 0: sen u ~ u, tg u ~ u, 1 − cos u ~ u²/2, eᵘ − 1 ~ u, ln(1 + u) ~ u. Em produto e quociente, pode trocar. Em soma e diferença, não: (tg x − sen x)/x³ não é (x − x)/x³. O certo: tg x(1 − cos x)/x³ → 1/2.
@@ -2983,14 +2991,6 @@ Trocar q por −q troca o sinal das raízes: x³ − 6x + 9 = 0 tem raiz −3.
 | Oscilante | não se decide | sen(1/x) em 0 |
 
 **Aprofundamento: teorema de Weierstrass.** Contínua num intervalo **fechado e limitado** tem máximo e mínimo. Em intervalo aberto pode falhar: x em (0, 1) não atinge nenhum dos dois.
-
-**Exemplo resolvido: juntar pedaços.** f(x) = ax + 1 para x ≤ 2 e x² − a para x > 2. Continuidade: 2a + 1 = 4 − a, a = 1.
-
-**Exemplo resolvido: assíntota oblíqua.** f(x) = (x² + 3x)/(x − 1). Divida: x + 4 + 4/(x − 1). Assíntotas y = x + 4 e x = 1.
-
-**Exemplo resolvido: ponto fixo.** cos x = x tem solução entre 0 e 1. g(x) = cos x − x é contínua, g(0) = 1 e g(1) = 0,54 − 1 < 0. Pelo valor intermediário, há raiz. Como g decresce ali, é única.
-
-**Potências no infinito com expoente.** (2ⁿ + 3ⁿ)^(1/n) → 3: coloque o maior em evidência, 3 · ((2/3)ⁿ + 1)^(1/n).
 
 **Cartões**
 - (1 + 2/x)ˣ no infinito? → e²
@@ -3056,6 +3056,12 @@ Raiz e fração viram potência: √x = x^(1/2) → 1/(2√x); 1/x = x⁻¹ → 
 - Derivar eˣ como xeˣ⁻¹.
 - Trocar a ordem no quociente: começa pela derivada de cima.
 
+**Exemplo resolvido: função igual à derivada.** Em que x vale f'(x) = f(x), se f(x) = √(4 − x²)? −x/√(4 − x²) = √(4 − x²), −x = 4 − x², x² − x − 4 = 0, x = (1 ± √17)/2. O domínio de f' é −2 < x < 2. (1 + √17)/2 ≈ 2,56 está fora. Resposta: (1 − √17)/2 ≈ −1,56.
+
+**Exemplo resolvido: tangente por ponto de fora.** Retas por (0, −4) tangentes a y = x². Em x = a: y = 2ax − a². Passando por (0, −4): a² = 4, a = ±2. Retas y = 4x − 4 e y = −4x − 4.
+
+**Exemplo resolvido: implícita com segunda derivada.** x² + y² = 25, y' = −x/y. y'' = −(y − xy')/y² = −(y² + x²)/y³ = −25/y³.
+
 **Aprofundamento: derivar pela definição.** f(x) = 1/x: [1/(x + h) − 1/x]/h = −1/(x(x + h)) → −1/x². f(x) = √x: multiplique pelo conjugado, 1/(√(x + h) + √x) → 1/(2√x). Vale treinar: a prova pode pedir o limite disfarçado.
 
 **Aprofundamento: derivada da inversa.** (f⁻¹)'(b) = 1/f'(a), em que f(a) = b. Se f(x) = x³ + x, f(1) = 2 e f'(1) = 4, então (f⁻¹)'(2) = 1/4, sem achar a inversa.
@@ -3069,12 +3075,6 @@ Raiz e fração viram potência: √x = x^(1/2) → 1/(2√x); 1/x = x⁻¹ → 
 **Aprofundamento: logarítmica.** Para produtos grandes ou expoente variável, tire ln antes. y = x^(sen x): y'/y = cos x · ln x + sen x/x. Regra geral: (f^g)' = f^g · [g' ln f + g f'/f].
 
 **Aprofundamento: junta que é derivável.** f(x) = x² para x ≤ 1 e ax + b para x > 1. Contínua: a + b = 1. Derivável: a = 2. Então b = −1. A reta é a tangente da parábola em 1.
-
-**Exemplo resolvido: função igual à derivada.** Em que x vale f'(x) = f(x), se f(x) = √(4 − x²)? −x/√(4 − x²) = √(4 − x²), −x = 4 − x², x² − x − 4 = 0, x = (1 ± √17)/2. O domínio de f' é −2 < x < 2. (1 + √17)/2 ≈ 2,56 está fora. Resposta: (1 − √17)/2 ≈ −1,56.
-
-**Exemplo resolvido: tangente por ponto de fora.** Retas por (0, −4) tangentes a y = x². Em x = a: y = 2ax − a². Passando por (0, −4): a² = 4, a = ±2. Retas y = 4x − 4 e y = −4x − 4.
-
-**Exemplo resolvido: implícita com segunda derivada.** x² + y² = 25, y' = −x/y. y'' = −(y − xy')/y² = −(y² + x²)/y³ = −25/y³.
 
 **Cartões**
 - Derivada de ln(x² + 1)? → 2x/(x² + 1)
@@ -3133,6 +3133,14 @@ Retângulo de perímetro 20: A = x(10 − x), A' = 10 − 2x = 0, x = 5, área 2
 
 **Erros comuns:** usar L'Hôpital sem indeterminação; achar que f' = 0 garante extremo (x³ em 0); esquecer as pontas.
 
+**Exemplo resolvido: lata econômica.** Cilindro fechado de volume V com a menor área. A = 2πr² + 2V/r. A' = 4πr − 2V/r² = 0, V = 2πr³, e h = V/(πr²) = 2r. A altura é igual ao diâmetro.
+
+**Exemplo resolvido: maior retângulo sob a parábola.** y = 12 − x², base no eixo x. A = 2x(12 − x²), A' = 24 − 6x² = 0, x = 2, área 4 · 8 = 32.
+
+**Exemplo resolvido: escada que escorrega.** Escada de 5 m; o pé se afasta a 1 m/s. Quando o pé está a 3 m, a que velocidade desce o topo? x² + y² = 25, 2xx' + 2yy' = 0, y' = −3 · 1/4 = −0,75 m/s.
+
+**Exemplo resolvido: cone enchendo.** Cone de vértice para baixo, altura igual ao diâmetro, recebe 2 m³/min. r = h/2, V = πh³/12, V' = πh²h'/4. Com h = 2: h' = 2/π m/min. Elimine r **antes** de derivar.
+
 **Aprofundamento: outras formas de L'Hôpital.** Para 0⁰, 1^∞ e ∞⁰, use ln. lim xˣ em x → 0⁺: ln y = x ln x → 0, então y → 1. lim x^(1/x) no infinito: (ln x)/x → 0, então 1. Quando L'Hôpital **não** serve: (x + sen x)/x no infinito; derivando, 1 + cos x não tem limite. Mas a conta direta dá 1.
 
 **Aprofundamento: Taylor para limites.** (sen x − x)/x³: sen x = x − x³/6 + …, então −1/6. (eˣ − 1 − x − x²/2)/x³ → 1/6. Costuma ser mais rápido que três L'Hôpital.
@@ -3146,14 +3154,6 @@ Retângulo de perímetro 20: A = x(10 − x), A' = 10 − 2x = 0, x = 5, área 2
 Em f(x) = x · e^(−x): f' = (1 − x)e^(−x), máximo em (1, 1/e); f'' = (x − 2)e^(−x), inflexão em x = 2; vai a 0 no infinito. Com x · ln x: mínimo em x = 1/e, valor −1/e, e f → 0 quando x → 0⁺.
 
 **Aprofundamento: valor médio na prática.** Se |f'| ≤ M, então |f(b) − f(a)| ≤ M|b − a|. Prova que |sen a − sen b| ≤ |a − b|. E Rolle: se f(a) = f(b), a derivada zera no meio. Consequência: entre duas raízes de f há uma raiz de f'. Se f' tem só uma raiz, f tem no máximo duas.
-
-**Exemplo resolvido: lata econômica.** Cilindro fechado de volume V com a menor área. A = 2πr² + 2V/r. A' = 4πr − 2V/r² = 0, V = 2πr³, e h = V/(πr²) = 2r. A altura é igual ao diâmetro.
-
-**Exemplo resolvido: maior retângulo sob a parábola.** y = 12 − x², base no eixo x. A = 2x(12 − x²), A' = 24 − 6x² = 0, x = 2, área 4 · 8 = 32.
-
-**Exemplo resolvido: escada que escorrega.** Escada de 5 m; o pé se afasta a 1 m/s. Quando o pé está a 3 m, a que velocidade desce o topo? x² + y² = 25, 2xx' + 2yy' = 0, y' = −3 · 1/4 = −0,75 m/s.
-
-**Exemplo resolvido: cone enchendo.** Cone de vértice para baixo, altura igual ao diâmetro, recebe 2 m³/min. r = h/2, V = πh³/12, V' = πh²h'/4. Com h = 2: h' = 2/π m/min. Elimine r **antes** de derivar.
 
 **Cartões**
 - f' = 0 e f'' > 0? → mínimo local
@@ -3277,6 +3277,12 @@ Atalho: ∫g'/g dx = ln|g| + C. ∫tg x dx = −ln|cos x| + C.
 
 **Erros comuns:** esquecer o C; ∫1/x como x⁰/0; trocar x por u e deixar um x perdido; sinal de sen e cos.
 
+**Exemplo resolvido: raiz como variável.** ∫dx/(1 + √x): u = √x, dx = 2u du, ∫2u/(1 + u) du = 2u − 2 ln(1 + u). Resposta: 2√x − 2 ln(1 + √x) + C.
+
+**Exemplo resolvido: exponencial no denominador.** ∫dx/(1 + eˣ): multiplique por e^(−x): ∫e^(−x)/(e^(−x) + 1) dx = −ln(1 + e^(−x)) + C.
+
+**Tabela por partes.** Para polinômio vezes exponencial, derive uma coluna até zero, integre a outra e alterne sinais. ∫x²eˣ dx = eˣ(x² − 2x + 2) + C.
+
 **Aprofundamento: potências de seno e cosseno.** Se um expoente é ímpar, separe um fator e use sen² + cos² = 1. ∫sen³x dx = ∫(1 − cos²x) sen x dx = −cos x + (cos³x)/3 + C. Se os dois são pares, use arco metade.
 
 **Aprofundamento: substituição trigonométrica**
@@ -3299,12 +3305,6 @@ Atalho: ∫g'/g dx = ln|g| + C. ∫tg x dx = −ln|cos x| + C.
 3. Raiz simples: A/(x − r). Repetida: A/(x − r) + B/(x − r)². Quadrático sem raiz: (Ax + B)/(…).
 
 Exemplo: ∫(x + 3)/(x + 1) dx = ∫(1 + 2/(x + 1)) dx = x + 2 ln|x + 1| + C. Some e subtraia em vez de dividir no papel.
-
-**Exemplo resolvido: raiz como variável.** ∫dx/(1 + √x): u = √x, dx = 2u du, ∫2u/(1 + u) du = 2u − 2 ln(1 + u). Resposta: 2√x − 2 ln(1 + √x) + C.
-
-**Exemplo resolvido: exponencial no denominador.** ∫dx/(1 + eˣ): multiplique por e^(−x): ∫e^(−x)/(e^(−x) + 1) dx = −ln(1 + e^(−x)) + C.
-
-**Tabela por partes.** Para polinômio vezes exponencial, derive uma coluna até zero, integre a outra e alterne sinais. ∫x²eˣ dx = eˣ(x² − 2x + 2) + C.
 
 **Cartões**
 - ∫1/x dx? → ln|x| + C
@@ -3356,6 +3356,14 @@ y = x e y = x²: cruzam em 0 e 1, e a reta fica em cima. ∫₀¹ (x − x²) dx
 
 **Erros comuns:** somar área negativa como se fosse positiva; manter limites antigos após a substituição; fazer F(a) − F(b).
 
+**Exemplo resolvido: área com troca de curva.** Entre y = x³ e y = x: cruzam em −1, 0 e 1. De −1 a 0, x³ está em cima; de 0 a 1, x está. Área 2 · (1/2 − 1/4) = 1/2. Quem integra direto de −1 a 1 acha 0.
+
+**Exemplo resolvido: integrar em y.** Área entre x = y² e x = y + 2. Cruzam em y = −1 e y = 2. ∫ de −1 a 2 de (y + 2 − y²) dy = 9/2. Em x, seriam duas integrais.
+
+**Exemplo resolvido: módulo.** ∫₀³ |x − 1| dx: dois triângulos, 1/2 + 2 = 5/2. Desenhar vence calcular.
+
+**Exemplo resolvido: divisão antes.** ∫₀¹ x²/(x + 1) dx = ∫₀¹ (x − 1 + 1/(x + 1)) dx = 1/2 − 1 + ln 2 = ln 2 − 1/2.
+
 **Aprofundamento: simetria que resolve tudo.** ∫ de 0 a a de f(x) dx = ∫ de 0 a a de f(a − x) dx. Exemplo: I = ∫ de 0 a π/2 de sen x/(sen x + cos x) dx. Trocando x por π/2 − x, o seno vira cosseno. Somando as duas versões: 2I = π/2, I = π/4.
 
 **Aprofundamento: soma de Riemann.** lim (1/n) Σ f(k/n), de k = 1 a n, é ∫₀¹ f(x) dx. Então lim (1² + 2² + … + n²)/n³ = ∫₀¹ x² dx = 1/3. E lim (1/(n + 1) + … + 1/(2n)) = ∫₀¹ dx/(1 + x) = ln 2.
@@ -3370,14 +3378,6 @@ y = x e y = x²: cruzam em 0 e 1, e a reta fica em cima. ∫₀¹ (x − x²) dx
 y = x² de 0 a 1 em torno do eixo y: 2π∫₀¹ x³ dx = π/2.
 
 **Aprofundamento: comprimento de arco.** L = ∫√(1 + f'(x)²) dx. Para y = (2/3)x^(3/2) de 0 a 3: f' = √x, L = ∫₀³ √(1 + x) dx = (2/3)(8 − 1) = 14/3.
-
-**Exemplo resolvido: área com troca de curva.** Entre y = x³ e y = x: cruzam em −1, 0 e 1. De −1 a 0, x³ está em cima; de 0 a 1, x está. Área 2 · (1/2 − 1/4) = 1/2. Quem integra direto de −1 a 1 acha 0.
-
-**Exemplo resolvido: integrar em y.** Área entre x = y² e x = y + 2. Cruzam em y = −1 e y = 2. ∫ de −1 a 2 de (y + 2 − y²) dy = 9/2. Em x, seriam duas integrais.
-
-**Exemplo resolvido: módulo.** ∫₀³ |x − 1| dx: dois triângulos, 1/2 + 2 = 5/2. Desenhar vence calcular.
-
-**Exemplo resolvido: divisão antes.** ∫₀¹ x²/(x + 1) dx = ∫₀¹ (x − 1 + 1/(x + 1)) dx = 1/2 − 1 + ln 2 = ln 2 − 1/2.
 
 **Cartões**
 - Derivada de ∫₀ˣ cos(t²) dt? → cos(x²)
@@ -3439,9 +3439,9 @@ Se o ponto ruim está no **meio**, parta em duas, e as duas precisam convergir. 
 
 **Comparar sem calcular.** Se 0 ≤ f ≤ g e ∫g converge, ∫f converge. ∫ de 1 a ∞ de sen²x/x² dx converge, porque é menor que 1/x².
 
-**Aprofundamento: equação diferencial separável.** y' = ky: dy/y = k dx, y = Ce^(kx). y' = xy com y(0) = 2: ln y = x²/2 + c, y = 2e^(x²/2). Separe, integre, use a condição inicial.
-
 **Erros comuns:** integrar por cima de um ponto onde a função explode; escrever ∞ − ∞ = 0; esquecer de trocar os limites.
+
+**Aprofundamento: equação diferencial separável.** y' = ky: dy/y = k dx, y = Ce^(kx). y' = xy com y(0) = 2: ln y = x²/2 + c, y = 2e^(x²/2). Separe, integre, use a condição inicial.
 
 **Cartões**
 - ∫ de 1 a ∞ de 1/xᵖ converge quando? → p > 1
@@ -3549,11 +3549,11 @@ Com *to have* + particípio, o fato é anterior ao relato.
 | inscribed, circumscribed | inscrito, circunscrito |
 | twice as many as | o dobro de |
 
-**Aprofundamento: ler um resumo de artigo (abstract).** Quase sempre segue: contexto → problema → o que fizemos → resultado → por que importa. Ache o *we* ou *here* que apresenta o que é novo: *Here we show…*
-
 **Treino que rende.** Uma notícia da Nature por semana, 10 minutos. Escreva uma frase com a ideia central e duas alternativas falsas usando as armadilhas da tabela. Fazer a pegadinha ensina a enxergá-la.
 
 **Erros comuns:** traduzir palavra por palavra; escolher a opção que repete palavras do texto; ignorar o *not* ou o *incorrect* no enunciado.
+
+**Aprofundamento: ler um resumo de artigo (abstract).** Quase sempre segue: contexto → problema → o que fizemos → resultado → por que importa. Ache o *we* ou *here* que apresenta o que é novo: *Here we show…*
 
 **Cartões**
 - "He is said to have left" indica o quê? → que a saída aconteceu antes do relato
@@ -3620,9 +3620,9 @@ Conclusão prática: **largura vence profundidade**. São muitos temas para 16 q
 
 **Véspera e dia.** Fórmulas e caderno de erros por 1 hora, nada novo. Dormir vale mais que a última lista. Separe documento, caneta e o trajeto na noite anterior.
 
-**Aprofundamento: treinar no tempo.** Monte minissimulados de 4 questões de temas diferentes, 22 minutos. Misturar temas é mais difícil que fazer 10 iguais, e é exatamente o que a prova faz: ela não avisa de que módulo a questão veio.
-
 **Erros comuns:** gastar 15 minutos por orgulho; não ler todas antes; passar o gabarito com pressa; fazer simulado sem corrigir.
+
+**Aprofundamento: treinar no tempo.** Monte minissimulados de 4 questões de temas diferentes, 22 minutos. Misturar temas é mais difícil que fazer 10 iguais, e é exatamente o que a prova faz: ela não avisa de que módulo a questão veio.
 
 **Cartões**
 - Tempo médio por questão, com 16 em 90 min? → cerca de 5 min 30 s
@@ -3700,14 +3700,43 @@ São as 13 trilhas do meu cronograma antigo consolidadas em 30 módulos, em uma 
 
 **Erros comuns:** chamar armazenamento de memória; achar que mais GHz sempre ganha; comprar RAM de tipo errado.
 
+**Exemplo resolvido: onde está o gargalo?** Abra o monitor de recursos durante o travamento.
+- CPU em 100% e disco parado: conta pesada. Mais núcleos só ajudam se o programa usa várias threads.
+- CPU baixa e disco em 100%: espera por disco. Se a RAM também está cheia, a culpa é da falta de RAM.
+- Tudo baixo e ainda lento: rede, ou programa esperando outro serviço.
+
+Trocar peça sem medir é gastar no escuro.
+
+**Quanto cada nível demora, em ordem de grandeza**
+
+| Acesso | Tempo aproximado |
+| --- | --- |
+| Cache L1 | 1 ns |
+| RAM | 100 ns |
+| SSD NVMe | dezenas a cem µs |
+| HD | cerca de 10 ms |
+| Ida e volta a outro continente | mais de 100 ms |
+
+Se um acesso ao L1 fosse 1 segundo, a RAM seria quase 2 minutos, e o HD, quase 4 meses.
+
+**RAID em uma linha cada.** 0: soma velocidade, sem proteção. 1: espelho. 5: aguenta perder 1 disco. 6: aguenta 2. 10: espelho com divisão. RAID mantém o sistema no ar; **não é backup**, porque apagar vale para todos os discos.
+
+**Aprofundamento: latência não é largura de banda.** Latência é quanto demora para começar a chegar; banda é quanto chega por segundo. Um caminhão cheio de discos tem banda enorme e latência péssima. Abrir mil arquivos pequenos sofre com latência; copiar um filme depende de banda.
+
+**Aprofundamento: lei de Amdahl.** Se uma parte p do programa pode ser paralela, com n núcleos o ganho é 1/((1 − p) + p/n). Com p = 90% e infinitos núcleos, o máximo é 10 vezes. A parte que não divide manda.
+
 **Cartões**
 - O que se perde ao desligar? → o conteúdo da RAM
 - Por que NVMe é mais rápido que SATA? → usa PCI Express, com mais banda e paralelismo
 - Muito swap indica o quê? → falta de RAM
+- Latência ou banda: abrir mil arquivos pequenos sofre com qual? → latência
+- RAID 5 aguenta perder quantos discos? → 1
+- RAID é backup? → não
+- O que limita o ganho com mais núcleos? → a parte que não pode ser paralela
 
 **Fontes:** CS:APP https://csapp.cs.cmu.edu/ · Ben Eater https://eater.net/
 
-**Exercícios:** (1) Anote CPU, núcleos, RAM e tipo de disco do seu PC. (2) O PC trava com muitas abas e o disco fica em 100%. Qual peça investigar primeiro? [RAM insuficiente, usando o disco como apoio]
+**Exercícios:** (1) Anote CPU, núcleos, RAM e tipo de disco do seu PC. (2) O PC trava com muitas abas e o disco fica em 100%. Qual peça investigar primeiro? [RAM insuficiente, usando o disco como apoio] (3) CPU em 10%, RAM em 98% e disco em 100%. Qual a melhor troca? [Mais RAM. O disco está cobrindo a falta de memória.] (4) Um programa é 80% paralelo. Qual o ganho com 4 núcleos? E o máximo possível? [2,5 vezes. O máximo é 5 vezes. 1/(0,2 + 0,8/4) e 1/0,2.] (5) Quatro discos de 2 TB em RAID 5 dão quanto espaço útil? E em RAID 10? [6 TB e 4 TB.] (6) Por que o TRIM atrapalha a perícia? [O SSD pode limpar os blocos apagados antes da coleta.]
 
 #### B1.2 Montar, instalar e cuidar
 ▶ BBWiEfuhz1c · PMPo5rxeGEo · snbqeMDE7m0 · iEp4lEOxNU0 · a3_bhBpc05w
@@ -3741,12 +3770,38 @@ São as 13 trilhas do meu cronograma antigo consolidadas em 30 módulos, em uma 
 
 **Erros comuns:** ligar o monitor na placa-mãe tendo placa de vídeo; esquecer o cabo da CPU; achar que snapshot substitui backup.
 
+**Roteiro para PC que não liga**
+1. Tomada, botão da fonte e cabos. Teste outra tomada.
+2. Deixe só o mínimo: placa-mãe, CPU, uma memória e o vídeo.
+3. Ouça os bipes ou veja os LEDs de diagnóstico no manual.
+4. Troque **uma coisa por vez** e anote.
+
+Mudar três coisas juntas até funcionar não ensina qual era o defeito.
+
+**GPT e MBR**
+
+| | MBR | GPT |
+| --- | --- | --- |
+| Tamanho máximo, com setor de 512 bytes | cerca de 2 TiB | muito maior |
+| Partições | 4 primárias | 128 no Windows |
+| Cópia da tabela | não | sim, no fim do disco |
+
+**Backup, no concreto.** Defina dois números. **RPO:** quanto de trabalho aceito perder? **RTO:** quanto tempo aceito ficar parado? RPO de 1 dia pede cópia diária. Contra ransomware, uma das cópias precisa ficar desligada ou impossível de alterar.
+
+**Aprofundamento: cadeia de confiança.** Cada etapa confere a próxima antes de passar o bastão: firmware confere o carregador, que confere o kernel. O **TPM** é um chip que guarda medidas (hashes) dessas etapas e chaves. O BitLocker pode soltar a chave do disco só se as medidas forem as esperadas. Por isso ele pede a chave de recuperação depois de certas mudanças no firmware.
+
+**Aprofundamento: tipos de cópia.** Completa copia tudo. Incremental copia o que mudou desde a última cópia: ocupa pouco e precisa de toda a corrente para restaurar. Diferencial copia o que mudou desde a última **completa**: ocupa mais e restaura com duas peças.
+
 **Cartões**
 - Quem carrega o kernel? → o carregador de inicialização
 - Regra 3-2-1? → 3 cópias, 2 mídias, 1 fora
 - Para que conferir o hash da ISO? → ter certeza de que não foi alterada
+- O que o TPM guarda? → chaves e medidas do processo de inicialização
+- RPO? → quanto de dado aceito perder
+- RTO? → quanto tempo aceito ficar parado
+- Restaurar uma diferencial precisa de quê? → da última completa e da última diferencial
 
-**Exercícios:** (1) Desenhe o caminho do botão de ligar até a área de trabalho.
+**Exercícios:** (1) Desenhe o caminho do botão de ligar até a área de trabalho. (2) Faço backup completo no domingo e incremental todo dia. O disco morre na quinta de manhã. O que preciso para restaurar? [A completa de domingo e as incrementais de segunda, terça e quarta.] (3) Só tenho uma pasta sincronizada na nuvem. Que riscos continuam? [Apagar ou cifrar arquivos se espalha para a nuvem, e tudo depende de uma conta só.] (4) O BitLocker pediu a chave de recuperação depois de uma atualização da BIOS. É ataque? [Provavelmente não: as medidas do TPM mudaram. Vale confirmar que a atualização foi sua.]
 
 #### B1.3 Binário, portas lógicas e CPU por dentro
 ▶ 1GSjbWt0c9M · gI-qXk7XojA · 1I5ZMmrOfnA · fpnE6UAfbtU · FZGugFqdr60 · zltgXvg6r3k · rtAlC5J1U40 · TQCr9RV7twk
@@ -3782,14 +3837,42 @@ NOT inverte. Só com NAND dá para construir todas. Meio somador: a soma é XOR 
 
 **Erros comuns:** confundir bit com byte (internet de 100 Mbps baixa cerca de 12,5 MB/s); ler hexadecimal como decimal.
 
+**Exemplo resolvido: ler um número em hexadecimal.** 0x2F = 2 · 16 + 15 = 47. Em binário, dígito por dígito: 0010 1111. Para voltar, junte de 4 em 4 a partir da direita: 110 1011 é 0110 1011 = 0x6B = 107.
+
+**Exemplo resolvido: −5 em 8 bits.** 5 é 0000 0101. Inverta: 1111 1010. Some 1: 1111 1011 = 0xFB. Confira: 251 − 256 = −5.
+
+**Operações com bits**
+
+| Quero | Faço |
+| --- | --- |
+| Ligar o bit k | `x \| (1 << k)` |
+| Desligar o bit k | `x & ~(1 << k)` |
+| Testar o bit k | `(x >> k) & 1` |
+| Multiplicar por 2ᵏ | `x << k` |
+
+É assim que se calculam máscara de rede, permissões e campos de protocolos: endereço E máscara dá a rede.
+
+**Ordem dos bytes (endianness).** 0x12345678 em **little-endian** fica 78 56 34 12; em **big-endian**, 12 34 56 78. PCs comuns usam little; a rede usa big. Num editor hexadecimal, trocar isso faz você ler tamanho e data errados.
+
+**Assinaturas de arquivo.** Os primeiros bytes contam o tipo real, mesmo com a extensão trocada: `FF D8 FF` JPEG, `89 50 4E 47` PNG, `25 50 44 46` PDF, `50 4B 03 04` ZIP e também docx, `4D 5A` executável do Windows.
+
+**Aprofundamento: ponto flutuante por dentro.** 32 bits: 1 de sinal, 8 de expoente, 23 de fração. Valor: ± 1,fração · 2^(expoente − 127). Dá cerca de 7 dígitos decimais; o de 64 bits, cerca de 15. Compare com tolerância: `abs(a - b) < 1e-9`, nunca `a == b`.
+
+**Aprofundamento: execução especulativa.** A CPU chuta o caminho de um `if` e adianta o trabalho. Se errar, desfaz, mas deixa rastro no cache. Foi o que Spectre e Meltdown exploraram em 2018: otimização também é superfície de ataque.
+
 **Cartões**
 - 1010 em decimal? → 10
 - Quantos bits tem um dígito hexadecimal? → 4
 - Por que 0.1 + 0.2 não dá 0.3? → 0,1 não tem forma binária finita
+- 0x2F em decimal? → 47
+- Primeiros bytes de um executável do Windows? → 4D 5A
+- PCs comuns usam que ordem de bytes? → little-endian
+- Como comparar dois decimais? → com tolerância
+- −1 em 8 bits, em hexadecimal? → FF
 
 **Fontes:** Nand2Tetris https://www.nand2tetris.org/
 
-**Exercícios:** (1) 13 em binário e 255 em hexadecimal. [1101 e FF] (2) Quantos valores cabem em 8 bits? [256]
+**Exercícios:** (1) 13 em binário e 255 em hexadecimal. [1101 e FF] (2) Quantos valores cabem em 8 bits? [256] (3) Escreva 200 em binário e em hexadecimal. [1100 1000 e C8.] (4) Quanto vale 1111 0110 em complemento de dois, 8 bits? [−10. 246 − 256.] (5) Os bytes 10 27 00 00, em little-endian, valem quanto? [10.000. É 0x2710.] (6) "foto.jpg" começa com 4D 5A. O que você conclui? [É um executável do Windows com a extensão trocada. Não abra.] (7) 192.168.1.70 E 255.255.255.192: calcule só o último número. [64. 0100 0110 E 1100 0000 = 0100 0000.]
 
 ### B2. Lógica e algoritmos (16h)
 📖 3b24e8bf244581888593cfb71f7e32ab
@@ -3836,12 +3919,41 @@ A ordem importa: a primeira verdadeira ganha.
 
 **Erros comuns:** trocar `=` por `==`; escrever `10 < x < 20` em linguagem que não aceita; esquecer a divisão por zero; somar texto que parece número.
 
+**Exemplo resolvido: do problema ao código.** "Calcule o preço com desconto: 10% acima de R$ 100 e 20% acima de R$ 500."
+1. Entra: preço. Sai: preço final.
+2. À mão: 50 fica 50; 200 fica 180; 1000 fica 800.
+3. Limites: 100 e 500 exatos. "Acima" exclui o próprio valor.
+
+```python
+def com_desconto(preco):
+    if preco < 0:
+        raise ValueError("preço negativo")
+    if preco > 500:
+        return preco * 0.80
+    if preco > 100:
+        return preco * 0.90
+    return preco
+```
+O caso mais restrito vem primeiro. Se `preco > 100` viesse antes, ninguém chegaria aos 20%.
+
+**Curto-circuito.** Em `a e b`, se a é falso, b nem é avaliado. Por isso `n != 0 and total / n > 5` é seguro, e na ordem contrária quebra.
+
+**Saída antecipada.** Trate os casos inválidos no começo e saia. O caminho principal fica sem cinco níveis de recuo.
+
+**Aprofundamento: tabela de decisão.** Com 3 condições de sim ou não, há 8 combinações. Liste todas e escreva a resposta de cada uma antes de programar. As linhas em que você hesita são perguntas para quem pediu.
+
+**Aprofundamento: invariante.** Uma frase que é sempre verdade num ponto do programa, como "saldo nunca é negativo". Escreva-a com `assert`: se quebrar, você descobre perto da causa.
+
 **Cartões**
 - Resto de n por 2 serve para? → saber se é par
 - Diferença entre = e ==? → guardar e comparar
 - Três testes que sempre valem? → zero, negativo e vazio
+- Em `a and b`, quando b não é avaliado? → quando a é falso
+- Faixas de desconto: qual testar primeiro? → a mais restrita
+- 4 condições de sim ou não dão quantos casos? → 16
+- O que é invariante? → algo que deve ser sempre verdade naquele ponto
 
-**Exercícios:** (1) Dizer se um ano é bissexto. [divisível por 4 e não por 100, ou divisível por 400]
+**Exercícios:** (1) Dizer se um ano é bissexto. [divisível por 4 e não por 100, ou divisível por 400] (2) Que valor sai de com_desconto(500)? [450. 500 não é maior que 500.] (3) Reescreva sem o NÃO: NÃO (idade >= 18 E tem_ingresso). [idade < 18 OU não tem ingresso.] (4) Troque os valores de a e b sem perder nenhum. [Guarde um em uma variável auxiliar: t = a; a = b; b = t. Em Python: a, b = b, a.] (5) Escreva a condição para três lados formarem um triângulo. [a + b > c e a + c > b e b + c > a.] (6) Converta 7.384 segundos em horas, minutos e segundos. [2 h 3 min 4 s. 7384 // 3600 = 2; o resto, 184, dá 3 min e 4 s.]
 
 #### B2.2 Repetição, funções, vetores e matrizes
 ▶ U5PnCt58Q68 · fP49L1i_-HU · WJQz20i7CyI · -nNx7e8GzHQ · j9473xQ39vY · hkE9WrjpAAk
@@ -3885,12 +3997,51 @@ para cada x em v:
 
 **Erros comuns:** começar em 1 e perder o primeiro item; usar `<=` no tamanho; mudar a lista enquanto a percorre; função que faz cinco coisas.
 
+**Exemplo resolvido: segundo maior, em uma passada**
+```python
+def segundo_maior(v):
+    maior = segundo = None
+    for x in v:
+        if maior is None or x > maior:
+            maior, segundo = x, maior
+        elif x != maior and (segundo is None or x > segundo):
+            segundo = x
+    return segundo
+```
+Teste: `[5, 5, 3]` dá 3; `[7]` dá None. Ordenar também resolve, mas custa mais e é preciso tratar repetidos.
+
+**Mais padrões de laço**
+- **Janela deslizante:** soma de cada k vizinhos. Some o que entra, tire o que sai: O(n) em vez de O(n · k).
+- **Dois ponteiros:** em lista ordenada, um no começo e outro no fim, para achar dois que somam S.
+- **Soma acumulada:** guarde s[i]; a soma de i até j é s[j + 1] − s[i].
+
+```python
+def par_com_soma(v, s):          # v em ordem
+    i, j = 0, len(v) - 1
+    while i < j:
+        t = v[i] + v[j]
+        if t == s: return v[i], v[j]
+        if t < s: i += 1
+        else: j -= 1
+    return None
+```
+
+**Função boa de testar** recebe tudo por parâmetro, devolve o resultado e não mexe em nada fora dela. Chama-se função **pura**. Leitura de arquivo e tela ficam separadas da conta.
+
+**Aprofundamento: o que a recursão custa.** Cada chamada ocupa espaço na pilha. Fibonacci ingênuo refaz as mesmas contas e cresce exponencialmente. Guardar os resultados (memorização) derruba para O(n).
+
+**Aprofundamento: provar que um laço está certo.** Ache um invariante: "antes da volta i, `maior` é o maior de v[0] até v[i − 1]". Vale no começo, cada volta mantém e, no fim, diz exatamente o que você queria.
+
 **Cartões**
 - Último índice de um vetor de 10? → 9
 - Valor inicial de um acumulador de produto? → 1
 - O que não pode faltar na recursão? → caso base
+- Soma de cada k vizinhos em O(n): que técnica? → janela deslizante
+- Achar dois que somam S em lista ordenada? → dois ponteiros
+- O que é função pura? → só depende da entrada e não mexe em nada fora
+- Como acelerar Fibonacci recursivo? → guardar os resultados
 
-**Exercícios:** (1) Maior valor de um vetor sem função pronta. (2) Inverter um texto. (3) Contar vogais.
+**Exercícios:** (1) Maior valor de um vetor sem função pronta. (2) Inverter um texto. (3) Contar vogais. (4) Conte quantas vezes cada letra aparece em um texto. [Um dicionário: para cada letra, some 1 no contador dela.] (5) Some a diagonal principal e a secundária de uma matriz 3 × 3 sem contar o centro duas vezes. [Some i == j e i + j == 2; subtraia o centro uma vez.] (6) Quantas voltas dá o laço de dois ponteiros em uma lista de n itens, no máximo? [n − 1. A distância entre eles cai 1 por volta.] (7) Diga se um texto é palíndromo. [Compare o primeiro com o último e ande para o meio, ou compare o texto com ele invertido.] (8) MDC por recursão. [mdc(a, 0) = a; mdc(a, b) = mdc(b, a % b).]
 
 ### B3. Estruturas de dados e complexidade (18h)
 📖 3b24e8bf244581dcb918cad46be45496 · 3b24e8bf24458190a2a4d184eb9684e0 · 3b24e8bf2445811ab3c3dc9c2dd16f00
@@ -3933,14 +4084,57 @@ Principal: CS50x, Weeks 2 a 5.
 
 **Erros comuns:** achar que O(n) sempre ganha de O(n²), quando para n pequeno pode não ganhar; busca binária em lista bagunçada; esquecer do espaço usado.
 
+**Exemplo resolvido: dois jeitos de achar repetido**
+```python
+def tem_repetido_lento(v):              # O(n²)
+    return any(v[i] == v[j] for i in range(len(v)) for j in range(i))
+
+def tem_repetido(v):                    # O(n) na média
+    vistos = set()
+    for x in v:
+        if x in vistos: return True
+        vistos.add(x)
+    return False
+```
+Com 1 milhão de itens distintos, o primeiro faz cerca de 500 bilhões de comparações; o segundo, 1 milhão de consultas. O preço é memória O(n).
+
+**Busca binária sem erro de limite**
+```python
+def busca(v, x):
+    lo, hi = 0, len(v)          # procura em v[lo:hi]
+    while lo < hi:
+        m = (lo + hi) // 2
+        if v[m] < x: lo = m + 1
+        else: hi = m
+    return lo if lo < len(v) and v[lo] == x else -1
+```
+Ela acha a **primeira** ocorrência. Fixar o significado de lo e hi evita o laço infinito.
+
+**Que tamanho cabe em 1 segundo?** Supondo umas 10⁸ operações simples: O(n²) até n perto de 10⁴; O(n log n) até uns 10⁶; O(2ⁿ) até n perto de 25. Olhe o tamanho da entrada e você já sabe que algoritmo procurar.
+
+**Estável** é a ordenação que mantém a ordem dos empatados. Permite ordenar por nome e depois por turma.
+
+**Aprofundamento: teorema mestre.** T(n) = a · T(n/b) + O(nᵈ). Compare a com bᵈ:
+- a < bᵈ: O(nᵈ)
+- a = bᵈ: O(nᵈ log n). Merge sort: a = 2, b = 2, d = 1.
+- a > bᵈ: O(n^(log_b a))
+
+**Aprofundamento: custo amortizado.** Uma lista dinâmica dobra de tamanho quando enche. Essa inserção é O(n), mas é rara: a média por inserção é O(1).
+
+**Aprofundamento: limite da ordenação.** Há n! ordens possíveis, e cada comparação responde sim ou não. São precisas ao menos log₂(n!) comparações, da ordem de n log n. Counting sort escapa porque não compara: conta.
+
 **Cartões**
 - Dois laços aninhados até n? → O(n²)
 - Pré-requisito da busca binária? → estar ordenada
 - Quem devolve o malloc? → free
+- T(n) = 2T(n/2) + O(n)? → O(n log n)
+- Inserir no fim de uma lista dinâmica custa, amortizado? → O(1)
+- O que é ordenação estável? → a que mantém a ordem dos empatados
+- Trocar tempo por memória para achar repetidos? → usar um conjunto
 
 **Fontes:** Visualgo https://visualgo.net/ · Algorithms, Princeton https://algs4.cs.princeton.edu/home/
 
-**Exercícios:** (1) Quantas comparações, no máximo, a busca binária faz em 1.000 itens? [10]
+**Exercícios:** (1) Quantas comparações, no máximo, a busca binária faz em 1.000 itens? [10] (2) Um laço de i até n, com outro interno que dobra j de 1 até n. Qual o custo? [O(n log n).] (3) Um algoritmo O(n²) leva 2 s com n = 10.000. Quanto leva com 30.000? [Cerca de 18 s. Nove vezes mais.] (4) T(n) = T(n/2) + O(1). Qual o custo? [O(log n), como na busca binária.] (5) n vale até 20 e o problema pede testar todos os subconjuntos. Dá? [Sim. 2²⁰ é cerca de 1 milhão.] (6) Por que quick sort com pivô no primeiro item vai mal em lista já ordenada? [Cada divisão separa só um elemento, e o custo vira O(n²).]
 
 #### B3.2 Listas, pilhas e filas
 ▶ iBoWPFDQC_I · bUAPkUGEPSE · iphqkUNXxek · tdRx2UeXBK4
@@ -3985,12 +4179,52 @@ certo só se a pilha terminou vazia
 
 **Erros comuns:** perder o resto da lista ao trocar o ponteiro antes de salvar o próximo; desempilhar pilha vazia; esquecer de tratar lista vazia ou com um item só.
 
+**Exemplo resolvido: inverter lista ligada**
+```python
+class No:
+    def __init__(self, valor, prox=None):
+        self.valor, self.prox = valor, prox
+
+def inverter(no):
+    anterior = None
+    while no:
+        seguinte = no.prox     # 1. salvo o resto
+        no.prox = anterior     # 2. viro a seta
+        anterior = no          # 3. ando
+        no = seguinte
+    return anterior
+```
+Desenhe três nós e siga as setas. A ordem das linhas é o exercício inteiro.
+
+**Exemplo resolvido: pilha monotônica.** Para cada dia, daqui a quantos dias faz mais calor? Guarde na pilha os dias que ainda esperam. Quando chega um mais quente, desempilhe e responda. Cada dia entra e sai uma vez: O(n).
+```python
+def espera(temp):
+    r, pilha = [0] * len(temp), []
+    for i, t in enumerate(temp):
+        while pilha and temp[pilha[-1]] < t:
+            j = pilha.pop()
+            r[j] = i - j
+        pilha.append(i)
+    return r
+```
+`[23, 24, 21, 25]` dá `[1, 2, 1, 0]`.
+
+**Qual usar em Python?** Pilha: lista, com `append` e `pop`. Fila: `collections.deque`, com `append` e `popleft`. `lista.pop(0)` é O(n).
+
+**Aprofundamento: cache LRU.** Guardar os k itens usados por último, com tudo em O(1): tabela hash para achar e lista duplamente ligada para mudar de lugar. Em Python, `OrderedDict` ou `functools.lru_cache`.
+
+**Aprofundamento: notação pós-fixa.** 3 4 + 2 * vale 14. Número empilha; operador tira dois, calcula e empilha. É como calculadoras e máquinas virtuais, incluindo a JVM, avaliam expressões.
+
 **Cartões**
 - Estrutura do Ctrl+Z? → pilha
 - Acessar índice em lista ligada custa? → O(n)
 - Teste final dos parênteses? → pilha vazia
+- Fila em Python? → collections.deque
+- Estruturas do cache LRU? → hash e lista duplamente ligada
+- Ao inverter lista ligada, o que salvar primeiro? → o próximo nó
+- 5 1 2 + * em pós-fixa vale? → 15
 
-**Exercícios:** (1) Verificar se os parênteses de um texto fecham certo. [pilha]
+**Exercícios:** (1) Verificar se os parênteses de um texto fecham certo. [pilha] (2) Ache o nó do meio de uma lista ligada em uma passada. [Dois ponteiros, um com passo 1 e outro com passo 2. Quando o rápido termina, o lento está no meio.] (3) Numa fila circular de tamanho 5, o fim está na posição 4. Onde entra o próximo? [Na posição 0, se houver vaga.] (4) Calcule em pós-fixa: 8 2 / 3 -. [1. 8/2 = 4 e 4 − 3.] (5) Que estrutura guarda as páginas de "voltar" e "avançar" do navegador? [Duas pilhas.] (6) Por que inserir no meio de uma lista ligada pode ser O(n), se trocar as setas é O(1)? [Porque antes é preciso andar até o lugar.]
 
 #### B3.3 Árvores, hash e grafos
 ▶ eiMMtyRBYCE · 7IKXYhqipK8 · YkF76cOgtMQ · MC0u4f334mI · doH9o1sO-Cw · RNJxSV3BmcI · ovkITlgyJ2s
@@ -4028,12 +4262,150 @@ certo só se a pilha terminou vazia
 
 **Erros comuns:** usar Dijkstra com peso negativo; esquecer de marcar os visitados e girar para sempre; contar com ordem numa tabela hash.
 
+**Exemplo resolvido: busca em largura com caminho**
+```python
+from collections import deque
+
+def caminho(grafo, ini, fim):
+    veio_de = {ini: None}
+    fila = deque([ini])
+    while fila:
+        u = fila.popleft()
+        if u == fim:
+            volta = []
+            while u is not None:
+                volta.append(u); u = veio_de[u]
+            return volta[::-1]
+        for v in grafo[u]:
+            if v not in veio_de:
+                veio_de[v] = u
+                fila.append(v)
+    return None
+```
+`veio_de` faz dois trabalhos: marca visitados e permite refazer o caminho.
+
+**Exemplo resolvido: Dijkstra**
+```python
+import heapq
+
+def dijkstra(grafo, ini):            # grafo[u] = [(v, peso), ...]
+    dist, fila = {ini: 0}, [(0, ini)]
+    while fila:
+        d, u = heapq.heappop(fila)
+        if d > dist[u]: continue     # versão velha
+        for v, p in grafo[u]:
+            if d + p < dist.get(v, float("inf")):
+                dist[v] = d + p
+                heapq.heappush(fila, (d + p, v))
+    return dist
+```
+Custo O((V + A) log V). Por que não aceita peso negativo? Porque ele considera pronto o menor da fila, e um peso negativo adiante poderia melhorar algo já fechado.
+
+**Os k maiores de uma lista enorme.** Heap **mínimo** de tamanho k: se o novo for maior que o topo, troca. O(n log k), sem guardar tudo.
+
+**Aprofundamento: conjuntos disjuntos (union-find).** Responde "estão ligados?" quase em tempo constante. Cada grupo tem um chefe; unir é fazer um chefe apontar para o outro. É o coração do Kruskal.
+
+**Aprofundamento: hash bom e hash ruim.** Fator de carga é itens/posições. Perto de 0,7, muitas tabelas crescem e redistribuem tudo. Se alguém escolhe chaves que colidem de propósito, tudo vira O(n) e o servidor trava. Por isso Python sorteia uma semente para o hash de textos a cada execução.
+
+**Aprofundamento: filtro de Bloom.** Vetor de bits e várias funções hash. Responde "com certeza não está" ou "talvez esteja", com pouquíssima memória. Bom para checar listas gigantes antes da consulta cara.
+
 **Cartões**
 - Percurso que sai ordenado na árvore de busca? → em ordem
 - Estrutura da busca em largura? → fila
 - Pior caso de uma árvore de busca sem balancear? → O(n)
+- Achar os k maiores com pouca memória? → heap mínimo de tamanho k
+- O filtro de Bloom pode errar em qual resposta? → na de que está
+- Estrutura do Kruskal para detectar ciclo? → union-find
+- Custo do Dijkstra com heap? → O((V + A) log V)
 
-**Exercícios:** (1) Menor caminho no metrô contando estações: qual algoritmo? [busca em largura]
+**Exercícios:** (1) Menor caminho no metrô contando estações: qual algoritmo? [busca em largura] (2) Insira 5, 3, 8, 1, 4 em uma árvore de busca vazia. Qual a altura, em arestas? [2. 5 na raiz, 3 e 8 abaixo, 1 e 4 sob o 3.] (3) Percurso em pré-ordem dessa árvore. [5, 3, 1, 4, 8.] (4) Tarefas com pré-requisitos: como saber se dá para fazer todas? [Ordenação topológica. Só existe se não houver ciclo.] (5) Um grafo tem 6 vértices e é uma árvore. Quantas arestas tem? [5.] (6) Um mapa é uma grade com paredes e cada passo custa 1. Qual algoritmo acha o menor caminho? [Busca em largura.]
+
+#### B3.4 Projeto de algoritmos
+▶ 5i-l-AMpN-U · g8HG-VM2XgA · 5sEFKW_Cec0
+**Aprofundamento.** Nível avançado. Faça depois de estar à vontade com recursão e com o B3.1.
+
+**Anotação completa**
+
+**Em uma frase:** quase todo problema difícil cai em uma destas famílias: dividir, ser guloso, tentar e voltar, ou lembrar respostas.
+
+**Como escolher**
+
+| Pista no problema | Família |
+| --- | --- |
+| Dá para partir em pedaços independentes | dividir e conquistar |
+| A melhor escolha de agora nunca atrapalha | guloso |
+| Pede todas as combinações, n pequeno | backtracking |
+| Os mesmos subproblemas se repetem | programação dinâmica |
+
+**Guloso.** Escolha o melhor agora e não volte atrás. Só vale com prova. Agenda com mais reuniões possíveis: escolha sempre a que **termina primeiro**. Prova pela troca: se a solução ótima começa com outra, trocar pela que termina antes não piora.
+
+Onde falha: troco de 6 com moedas 1, 3 e 4. O guloso dá 4 + 1 + 1, três moedas; o melhor é 3 + 3.
+
+**Programação dinâmica, em 4 perguntas**
+1. **Estado:** o que preciso saber para resolver um pedaço?
+2. **Transição:** como ele sai dos menores?
+3. **Base:** quais são os casos imediatos?
+4. **Ordem:** quem precisa estar pronto antes?
+
+```python
+def moedas(tipos, total):
+    INF = float("inf")
+    f = [0] + [INF] * total          # f[t]: mínimo de moedas para t
+    for t in range(1, total + 1):
+        for m in tipos:
+            if m <= t:
+                f[t] = min(f[t], f[t - m] + 1)
+    return f[total] if f[total] < INF else None
+```
+`moedas([1, 3, 4], 6)` dá 2.
+
+**Exemplo resolvido: mochila 0-1.** Capacidade 5. Itens (peso, valor): (2, 3), (3, 4), (4, 5), (5, 6). O melhor é levar os dois primeiros: peso 5, valor 7.
+```python
+def mochila(itens, cap):
+    f = [0] * (cap + 1)
+    for peso, valor in itens:
+        for c in range(cap, peso - 1, -1):   # de trás para a frente
+            f[c] = max(f[c], f[c - peso] + valor)
+    return f[cap]
+```
+De trás para a frente, cada item entra no máximo uma vez. Na ordem normal, o item poderia ser repetido.
+
+**Distância de edição.** Quantas trocas, inserções e remoções levam "gato" a "rato"? Tabela [i][j]: se as letras são iguais, copie a diagonal; senão, 1 + mínimo dos três vizinhos. Serve para corretor ortográfico e para achar domínio falso parecido com o verdadeiro.
+
+**Backtracking.** Escolha, avance, desfaça.
+```python
+def subconjuntos(v):
+    saida, atual = [], []
+    def ir(i):
+        if i == len(v):
+            saida.append(atual[:]); return
+        ir(i + 1)                    # sem v[i]
+        atual.append(v[i])
+        ir(i + 1)                    # com v[i]
+        atual.pop()                  # desfaz
+    ir(0)
+    return saida
+```
+**Podar** é parar cedo quando já não dá para ganhar. É o que separa 1 segundo de 1 ano.
+
+**Especialista: problemas sem solução rápida conhecida.** **P**: resolve em tempo polinomial. **NP**: conferir uma resposta é rápido. **NP-completo**: tão difícil quanto qualquer outro de NP, como o caixeiro-viajante na versão "há rota menor que k?". Ninguém sabe se P = NP. Na prática: aproxime, use heurística ou resolva só casos pequenos.
+
+**Problema indecidível.** Nenhum programa consegue dizer, para todo programa e entrada, se ele para. Por isso nenhum antivírus perfeito é possível em teoria.
+
+**Erros comuns:** guloso sem prova; escolher estado que não guarda informação suficiente; esquecer o caso impossível.
+
+**Treinar:** 2 problemas por semana, um de família conhecida e um sorteado. Travou por 30 minutos? Leia a ideia, feche e escreva sozinho.
+
+**Cartões**
+- Mesmos subproblemas se repetem: que técnica? → programação dinâmica
+- Agenda com mais reuniões: escolher qual primeiro? → a que termina antes
+- Por que a mochila 0-1 percorre a capacidade de trás para a frente? → para não repetir o item
+- NP quer dizer? → a resposta pode ser conferida em tempo polinomial
+- As 4 perguntas da programação dinâmica? → estado, transição, base e ordem
+
+**Fontes:** Algorithms, Jeff Erickson, livro gratuito https://jeffe.cs.illinois.edu/teaching/algorithms/ · Competitive Programmer's Handbook https://cses.fi/book/book.pdf
+
+**Exercícios:** (1) Troco de 8 com moedas 1, 4 e 5: o que o guloso dá, e qual o ótimo? [Guloso: 5 + 1 + 1 + 1, quatro moedas. Ótimo: 4 + 4, duas.] (2) De quantas formas se sobe uma escada de 6 degraus, de 1 em 1 ou 2 em 2? [13.] (3) Qual a distância de edição entre "casa" e "caso"? E entre "gato" e "rata"? [1 e 2.] (4) Mochila com capacidade 6 e itens (peso, valor): (1, 1), (3, 4), (4, 5), (5, 7). Qual o valor máximo? [8. Itens de peso 1 e 5.] (5) Reuniões: 9h-11h, 10h-12h, 11h-13h, 12h-14h, 13h-15h. Qual o máximo sem conflito, se uma pode começar quando a outra acaba? [3: 9h-11h, 11h-13h e 13h-15h.] (6) Quantos subconjuntos tem um conjunto de 20 itens? E de 60: dá para testar todos? [Cerca de 1 milhão, e dá. Com 60 são cerca de 10¹⁸, e não dá.]
 
 ### B4. Python e Git (20h)
 📖 3b24e8bf244581dc93c1e4c0f9d7fb80 · 3b24e8bf2445815eafd1c6a5e50cb950 · 3b24e8bf2445811082c8e18e773a20fc · 3b24e8bf244581999006d96107165fc9
@@ -4098,14 +4470,65 @@ Lê em pedaços para não encher a RAM. É o que se faz com uma evidência.
 
 **Erros comuns:** misturar recuos; comparar `"5"` com 5; mudar a lista no `for`; achar que `b = a` copia a lista. Use `a.copy()`.
 
+**Classes, do jeito curto**
+```python
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Evidencia:
+    nome: str
+    sha256: str
+    tamanho: int = 0
+
+e = Evidencia("disco.dd", "ab12…", 1024)
+```
+`dataclass` cria o construtor, a comparação e uma impressão legível. `frozen=True` impede mudar depois.
+
+**Dicionário na prática**
+```python
+from collections import defaultdict
+por_ip = defaultdict(list)
+for ip, hora in [("10.0.0.5", "09:01"), ("10.0.0.9", "09:02"), ("10.0.0.5", "09:03")]:
+    por_ip[ip].append(hora)
+suspeitos = {ip: h for ip, h in por_ip.items() if len(h) > 1}
+```
+`d.get(chave, 0)` evita erro quando a chave não existe.
+
+**Ordenar com critério.** `sorted(itens, key=lambda x: (-x[1], x[0]))`: maior valor primeiro e, no empate, ordem alfabética.
+
+**Arquivos com pathlib**
+```python
+from pathlib import Path
+for p in Path("logs").rglob("*.log"):
+    print(p.name, p.stat().st_size)
+```
+
+**Exemplo resolvido: comando com argumentos**
+```python
+import argparse
+ap = argparse.ArgumentParser(description="Conta linhas com um termo")
+ap.add_argument("arquivo")
+ap.add_argument("--termo", default="erro")
+a = ap.parse_args(["app.log", "--termo", "falha"])
+```
+Sem a lista, `parse_args()` lê o que foi digitado no terminal. Um script com `--help` pode ser usado por outra pessoa.
+
+**Aprofundamento: cópia rasa e profunda.** `a.copy()` copia só o primeiro nível: listas de dentro continuam as mesmas. `copy.deepcopy(a)` copia tudo.
+
+**Aprofundamento: `is` e `==`.** `==` compara valor; `is` compara se é o mesmo objeto. Use `is` só com `None`.
+
 **Cartões**
 - Último item da lista? → `lista[-1]`
 - Por que usar `with`? → fecha o arquivo mesmo se der erro
 - Contar repetidos fácil? → `Counter`
+- Dicionário que cria valor padrão sozinho? → defaultdict
+- O que `dataclass` faz por você? → construtor, comparação e impressão
+- `a.copy()` copia as listas de dentro? → não
+- Quando usar `is`? → com None
 
 **Fontes:** documentação em português https://docs.python.org/pt-br/3/
 
-**Exercícios:** (1) Ler um CSV e somar uma coluna. (2) Contar IPs repetidos num log. (3) Comparar o SHA-256 de dois arquivos.
+**Exercícios:** (1) Ler um CSV e somar uma coluna. (2) Contar IPs repetidos num log. (3) Comparar o SHA-256 de dois arquivos. (4) Que valor tem `[x**2 for x in range(5) if x % 2]`? [Uma lista com 1 e 9.] (5) Ordene palavras pelo tamanho e, no empate, em ordem alfabética. [sorted(ps, key=lambda p: (len(p), p))] (6) Inverta um dicionário de nome para id. [{v: k for k, v in d.items()}. Só funciona bem se os ids forem únicos.] (7) O que imprime: a = (1, 2); a[0] = 9? [Dá TypeError: tupla não muda.] (8) Leia um arquivo de 20 GB e conte as linhas sem encher a memória. [Percorra o arquivo com for: ele lê linha a linha. sum(1 for _ in f)]
 
 #### B4.2 Git e GitHub
 ▶ xEKo29OWILE · 5BYm7UdCrX0 · xAOBQtSVI_k · LntSB-gl-ZI · bsI6P_IM_hg
@@ -4164,14 +4587,187 @@ Cuidado com `reset --hard` e `push --force`: apagam trabalho.
 
 **Erros comuns:** um commit gigante no fim da semana; trabalhar direto na main; adicionar tudo com `git add .` sem olhar o status.
 
+**O que é um commit, por dentro.** Cada conteúdo de arquivo vira um objeto guardado pelo seu hash. O commit aponta para a árvore de pastas e para o commit pai. Mudar qualquer coisa antiga muda o hash dela e de tudo o que vem depois. Branch é só uma etiqueta que aponta para um commit; `HEAD` diz onde você está.
+
+**Exemplo resolvido: commit na branch errada**
+```
+git switch -c certa        # leva o commit para uma branch nova
+git switch main
+git reset --hard HEAD~1    # tira da main
+```
+Só faça isso se ainda não enviou, e se `git status` estiver limpo.
+
+**Ferramentas que economizam horas**
+
+| Preciso | Comando |
+| --- | --- |
+| Ver o histórico em desenho | `git log --oneline --graph --all` |
+| Quem mudou esta linha? | `git blame arquivo` |
+| Quando surgiu este texto? | `git log -S "texto"` |
+| Guardar para depois | `git stash` e `git stash pop` |
+| Trazer um commit só | `git cherry-pick HASH` |
+| Escolher pedaços | `git add -p` |
+
+**Pull request que é revisado rápido:** pequeno, um assunto, com o porquê, como testar e uma imagem se mudou a tela.
+
+**Aprofundamento: achar o commit que quebrou.** `git bisect start`, `git bisect bad`, `git bisect good v1.0`. O Git abre o do meio, você testa e responde. É busca binária: entre 1.000 commits, uns 10 testes.
+
+**Aprofundamento: automação com GitHub Actions**
+```yaml
+name: testes
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: pytest
+```
+Segurança: permissão mínima, segredos só em *Secrets*, nunca impressos no log, e ações de terceiros fixadas pelo hash do commit.
+
 **Cartões**
 - Diferença entre commit e push? → grava aqui e envia
 - Subi uma senha, e agora? → trocar a senha
 - Desfazer com segurança o que já foi enviado? → `git revert`
+- O que é uma branch por dentro? → uma etiqueta que aponta para um commit
+- Achar o commit que quebrou? → git bisect
+- Levar só um commit para outra branch? → git cherry-pick
+- Onde ficam as senhas de um fluxo do Actions? → em Secrets
 
 **Fontes:** Pro Git, em português https://git-scm.com/book/pt-br/v2 · GitHub Skills https://skills.github.com/
 
-**Exercícios:** (1) Criar um repositório com README e resolver um conflito de propósito.
+**Exercícios:** (1) Criar um repositório com README e resolver um conflito de propósito. (2) Entre 500 commits, quantos testes o bisect pede, no máximo? [9. 2⁹ = 512.] (3) Você deu reset --hard e perdeu um commit. Como recuperar? [git reflog mostra o hash; git switch -c salvo HASH traz de volta.] (4) Um colega já baixou a branch em que você quer fazer rebase. O que fazer? [Não fazer rebase. Use merge, para não reescrever o que o outro tem.] (5) Um arquivo .env já foi enviado. Pôr no .gitignore resolve? [Não. Tire com git rm --cached, e troque as senhas, porque o histórico guarda.]
+
+#### B4.3 Python avançado e testes
+▶ AF8AKk9RYUQ · aDS0tfCfUt0 · QVqx-ipVemk
+**Aprofundamento.** Nível avançado. É o que separa um script de uma ferramenta que outras pessoas usam.
+
+**Anotação completa**
+
+**Em uma frase:** Python avançado é escrever código que lida com muito dado, avisa quando quebra e pode mudar sem medo.
+
+**Geradores.** `yield` entrega um item por vez e pausa. Memória constante, mesmo com arquivo gigante.
+```python
+def linhas_com(termo, linhas):
+    for n, linha in enumerate(linhas, 1):
+        if termo in linha:
+            yield n, linha.rstrip()
+
+achados = linhas_com("erro", ["ok\n", "erro 1\n", "erro 2\n"])
+print(next(achados))     # (2, 'erro 1')
+```
+Um gerador só pode ser percorrido **uma vez**.
+
+**Decoradores.** Uma função que recebe outra e devolve uma versão com algo a mais.
+```python
+import functools, time
+
+def cronometrar(f):
+    @functools.wraps(f)              # mantém nome e documentação
+    def dentro(*args, **kwargs):
+        t0 = time.perf_counter()
+        try:
+            return f(*args, **kwargs)
+        finally:
+            print(f"{f.__name__}: {time.perf_counter() - t0:.3f}s")
+    return dentro
+
+@cronometrar
+def somar(n):
+    return sum(range(n))
+```
+`@cronometrar` é o mesmo que `somar = cronometrar(somar)`.
+
+**Gerenciador de contexto.** O que o `with` usa. Garante a limpeza, com erro ou sem.
+```python
+from contextlib import contextmanager
+@contextmanager
+def etapa(nome):
+    print("início", nome)
+    try:
+        yield
+    finally:
+        print("fim", nome)
+```
+
+**Tipos.** `def media(v: list[float]) -> float:`. O Python não confere ao rodar; quem confere é o `mypy` ou o editor. Ajuda mais quanto maior o projeto.
+
+**Testes com pytest**
+```python
+import pytest
+
+def media(v):
+    if not v:
+        raise ValueError("lista vazia")
+    return sum(v) / len(v)
+
+@pytest.mark.parametrize("entrada, esperado", [([2, 4], 3), ([5], 5), ([-1, 1], 0)])
+def test_media(entrada, esperado):
+    assert media(entrada) == pytest.approx(esperado)
+
+def test_media_vazia():
+    with pytest.raises(ValueError):
+        media([])
+```
+Bom teste tem três partes: preparar, agir, conferir. **Fixture** prepara dados; `tmp_path` dá uma pasta temporária; `monkeypatch` troca uma parte por uma falsa.
+
+**Fazer várias coisas ao mesmo tempo**
+
+| Situação | Use | Por quê |
+| --- | --- | --- |
+| Esperar rede ou disco | `asyncio` ou threads | enquanto espera, outro trabalha |
+| Conta pesada | processos, NumPy | o GIL deixa uma thread por vez rodar código Python |
+
+Desde o Python 3.13 há uma versão opcional sem GIL. A padrão continua com ele.
+
+```python
+import asyncio
+async def buscar(i):
+    await asyncio.sleep(0.1)       # finge uma chamada de rede
+    return i
+async def main():
+    return await asyncio.gather(*(buscar(i) for i in range(10)))
+print(asyncio.run(main()))         # cerca de 0,1 s, não 1 s
+```
+
+**Desempenho: meça antes.** `python -m cProfile -s cumtime app.py` mostra onde o tempo vai. Quase sempre é um ponto só. Troque a estrutura (lista por conjunto) antes de trocar a linguagem.
+
+**Registro em vez de print.** `logging` tem níveis: DEBUG, INFO, WARNING, ERROR. `log.exception("falhou")` dentro do `except` guarda o rastro completo.
+
+**Projeto organizado**
+```
+meu_projeto/
+  pyproject.toml     nome, versão, dependências
+  src/meu_projeto/   código
+  tests/             testes
+  README.md
+```
+Ferramentas: `ruff` para estilo e erros comuns, `pytest` para testes, `mypy` para tipos.
+
+**Especialista: segurança em Python**
+- Nunca abra `pickle` de fonte desconhecida: ele pode executar código.
+- `subprocess.run(["ls", pasta])` com lista, e não `shell=True` com texto do usuário.
+- `secrets.token_urlsafe()` para tokens, não `random`.
+- `yaml.safe_load`, não `yaml.load` com carregador inseguro.
+- `pip-audit` procura bibliotecas com falha conhecida.
+
+**Erros comuns:** percorrer o gerador duas vezes; esquecer `functools.wraps`; chamar função lenta e bloqueante dentro de `async`; teste que depende da ordem dos outros.
+
+**Cartões**
+- O que `yield` faz? → entrega um item e pausa a função
+- @d sobre f é o mesmo que? → f = d(f)
+- Conta pesada em paralelo: threads ou processos? → processos
+- Por que não abrir pickle de estranhos? → pode executar código
+- As três partes de um teste? → preparar, agir e conferir
+
+**Fontes:** Python, em português https://docs.python.org/pt-br/3/ · pytest https://docs.pytest.org/
+
+**Exercícios:** (1) Um gerador já foi percorrido com sum(). O que devolve list() dele depois? [Lista vazia. Ele já acabou.] (2) 200 sites para baixar, cada um com 1 s de espera. asyncio ou processos? [asyncio, porque o tempo é de espera de rede.] (3) Escreva um decorador que tenta de novo até 3 vezes se der erro. [Laço de 3 voltas com try; devolve se der certo; na última, relança o erro com raise.] (4) Que casos você testaria em uma função que valida senha com no mínimo 12 caracteres? [11, 12 e 13 caracteres, vazia, só espaços e com acento.] (5) O que está errado em subprocess.run("ping " + host, shell=True)? [Se host vier com ; ou &&, roda outro comando. Use lista de argumentos e valide o host.]
 
 ### B5. Sistemas operacionais e Linux (18h)
 📖 3b24e8bf24458140b77ede75dd1301d8 · 3b24e8bf24458112a859e202ed75c10f · 3b24e8bf2445812a96c1c52e580f6734 · 3b24e8bf24458107bd74c0ea6a378ee2
@@ -4208,14 +4804,51 @@ Livro gratuito em português: https://wiki.inf.ufpr.br/maziero/doku.php?id=socm:
 
 **Erros comuns:** achar que mais threads é sempre mais rápido; confundir page fault com erro grave; tratar container como VM.
 
+**Exemplo resolvido: escalonamento na mão.** Três processos chegam juntos, com 6, 2 e 1 ms.
+
+| Política | Ordem | Esperas | Média |
+| --- | --- | --- | --- |
+| FCFS | 6, 2, 1 | 0, 6, 8 | 4,67 ms |
+| SJF | 1, 2, 6 | 0, 1, 3 | 1,33 ms |
+
+Um processo longo na frente faz todo mundo esperar: é o efeito comboio.
+
+**Exemplo resolvido: endereço virtual.** Página de 4 KiB = 2¹² bytes. O endereço 0x3A7F tem os 12 bits finais, 0xA7F, como deslocamento e o resto, 3, como número da página. Se a tabela diz página 3 → quadro 9, o endereço físico é 0x9A7F.
+
+**Corrigir a corrida**
+```python
+import threading
+saldo, trava = 0, threading.Lock()
+def depositar():
+    global saldo
+    for _ in range(100_000):
+        with trava:
+            saldo += 1
+```
+Sem a trava, duas threads podem ler o mesmo valor, e um depósito some. O erro é traiçoeiro porque nem sempre aparece.
+
+**Mutex, semáforo, variável de condição.** Mutex: um por vez. Semáforo: até n por vez. Condição: esperar até algo ser verdade, sem gastar CPU. Produtor e consumidor com fila limitada usam os três conceitos.
+
+**Substituição de páginas.** FIFO tira a mais antiga; LRU, a que não é usada há mais tempo; ótima, a que vai demorar mais para ser usada, impossível na prática e boa como régua.
+
+**Aprofundamento: inversão de prioridade.** Um processo de baixa prioridade segura a trava de que o de alta precisa, e um médio não deixa o baixo rodar. Aconteceu com a sonda Mars Pathfinder em 1997. Correção: herança de prioridade.
+
+**Aprofundamento: o que é um container.** Não é uma máquina. É um processo comum com **namespaces** (o que ele vê), **cgroups** (quanto pode usar) e uma pasta raiz própria. Se o kernel do hospedeiro tem uma falha, ela vale para todos.
+
+**Aprofundamento: o caminho de uma chamada de sistema.** O programa põe o número da chamada em um registrador e executa uma instrução especial. A CPU muda para o modo kernel, confere permissões, faz e volta. No Linux, `strace comando` mostra todas: ótimo para entender um programa que falha calado.
+
 **Cartões**
 - O que as threads de um processo dividem? → a memória
 - As 4 condições do deadlock? → exclusão, posse e espera, sem tomada, espera circular
 - Travamento por excesso de troca de páginas? → thrashing
+- Um processo longo na frente atrasa todos: nome? → efeito comboio
+- Página de 4 KiB usa quantos bits de deslocamento? → 12
+- Namespaces e cgroups fazem o quê? → limitam o que o processo vê e quanto usa
+- Ver chamadas de sistema no Linux? → strace
 
 **Fontes:** Maziero, em português https://wiki.inf.ufpr.br/maziero/doku.php?id=socm:start · OSTEP https://pages.cs.wisc.edu/~remzi/OSTEP/
 
-**Exercícios:** (1) Programa, processo e thread: qual a diferença?
+**Exercícios:** (1) Programa, processo e thread: qual a diferença? (2) Processos de 4, 3 e 5 ms chegam juntos. Espera média em FCFS e em SJF. [FCFS: 0, 4, 7, média 3,67 ms. SJF: 0, 3, 7, média 3,33 ms.] (3) Round-robin com fatia de 2 ms e processos A = 3 e B = 4 ms. Em que ordem terminam? [A termina em 5 ms e B em 7 ms: A2, B2, A1, B2.] (4) Páginas de 4 KiB: qual a página e o deslocamento de 0x51C4? [Página 5, deslocamento 0x1C4.] (5) Thread 1 pega A e depois B; thread 2 pega B e depois A. Qual o risco e a correção? [Deadlock. As duas devem pegar na mesma ordem.] (6) 3 quadros, FIFO, acessos 1, 2, 3, 1, 4, 1. Quantas faltas de página? [5. O 4 expulsa o 1, e o último 1 falta de novo.]
 
 #### B5.2 Linux no terminal
 ▶ ZhLjvy23rrs · mgs92GtkQCE · kK6eBHSxAgA · 7XQ3Qt7EuWg · GEU0tmpjVfM
@@ -4266,14 +4899,141 @@ Isso mostra os IPs que mais erraram senha no SSH, em sistemas que usam esse arqu
 
 **Erros comuns:** `rm -rf` com variável vazia; usar `sudo` para calar um erro sem entender; editar configuração sem copiar antes.
 
+**Exemplo resolvido: investigar um servidor lento**
+1. `uptime` mostra a carga. Compare com `nproc`: carga 8 em 4 núcleos é fila.
+2. `free -h`: olhe a coluna *available*, não a *free*.
+3. `df -h` e `df -i`: disco cheio ou sem inodes?
+4. `ps aux --sort=-%cpu | head`: quem está gastando?
+5. `ss -tulpn`: o que está escutando na rede?
+6. `journalctl -p err --since "1 hour ago"`: o que reclamou?
+
+**Mais ferramentas de texto**
+```
+cut -d: -f1,7 /etc/passwd             # usuário e shell
+awk -F: '$3 == 0 {print $1}' /etc/passwd   # quem tem UID 0?
+sed -n '10,20p' arquivo               # linhas 10 a 20
+tr 'A-Z' 'a-z' < nomes.txt            # tudo minúsculo
+comm -13 <(sort ontem.txt) <(sort hoje.txt)   # só o que é novo hoje
+```
+Só o root deveria ter UID 0. Outro nome ali é alarme.
+
+**Entradas e saídas.** 0 é entrada, 1 é saída, 2 é erro. `comando > saida.txt 2>&1` junta as duas. `2>/dev/null` joga os erros fora.
+
+**Bits especiais de permissão**
+
+| Bit | Onde aparece | Efeito |
+| --- | --- | --- |
+| SUID | `rws` no dono | roda como o dono |
+| SGID | `rws` no grupo | roda como o grupo; em pasta, arquivos novos herdam o grupo |
+| Sticky | `t` no fim, como em /tmp | só o dono apaga o próprio arquivo |
+
+**umask.** Diz o que **tirar** da permissão padrão. Com 022, arquivos nascem 644 e pastas, 755. Com 027, 640 e 750.
+
+**Links.** Simbólico guarda o caminho, e quebra se o original some. Físico é outro nome para o mesmo inode: o conteúdo só some quando o último nome é apagado e ninguém o tem aberto.
+
+**Aprofundamento: arquivo apagado e ainda aberto.** `lsof +L1` lista. O espaço só volta quando o processo fecha. Em uma perícia ao vivo, dá para copiar de `/proc/PID/fd/N`: malware que se apaga do disco ainda pode ser recuperado assim.
+
 **Cartões**
 - chmod 755? → dono tudo; grupo e outros leem e executam
 - Ver log ao vivo? → `tail -f`
 - Onde ficam as configurações? → /etc
+- Qual coluna do `free` mostra a memória que dá para usar? → available
+- O que faz o sticky bit em /tmp? → só o dono apaga o próprio arquivo
+- umask 027 dá que permissão a arquivos? → 640
+- Portas escutando no Linux? → `ss -tulpn`
 
 **Fontes:** Linux Journey https://linuxjourney.com/
 
-**Exercícios:** (1) O que significa 640? [dono lê e escreve, grupo lê, outros nada] (2) Achar "erro" em todos os .log de uma pasta. [`grep -r --include="*.log" erro .`]
+**Exercícios:** (1) O que significa 640? [dono lê e escreve, grupo lê, outros nada] (2) Achar "erro" em todos os .log de uma pasta. [`grep -r --include="*.log" erro .`] (3) `df -h` mostra espaço livre, mas nada grava. O que olhar? [`df -i`: podem ter acabado os inodes.] (4) Escreva em octal: rwxr-x--x. [751.] (5) Conte quantos usuários usam /bin/bash. [`grep -c '/bin/bash$' /etc/passwd`] (6) Liste os 5 maiores itens de /var. [`du -ah /var 2>/dev/null | sort -rh | head -5`] (7) Um arquivo tem dono ana, grupo ti e permissão 640. Bia é do grupo ti. Ela consegue alterar? [Não. O grupo só lê.]
+
+#### B5.3 Shell script e servidor seguro
+▶ cZ2KKR_9Tk0 · umzXgKVgSRQ · JP5IL2YORVk
+**Aprofundamento.** Nível avançado, com ligação direta com Blue Team e forense.
+
+**Anotação completa**
+
+**Em uma frase:** o que você faz duas vezes no terminal vira script, e o que vira script precisa falhar em voz alta.
+
+**Esqueleto seguro**
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+origem="${1:?uso: $0 pasta destino}"
+destino="${2:?uso: $0 pasta destino}"
+nome="copia-$(date +%F).tar.gz"
+mkdir -p "$destino"
+tar -czf "$destino/$nome" -C "$origem" .
+( cd "$destino" && sha256sum "$nome" > "$nome.sha256" )
+echo "pronto: $destino/$nome"
+```
+- `-e` para no primeiro erro
+- `-u` reclama de variável que não existe. Evita o desastre `rm -rf "$PASTA/"` com PASTA vazia
+- `pipefail` faz o encadeamento falhar se qualquer parte falhar
+
+**Aspas sempre.** `"$arquivo"` aguenta espaço no nome. Sem aspas, `meu arquivo.txt` vira dois.
+
+**Condições e laços**
+```bash
+if [[ -f "$f" && -r "$f" ]]; then echo "leio"; fi
+for f in *.log; do
+  [[ -e "$f" ]] || continue
+  printf '%s %s\n' "$(wc -l < "$f")" "$f"
+done
+while IFS= read -r linha; do echo "$linha"; done < lista.txt
+```
+Testes: `-f` arquivo, `-d` pasta, `-z` texto vazio, `-n` não vazio. Números: `-eq`, `-gt`, `-lt`.
+
+**Código de saída.** 0 é sucesso; o resto é erro. `$?` guarda o último. `comando || echo "falhou"`.
+
+**Limpar ao sair**
+```bash
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+```
+
+**Agendar.** Cron: `30 2 * * 1 /opt/backup.sh` roda toda segunda às 2h30. Os campos são minuto, hora, dia, mês e dia da semana. No cron o PATH é curto: use caminhos completos. O timer do systemd é a opção moderna, com log no `journalctl`.
+
+**Conferir antes de rodar:** `bash -n script.sh` acha erro de escrita; `shellcheck script.sh` acha armadilhas; `bash -x` mostra cada passo.
+
+**Proteger um servidor, em ordem de retorno**
+1. **Atualizações** automáticas de segurança.
+2. **SSH:** `PermitRootLogin no`, `PasswordAuthentication no`, só chaves. Teste em **outra janela** antes de fechar a atual.
+3. **Firewall:** negar entrada e abrir o necessário. `ufw default deny incoming`, `ufw allow OpenSSH`, `ufw enable`.
+4. **Menos serviços:** `ss -tulpn` e desligue o que não reconhece uso.
+5. **Contas:** sem usuário compartilhado, `sudo` só para o preciso.
+6. **Registros** enviados para outra máquina. Quem invade apaga os locais.
+7. **Auditoria:** `auditctl -w /etc/passwd -p wa -k contas` avisa quem mexeu.
+8. **Integridade:** AIDE compara hashes dos arquivos do sistema.
+9. **SELinux ou AppArmor** ligados: mesmo tomado, o serviço só acessa o que a política permite.
+
+Guia para comparar: CIS Benchmarks. Não aplique tudo às cegas; entenda e teste.
+
+**Limitar um serviço com systemd**
+```
+[Service]
+User=meuapp
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/meuapp
+```
+`systemd-analyze security meuapp` dá uma nota de exposição.
+
+**Especialista: persistência, onde o invasor se esconde.** Confira: `~/.ssh/authorized_keys`, crontabs, `/etc/cron.*`, unidades do systemd, `~/.bashrc`, `/etc/ld.so.preload`, SUID novos e usuários com UID 0. Tire uma foto do sistema limpo e compare com `comm`. Sem linha de base, tudo parece normal.
+
+**Erros comuns:** variável sem aspas; `for f in $(ls)`; trancar o SSH e ficar para fora; script como root sem precisar.
+
+**Cartões**
+- O que faz `set -u`? → dá erro com variável que não existe
+- Código de saída de sucesso? → 0
+- Por que aspas em "$arquivo"? → para nomes com espaço
+- Primeiros dois ajustes do SSH? → sem root e sem senha, só chave
+- Por que mandar os logs para outra máquina? → o invasor apaga os locais
+
+**Fontes:** ShellCheck https://www.shellcheck.net/ · Guia avançado de Bash https://tldp.org/LDP/abs/html/ · CIS Benchmarks https://www.cisecurity.org/cis-benchmarks
+
+**Exercícios:** (1) Quando roda `0 */6 * * *` no cron? [À 0h, 6h, 12h e 18h.] (2) O que pode dar errado em `rm -rf $DIR/*` se DIR estiver vazia? [Vira rm -rf /* e tenta apagar o sistema. Use set -u e aspas.] (3) Um script funciona no terminal e falha no cron. Primeira suspeita? [O PATH e a pasta atual são outros. Use caminhos completos.] (4) Escreva um teste: se a pasta $1 não existe, avise e saia com erro. [`[[ -d "$1" ]] || { echo "não existe" >&2; exit 1; }`] (5) Você mudou o sshd_config em um servidor remoto. O que faz antes de fechar a sessão? [Confere com sshd -t, recarrega e testa um login novo em outra janela.]
 
 ### B6. Redes (16h)
 📖 3b24e8bf244581f38a91dd9cd3c26ebf · 3b24e8bf24458133a0cbe109793e54e3 · 3b24e8bf244581049094d9d0066106be · 3b24e8bf244581cab657cfeedb2f65de · 3b24e8bf2445817aad88dd1599bb1c5a
@@ -4325,14 +5085,44 @@ Atalho: 256 menos o último número da máscara dá o tamanho do bloco. /26 é 2
 
 **Erros comuns:** esquecer de tirar rede e broadcast; achar que NAT é firewall; confundir MAC com IP.
 
+**Exemplo resolvido: dividir uma rede.** Você tem 10.0.0.0/24 e precisa de 100, 50 e 20 aparelhos. Comece pelo maior.
+
+| Precisa | Bloco | Faixa |
+| --- | --- | --- |
+| 100 | /25 (126 úteis) | 10.0.0.0 a .127 |
+| 50 | /26 (62 úteis) | 10.0.0.128 a .191 |
+| 20 | /27 (30 úteis) | 10.0.0.192 a .223 |
+
+Sobra de .224 em diante. Isso é VLSM: máscaras de tamanhos diferentes.
+
+**Regra do prefixo mais longo.** A tabela tem 0.0.0.0/0, 10.0.0.0/8 e 10.1.0.0/16. Para 10.1.2.3, as três servem, e ganha a mais específica: /16.
+
+**TCP por dentro**
+- **Sequência e confirmação:** cada byte é numerado; o ACK diz qual é o próximo esperado.
+- **Janela:** quanto pode mandar sem esperar. Controla o fluxo para não afogar o receptor.
+- **Congestionamento:** começa devagar, cresce, e recua quando há perda.
+- **Fim:** FIN e ACK dos dois lados. RST encerra na hora.
+
+**Limite por latência.** Vazão máxima de uma conexão ≈ janela/tempo de ida e volta. Janela de 64 KiB e 100 ms: cerca de 5 Mbps, mesmo com fibra de 1 Gbps. Por isso existe o ajuste de escala da janela.
+
+**DNS com detalhes.** Quem você pergunta é o **resolvedor**, que percorre raiz → `.br` → `ita.br` e guarda pelo tempo do TTL. Registros: A (IPv4), AAAA (IPv6), CNAME (apelido), MX (e-mail), TXT (SPF, DKIM, DMARC), NS (quem responde), PTR (IP para nome). `dig +trace exemplo.com` mostra o caminho.
+
+**Aprofundamento: MTU.** Ethernet leva 1.500 bytes por quadro. Com 20 de IP e 20 de TCP, sobram 1.460. Túnel ou VPN come mais um pouco; se o aviso de "grande demais" (ICMP) é bloqueado, o site abre pela metade. Sintoma clássico: ping funciona e a página trava.
+
+**Aprofundamento: TLS 1.3.** Uma ida e volta. O cliente já manda sua parte da chave (ECDHE); o servidor responde com a dele, o certificado e uma assinatura. A chave da sessão nunca viaja, e roubar a chave do servidor depois não abre conversas antigas: é o **sigilo futuro**.
+
 **Cartões**
 - Úteis num /28? → 14
 - Aperto de mão TCP? → SYN, SYN-ACK, ACK
 - Pinga IP, mas não abre nome? → DNS
+- Duas rotas servem: qual ganha? → a de prefixo mais longo
+- Registro DNS de e-mail? → MX
+- O que limita uma conexão com latência alta? → janela dividida pelo tempo de ida e volta
+- Ping funciona e a página trava: suspeita? → MTU
 
 **Fontes:** Computer Networking, livro aberto https://www.computer-networking.info/
 
-**Exercícios:** (1) Quantos hosts úteis tem um /26? [62] (2) Portas padrão de HTTP, HTTPS, SSH e DNS. [80, 443, 22 e 53]
+**Exercícios:** (1) Quantos hosts úteis tem um /26? [62] (2) Portas padrão de HTTP, HTTPS, SSH e DNS. [80, 443, 22 e 53] (3) Que rede tem o endereço 172.16.45.200/20? [172.16.32.0/20. O bloco é de 16 no terceiro número.] (4) Qual o menor bloco para 500 aparelhos? [/23, com 510 úteis.] (5) Quantas sub-redes /27 cabem em um /24? [8.] (6) Um site mudou de IP, e parte das pessoas ainda vai para o antigo. Por quê? [O cache do DNS ainda não venceu. Depende do TTL.] (7) Resuma 192.168.4.0/24, .5.0/24, .6.0/24 e .7.0/24 em uma rota. [192.168.4.0/22.]
 
 #### B6.2 Cabos, Wi-Fi e prática
 ▶ 96XciwHI1UM · j99nrDXasMA · 8Kv-b7GoRTQ · AEvZ9A-dJP8 · rlmSGhU_wqM · 7NzEMeLi7A0
@@ -4376,12 +5166,126 @@ Capture só na sua rede ou com autorização.
 
 **Erros comuns:** misturar A e B no cabo; esquecer o gateway; dois aparelhos com o mesmo IP.
 
+**Exemplo resolvido: VLANs em um switch Cisco**
+```
+vlan 10
+ name FINANCEIRO
+vlan 20
+ name VISITAS
+interface fa0/1
+ switchport mode access
+ switchport access vlan 10
+interface g0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20
+```
+No roteador, uma subinterface por VLAN:
+```
+interface g0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+```
+Para VISITAS não falar com FINANCEIRO, falta ainda uma regra de bloqueio. Só a VLAN separa enquanto não há rota.
+
+**Roteiro no Wireshark: achar a causa da lentidão**
+1. Estatísticas → Conversas: quem fala mais?
+2. `tcp.analysis.retransmission`: há perda?
+3. Tempo entre SYN e SYN-ACK: é a rede.
+4. Tempo entre o pedido e o primeiro byte da resposta: é o servidor.
+
+**Ataques na rede local e a defesa**
+
+| Ataque | O que faz | Defesa |
+| --- | --- | --- |
+| ARP falso | finge ser o roteador | inspeção dinâmica de ARP |
+| DHCP falso | entrega gateway errado | DHCP snooping |
+| Inundar MACs | faz o switch espalhar tudo | limite de MACs por porta |
+| Salto de VLAN | força um tronco | portas em modo access; não usar a VLAN nativa |
+
+**Aprofundamento: planejar Wi-Fi.** Mais potência não resolve: o celular também precisa ser ouvido. Melhor ter mais pontos, com potência menor e canais diferentes. Largura de 20 MHz em 2,4 GHz; 40 ou 80 em 5 GHz. Alvo de sinal: −67 dBm ou melhor para chamadas.
+
+**Aprofundamento: WPA2 e WPA3.** No WPA2 pessoal, quem captura o aperto de mão pode testar senhas em casa. O WPA3 usa SAE, que obriga a testar uma por vez, com a rede presente. Em empresa, 802.1X: cada pessoa com sua credencial.
+
 **Cartões**
 - Limite do cabo de par trançado? → 100 m
 - O que separa grupos no mesmo switch? → VLAN
 - Filtro para ver só DNS? → `dns`
+- VLAN sozinha impede tráfego depois que há rota entre elas? → não, falta regra de firewall
+- Defesa contra DHCP falso? → DHCP snooping
+- Vantagem do SAE no WPA3? → impede testar senhas fora da rede
+- Muita retransmissão TCP indica? → perda de pacotes
 
-**Exercícios:** (1) Montar 2 redes no Packet Tracer e pingar entre elas. (2) Capturar uma consulta DNS no Wireshark: https://www.wireshark.org/learn
+**Exercícios:** (1) Montar 2 redes no Packet Tracer e pingar entre elas. (2) Capturar uma consulta DNS no Wireshark: https://www.wireshark.org/learn (3) SYN-ACK volta em 10 ms, mas a página só começa em 3 s. Rede ou servidor? [Servidor. A rede respondeu rápido.] (4) Dois PCs na VLAN 10, em switches diferentes, não se falam. O que conferir primeiro? [Se o link entre os switches é tronco e permite a VLAN 10.] (5) Filtro do Wireshark para tráfego do 10.0.0.5 na porta 443. [`ip.addr == 10.0.0.5 && tcp.port == 443`] (6) Três pontos de Wi-Fi vizinhos em 2,4 GHz: que canais usar? [1, 6 e 11.]
+
+#### B6.3 Roteamento, IPv6 e redes de empresa
+▶ 4lT0XxgtMok · 2EK9bCkgVI8 · qNgA8vTHfgQ
+**Aprofundamento.** Nível avançado. Ajuda em perícia de rede e em nuvem.
+
+**Anotação completa**
+
+**Em uma frase:** a internet é um acordo entre milhares de redes, e o BGP é onde elas dizem por onde passar.
+
+**Rota estática ou dinâmica.** Estática: você escreve. Boa para rede pequena. Dinâmica: os roteadores trocam informação e refazem o caminho quando um link cai.
+
+| Protocolo | Como decide | Onde |
+| --- | --- | --- |
+| RIP | número de saltos, até 15 | quase só em aula |
+| OSPF | mapa completo e Dijkstra, com custo pela banda | dentro da empresa |
+| BGP | política e caminho de redes (AS) | entre empresas e provedores |
+
+**OSPF.** Cada roteador conhece o mapa da **área** e calcula o menor custo. Vizinhos precisam combinar área, máscara e tempos. A área 0 é a espinha. Os estados normais são *Full* com o roteador designado e *2-Way* entre os demais.
+
+**BGP.** Cada rede tem um número (AS). Anuncia "chego a estes endereços por aqui". Prefere, entre outras regras, preferência local maior e caminho de AS mais curto. Vazamento ou sequestro de rota desvia tráfego do mundo todo. Defesa: **RPKI**, que assina quem pode anunciar cada bloco.
+
+**Achar o caminho**
+```
+ip route get 8.8.8.8
+traceroute 8.8.8.8
+mtr 8.8.8.8
+```
+Traceroute manda pacotes com TTL 1, 2, 3… Cada roteador que zera o TTL se apresenta. Asterisco no meio, com o destino respondendo, só quer dizer que aquele roteador não responde.
+
+**IPv6 sem medo**
+- `2000::/3` endereços públicos; `fe80::/10` só na rede local; `fc00::/7` privados
+- Uma rede comum é /64
+- Não há broadcast nem ARP: vizinhos se descobrem por ICMPv6. Bloquear todo ICMPv6 quebra a rede.
+- O aparelho pode montar o próprio endereço (SLAAC) ou usar DHCPv6
+- `2001:0db8:0000:0000:0000:0000:0000:0001` encurta para `2001:db8::1`
+
+Risco comum: firewall só com regras de IPv4 e IPv6 ligado por padrão.
+
+**NAT com detalhe.** Muitos aparelhos dividem um IP público, separados pela **porta** de origem. Na perícia, só o IP não identifica a casa quando o provedor usa CGNAT: peça também **porta de origem e horário com fuso**.
+
+**Firewall: de porta a contexto.** Sem estado: olha cada pacote. Com estado: lembra as conexões e deixa a resposta voltar. De nova geração: reconhece aplicação e usuário. Regras são lidas de cima para baixo, e a primeira que combina vale.
+
+**Segmentar.** Internet → DMZ (servidores públicos) → rede interna → servidores críticos. **Zero trust:** estar dentro da rede não dá confiança; cada acesso confere quem é, o aparelho e o contexto.
+
+**VPN**
+
+| Tipo | Uso |
+| --- | --- |
+| IPsec | ligar escritórios |
+| WireGuard | simples, rápido, chaves públicas |
+| TLS (OpenVPN) | passa por quase todo lugar |
+
+VPN esconde do Wi-Fi do café, mas não do dono da VPN.
+
+**Balanceador de carga.** Camada 4: divide por IP e porta. Camada 7: entende HTTP e pode mandar `/api` para um lado e `/fotos` para outro. Checagens de saúde tiram servidor doente da fila.
+
+**Especialista: medir em vez de achar.** `iperf3` mede vazão; `tcpdump -ni eth0 -w caso.pcap port 53` grava; NetFlow guarda quem falou com quem, quanto e quando, sem conteúdo. Para investigar meses atrás, NetFlow é o que costuma existir.
+
+**Erros comuns:** esquecer a rota de volta; regra geral acima da específica; ler asterisco do traceroute como queda.
+
+**Cartões**
+- Protocolo de rota entre provedores? → BGP
+- OSPF usa que algoritmo? → Dijkstra
+- Faixa IPv6 só da rede local? → fe80::/10
+- Com CGNAT, o que pedir além do IP? → porta de origem e horário com fuso
+- O que o RPKI protege? → quem pode anunciar cada bloco de endereços
+
+**Fontes:** Computer Networking, livro aberto https://www.computer-networking.info/ · Cloudflare, o que é BGP https://www.cloudflare.com/learning/security/glossary/what-is-bgp/
+
+**Exercícios:** (1) Encurte 2001:0db8:0000:0042:0000:0000:0000:00ab. [2001:db8:0:42::ab.] (2) PC 1 consegue mandar pacotes a PC 2 em outra rede, mas a resposta não chega. Causa comum? [Falta a rota de volta no roteador do outro lado.] (3) Regras: primeira, liberar tudo da rede interna; segunda, bloquear 10.0.0.7. O 10.0.0.7 fica bloqueado? [Não. A primeira já libera. Inverta a ordem.] (4) O traceroute mostra * no salto 5 e responde nos saltos 6 e 7. Há defeito no 5? [Não necessariamente. Ele só não responde ao teste, mas encaminha.] (5) Um serviço tem regra de firewall só para IPv4. Que teste você faz? [Tentar acessar pelo endereço IPv6 de fora da rede.]
 
 ### B7. Banco de dados (16h)
 📖 3b24e8bf244581559f2bd0970bd9967b · 3b24e8bf24458116815ec4454d7a8c10 · 3b24e8bf2445813aad93c0a11d4bf699 · 3b24e8bf244581ee80faf3142b9dcadf · 3b24e8bf244581feac34d5e42c7b495f
@@ -4439,12 +5343,43 @@ Frase para lembrar: cada coluna depende da chave, da chave toda e de nada além 
 
 **Erros comuns:** guardar lista separada por vírgula; usar o nome como chave; esquecer a tabela do meio; tudo em VARCHAR.
 
+**Exemplo resolvido: normalizar uma planilha.** Pedido(numero, data, cliente, cidade_cliente, produtos, precos).
+1. 1ª forma: um produto por linha. Chave: (numero, produto).
+2. 2ª forma: data e cliente dependem só do numero → tabela pedido. Preço de tabela depende só do produto → tabela produto.
+3. 3ª forma: cidade depende do cliente, não do pedido → tabela cliente.
+
+Resultado: cliente, pedido, produto e **item_pedido**(pedido_id, produto_id, quantidade, preco_na_venda). O preço vai repetido no item **de propósito**: a nota de ontem não muda quando o preço sobe hoje.
+
+**Herança em tabelas.** Pessoa física e jurídica: uma tabela com colunas que ficam vazias, uma tabela por tipo, ou uma geral com duas filhas. A terceira é a mais limpa; a primeira, a mais simples de consultar.
+
+**Chave natural ou artificial?** CPF parece chave, mas muda de regra, pode faltar e é dado pessoal que se espalharia por todas as tabelas. Use um id sem significado e deixe CPF como UNIQUE.
+
+**O que fazer ao apagar o pai**
+
+| Opção | Efeito |
+| --- | --- |
+| RESTRICT | não deixa apagar |
+| CASCADE | apaga os filhos junto |
+| SET NULL | deixa os filhos sem pai |
+
+CASCADE em tabela de notas ou evidências é perigo.
+
+**Mudar o banco sem parar o sistema.** Migração em passos: crie a coluna nova aceitando vazio, grave nas duas, copie o antigo, passe a ler da nova e só então apague a velha.
+
+**Aprofundamento: BCNF.** Todo atributo que determina outro deve ser chave. Exemplo que passa na 3ª e falha na BCNF: (aluno, disciplina) → professor e professor → disciplina. Separe professor-disciplina.
+
+**Aprofundamento: guardar histórico.** Duas saídas: colunas `valido_de` e `valido_ate`, ou uma tabela só de eventos, em que nada é alterado, apenas acrescentado. A segunda é ótima para auditoria.
+
 **Cartões**
 - N:N vira o quê? → tabela intermediária
 - Em 1:N, onde fica a estrangeira? → no lado N
 - Tipo para dinheiro? → DECIMAL
+- Por que repetir o preço no item do pedido? → para a venda antiga não mudar
+- ON DELETE CASCADE faz o quê? → apaga os filhos junto
+- CPF como chave primária: bom? → não, use id e CPF único
+- Tirar uma coluna sem parar o sistema: última etapa? → apagar a coluna antiga
 
-**Exercícios:** (1) Modele alunos, cursos e matrículas. [3 tabelas; matrícula tem as duas chaves estrangeiras]
+**Exercícios:** (1) Modele alunos, cursos e matrículas. [3 tabelas; matrícula tem as duas chaves estrangeiras] (2) Livros podem ter vários autores, e autores, vários livros. Que tabelas? [livro, autor e livro_autor, com as duas chaves.] (3) Em matrícula(aluno_id, curso_id, nome_curso), que forma normal falha? [A 2ª: nome_curso depende só de curso_id.] (4) Em cliente(id, cep, cidade), que forma normal falha? [A 3ª: cidade depende do cep.] (5) Escreva uma regra que impeça nota fora de 0 a 10. [CHECK (nota BETWEEN 0 AND 10)] (6) Um funcionário tem um chefe, que também é funcionário. Como modelar? [Coluna chefe_id que aponta para a própria tabela e aceita vazio.]
 
 #### B7.2 Consultar
 ▶ NCG9niOlm40 · GaOlyL3Uv9M · q4hPo83-Buo · ocyVJ9gRUaE · paZNDJAPT4E · jx2ne8iZMOA
@@ -4502,14 +5437,163 @@ SELECT * FROM vendas_mes WHERE total > 1000;
 
 **Erros comuns:** esquecer o WHERE; JOIN sem ON; filtrar a tabela da direita no WHERE e transformar LEFT em INNER; `SELECT *` em produção.
 
+**Exemplo resolvido: o LEFT que virou INNER**
+```sql
+-- errado: some quem não tem matrícula em 2026
+SELECT a.nome, m.curso_id FROM aluno a
+LEFT JOIN matricula m ON m.aluno_id = a.id
+WHERE m.data >= '2026-01-01';
+
+-- certo: a condição da direita vai no ON
+SELECT a.nome, m.curso_id FROM aluno a
+LEFT JOIN matricula m
+  ON m.aluno_id = a.id AND m.data >= '2026-01-01';
+```
+
+**Janelas que resolvem o que o GROUP BY não resolve**
+```sql
+-- a maior venda de cada loja, com todos os dados dela
+SELECT * FROM (
+  SELECT v.*, ROW_NUMBER() OVER (PARTITION BY loja ORDER BY valor DESC) AS pos
+  FROM venda v
+) t WHERE pos = 1;
+
+-- total acumulado e diferença para o dia anterior
+SELECT dia, total,
+       SUM(total) OVER (ORDER BY dia) AS acumulado,
+       total - LAG(total) OVER (ORDER BY dia) AS variacao
+FROM vendas_dia;
+```
+Empate: `ROW_NUMBER` dá 1, 2, 3; `RANK` dá 1, 1, 3; `DENSE_RANK` dá 1, 1, 2.
+
+**Armadilha do NOT IN.** `WHERE id NOT IN (SELECT aluno_id FROM x)` não devolve nada se a lista tiver um NULL. Use `NOT EXISTS`.
+
+**Contar com condição**
+```sql
+SELECT loja,
+       COUNT(*) AS vendas,
+       SUM(CASE WHEN cancelada THEN 1 ELSE 0 END) AS canceladas
+FROM venda GROUP BY loja;
+```
+
+**Aprofundamento: CTE recursiva.** Percorre hierarquias.
+```sql
+WITH RECURSIVE equipe AS (
+  SELECT id, nome, chefe_id, 1 AS nivel FROM func WHERE id = 1
+  UNION ALL
+  SELECT f.id, f.nome, f.chefe_id, e.nivel + 1
+  FROM func f JOIN equipe e ON f.chefe_id = e.id
+)
+SELECT * FROM equipe;
+```
+
+**Aprofundamento: ordem no índice composto.** Um índice em (loja, data) serve para `WHERE loja = 3` e para `loja = 3 AND data > …`, mas pouco para `WHERE data > …` sozinho. É como lista telefônica: sobrenome, depois nome.
+
 **Cartões**
 - WHERE ou HAVING para filtrar COUNT? → HAVING
 - Testar nulo? → IS NULL
 - ACID? → atomicidade, consistência, isolamento, durabilidade
+- Filtro da tabela da direita no LEFT JOIN vai onde? → no ON
+- Perigo do NOT IN? → um NULL na lista zera o resultado
+- RANK com empate no primeiro? → 1, 1, 3
+- Índice (a, b) ajuda filtro só em b? → pouco ou nada
 
 **Fontes:** PostgreSQL https://www.postgresql.org/docs/current/tutorial.html · Use The Index, Luke https://use-the-index-luke.com/ · SQLBolt https://sqlbolt.com/
 
-**Exercícios:** (1) Alunos sem matrícula. [LEFT JOIN e filtro de matrícula nula] (2) Cursos com mais de 10 alunos. [GROUP BY com HAVING COUNT(*) > 10]
+**Exercícios:** (1) Alunos sem matrícula. [LEFT JOIN e filtro de matrícula nula] (2) Cursos com mais de 10 alunos. [GROUP BY com HAVING COUNT(*) > 10] (3) Ache e-mails repetidos em cliente. [SELECT email, COUNT(*) FROM cliente GROUP BY email HAVING COUNT(*) > 1] (4) Clientes que nunca compraram, sem usar NOT IN. [SELECT * FROM cliente c WHERE NOT EXISTS (SELECT 1 FROM venda v WHERE v.cliente_id = c.id)] (5) Tabela com 10 linhas, 3 com telefone NULL. COUNT(*) e COUNT(telefone)? [10 e 7.] (6) Segundo maior salário distinto. [SELECT MAX(salario) FROM func WHERE salario < (SELECT MAX(salario) FROM func)] (7) Média móvel de 7 dias em vendas_dia. [AVG(total) OVER (ORDER BY dia ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)]
+
+#### B7.3 Banco por dentro: índices, concorrência e NoSQL
+▶ 1JBqEcmTlh0
+➕ G8wDjV0N9tk (em inglês) · P7EUFtjeAmI (em inglês)
+**Aprofundamento.** Nível avançado. Os exemplos são do PostgreSQL.
+
+**Anotação completa**
+
+**Em uma frase:** banco rápido é o que lê poucas páginas do disco, e banco correto é o que aguenta duas pessoas ao mesmo tempo.
+
+**Ler um plano.** `EXPLAIN (ANALYZE, BUFFERS) SELECT …` executa e mostra a verdade. Leia de dentro para fora.
+
+| Aparece | Quer dizer |
+| --- | --- |
+| Seq Scan | leu a tabela toda. Certo se vai devolver boa parte dela |
+| Index Scan | usou o índice e foi buscar as linhas |
+| Index Only Scan | o índice já tinha tudo |
+| Nested Loop | para cada linha de um lado, procura no outro. Bom com poucas |
+| Hash Join | monta uma tabela hash. Bom com muitas |
+
+Pista de ouro: linhas estimadas muito diferentes das reais. Rode `ANALYZE tabela` para atualizar as estatísticas.
+
+Cuidado: `EXPLAIN ANALYZE` de um DELETE **apaga**. Coloque entre BEGIN e ROLLBACK.
+
+**Que índice?**
+- **B-tree:** igualdade, faixa e ordem. O padrão.
+- **GIN:** listas, JSON e busca em texto.
+- **BRIN:** tabela enorme em ordem natural, como logs por data. Minúsculo.
+- **Parcial:** `CREATE INDEX … WHERE ativo`. Só o que interessa.
+- **Em expressão:** `CREATE INDEX ON cliente (UPPER(nome))`. Agora aquele filtro usa índice.
+
+Índice que ninguém usa só atrasa gravação.
+
+**O problema N + 1.** Buscar 100 pedidos e depois o cliente de cada um dá 101 consultas. Um JOIN faz em uma. É a causa mais comum de sistema lento com ORM.
+
+**Concorrência: o que pode dar errado**
+
+| Fenômeno | O que acontece |
+| --- | --- |
+| Leitura suja | ler o que outro ainda pode desfazer |
+| Leitura não repetível | ler de novo e o valor mudou |
+| Fantasma | repetir a busca e surgirem linhas |
+| Atualização perdida | dois leem 100, os dois gravam 90 |
+| Escrita enviesada | cada um confere uma regra que os dois juntos quebram |
+
+**Níveis no PostgreSQL.** *Read Committed* é o padrão: cada comando vê o que já foi confirmado. *Repeatable Read*: uma foto do começo da transação. *Serializable*: como se fosse uma por vez, e pode pedir para repetir. Leitura suja não acontece em nenhum.
+
+**MVCC.** Alterar cria uma **versão nova** da linha. Quem lê não trava quem grava. As versões velhas são limpas pelo VACUUM. Transação esquecida aberta impede a limpeza e o banco incha.
+
+**Exemplo resolvido: vender o último ingresso**
+```sql
+-- frágil: ler no programa, conferir, gravar
+-- seguro: conferir e gravar no mesmo comando
+UPDATE evento SET vagas = vagas - 1
+WHERE id = 7 AND vagas > 0;
+```
+Se alterou 0 linhas, esgotou. Outras saídas: `SELECT … FOR UPDATE`, que segura a linha, ou uma coluna de versão conferida na gravação (trava otimista).
+
+**Durabilidade.** Antes de mexer nas tabelas, o banco anota no **WAL**. Caiu a energia? Refaz a partir dele. O mesmo registro alimenta réplicas e permite voltar a um instante no tempo.
+
+**Crescer**
+1. Consultas e índices melhores. Resolve quase tudo.
+2. Mais memória.
+3. Réplicas de leitura. Elas atrasam um pouco: quem acabou de gravar pode não se ver.
+4. Particionar por data.
+5. Dividir em vários bancos (sharding). Caro: evite enquanto puder.
+
+**NoSQL, quando faz sentido**
+
+| Tipo | Exemplo | Bom para |
+| --- | --- | --- |
+| Chave-valor | Redis | cache, sessão, contador |
+| Documento | MongoDB | objetos inteiros, formato variável |
+| Colunas largas | Cassandra | muita gravação, consultas conhecidas |
+| Grafo | Neo4j | relações: fraude, caminhos no AD |
+| Vetorial | pgvector, Qdrant | busca por significado, RAG |
+
+Na dúvida, PostgreSQL: ele também guarda JSON e vetores.
+
+**Especialista: segurança do banco.** Usuário do sistema só com o necessário, sem ser dono das tabelas; **segurança por linha** (`CREATE POLICY`) para cada cliente ver só o seu; conexão cifrada; backup cifrado e testado; auditoria de quem leu o quê.
+
+**Erros comuns:** índice em tudo; transação aberta esperando o usuário clicar; escolher NoSQL por moda; confiar em conferência feita fora da transação.
+
+**Cartões**
+- Seq Scan é sempre ruim? → não, é certo quando se lê boa parte da tabela
+- 1 consulta mais 1 por item: nome do problema? → N + 1
+- Isolamento padrão do PostgreSQL? → Read Committed
+- O que o MVCC faz ao alterar uma linha? → cria uma versão nova
+- Para que serve o WAL? → refazer depois de uma queda
+
+**Fontes:** PostgreSQL, concorrência https://www.postgresql.org/docs/current/mvcc.html · Use The Index, Luke https://use-the-index-luke.com/
+
+**Exercícios:** (1) WHERE LOWER(email) = 'a@b.com' está lento, com índice em email. O que fazer? [Criar índice em LOWER(email).] (2) Dois caixas leem saldo 100 e cada um saca 30, gravando 70. Que fenômeno é, e como evitar? [Atualização perdida. UPDATE conta SET saldo = saldo - 30 WHERE id = 1 AND saldo >= 30.] (3) O plano estima 10 linhas e vêm 2 milhões. Primeiro passo? [ANALYZE na tabela, para atualizar as estatísticas.] (4) Regra: sempre um médico de plantão. Dois saem ao mesmo tempo, cada um vendo o outro ativo. Que nível impede? [Serializable. É escrita enviesada.] (5) Log com 500 milhões de linhas, gravado em ordem de data. Que índice pequeno ajuda na busca por período? [BRIN na data.]
 
 ### B8. Web (10h)
 📖 3b24e8bf244581528b81edbd50be50ee · 3b24e8bf244581788d35e319e64e3dd8
@@ -4570,14 +5654,145 @@ for (const item of await r.json()) {
 
 **Erros comuns:** responder 200 com mensagem de erro; colocar senha na URL; validar só no navegador.
 
+**Formulário com acessibilidade**
+```html
+<form>
+  <label for="email">E-mail</label>
+  <input id="email" type="email" required autocomplete="email">
+  <button>Entrar</button>
+</form>
+```
+O `label` ligado ao campo aumenta a área de toque e é lido em voz alta. `type="email"` abre o teclado certo no celular.
+
+**Como o CSS decide quem ganha.** Primeiro `!important`, depois especificidade: id vale mais que classe, que vale mais que etiqueta. Empatou? A última regra. Se você precisa de `!important`, em geral há seletor complicado demais.
+
+**JavaScript: três coisas que confundem**
+- `===` compara valor e tipo; `==` converte antes. Use `===`.
+- `const` não deixa trocar a variável, mas o conteúdo do objeto ainda muda.
+- `forEach` com `async` não espera. Use `for…of` com `await`, ou `Promise.all`.
+
+**Exemplo resolvido: pedido completo com erro tratado**
+```js
+async function criarAluno(nome) {
+  const r = await fetch("/api/alunos", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ nome }),
+    signal: AbortSignal.timeout(5000),
+  });
+  if (r.status === 409) return { erro: "Esse aluno já existe" };
+  if (!r.ok) throw new Error(`Falha ${r.status}`);
+  return r.json();
+}
+```
+`fetch` só rejeita quando a rede falha. Um 404 ou 500 chega como resposta normal: confira `r.ok`.
+
+**Inspecionar no navegador (F12).** Rede: ordem, tamanho e tempo de cada pedido. Aplicação: cookies e armazenamento. Console: erros. Desligue o cache ao testar.
+
+**Aprofundamento: cache do HTTP.** `Cache-Control: max-age=31536000, immutable` para arquivos com hash no nome. `no-cache` guarda, mas pergunta antes de usar; `no-store` não guarda. `ETag` permite responder 304 sem reenviar o corpo.
+
+**Aprofundamento: paginação.** `?pagina=1000` obriga o banco a pular tudo antes. `?depois_de=ID`, por cursor, é rápido e não repete itens quando entram novos.
+
 **Cartões**
 - 401 e 403? → não identificado e sem permissão
 - Cookie que o JavaScript não lê? → HttpOnly
 - PUT é idempotente? → sim
+- `fetch` dá erro sozinho num 404? → não, é preciso conferir r.ok
+- `no-cache` e `no-store`? → pergunta antes de usar; não guarda
+- Por que ligar `label` ao campo? → acessibilidade e área de toque
+- Paginar milhões de itens? → por cursor
 
 **Fontes:** MDN, em português https://developer.mozilla.org/pt-BR/docs/Learn_web_development
 
-**Exercícios:** (1) 401 e 403: qual a diferença? [401: não me identifiquei; 403: identificado, mas sem permissão] (2) Página que lista dados de uma API pública.
+**Exercícios:** (1) 401 e 403: qual a diferença? [401: não me identifiquei; 403: identificado, mas sem permissão] (2) Página que lista dados de uma API pública. (3) Que código devolver: criei um aluno; e-mail já cadastrado; corpo sem o campo nome? [201, 409 e 400.] (4) Desenhe as rotas REST para listar, ver, criar, alterar parte e apagar livros. [GET /livros, GET /livros/5, POST /livros, PATCH /livros/5, DELETE /livros/5.] (5) `#menu a` e `.link` dão cores diferentes ao mesmo elemento. Quem ganha? [`#menu a`, porque tem um id.] (6) Um botão manda o pedido duas vezes quando o usuário clica rápido. Como evitar cobrar duas vezes? [Desligar o botão e, no servidor, usar uma chave de idempotência por pedido.]
+
+#### B8.2 Web avançada: sessão, segurança e desempenho
+▶ FHgkEnInWh4 · vF0zG5tHlrc
+**Aprofundamento.** Nível avançado. Continua no Blue Team, em segurança de aplicações.
+
+**Anotação completa**
+
+**Em uma frase:** a parte difícil da web não é a tela, é saber quem está pedindo e o que essa pessoa pode fazer.
+
+**O laço de eventos.** JavaScript roda uma coisa por vez. O que demora vai para uma fila. Ordem: código atual → todas as microtarefas (promessas) → uma tarefa (setTimeout) → de novo.
+```js
+console.log("1");
+setTimeout(() => console.log("4"), 0);
+Promise.resolve().then(() => console.log("3"));
+console.log("2");
+// 1, 2, 3, 4
+```
+Conta pesada trava a tela. Mande para um **Web Worker**.
+
+**Sessão ou token?**
+
+| | Sessão com cookie | JWT |
+| --- | --- | --- |
+| Quem guarda o estado | servidor | o próprio token |
+| Cancelar na hora | fácil | difícil, até vencer |
+| Vários serviços | precisa de armazenamento comum | cada um confere a assinatura |
+
+Para um site comum, sessão em cookie `HttpOnly; Secure; SameSite=Lax` é simples e segura.
+
+**JWT por dentro.** Três partes separadas por ponto: cabeçalho, dados e assinatura. Os dados estão em Base64url, **não cifrados**: qualquer um lê. Confira sempre a assinatura, o algoritmo esperado, `exp`, `iss` e `aud`. Vida curta (minutos) e um token de renovação que pode ser cancelado.
+
+**Os ataques que você precisa saber explicar**
+
+| Ataque | Como acontece | Defesa principal |
+| --- | --- | --- |
+| XSS | texto do usuário vira código na página | escapar na saída, `textContent`, CSP |
+| CSRF | outro site usa seu cookie para pedir algo | `SameSite` e token anti-CSRF |
+| IDOR | trocar `/pedido/10` por `/pedido/11` | conferir o dono em cada pedido |
+| Injeção de SQL | texto vira comando | parâmetros |
+| SSRF | servidor busca o endereço que o atacante deu | lista de destinos permitidos |
+
+O IDOR é o mais comum em API, e nenhuma ferramenta conhece sua regra de negócio: é preciso teste.
+
+**CORS sem mito.** O navegador manda `Origin`. A resposta diz quem pode ler: `Access-Control-Allow-Origin: https://meusite.com`. Alguns pedidos têm antes um `OPTIONS` de pergunta. Refletir qualquer origem junto com credenciais entrega os dados do usuário a qualquer site.
+
+**Cabeçalhos que valem a pena**
+```
+Content-Security-Policy: default-src 'self'; frame-ancestors 'none'
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+```
+
+**Senhas.** Guarde com Argon2id ou bcrypt, nunca SHA-256 puro: hash rápido ajuda quem ataca. Melhor ainda, ofereça **passkeys**, que não caem em phishing porque só funcionam no domínio certo.
+
+**OAuth 2.0 e OpenID Connect.** OAuth dá **autorização**: o app pode ler sua agenda. OpenID Connect acrescenta **identidade**: quem é você. Use o fluxo de código com **PKCE**.
+
+**Desempenho que a pessoa sente**
+- **LCP:** o maior conteúdo aparece em até 2,5 s.
+- **INP:** responde ao toque em até 200 ms.
+- **CLS:** nada pula de lugar; até 0,1. Informe largura e altura das imagens.
+
+O que mais ajuda: imagens menores em AVIF ou WebP, menos JavaScript, cache e CDN.
+
+**Onde montar a página**
+
+| Jeito | Bom para |
+| --- | --- |
+| No servidor (SSR) | conteúdo e buscadores |
+| Pronta no build (SSG) | blog, documentação |
+| No navegador (SPA) | app com muita interação |
+
+**WebSocket e SSE.** WebSocket conversa nos dois sentidos: chat, jogo. SSE só do servidor para a tela: avisos, texto de IA chegando aos poucos. SSE é mais simples.
+
+**Especialista: limite e resiliência.** Limite pedidos por usuário e por IP (429 com `Retry-After`). No cliente, tente de novo com espera que dobra e um pouco de sorteio, para não voltarem todos juntos.
+
+**Erros comuns:** guardar token no `localStorage`, que qualquer XSS lê; conferir permissão só na tela; achar que JWT é cifrado.
+
+**Cartões**
+- Os dados de um JWT são secretos? → não, só assinados
+- Trocar o id na URL e ver dado alheio? → IDOR
+- O que roda antes: promessa ou setTimeout 0? → promessa
+- OAuth e OpenID Connect? → autorização e identidade
+- Como guardar senha? → Argon2id ou bcrypt
+
+**Fontes:** OWASP Cheat Sheets https://cheatsheetseries.owasp.org/ · web.dev, Core Web Vitals https://web.dev/articles/vitals
+
+**Exercícios:** (1) Em que ordem sai: log A; setTimeout com B; promessa com C; log D? [A, D, C, B.] (2) A rota GET /notas/88 confere se há login, mas não de quem é a nota. Que falha é? [IDOR. Falta conferir o dono.] (3) Um comentário com <script> roda na tela de outros usuários. Nome e correção. [XSS armazenado. Escapar na saída e usar CSP.] (4) Um usuário foi demitido, e o JWT dele vale 24 h. Qual o problema, e como melhorar? [Ele continua entrando. Vida curta, renovação cancelável ou lista de bloqueio.] (5) Imagens fazem o texto pular enquanto a página carrega. Que medida piora, e como corrigir? [CLS. Informar largura e altura das imagens.]
 
 ### B9. Engenharia de software (10h)
 📖 3b24e8bf244581bfb29dcb4f7fc60199 · 3b24e8bf2445813ba249d86b9f8ed4fb · 3b24e8bf2445819988c8dba4d43c1866 · 3b24e8bf24458146b1edd77a5ab0208f
@@ -4624,14 +5839,141 @@ Bom requisito dá para testar. "Ser rápido" não dá; "responder em até 300 ms
 
 **Erros comuns:** programar antes de entender; padrão onde um `if` bastava; cobertura alta com testes que não verificam nada.
 
+**Exemplo resolvido: de pedido vago a requisito.** "Quero que o app me lembre de estudar."
+- Funcional: "A pessoa escolhe hora e dias, e recebe um aviso."
+- Regra: "Não avisar depois que a meta do dia foi cumprida."
+- Não funcional: "O aviso chega com até 1 minuto de atraso, sem internet."
+- Perguntas: e se o celular estava desligado? E se mudar o fuso?
+
+As perguntas são a melhor parte do levantamento.
+
+**Coesão e acoplamento no código**
+```python
+# antes: calcula, grava e avisa; impossível testar só o cálculo
+def fechar(pedido): ...
+
+# depois
+def total(itens, desconto):            # pura, fácil de testar
+    return round(sum(i.preco * i.qtd for i in itens) * (1 - desconto), 2)
+
+class FecharPedido:
+    def __init__(self, repositorio, avisos):   # recebe contratos
+        self.repo, self.avisos = repositorio, avisos
+    def executar(self, pedido):
+        pedido.total = total(pedido.itens, pedido.desconto)
+        self.repo.salvar(pedido)
+        self.avisos.enviar(pedido.cliente, "Pedido fechado")
+```
+No teste, passe um repositório falso. Isso é o D do SOLID na prática.
+
+**Que casos testar?** Divida em **classes** que se comportam igual e teste as **bordas**. Idade permitida de 18 a 65: teste 17, 18, 65 e 66, mais vazio e texto.
+
+**Dublês de teste.** *Stub* devolve uma resposta pronta; *mock* confere se foi chamado; *fake* é uma versão simples que funciona, como banco em memória. Abusar de mock testa o jeito de fazer, e não o resultado.
+
+**Cheiros de código e remédio**
+
+| Cheiro | Remédio |
+| --- | --- |
+| Função longa | extrair função |
+| Muitos parâmetros | agrupar em um objeto |
+| `if` por tipo repetido | polimorfismo ou Strategy |
+| Número mágico | constante com nome |
+| Comentário que explica o quê | nome melhor; comente o porquê |
+
+Refatorar é mudar a forma sem mudar o resultado, com testes passando antes e depois.
+
+**Aprofundamento: estimar.** Quebre em partes de até 2 dias, dê otimista, provável e pessimista e use (o + 4p + s)/6. 2, 4 e 12 dias: 5. Diga a faixa, não só o número.
+
+**Aprofundamento: revisão de código.** Olhe nesta ordem: resolve o problema? é seguro? está testado? é legível? Estilo fica para a ferramenta. Comente o código, nunca a pessoa.
+
 **Cartões**
 - "Funcionar offline" é? → não funcional
 - O D do SOLID? → depender de abstração
 - Base da pirâmide? → testes unitários
+- Aceita de 18 a 65: que valores testar? → 17, 18, 65 e 66
+- Stub e mock? → resposta pronta; confere a chamada
+- O que é refatorar? → mudar a forma sem mudar o resultado
+- Comentário bom explica o quê? → o porquê
 
 **Fontes:** SWEBOK https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4 · Refactoring Guru, em português https://refactoring.guru/pt-br/design-patterns
 
-**Exercícios:** (1) Escreva 3 requisitos funcionais e 2 não funcionais do Lunário.
+**Exercícios:** (1) Escreva 3 requisitos funcionais e 2 não funcionais do Lunário. (2) "O sistema deve ser fácil de usar." Reescreva para dar para testar. [Exemplo: 9 em 10 pessoas novas criam a primeira tarefa em até 1 minuto, sem ajuda.] (3) Escreva o critério de aceite de "recuperar senha". [Dado que tenho conta, quando peço a recuperação, então recebo um link que vale 30 minutos e uma vez só.] (4) Estimativas 1, 3 e 11 dias. Qual o valor ponderado? [4 dias. (1 + 12 + 11)/6.] (5) Um código tem if tipo == "pix", "cartao", "boleto" em cinco lugares. Que padrão ajuda? [Strategy: uma classe por forma de pagamento.] (6) Cobertura de 95% garante qualidade? [Não. Diz que a linha rodou, não que o resultado foi conferido.]
+
+#### B9.2 Arquitetura e sistemas distribuídos
+▶ 128N3j5RFD8 · dQEt8uE63bU · DQzstYrZwCA · 28kqe1-pCFg
+**Aprofundamento.** Nível avançado a especialista. Não é preciso para a prova.
+
+**Anotação completa**
+
+**Em uma frase:** em um sistema distribuído, a pergunta não é se algo vai falhar, e sim o que acontece com o resto quando falhar.
+
+**As ilusões clássicas.** A rede é confiável, a latência é zero, a banda é infinita, a rede é segura, a topologia não muda. Nenhuma é verdade, e quase todo defeito difícil nasce de acreditar em uma.
+
+**O caso que não dá para distinguir.** Você pediu e não veio resposta. O pedido se perdeu, o serviço caiu ou só a resposta se perdeu? Impossível saber. Por isso:
+- **Tempo limite** em toda chamada.
+- **Tentar de novo** com espera crescente e sorteio.
+- **Idempotência:** repetir não pode cobrar duas vezes. Mande um id único do pedido, e o servidor guarda os já feitos.
+
+**Teorema CAP.** Quando a rede se parte, escolha: recusar pedidos para não mentir (**consistência**) ou responder com o que tem (**disponibilidade**). Saldo bancário tende à primeira; curtidas, à segunda. Sem partição, a troca é entre latência e consistência.
+
+**Consistência eventual.** As cópias se igualam depois. Trate na tela: mostre a própria mudança na hora e avise "sincronizando".
+
+**Cache**
+
+| Estratégia | Como | Cuidado |
+| --- | --- | --- |
+| Ao lado (cache-aside) | procura no cache; se faltar, busca e guarda | dado velho até vencer |
+| Gravar através | grava nos dois | gravação mais lenta |
+| Gravar depois | grava no cache e, mais tarde, no banco | pode perder na queda |
+
+Quando um item popular vence, mil pedidos vão ao banco juntos: é a **debandada**. Solução: um só refaz, os outros esperam, e os vencimentos são sorteados.
+
+**Filas e eventos.** Fila: cada mensagem para **um** trabalhador. Tópico: para **todos** os interessados. Quase sempre a entrega é "pelo menos uma vez": a mensagem pode repetir, e quem consome precisa ser idempotente. Mensagem que sempre falha vai para uma **fila de mortas**, com alarme.
+
+**Exemplo resolvido: gravar e avisar.** Salvar o pedido e publicar o evento são duas coisas; se cair no meio, um fica sem o outro. **Outbox:** grave o pedido e o evento **na mesma transação** do banco; um processo separado publica o que está na caixa de saída.
+
+**Transação entre serviços: saga.** Uma sequência de passos, cada um com sua compensação: reservou, cobrou, falhou o envio → estornar e liberar. Não é desfazer como no banco: é uma ação nova.
+
+**Disjuntor.** Depois de muitas falhas, pare de chamar por um tempo e responda com o plano B. Evita que um serviço doente derrube os outros.
+
+**Quanto é "estar no ar"?**
+
+| Disponibilidade | Fora por ano |
+| --- | --- |
+| 99% | cerca de 3,7 dias |
+| 99,9% | cerca de 8,8 horas |
+| 99,99% | cerca de 53 minutos |
+
+Em série, multiplica: três serviços de 99,9% dão 99,7%. Dois em paralelo, com falhas independentes, dão 1 − 0,01² = 99,99% com peças de 99%.
+
+**Monólito ou microsserviços?** Comece com um **monólito modular**: partes separadas por contrato, um só deploy. Separe quando times diferentes se atrapalham ou quando uma parte precisa crescer sozinha.
+
+**Exemplo resolvido: encurtador de link.** 10 milhões de links novos por mês, 100 leituras para cada.
+1. Gravações: 10⁷/(30 · 86.400) ≈ 4 por segundo. Leituras: cerca de 400 por segundo.
+2. 7 caracteres em base 62: 62⁷ ≈ 3,5 trilhões. Sobra.
+3. Banco chave-valor, cache na frente, redirecionamento 302 se quiser contar cliques.
+4. Riscos: links para golpe. Precisa de denúncia e verificação.
+
+Uma máquina e uma réplica dão conta. Fazer a conta evita construir uma catedral.
+
+**Especialista: consenso.** Como várias máquinas concordam em um líder? **Raft** elege por maioria e replica um registro. Com 3 nós aguenta 1 queda; com 5, 2. Por isso o número é ímpar. Está dentro do etcd, que sustenta o Kubernetes.
+
+**Relógios mentem.** Duas máquinas nunca têm a mesma hora exata. Para ordenar eventos, use números de sequência ou relógios lógicos. Em perícia, anote sempre a diferença do relógio de cada máquina.
+
+**Documentar.** Modelo C4: contexto, contêineres, componentes, código. Quase sempre os dois primeiros bastam. Junte com ADRs.
+
+**Erros comuns:** repetir sem espera e derrubar quem já estava mal; microsserviços que dividem o mesmo banco; ignorar mensagem repetida.
+
+**Cartões**
+- Sem resposta: dá para saber se o pedido foi feito? → não
+- Como repetir sem cobrar duas vezes? → id único e idempotência
+- CAP: a escolha acontece quando? → quando a rede se parte
+- Raft com 5 nós aguenta quantas quedas? → 2
+- Gravar no banco e publicar evento sem perder nenhum? → outbox
+
+**Fontes:** The System Design Primer https://github.com/donnemartin/system-design-primer · Google SRE, livro aberto https://sre.google/books/ · Raft, animação https://raft.github.io/
+
+**Exercícios:** (1) Um site depende de 4 serviços em série, cada um com 99,9%. Qual a disponibilidade? [Cerca de 99,6%. 0,999⁴.] (2) 5 milhões de pedidos por dia dão quantos por segundo, em média? E no pico de 5 vezes? [Cerca de 58 e 290.] (3) Um consumidor recebeu a mesma mensagem duas vezes e mandou dois e-mails. Correção? [Guardar o id das mensagens já tratadas e ignorar a repetida.] (4) Carrinho de compras durante queda de rede entre regiões: consistência ou disponibilidade? [Em geral, disponibilidade: aceitar e juntar depois. O pagamento é que pede consistência.] (5) Por que 4 nós não são melhores que 3 em um grupo Raft? [A maioria de 4 é 3, então também aguenta só 1 queda.]
 
 ### B10. Estatística e probabilidade (12h)
 
@@ -4671,12 +6013,38 @@ Bom requisito dá para testar. "Ser rápido" não dá; "responder em até 300 ms
 
 **Erros comuns:** só relatar a média; eixo cortado que exagera a diferença; apagar valor estranho sem investigar.
 
+**Exemplo resolvido: boxplot na mão.** Tempos de resposta, em ms: 10, 12, 13, 14, 15, 16, 18, 60.
+1. Mediana: (14 + 15)/2 = 14,5.
+2. Q1: mediana de 10, 12, 13, 14 = 12,5. Q3: mediana de 15, 16, 18, 60 = 17.
+3. IQR = 4,5. Limites: 12,5 − 6,75 = 5,75 e 17 + 6,75 = 23,75.
+4. 60 é ponto suspeito.
+
+Programas usam regras um pouco diferentes para quartis, então pequenas diferenças são normais.
+
+**Percentis em sistemas.** "Média de 200 ms" esconde quem sofre. p95 = 900 ms quer dizer que 5% dos pedidos passam de 900 ms. Quem abre uma página com 20 pedidos tem chance alta de pegar um lento: 1 − 0,95²⁰ ≈ 64%.
+
+**Transformar**
+- **Padronizar:** z = (x − média)/desvio. Compara notas de provas diferentes.
+- **Logaritmo:** para renda, tamanho de arquivo e contagens, que têm cauda longa à direita.
+
+**Assimetria.** Cauda à direita: média maior que a mediana, em geral. Cauda à esquerda: o contrário.
+
+**Aprofundamento: paradoxo de Simpson.** Um tratamento pode ganhar em cada grupo e perder no total, porque os grupos têm tamanhos ou gravidades diferentes. Exemplo: A cura 81 de 87 casos leves e 192 de 263 graves; B, 234 de 270 e 55 de 80. A ganha nos dois (93% contra 87%, 73% contra 69%), mas no total B parece melhor: 83% contra 78%. A pegou os casos difíceis.
+
+**Aprofundamento: Spearman.** Correlação feita sobre as **posições**. Pega qualquer relação que só cresce, mesmo curva, e resiste a extremos.
+
+**Aprofundamento: Benford.** Em muitos conjuntos que atravessam várias ordens de grandeza, o primeiro dígito é 1 em cerca de 30% dos casos, e 9 em 4,6%: log₁₀(1 + 1/d). Usado para levantar suspeita de número inventado, nunca como prova.
+
 **Cartões**
 - Medida que resiste a extremos? → mediana
 - Unidade do desvio padrão? → a mesma dos dados
 - Pearson 0 garante que não há relação? → não
+- p95 de 900 ms? → 5% dos pedidos demoram mais que isso
+- Cauda à direita: média ou mediana maior? → a média, em geral
+- Ganha em cada grupo e perde no total? → paradoxo de Simpson
+- Correlação sobre posições? → Spearman
 
-**Exercícios:** (1) Média e mediana de 1, 2, 3, 4 e 90. [20 e 3]
+**Exercícios:** (1) Média e mediana de 1, 2, 3, 4 e 90. [20 e 3] (2) Dados 2, 4, 6, 8, 10. Calcule média, variância populacional e desvio. [6, 8 e cerca de 2,83.] (3) Tirei 7 em uma prova de média 5 e desvio 1, e 8 em outra de média 7 e desvio 2. Em qual fui melhor em relação à turma? [Na primeira: z = 2 contra z = 0,5.] (4) Somo 10 a todos os dados. O que muda na média e no desvio? E se multiplico por 3? [A média sobe 10 e o desvio não muda. Com 3, os dois triplicam.] (5) Qual a chance teórica de o primeiro dígito ser 2, em Benford? [Cerca de 17,6%. log₁₀(1,5).] (6) A média de 9 números é 20. Entra o número 40. Qual a nova média? [22. (180 + 40)/10.]
 
 #### B10.2 Probabilidade e inferência
 ▶ EbM4iOL56FE · BdhPs55w9o0 · i7TMT1Eq3lM · M70seFN-T5k · 34qb9m0NeNc · MmWwHz8nsVc
@@ -4724,14 +6092,123 @@ Bom requisito dá para testar. "Ser rápido" não dá; "responder em até 300 ms
 
 **Erros comuns:** "não rejeitei H₀" lido como "provei H₀"; testar até dar p < 0,05; amostra enviesada, que nem tamanho grande salva.
 
+**Exemplo resolvido: intervalo de confiança.** 100 pessoas, média 72, desvio 10. Erro padrão 10/√100 = 1. IC 95%: 72 ± 1,96 = de 70,04 a 73,96. Com 400 pessoas, o erro cairia para 0,5.
+
+**Exemplo resolvido: teste para moeda.** 100 lançamentos, 60 caras. H₀: p = 0,5. Desvio: √(100 · 0,25) = 5. z = (60 − 50)/5 = 2. p bilateral ≈ 0,046 pela normal. No cálculo exato com a binomial, p ≈ 0,057. Perto do corte, a aproximação importa: use a conta exata quando puder.
+
+**Exemplo resolvido: Poisson.** Um servidor recebe em média 3 alertas por hora. Chance de nenhum: e⁻³ ≈ 5%. De 8 ou mais: cerca de 1,2%. Se acontece todo dia, a média mudou.
+
+**Que teste usar?**
+
+| Pergunta | Teste |
+| --- | --- |
+| Duas médias, grupos diferentes | t de Welch |
+| Antes e depois, mesmas pessoas | t pareado |
+| Dados muito tortos ou ordinais | Mann-Whitney ou Wilcoxon |
+| Duas proporções ou tabela | qui-quadrado, ou Fisher com poucos casos |
+| Mesmos itens, dois sistemas, certo ou errado | McNemar |
+| Três ou mais médias | ANOVA |
+
+**Aprofundamento: McNemar.** Dois modelos respondem às mesmas 200 perguntas. Só importam os casos em que discordam: A certo e B errado em 25; o contrário em 10. Estatística: (25 − 10)²/35 ≈ 6,43, acima de 3,84. A diferença é significativa a 5%.
+
+**Aprofundamento: bootstrap.** Sorteie, com reposição, n itens da sua amostra; calcule a medida; repita 10.000 vezes. Os percentis 2,5 e 97,5 dão um intervalo. Serve para mediana, F1 ou qualquer coisa sem fórmula.
+```python
+import numpy as np
+rng = np.random.default_rng(42)
+x = np.array([12, 15, 9, 22, 17, 30, 14, 11])
+b = [np.median(rng.choice(x, x.size)) for _ in range(10_000)]
+print(np.percentile(b, [2.5, 97.5]))
+```
+
 **Cartões**
 - Erro padrão da média? → σ/√n
 - Valor-p é a chance de H₀ ser verdade? → não
 - 0 falhas em 30: limite superior aproximado? → 10%
+- Dois modelos nas mesmas perguntas: que teste? → McNemar
+- Intervalo para a mediana sem fórmula? → bootstrap
+- Poisson de média λ: chance de zero? → e^(−λ)
+- Mesmas pessoas antes e depois? → teste pareado
 
 **Fontes:** Khan Academy https://pt.khanacademy.org/math/statistics-probability · OpenIntro Statistics https://www.openintro.org/book/os/
 
-**Exercícios:** (1) 1% tem a doença; o teste acerta 99% dos doentes e dá falso positivo em 5% dos saudáveis. Deu positivo: qual a chance de ter? [cerca de 17%]
+**Exercícios:** (1) 1% tem a doença; o teste acerta 99% dos doentes e dá falso positivo em 5% dos saudáveis. Deu positivo: qual a chance de ter? [cerca de 17%] (2) Amostra de 64, média 50, desvio 16. IC de 95% da média. [De 46,08 a 53,92. Erro padrão 2.] (3) 2% das conexões são ataques. O alarme pega 95% deles e dispara em 3% das normais. Se disparou, qual a chance de ser ataque? [Cerca de 39%. 0,019/(0,019 + 0,0294).] (4) Um site recebe 2 pedidos por segundo, em média. Chance de um segundo sem nenhum? [Cerca de 13,5%. e⁻².] (5) Quanto aumentar a amostra para o erro cair a um terço? [9 vezes.] (6) 0 ataques bem-sucedidos em 100 tentativas. Limite superior aproximado da taxa, com 95%? [3%. Regra dos três.]
+
+#### B10.3 Estatística para pesquisa
+▶ S3V5qJ1bxhk · AkmyfLc-EOs · FZHqrVyc104
+**Aprofundamento.** Nível avançado. É o que dá peso à avaliação de um experimento no mestrado.
+
+**Anotação completa**
+
+**Em uma frase:** a análise se decide antes de ver os dados; depois, qualquer história parece convincente.
+
+**Planejar um experimento**
+1. Pergunta e hipótese em uma frase.
+2. Unidade: o que é uma observação independente? 30 respostas do mesmo prompt não são 30 casos.
+3. Medida principal, **uma só**.
+4. Comparação: com quê? Tenha um grupo de controle.
+5. Tamanho da amostra, calculado.
+6. Teste, nível e regras de exclusão, escritos com data.
+
+**Tamanho do efeito.** Quanto, e não só se.
+- **d de Cohen:** diferença das médias/desvio. 0,2 pequeno, 0,5 médio, 0,8 grande, como referência geral.
+- **Diferença de proporções:** 40% para 10% são **30 pontos percentuais**, e queda relativa de 75%. Diga os dois.
+- **Razão de chances:** (a/b)/(c/d). Não é o mesmo que risco relativo quando o evento é comum.
+
+**Quantos casos?** Para comparar duas médias com poder de 80% e α de 5%, cada grupo precisa de cerca de 16/d². Com d = 0,5: 64. Com d = 0,2: 400. Metade do efeito, quatro vezes a amostra.
+
+Para estimar uma proporção com margem e: n ≈ 1,96² · p(1 − p)/e². No pior caso, p = 0,5: margem de 5 pontos pede 385; de 10 pontos, 97.
+
+**Intervalo de Wilson.** Bom com poucos casos e taxas extremas:
+```python
+from math import sqrt
+def wilson(k, n, z=1.96):
+    p = k / n
+    d = 1 + z*z/n
+    centro = (p + z*z/(2*n)) / d
+    meia = z * sqrt(p*(1-p)/n + z*z/(4*n*n)) / d
+    return centro - meia, centro + meia
+print(wilson(0, 30))     # cerca de 0 a 0,114
+print(wilson(27, 30))    # cerca de 0,744 a 0,965
+```
+Zero em 30 ainda permite até 11%. Relate sempre assim.
+
+**Regressão para explicar.** y = b₀ + b₁x₁ + b₂x₂. b₁ é o efeito de x₁ com x₂ fixo. Confira os resíduos: sem padrão, com espalhamento parecido. Na logística, exp(b) é a razão de chances. Atributos muito parecidos entre si inflam a incerteza (VIF alto).
+
+**Variável de confusão, mediadora e colisora**
+- **Confusão:** causa as duas. Controle.
+- **Mediadora:** está no caminho do efeito. Controlar esconde parte dele.
+- **Colisora:** é causada pelas duas. Controlar **cria** uma relação falsa. Exemplo: entre pessoas contratadas por talento ou simpatia, os dois parecem opostos, mesmo sem relação na população.
+
+Desenhe as setas antes de escolher o que entra no modelo.
+
+**Bayes na prática.** Começa com uma crença (a priori), junta os dados e chega à posterior. Para proporções: priori Beta(1, 1), k sucessos em n → Beta(1 + k, 1 + n − k). 3 em 10: média (1 + 3)/(2 + 10) = 1/3. O intervalo de credibilidade diz o que muita gente acha que o de confiança diz: há 95% de chance de o valor estar ali, dados o modelo e a priori.
+
+**Concordância entre avaliadores: kappa.** Duas pessoas concordam em 80%, mas 60% seria por acaso: κ = (0,8 − 0,6)/(1 − 0,6) = 0,5. Moderado. Use ao rotular dados ou ao comparar um modelo juiz com pessoas.
+
+**Muitas comparações.** Holm: ordene os p; compare o menor com α/m, o seguinte com α/(m − 1), e pare no primeiro que falhar. Mais forte que Bonferroni e igualmente seguro. Para muitas hipóteses de exploração, controle a taxa de descobertas falsas (Benjamini-Hochberg).
+
+**Práticas que enganam**
+- Parar de coletar quando p < 0,05
+- Testar dez medidas e relatar uma
+- Escrever a hipótese depois do resultado
+- Excluir dados "estranhos" sem regra anterior
+
+Antídoto: plano registrado antes, tudo relatado e código e dados abertos.
+
+**Modelo de frase para o texto.** "A defesa reduziu a taxa de sucesso de 40% (12/30) para 10% (3/30), diferença de 30 pontos percentuais (IC 95%: …; teste exato de Fisher, p = …)." Números crus, efeito, incerteza e só então o p.
+
+**Erros comuns:** tratar repetições como casos independentes; relatar só o p; dizer "não há diferença" quando faltou amostra.
+
+**Cartões**
+- Amostra por grupo para d = 0,5, com poder de 80%? → cerca de 64
+- De 40% para 10%: em pontos percentuais? → 30
+- Controlar por uma colisora faz o quê? → cria relação falsa
+- κ = 0 quer dizer? → concordância igual à do acaso
+- Quando escrever a hipótese? → antes de ver os dados
+
+**Fontes:** OpenIntro Statistics https://www.openintro.org/book/os/ · Statistics Done Wrong https://www.statisticsdonewrong.com/
+
+**Exercícios:** (1) Quantas respostas para estimar uma proporção com margem de 3 pontos, no pior caso? [Cerca de 1.068. 1,96² · 0,25/0,03².] (2) Dois avaliadores concordam em 90%, com 70% esperado por acaso. Qual o kappa? [Cerca de 0,67. 0,2/0,3.] (3) Quatro testes deram p = 0,010, 0,020, 0,030 e 0,040. Quais passam em Holm, com α de 5%? [Só o primeiro. 0,010 < 0,0125; 0,020 > 0,0167, e para.] (4) Priori Beta(1, 1) e 8 sucessos em 10. Qual a média da posterior? [0,75. 9/12.] (5) Comparei dois modelos em 20 perguntas, 5 vezes cada. Posso dizer que n = 100? [Não. As repetições da mesma pergunta não são independentes. São 20 perguntas.] (6) Um efeito de d = 0,25 pede quantas pessoas por grupo, pela regra rápida? [256. 16/0,0625.]
 
 ---
 

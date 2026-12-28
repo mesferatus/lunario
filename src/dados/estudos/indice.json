@@ -5649,6 +5649,26 @@
          "id": "B1.1:1fjkkng",
          "f": "Muito swap indica o quê?",
          "v": "falta de RAM"
+        },
+        {
+         "id": "B1.1:1ckfa35",
+         "f": "Latência ou banda: abrir mil arquivos pequenos sofre com qual?",
+         "v": "latência"
+        },
+        {
+         "id": "B1.1:1svx5m2",
+         "f": "RAID 5 aguenta perder quantos discos?",
+         "v": "1"
+        },
+        {
+         "id": "B1.1:ldr203",
+         "f": "RAID é backup?",
+         "v": "não"
+        },
+        {
+         "id": "B1.1:1af05qt",
+         "f": "O que limita o ganho com mais núcleos?",
+         "v": "a parte que não pode ser paralela"
         }
        ],
        "exercicios": [
@@ -5660,6 +5680,26 @@
          "id": "B1.1:fem9px",
          "p": "O PC trava com muitas abas e o disco fica em 100%. Qual peça investigar primeiro?",
          "r": "RAM insuficiente, usando o disco como apoio"
+        },
+        {
+         "id": "B1.1:1xcf1dl",
+         "p": "CPU em 10%, RAM em 98% e disco em 100%. Qual a melhor troca?",
+         "r": "Mais RAM. O disco está cobrindo a falta de memória."
+        },
+        {
+         "id": "B1.1:1kwc18",
+         "p": "Um programa é 80% paralelo. Qual o ganho com 4 núcleos? E o máximo possível?",
+         "r": "2,5 vezes. O máximo é 5 vezes. 1/(0,2 + 0,8/4) e 1/0,2."
+        },
+        {
+         "id": "B1.1:1nczio0",
+         "p": "Quatro discos de 2 TB em RAID 5 dão quanto espaço útil? E em RAID 10?",
+         "r": "6 TB e 4 TB."
+        },
+        {
+         "id": "B1.1:93xzqh",
+         "p": "Por que o TRIM atrapalha a perícia?",
+         "r": "O SSD pode limpar os blocos apagados antes da coleta."
         }
        ],
        "fontes": "CS:APP https://csapp.cs.cmu.edu/ · Ben Eater https://eater.net/",
@@ -5714,12 +5754,47 @@
          "id": "B1.2:1idijng",
          "f": "Para que conferir o hash da ISO?",
          "v": "ter certeza de que não foi alterada"
+        },
+        {
+         "id": "B1.2:sc7kae",
+         "f": "O que o TPM guarda?",
+         "v": "chaves e medidas do processo de inicialização"
+        },
+        {
+         "id": "B1.2:yjxmaf",
+         "f": "RPO?",
+         "v": "quanto de dado aceito perder"
+        },
+        {
+         "id": "B1.2:yjxj4j",
+         "f": "RTO?",
+         "v": "quanto tempo aceito ficar parado"
+        },
+        {
+         "id": "B1.2:1w9djpi",
+         "f": "Restaurar uma diferencial precisa de quê?",
+         "v": "da última completa e da última diferencial"
         }
        ],
        "exercicios": [
         {
          "id": "B1.2:mqbinp",
          "p": "Desenhe o caminho do botão de ligar até a área de trabalho."
+        },
+        {
+         "id": "B1.2:1k77q8m",
+         "p": "Faço backup completo no domingo e incremental todo dia. O disco morre na quinta de manhã. O que preciso para restaurar?",
+         "r": "A completa de domingo e as incrementais de segunda, terça e quarta."
+        },
+        {
+         "id": "B1.2:1wal679",
+         "p": "Só tenho uma pasta sincronizada na nuvem. Que riscos continuam?",
+         "r": "Apagar ou cifrar arquivos se espalha para a nuvem, e tudo depende de uma conta só."
+        },
+        {
+         "id": "B1.2:1mvmt2e",
+         "p": "O BitLocker pediu a chave de recuperação depois de uma atualização da BIOS. É ataque?",
+         "r": "Provavelmente não: as medidas do TPM mudaram. Vale confirmar que a atualização foi sua."
         }
        ],
        "fontes": "",
@@ -5776,6 +5851,31 @@
          "id": "B1.3:lreql0",
          "f": "Por que 0.1 + 0.2 não dá 0.3?",
          "v": "0,1 não tem forma binária finita"
+        },
+        {
+         "id": "B1.3:1k08k1x",
+         "f": "0x2F em decimal?",
+         "v": "47"
+        },
+        {
+         "id": "B1.3:1t48j7y",
+         "f": "Primeiros bytes de um executável do Windows?",
+         "v": "4D 5A"
+        },
+        {
+         "id": "B1.3:10xvmz5",
+         "f": "PCs comuns usam que ordem de bytes?",
+         "v": "little-endian"
+        },
+        {
+         "id": "B1.3:13iomw9",
+         "f": "Como comparar dois decimais?",
+         "v": "com tolerância"
+        },
+        {
+         "id": "B1.3:v9jie6",
+         "f": "−1 em 8 bits, em hexadecimal?",
+         "v": "FF"
         }
        ],
        "exercicios": [
@@ -5788,6 +5888,31 @@
          "id": "B1.3:b9lz6l",
          "p": "Quantos valores cabem em 8 bits?",
          "r": "256"
+        },
+        {
+         "id": "B1.3:12x0abq",
+         "p": "Escreva 200 em binário e em hexadecimal.",
+         "r": "1100 1000 e C8."
+        },
+        {
+         "id": "B1.3:15w4j01",
+         "p": "Quanto vale 1111 0110 em complemento de dois, 8 bits?",
+         "r": "−10. 246 − 256."
+        },
+        {
+         "id": "B1.3:3zihy0",
+         "p": "Os bytes 10 27 00 00, em little-endian, valem quanto?",
+         "r": "10.000. É 0x2710."
+        },
+        {
+         "id": "B1.3:1uas74t",
+         "p": "\"foto.jpg\" começa com 4D 5A. O que você conclui?",
+         "r": "É um executável do Windows com a extensão trocada. Não abra."
+        },
+        {
+         "id": "B1.3:1pb92xl",
+         "p": "192.168.1.70 E 255.255.255.192: calcule só o último número.",
+         "r": "64. 0100 0110 E 1100 0000 = 0100 0000."
         }
        ],
        "fontes": "Nand2Tetris https://www.nand2tetris.org/",
@@ -5856,6 +5981,26 @@
          "id": "B2.1:1ry9fez",
          "f": "Três testes que sempre valem?",
          "v": "zero, negativo e vazio"
+        },
+        {
+         "id": "B2.1:an2gdi",
+         "f": "Em `a and b`, quando b não é avaliado?",
+         "v": "quando a é falso"
+        },
+        {
+         "id": "B2.1:o64lx",
+         "f": "Faixas de desconto: qual testar primeiro?",
+         "v": "a mais restrita"
+        },
+        {
+         "id": "B2.1:1buchql",
+         "f": "4 condições de sim ou não dão quantos casos?",
+         "v": "16"
+        },
+        {
+         "id": "B2.1:3pp59k",
+         "f": "O que é invariante?",
+         "v": "algo que deve ser sempre verdade naquele ponto"
         }
        ],
        "exercicios": [
@@ -5863,6 +6008,31 @@
          "id": "B2.1:5rv6ip",
          "p": "Dizer se um ano é bissexto.",
          "r": "divisível por 4 e não por 100, ou divisível por 400"
+        },
+        {
+         "id": "B2.1:39z9mu",
+         "p": "Que valor sai de com_desconto(500)?",
+         "r": "450. 500 não é maior que 500."
+        },
+        {
+         "id": "B2.1:pjwvj3",
+         "p": "Reescreva sem o NÃO: NÃO (idade >= 18 E tem_ingresso).",
+         "r": "idade < 18 OU não tem ingresso."
+        },
+        {
+         "id": "B2.1:12deodu",
+         "p": "Troque os valores de a e b sem perder nenhum.",
+         "r": "Guarde um em uma variável auxiliar: t = a; a = b; b = t. Em Python: a, b = b, a."
+        },
+        {
+         "id": "B2.1:4gcv90",
+         "p": "Escreva a condição para três lados formarem um triângulo.",
+         "r": "a + b > c e a + c > b e b + c > a."
+        },
+        {
+         "id": "B2.1:yg7sga",
+         "p": "Converta 7.384 segundos em horas, minutos e segundos.",
+         "r": "2 h 3 min 4 s. 7384 // 3600 = 2; o resto, 184, dá 3 min e 4 s."
         }
        ],
        "fontes": "",
@@ -5922,6 +6092,26 @@
          "id": "B2.2:sxi3ev",
          "f": "O que não pode faltar na recursão?",
          "v": "caso base"
+        },
+        {
+         "id": "B2.2:1ne2855",
+         "f": "Soma de cada k vizinhos em O(n): que técnica?",
+         "v": "janela deslizante"
+        },
+        {
+         "id": "B2.2:lzqw80",
+         "f": "Achar dois que somam S em lista ordenada?",
+         "v": "dois ponteiros"
+        },
+        {
+         "id": "B2.2:19rk17h",
+         "f": "O que é função pura?",
+         "v": "só depende da entrada e não mexe em nada fora"
+        },
+        {
+         "id": "B2.2:1uh3axb",
+         "f": "Como acelerar Fibonacci recursivo?",
+         "v": "guardar os resultados"
         }
        ],
        "exercicios": [
@@ -5936,6 +6126,31 @@
         {
          "id": "B2.2:svji2z",
          "p": "Contar vogais."
+        },
+        {
+         "id": "B2.2:numhq8",
+         "p": "Conte quantas vezes cada letra aparece em um texto.",
+         "r": "Um dicionário: para cada letra, some 1 no contador dela."
+        },
+        {
+         "id": "B2.2:1ar6cn8",
+         "p": "Some a diagonal principal e a secundária de uma matriz 3 × 3 sem contar o centro duas vezes.",
+         "r": "Some i == j e i + j == 2; subtraia o centro uma vez."
+        },
+        {
+         "id": "B2.2:sqxyuu",
+         "p": "Quantas voltas dá o laço de dois ponteiros em uma lista de n itens, no máximo?",
+         "r": "n − 1. A distância entre eles cai 1 por volta."
+        },
+        {
+         "id": "B2.2:18kpk1c",
+         "p": "Diga se um texto é palíndromo.",
+         "r": "Compare o primeiro com o último e ande para o meio, ou compare o texto com ele invertido."
+        },
+        {
+         "id": "B2.2:11ibklc",
+         "p": "MDC por recursão.",
+         "r": "mdc(a, 0) = a; mdc(a, b) = mdc(b, a % b)."
         }
        ],
        "fontes": "",
@@ -6005,6 +6220,26 @@
          "id": "B3.1:56ycla",
          "f": "Quem devolve o malloc?",
          "v": "free"
+        },
+        {
+         "id": "B3.1:1bzkef7",
+         "f": "T(n) = 2T(n/2) + O(n)?",
+         "v": "O(n log n)"
+        },
+        {
+         "id": "B3.1:11wqvp9",
+         "f": "Inserir no fim de uma lista dinâmica custa, amortizado?",
+         "v": "O(1)"
+        },
+        {
+         "id": "B3.1:1o3mapl",
+         "f": "O que é ordenação estável?",
+         "v": "a que mantém a ordem dos empatados"
+        },
+        {
+         "id": "B3.1:iqg271",
+         "f": "Trocar tempo por memória para achar repetidos?",
+         "v": "usar um conjunto"
         }
        ],
        "exercicios": [
@@ -6012,6 +6247,31 @@
          "id": "B3.1:1b5spqg",
          "p": "Quantas comparações, no máximo, a busca binária faz em 1.000 itens?",
          "r": "10"
+        },
+        {
+         "id": "B3.1:1e6sfwj",
+         "p": "Um laço de i até n, com outro interno que dobra j de 1 até n. Qual o custo?",
+         "r": "O(n log n)."
+        },
+        {
+         "id": "B3.1:1mf9rue",
+         "p": "Um algoritmo O(n²) leva 2 s com n = 10.000. Quanto leva com 30.000?",
+         "r": "Cerca de 18 s. Nove vezes mais."
+        },
+        {
+         "id": "B3.1:lc6qag",
+         "p": "T(n) = T(n/2) + O(1). Qual o custo?",
+         "r": "O(log n), como na busca binária."
+        },
+        {
+         "id": "B3.1:1jfnii6",
+         "p": "n vale até 20 e o problema pede testar todos os subconjuntos. Dá?",
+         "r": "Sim. 2²⁰ é cerca de 1 milhão."
+        },
+        {
+         "id": "B3.1:1l8e5i0",
+         "p": "Por que quick sort com pivô no primeiro item vai mal em lista já ordenada?",
+         "r": "Cada divisão separa só um elemento, e o custo vira O(n²)."
         }
        ],
        "fontes": "Visualgo https://visualgo.net/ · Algorithms, Princeton https://algs4.cs.princeton.edu/home/",
@@ -6061,6 +6321,26 @@
          "id": "B3.2:19hylxq",
          "f": "Teste final dos parênteses?",
          "v": "pilha vazia"
+        },
+        {
+         "id": "B3.2:1dtzuis",
+         "f": "Fila em Python?",
+         "v": "collections.deque"
+        },
+        {
+         "id": "B3.2:1kkpvoy",
+         "f": "Estruturas do cache LRU?",
+         "v": "hash e lista duplamente ligada"
+        },
+        {
+         "id": "B3.2:qngimy",
+         "f": "Ao inverter lista ligada, o que salvar primeiro?",
+         "v": "o próximo nó"
+        },
+        {
+         "id": "B3.2:1ytvdw0",
+         "f": "5 1 2 + * em pós-fixa vale?",
+         "v": "15"
         }
        ],
        "exercicios": [
@@ -6068,6 +6348,31 @@
          "id": "B3.2:46o2ud",
          "p": "Verificar se os parênteses de um texto fecham certo.",
          "r": "pilha"
+        },
+        {
+         "id": "B3.2:1epdaay",
+         "p": "Ache o nó do meio de uma lista ligada em uma passada.",
+         "r": "Dois ponteiros, um com passo 1 e outro com passo 2. Quando o rápido termina, o lento está no meio."
+        },
+        {
+         "id": "B3.2:1wkilmq",
+         "p": "Numa fila circular de tamanho 5, o fim está na posição 4. Onde entra o próximo?",
+         "r": "Na posição 0, se houver vaga."
+        },
+        {
+         "id": "B3.2:1qt4vyw",
+         "p": "Calcule em pós-fixa: 8 2 / 3 -.",
+         "r": "1. 8/2 = 4 e 4 − 3."
+        },
+        {
+         "id": "B3.2:jay0sr",
+         "p": "Que estrutura guarda as páginas de \"voltar\" e \"avançar\" do navegador?",
+         "r": "Duas pilhas."
+        },
+        {
+         "id": "B3.2:1jkfqfl",
+         "p": "Por que inserir no meio de uma lista ligada pode ser O(n), se trocar as setas é O(1)?",
+         "r": "Porque antes é preciso andar até o lugar."
         }
        ],
        "fontes": "",
@@ -6121,6 +6426,26 @@
          "id": "B3.3:4hjn4c",
          "f": "Pior caso de uma árvore de busca sem balancear?",
          "v": "O(n)"
+        },
+        {
+         "id": "B3.3:mv7pmn",
+         "f": "Achar os k maiores com pouca memória?",
+         "v": "heap mínimo de tamanho k"
+        },
+        {
+         "id": "B3.3:1l7z2i1",
+         "f": "O filtro de Bloom pode errar em qual resposta?",
+         "v": "na de que está"
+        },
+        {
+         "id": "B3.3:1hm6a83",
+         "f": "Estrutura do Kruskal para detectar ciclo?",
+         "v": "union-find"
+        },
+        {
+         "id": "B3.3:6gsm0a",
+         "f": "Custo do Dijkstra com heap?",
+         "v": "O((V + A) log V)"
         }
        ],
        "exercicios": [
@@ -6128,9 +6453,117 @@
          "id": "B3.3:1pqabzv",
          "p": "Menor caminho no metrô contando estações: qual algoritmo?",
          "r": "busca em largura"
+        },
+        {
+         "id": "B3.3:buay4f",
+         "p": "Insira 5, 3, 8, 1, 4 em uma árvore de busca vazia. Qual a altura, em arestas?",
+         "r": "2. 5 na raiz, 3 e 8 abaixo, 1 e 4 sob o 3."
+        },
+        {
+         "id": "B3.3:1slrhfa",
+         "p": "Percurso em pré-ordem dessa árvore.",
+         "r": "5, 3, 1, 4, 8."
+        },
+        {
+         "id": "B3.3:hveahy",
+         "p": "Tarefas com pré-requisitos: como saber se dá para fazer todas?",
+         "r": "Ordenação topológica. Só existe se não houver ciclo."
+        },
+        {
+         "id": "B3.3:m6rin8",
+         "p": "Um grafo tem 6 vértices e é uma árvore. Quantas arestas tem?",
+         "r": "5."
+        },
+        {
+         "id": "B3.3:1ukyul",
+         "p": "Um mapa é uma grade com paredes e cada passo custa 1. Qual algoritmo acha o menor caminho?",
+         "r": "Busca em largura."
         }
        ],
        "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "B3.4",
+       "cod": "B3.4",
+       "nome": "Projeto de algoritmos",
+       "videos": [
+        {
+         "id": "5i-l-AMpN-U"
+        },
+        {
+         "id": "g8HG-VM2XgA"
+        },
+        {
+         "id": "5sEFKW_Cec0"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Faça depois de estar à vontade com recursão e com o B3.1.",
+       "checks": [],
+       "frase": "quase todo problema difícil cai em uma destas famílias: dividir, ser guloso, tentar e voltar, ou lembrar respostas.",
+       "cartoes": [
+        {
+         "id": "B3.4:1fvgfxh",
+         "f": "Mesmos subproblemas se repetem: que técnica?",
+         "v": "programação dinâmica"
+        },
+        {
+         "id": "B3.4:136920e",
+         "f": "Agenda com mais reuniões: escolher qual primeiro?",
+         "v": "a que termina antes"
+        },
+        {
+         "id": "B3.4:kdgjr0",
+         "f": "Por que a mochila 0-1 percorre a capacidade de trás para a frente?",
+         "v": "para não repetir o item"
+        },
+        {
+         "id": "B3.4:1l7e0vr",
+         "f": "NP quer dizer?",
+         "v": "a resposta pode ser conferida em tempo polinomial"
+        },
+        {
+         "id": "B3.4:1tfvn0d",
+         "f": "As 4 perguntas da programação dinâmica?",
+         "v": "estado, transição, base e ordem"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B3.4:1gyka67",
+         "p": "Troco de 8 com moedas 1, 4 e 5: o que o guloso dá, e qual o ótimo?",
+         "r": "Guloso: 5 + 1 + 1 + 1, quatro moedas. Ótimo: 4 + 4, duas."
+        },
+        {
+         "id": "B3.4:1mfvlac",
+         "p": "De quantas formas se sobe uma escada de 6 degraus, de 1 em 1 ou 2 em 2?",
+         "r": "13."
+        },
+        {
+         "id": "B3.4:1l6tlyq",
+         "p": "Qual a distância de edição entre \"casa\" e \"caso\"? E entre \"gato\" e \"rata\"?",
+         "r": "1 e 2."
+        },
+        {
+         "id": "B3.4:n7doos",
+         "p": "Mochila com capacidade 6 e itens (peso, valor): (1, 1), (3, 4), (4, 5), (5, 7). Qual o valor máximo?",
+         "r": "8. Itens de peso 1 e 5."
+        },
+        {
+         "id": "B3.4:1rh2owl",
+         "p": "Reuniões: 9h-11h, 10h-12h, 11h-13h, 12h-14h, 13h-15h. Qual o máximo sem conflito, se uma pode começar quando a outra acaba?",
+         "r": "3: 9h-11h, 11h-13h e 13h-15h."
+        },
+        {
+         "id": "B3.4:457zt6",
+         "p": "Quantos subconjuntos tem um conjunto de 20 itens? E de 60: dá para testar todos?",
+         "r": "Cerca de 1 milhão, e dá. Com 60 são cerca de 10¹⁸, e não dá."
+        }
+       ],
+       "fontes": "Algorithms, Jeff Erickson, livro gratuito https://jeffe.cs.illinois.edu/teaching/algorithms/ · Competitive Programmer's Handbook https://cses.fi/book/book.pdf",
        "depois": ""
       }
      ]
@@ -6199,6 +6632,26 @@
          "id": "B4.1:dkl2hl",
          "f": "Contar repetidos fácil?",
          "v": "`Counter`"
+        },
+        {
+         "id": "B4.1:fxxbx6",
+         "f": "Dicionário que cria valor padrão sozinho?",
+         "v": "defaultdict"
+        },
+        {
+         "id": "B4.1:awiqmi",
+         "f": "O que `dataclass` faz por você?",
+         "v": "construtor, comparação e impressão"
+        },
+        {
+         "id": "B4.1:nyzaow",
+         "f": "`a.copy()` copia as listas de dentro?",
+         "v": "não"
+        },
+        {
+         "id": "B4.1:rpjtp1",
+         "f": "Quando usar `is`?",
+         "v": "com None"
         }
        ],
        "exercicios": [
@@ -6213,6 +6666,31 @@
         {
          "id": "B4.1:jjn7pz",
          "p": "Comparar o SHA-256 de dois arquivos."
+        },
+        {
+         "id": "B4.1:kj25oi",
+         "p": "Que valor tem `[x**2 for x in range(5) if x % 2]`?",
+         "r": "Uma lista com 1 e 9."
+        },
+        {
+         "id": "B4.1:1v0i86z",
+         "p": "Ordene palavras pelo tamanho e, no empate, em ordem alfabética.",
+         "r": "sorted(ps, key=lambda p: (len(p), p))"
+        },
+        {
+         "id": "B4.1:17bcqd0",
+         "p": "Inverta um dicionário de nome para id.",
+         "r": "{v: k for k, v in d.items()}. Só funciona bem se os ids forem únicos."
+        },
+        {
+         "id": "B4.1:1ybxeur",
+         "p": "O que imprime: a = (1, 2); a[0] = 9?",
+         "r": "Dá TypeError: tupla não muda."
+        },
+        {
+         "id": "B4.1:e3kyvb",
+         "p": "Leia um arquivo de 20 GB e conte as linhas sem encher a memória.",
+         "r": "Percorra o arquivo com for: ele lê linha a linha. sum(1 for _ in f)"
         }
        ],
        "fontes": "documentação em português https://docs.python.org/pt-br/3/",
@@ -6267,15 +6745,133 @@
          "id": "B4.2:1fr8rr",
          "f": "Desfazer com segurança o que já foi enviado?",
          "v": "`git revert`"
+        },
+        {
+         "id": "B4.2:ys6aj",
+         "f": "O que é uma branch por dentro?",
+         "v": "uma etiqueta que aponta para um commit"
+        },
+        {
+         "id": "B4.2:bup13r",
+         "f": "Achar o commit que quebrou?",
+         "v": "git bisect"
+        },
+        {
+         "id": "B4.2:oh7o5w",
+         "f": "Levar só um commit para outra branch?",
+         "v": "git cherry-pick"
+        },
+        {
+         "id": "B4.2:7ox2l9",
+         "f": "Onde ficam as senhas de um fluxo do Actions?",
+         "v": "em Secrets"
         }
        ],
        "exercicios": [
         {
          "id": "B4.2:sb1sb1",
          "p": "Criar um repositório com README e resolver um conflito de propósito."
+        },
+        {
+         "id": "B4.2:1341yg9",
+         "p": "Entre 500 commits, quantos testes o bisect pede, no máximo?",
+         "r": "9. 2⁹ = 512."
+        },
+        {
+         "id": "B4.2:13vqkri",
+         "p": "Você deu reset --hard e perdeu um commit. Como recuperar?",
+         "r": "git reflog mostra o hash; git switch -c salvo HASH traz de volta."
+        },
+        {
+         "id": "B4.2:160u1b3",
+         "p": "Um colega já baixou a branch em que você quer fazer rebase. O que fazer?",
+         "r": "Não fazer rebase. Use merge, para não reescrever o que o outro tem."
+        },
+        {
+         "id": "B4.2:fr4qsi",
+         "p": "Um arquivo .env já foi enviado. Pôr no .gitignore resolve?",
+         "r": "Não. Tire com git rm --cached, e troque as senhas, porque o histórico guarda."
         }
        ],
        "fontes": "Pro Git, em português https://git-scm.com/book/pt-br/v2 · GitHub Skills https://skills.github.com/",
+       "depois": ""
+      },
+      {
+       "id": "B4.3",
+       "cod": "B4.3",
+       "nome": "Python avançado e testes",
+       "videos": [
+        {
+         "id": "AF8AKk9RYUQ"
+        },
+        {
+         "id": "aDS0tfCfUt0"
+        },
+        {
+         "id": "QVqx-ipVemk"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. É o que separa um script de uma ferramenta que outras pessoas usam.",
+       "checks": [],
+       "frase": "Python avançado é escrever código que lida com muito dado, avisa quando quebra e pode mudar sem medo.",
+       "cartoes": [
+        {
+         "id": "B4.3:1y82rjo",
+         "f": "O que `yield` faz?",
+         "v": "entrega um item e pausa a função"
+        },
+        {
+         "id": "B4.3:191r1sf",
+         "f": "@d sobre f é o mesmo que?",
+         "v": "f = d(f)"
+        },
+        {
+         "id": "B4.3:1l8drid",
+         "f": "Conta pesada em paralelo: threads ou processos?",
+         "v": "processos"
+        },
+        {
+         "id": "B4.3:1p3gi8c",
+         "f": "Por que não abrir pickle de estranhos?",
+         "v": "pode executar código"
+        },
+        {
+         "id": "B4.3:1ulal6k",
+         "f": "As três partes de um teste?",
+         "v": "preparar, agir e conferir"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B4.3:ml556z",
+         "p": "Um gerador já foi percorrido com sum(). O que devolve list() dele depois?",
+         "r": "Lista vazia. Ele já acabou."
+        },
+        {
+         "id": "B4.3:1b7bf69",
+         "p": "200 sites para baixar, cada um com 1 s de espera. asyncio ou processos?",
+         "r": "asyncio, porque o tempo é de espera de rede."
+        },
+        {
+         "id": "B4.3:1s7j1os",
+         "p": "Escreva um decorador que tenta de novo até 3 vezes se der erro.",
+         "r": "Laço de 3 voltas com try; devolve se der certo; na última, relança o erro com raise."
+        },
+        {
+         "id": "B4.3:1wwz36y",
+         "p": "Que casos você testaria em uma função que valida senha com no mínimo 12 caracteres?",
+         "r": "11, 12 e 13 caracteres, vazia, só espaços e com acento."
+        },
+        {
+         "id": "B4.3:hsu4fv",
+         "p": "O que está errado em subprocess.run(\"ping \" + host, shell=True)?",
+         "r": "Se host vier com ; ou &&, roda outro comando. Use lista de argumentos e valide o host."
+        }
+       ],
+       "fontes": "Python, em português https://docs.python.org/pt-br/3/ · pytest https://docs.pytest.org/",
        "depois": ""
       }
      ]
@@ -6333,12 +6929,57 @@
          "id": "B5.1:kskjvq",
          "f": "Travamento por excesso de troca de páginas?",
          "v": "thrashing"
+        },
+        {
+         "id": "B5.1:xo5a9y",
+         "f": "Um processo longo na frente atrasa todos: nome?",
+         "v": "efeito comboio"
+        },
+        {
+         "id": "B5.1:qgg7dk",
+         "f": "Página de 4 KiB usa quantos bits de deslocamento?",
+         "v": "12"
+        },
+        {
+         "id": "B5.1:wyh87o",
+         "f": "Namespaces e cgroups fazem o quê?",
+         "v": "limitam o que o processo vê e quanto usa"
+        },
+        {
+         "id": "B5.1:rixpeh",
+         "f": "Ver chamadas de sistema no Linux?",
+         "v": "strace"
         }
        ],
        "exercicios": [
         {
          "id": "B5.1:wkmqz3",
          "p": "Programa, processo e thread: qual a diferença?"
+        },
+        {
+         "id": "B5.1:16ny6u0",
+         "p": "Processos de 4, 3 e 5 ms chegam juntos. Espera média em FCFS e em SJF.",
+         "r": "FCFS: 0, 4, 7, média 3,67 ms. SJF: 0, 3, 7, média 3,33 ms."
+        },
+        {
+         "id": "B5.1:19plg3o",
+         "p": "Round-robin com fatia de 2 ms e processos A = 3 e B = 4 ms. Em que ordem terminam?",
+         "r": "A termina em 5 ms e B em 7 ms: A2, B2, A1, B2."
+        },
+        {
+         "id": "B5.1:1okc71s",
+         "p": "Páginas de 4 KiB: qual a página e o deslocamento de 0x51C4?",
+         "r": "Página 5, deslocamento 0x1C4."
+        },
+        {
+         "id": "B5.1:1xl57vs",
+         "p": "Thread 1 pega A e depois B; thread 2 pega B e depois A. Qual o risco e a correção?",
+         "r": "Deadlock. As duas devem pegar na mesma ordem."
+        },
+        {
+         "id": "B5.1:1dy6lo",
+         "p": "3 quadros, FIFO, acessos 1, 2, 3, 1, 4, 1. Quantas faltas de página?",
+         "r": "5. O 4 expulsa o 1, e o último 1 falta de novo."
         }
        ],
        "fontes": "Maziero, em português https://wiki.inf.ufpr.br/maziero/doku.php?id=socm:start · OSTEP https://pages.cs.wisc.edu/~remzi/OSTEP/",
@@ -6393,6 +7034,26 @@
          "id": "B5.2:18jpqw0",
          "f": "Onde ficam as configurações?",
          "v": "/etc"
+        },
+        {
+         "id": "B5.2:jtkgse",
+         "f": "Qual coluna do `free` mostra a memória que dá para usar?",
+         "v": "available"
+        },
+        {
+         "id": "B5.2:13jbao8",
+         "f": "O que faz o sticky bit em /tmp?",
+         "v": "só o dono apaga o próprio arquivo"
+        },
+        {
+         "id": "B5.2:vm4u40",
+         "f": "umask 027 dá que permissão a arquivos?",
+         "v": "640"
+        },
+        {
+         "id": "B5.2:61ilgm",
+         "f": "Portas escutando no Linux?",
+         "v": "`ss -tulpn`"
         }
        ],
        "exercicios": [
@@ -6405,9 +7066,112 @@
          "id": "B5.2:15vyo5m",
          "p": "Achar \"erro\" em todos os .log de uma pasta.",
          "r": "`grep -r --include=\"*.log\" erro .`"
+        },
+        {
+         "id": "B5.2:b84rlu",
+         "p": "`df -h` mostra espaço livre, mas nada grava. O que olhar?",
+         "r": "`df -i`: podem ter acabado os inodes."
+        },
+        {
+         "id": "B5.2:1t63ezf",
+         "p": "Escreva em octal: rwxr-x--x.",
+         "r": "751."
+        },
+        {
+         "id": "B5.2:2dca2h",
+         "p": "Conte quantos usuários usam /bin/bash.",
+         "r": "`grep -c '/bin/bash$' /etc/passwd`"
+        },
+        {
+         "id": "B5.2:1sifdl1",
+         "p": "Liste os 5 maiores itens de /var.",
+         "r": "`du -ah /var 2>/dev/null | sort -rh | head -5`"
+        },
+        {
+         "id": "B5.2:1chc0lz",
+         "p": "Um arquivo tem dono ana, grupo ti e permissão 640. Bia é do grupo ti. Ela consegue alterar?",
+         "r": "Não. O grupo só lê."
         }
        ],
        "fontes": "Linux Journey https://linuxjourney.com/",
+       "depois": ""
+      },
+      {
+       "id": "B5.3",
+       "cod": "B5.3",
+       "nome": "Shell script e servidor seguro",
+       "videos": [
+        {
+         "id": "cZ2KKR_9Tk0"
+        },
+        {
+         "id": "umzXgKVgSRQ"
+        },
+        {
+         "id": "JP5IL2YORVk"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado, com ligação direta com Blue Team e forense.",
+       "checks": [],
+       "frase": "o que você faz duas vezes no terminal vira script, e o que vira script precisa falhar em voz alta.",
+       "cartoes": [
+        {
+         "id": "B5.3:14p8gqb",
+         "f": "O que faz `set -u`?",
+         "v": "dá erro com variável que não existe"
+        },
+        {
+         "id": "B5.3:1gtesii",
+         "f": "Código de saída de sucesso?",
+         "v": "0"
+        },
+        {
+         "id": "B5.3:1p0tvot",
+         "f": "Por que aspas em \"$arquivo\"?",
+         "v": "para nomes com espaço"
+        },
+        {
+         "id": "B5.3:o1i6o3",
+         "f": "Primeiros dois ajustes do SSH?",
+         "v": "sem root e sem senha, só chave"
+        },
+        {
+         "id": "B5.3:18jelmh",
+         "f": "Por que mandar os logs para outra máquina?",
+         "v": "o invasor apaga os locais"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B5.3:hfm97e",
+         "p": "Quando roda `0 */6 * * *` no cron?",
+         "r": "À 0h, 6h, 12h e 18h."
+        },
+        {
+         "id": "B5.3:wkg5d0",
+         "p": "O que pode dar errado em `rm -rf $DIR/*` se DIR estiver vazia?",
+         "r": "Vira rm -rf /* e tenta apagar o sistema. Use set -u e aspas."
+        },
+        {
+         "id": "B5.3:jlxo76",
+         "p": "Um script funciona no terminal e falha no cron. Primeira suspeita?",
+         "r": "O PATH e a pasta atual são outros. Use caminhos completos."
+        },
+        {
+         "id": "B5.3:45bubi",
+         "p": "Escreva um teste: se a pasta $1 não existe, avise e saia com erro.",
+         "r": "`[[ -d \"$1\" ]] || { echo \"não existe\" >&2; exit 1; }`"
+        },
+        {
+         "id": "B5.3:8gcnh3",
+         "p": "Você mudou o sshd_config em um servidor remoto. O que faz antes de fechar a sessão?",
+         "r": "Confere com sshd -t, recarrega e testa um login novo em outra janela."
+        }
+       ],
+       "fontes": "ShellCheck https://www.shellcheck.net/ · Guia avançado de Bash https://tldp.org/LDP/abs/html/ · CIS Benchmarks https://www.cisecurity.org/cis-benchmarks",
        "depois": ""
       }
      ]
@@ -6476,6 +7240,26 @@
          "id": "B6.1:1ck3q0u",
          "f": "Pinga IP, mas não abre nome?",
          "v": "DNS"
+        },
+        {
+         "id": "B6.1:17rcbsa",
+         "f": "Duas rotas servem: qual ganha?",
+         "v": "a de prefixo mais longo"
+        },
+        {
+         "id": "B6.1:qsnayo",
+         "f": "Registro DNS de e-mail?",
+         "v": "MX"
+        },
+        {
+         "id": "B6.1:12s2crp",
+         "f": "O que limita uma conexão com latência alta?",
+         "v": "janela dividida pelo tempo de ida e volta"
+        },
+        {
+         "id": "B6.1:1n1k71b",
+         "f": "Ping funciona e a página trava: suspeita?",
+         "v": "MTU"
         }
        ],
        "exercicios": [
@@ -6488,6 +7272,31 @@
          "id": "B6.1:1h7gvil",
          "p": "Portas padrão de HTTP, HTTPS, SSH e DNS.",
          "r": "80, 443, 22 e 53"
+        },
+        {
+         "id": "B6.1:1ff2rm0",
+         "p": "Que rede tem o endereço 172.16.45.200/20?",
+         "r": "172.16.32.0/20. O bloco é de 16 no terceiro número."
+        },
+        {
+         "id": "B6.1:b4se3m",
+         "p": "Qual o menor bloco para 500 aparelhos?",
+         "r": "/23, com 510 úteis."
+        },
+        {
+         "id": "B6.1:1l8i23k",
+         "p": "Quantas sub-redes /27 cabem em um /24?",
+         "r": "8."
+        },
+        {
+         "id": "B6.1:165a40l",
+         "p": "Um site mudou de IP, e parte das pessoas ainda vai para o antigo. Por quê?",
+         "r": "O cache do DNS ainda não venceu. Depende do TTL."
+        },
+        {
+         "id": "B6.1:195uhb5",
+         "p": "Resuma 192.168.4.0/24, .5.0/24, .6.0/24 e .7.0/24 em uma rota.",
+         "r": "192.168.4.0/22."
         }
        ],
        "fontes": "Computer Networking, livro aberto https://www.computer-networking.info/",
@@ -6538,6 +7347,26 @@
          "id": "B6.2:60q4a2",
          "f": "Filtro para ver só DNS?",
          "v": "`dns`"
+        },
+        {
+         "id": "B6.2:8g85m4",
+         "f": "VLAN sozinha impede tráfego depois que há rota entre elas?",
+         "v": "não, falta regra de firewall"
+        },
+        {
+         "id": "B6.2:qtgg07",
+         "f": "Defesa contra DHCP falso?",
+         "v": "DHCP snooping"
+        },
+        {
+         "id": "B6.2:cj4r8x",
+         "f": "Vantagem do SAE no WPA3?",
+         "v": "impede testar senhas fora da rede"
+        },
+        {
+         "id": "B6.2:ef9dzo",
+         "f": "Muita retransmissão TCP indica?",
+         "v": "perda de pacotes"
         }
        ],
        "exercicios": [
@@ -6548,9 +7377,107 @@
         {
          "id": "B6.2:12w9cdy",
          "p": "Capturar uma consulta DNS no Wireshark: https://www.wireshark.org/learn"
+        },
+        {
+         "id": "B6.2:vpa3gl",
+         "p": "SYN-ACK volta em 10 ms, mas a página só começa em 3 s. Rede ou servidor?",
+         "r": "Servidor. A rede respondeu rápido."
+        },
+        {
+         "id": "B6.2:jv1ntx",
+         "p": "Dois PCs na VLAN 10, em switches diferentes, não se falam. O que conferir primeiro?",
+         "r": "Se o link entre os switches é tronco e permite a VLAN 10."
+        },
+        {
+         "id": "B6.2:bmyzwb",
+         "p": "Filtro do Wireshark para tráfego do 10.0.0.5 na porta 443.",
+         "r": "`ip.addr == 10.0.0.5 && tcp.port == 443`"
+        },
+        {
+         "id": "B6.2:1hdxby1",
+         "p": "Três pontos de Wi-Fi vizinhos em 2,4 GHz: que canais usar?",
+         "r": "1, 6 e 11."
         }
        ],
        "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "B6.3",
+       "cod": "B6.3",
+       "nome": "Roteamento, IPv6 e redes de empresa",
+       "videos": [
+        {
+         "id": "4lT0XxgtMok"
+        },
+        {
+         "id": "2EK9bCkgVI8"
+        },
+        {
+         "id": "qNgA8vTHfgQ"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Ajuda em perícia de rede e em nuvem.",
+       "checks": [],
+       "frase": "a internet é um acordo entre milhares de redes, e o BGP é onde elas dizem por onde passar.",
+       "cartoes": [
+        {
+         "id": "B6.3:1a5jbwz",
+         "f": "Protocolo de rota entre provedores?",
+         "v": "BGP"
+        },
+        {
+         "id": "B6.3:7uh5pa",
+         "f": "OSPF usa que algoritmo?",
+         "v": "Dijkstra"
+        },
+        {
+         "id": "B6.3:1bg5kga",
+         "f": "Faixa IPv6 só da rede local?",
+         "v": "fe80::/10"
+        },
+        {
+         "id": "B6.3:7tobuf",
+         "f": "Com CGNAT, o que pedir além do IP?",
+         "v": "porta de origem e horário com fuso"
+        },
+        {
+         "id": "B6.3:z1pf9h",
+         "f": "O que o RPKI protege?",
+         "v": "quem pode anunciar cada bloco de endereços"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B6.3:1p3exfr",
+         "p": "Encurte 2001:0db8:0000:0042:0000:0000:0000:00ab.",
+         "r": "2001:db8:0:42::ab."
+        },
+        {
+         "id": "B6.3:159vd6t",
+         "p": "PC 1 consegue mandar pacotes a PC 2 em outra rede, mas a resposta não chega. Causa comum?",
+         "r": "Falta a rota de volta no roteador do outro lado."
+        },
+        {
+         "id": "B6.3:5clttl",
+         "p": "Regras: primeira, liberar tudo da rede interna; segunda, bloquear 10.0.0.7. O 10.0.0.7 fica bloqueado?",
+         "r": "Não. A primeira já libera. Inverta a ordem."
+        },
+        {
+         "id": "B6.3:kocb82",
+         "p": "O traceroute mostra * no salto 5 e responde nos saltos 6 e 7. Há defeito no 5?",
+         "r": "Não necessariamente. Ele só não responde ao teste, mas encaminha."
+        },
+        {
+         "id": "B6.3:1j9zq7d",
+         "p": "Um serviço tem regra de firewall só para IPv4. Que teste você faz?",
+         "r": "Tentar acessar pelo endereço IPv6 de fora da rede."
+        }
+       ],
+       "fontes": "Computer Networking, livro aberto https://www.computer-networking.info/ · Cloudflare, o que é BGP https://www.cloudflare.com/learning/security/glossary/what-is-bgp/",
        "depois": ""
       }
      ]
@@ -6609,6 +7536,26 @@
          "id": "B7.1:cmiuf4",
          "f": "Tipo para dinheiro?",
          "v": "DECIMAL"
+        },
+        {
+         "id": "B7.1:w01i8n",
+         "f": "Por que repetir o preço no item do pedido?",
+         "v": "para a venda antiga não mudar"
+        },
+        {
+         "id": "B7.1:w6qrsc",
+         "f": "ON DELETE CASCADE faz o quê?",
+         "v": "apaga os filhos junto"
+        },
+        {
+         "id": "B7.1:jgy2vz",
+         "f": "CPF como chave primária: bom?",
+         "v": "não, use id e CPF único"
+        },
+        {
+         "id": "B7.1:1rc43qh",
+         "f": "Tirar uma coluna sem parar o sistema: última etapa?",
+         "v": "apagar a coluna antiga"
         }
        ],
        "exercicios": [
@@ -6616,6 +7563,31 @@
          "id": "B7.1:4a0vye",
          "p": "Modele alunos, cursos e matrículas.",
          "r": "3 tabelas; matrícula tem as duas chaves estrangeiras"
+        },
+        {
+         "id": "B7.1:1b15hbg",
+         "p": "Livros podem ter vários autores, e autores, vários livros. Que tabelas?",
+         "r": "livro, autor e livro_autor, com as duas chaves."
+        },
+        {
+         "id": "B7.1:196dvjf",
+         "p": "Em matrícula(aluno_id, curso_id, nome_curso), que forma normal falha?",
+         "r": "A 2ª: nome_curso depende só de curso_id."
+        },
+        {
+         "id": "B7.1:4t11ht",
+         "p": "Em cliente(id, cep, cidade), que forma normal falha?",
+         "r": "A 3ª: cidade depende do cep."
+        },
+        {
+         "id": "B7.1:2vlivh",
+         "p": "Escreva uma regra que impeça nota fora de 0 a 10.",
+         "r": "CHECK (nota BETWEEN 0 AND 10)"
+        },
+        {
+         "id": "B7.1:13492od",
+         "p": "Um funcionário tem um chefe, que também é funcionário. Como modelar?",
+         "r": "Coluna chefe_id que aponta para a própria tabela e aceita vazio."
         }
        ],
        "fontes": "",
@@ -6675,6 +7647,26 @@
          "id": "B7.2:3f3f79",
          "f": "ACID?",
          "v": "atomicidade, consistência, isolamento, durabilidade"
+        },
+        {
+         "id": "B7.2:1lpwycv",
+         "f": "Filtro da tabela da direita no LEFT JOIN vai onde?",
+         "v": "no ON"
+        },
+        {
+         "id": "B7.2:h8ldfp",
+         "f": "Perigo do NOT IN?",
+         "v": "um NULL na lista zera o resultado"
+        },
+        {
+         "id": "B7.2:qhdwj7",
+         "f": "RANK com empate no primeiro?",
+         "v": "1, 1, 3"
+        },
+        {
+         "id": "B7.2:wv4cfb",
+         "f": "Índice (a, b) ajuda filtro só em b?",
+         "v": "pouco ou nada"
         }
        ],
        "exercicios": [
@@ -6687,9 +7679,115 @@
          "id": "B7.2:i93cfx",
          "p": "Cursos com mais de 10 alunos.",
          "r": "GROUP BY com HAVING COUNT(*) > 10"
+        },
+        {
+         "id": "B7.2:1efah51",
+         "p": "Ache e-mails repetidos em cliente.",
+         "r": "SELECT email, COUNT(*) FROM cliente GROUP BY email HAVING COUNT(*) > 1"
+        },
+        {
+         "id": "B7.2:1a4p5ge",
+         "p": "Clientes que nunca compraram, sem usar NOT IN.",
+         "r": "SELECT * FROM cliente c WHERE NOT EXISTS (SELECT 1 FROM venda v WHERE v.cliente_id = c.id)"
+        },
+        {
+         "id": "B7.2:jrp568",
+         "p": "Tabela com 10 linhas, 3 com telefone NULL. COUNT(*) e COUNT(telefone)?",
+         "r": "10 e 7."
+        },
+        {
+         "id": "B7.2:sl3oen",
+         "p": "Segundo maior salário distinto.",
+         "r": "SELECT MAX(salario) FROM func WHERE salario < (SELECT MAX(salario) FROM func)"
+        },
+        {
+         "id": "B7.2:zfvohn",
+         "p": "Média móvel de 7 dias em vendas_dia.",
+         "r": "AVG(total) OVER (ORDER BY dia ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)"
         }
        ],
        "fontes": "PostgreSQL https://www.postgresql.org/docs/current/tutorial.html · Use The Index, Luke https://use-the-index-luke.com/ · SQLBolt https://sqlbolt.com/",
+       "depois": ""
+      },
+      {
+       "id": "B7.3",
+       "cod": "B7.3",
+       "nome": "Banco por dentro: índices, concorrência e NoSQL",
+       "videos": [
+        {
+         "id": "1JBqEcmTlh0"
+        }
+       ],
+       "extras": [
+        {
+         "id": "G8wDjV0N9tk",
+         "nota": "em inglês"
+        },
+        {
+         "id": "P7EUFtjeAmI",
+         "nota": "em inglês"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Os exemplos são do PostgreSQL.",
+       "checks": [],
+       "frase": "banco rápido é o que lê poucas páginas do disco, e banco correto é o que aguenta duas pessoas ao mesmo tempo.",
+       "cartoes": [
+        {
+         "id": "B7.3:sshwms",
+         "f": "Seq Scan é sempre ruim?",
+         "v": "não, é certo quando se lê boa parte da tabela"
+        },
+        {
+         "id": "B7.3:1ejwfln",
+         "f": "1 consulta mais 1 por item: nome do problema?",
+         "v": "N + 1"
+        },
+        {
+         "id": "B7.3:1gto0ft",
+         "f": "Isolamento padrão do PostgreSQL?",
+         "v": "Read Committed"
+        },
+        {
+         "id": "B7.3:122ap4l",
+         "f": "O que o MVCC faz ao alterar uma linha?",
+         "v": "cria uma versão nova"
+        },
+        {
+         "id": "B7.3:gb7z2z",
+         "f": "Para que serve o WAL?",
+         "v": "refazer depois de uma queda"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B7.3:h58j0c",
+         "p": "WHERE LOWER(email) = 'a@b.com' está lento, com índice em email. O que fazer?",
+         "r": "Criar índice em LOWER(email)."
+        },
+        {
+         "id": "B7.3:1fd86p3",
+         "p": "Dois caixas leem saldo 100 e cada um saca 30, gravando 70. Que fenômeno é, e como evitar?",
+         "r": "Atualização perdida. UPDATE conta SET saldo = saldo - 30 WHERE id = 1 AND saldo >= 30."
+        },
+        {
+         "id": "B7.3:1xv7mk",
+         "p": "O plano estima 10 linhas e vêm 2 milhões. Primeiro passo?",
+         "r": "ANALYZE na tabela, para atualizar as estatísticas."
+        },
+        {
+         "id": "B7.3:5z4pty",
+         "p": "Regra: sempre um médico de plantão. Dois saem ao mesmo tempo, cada um vendo o outro ativo. Que nível impede?",
+         "r": "Serializable. É escrita enviesada."
+        },
+        {
+         "id": "B7.3:f9uymu",
+         "p": "Log com 500 milhões de linhas, gravado em ordem de data. Que índice pequeno ajuda na busca por período?",
+         "r": "BRIN na data."
+        }
+       ],
+       "fontes": "PostgreSQL, concorrência https://www.postgresql.org/docs/current/mvcc.html · Use The Index, Luke https://use-the-index-luke.com/",
        "depois": ""
       }
      ]
@@ -6751,6 +7849,26 @@
          "id": "B8.1:x3i0ty",
          "f": "PUT é idempotente?",
          "v": "sim"
+        },
+        {
+         "id": "B8.1:1s7e2vd",
+         "f": "`fetch` dá erro sozinho num 404?",
+         "v": "não, é preciso conferir r.ok"
+        },
+        {
+         "id": "B8.1:xo3tv0",
+         "f": "`no-cache` e `no-store`?",
+         "v": "pergunta antes de usar; não guarda"
+        },
+        {
+         "id": "B8.1:eivz5r",
+         "f": "Por que ligar `label` ao campo?",
+         "v": "acessibilidade e área de toque"
+        },
+        {
+         "id": "B8.1:uixuzj",
+         "f": "Paginar milhões de itens?",
+         "v": "por cursor"
         }
        ],
        "exercicios": [
@@ -6762,9 +7880,104 @@
         {
          "id": "B8.1:79t62z",
          "p": "Página que lista dados de uma API pública."
+        },
+        {
+         "id": "B8.1:18oc8ve",
+         "p": "Que código devolver: criei um aluno; e-mail já cadastrado; corpo sem o campo nome?",
+         "r": "201, 409 e 400."
+        },
+        {
+         "id": "B8.1:14yr8m8",
+         "p": "Desenhe as rotas REST para listar, ver, criar, alterar parte e apagar livros.",
+         "r": "GET /livros, GET /livros/5, POST /livros, PATCH /livros/5, DELETE /livros/5."
+        },
+        {
+         "id": "B8.1:2s86cw",
+         "p": "`#menu a` e `.link` dão cores diferentes ao mesmo elemento. Quem ganha?",
+         "r": "`#menu a`, porque tem um id."
+        },
+        {
+         "id": "B8.1:1vuk2j6",
+         "p": "Um botão manda o pedido duas vezes quando o usuário clica rápido. Como evitar cobrar duas vezes?",
+         "r": "Desligar o botão e, no servidor, usar uma chave de idempotência por pedido."
         }
        ],
        "fontes": "MDN, em português https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+       "depois": ""
+      },
+      {
+       "id": "B8.2",
+       "cod": "B8.2",
+       "nome": "Web avançada: sessão, segurança e desempenho",
+       "videos": [
+        {
+         "id": "FHgkEnInWh4"
+        },
+        {
+         "id": "vF0zG5tHlrc"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Continua no Blue Team, em segurança de aplicações.",
+       "checks": [],
+       "frase": "a parte difícil da web não é a tela, é saber quem está pedindo e o que essa pessoa pode fazer.",
+       "cartoes": [
+        {
+         "id": "B8.2:18dxtha",
+         "f": "Os dados de um JWT são secretos?",
+         "v": "não, só assinados"
+        },
+        {
+         "id": "B8.2:nyosnd",
+         "f": "Trocar o id na URL e ver dado alheio?",
+         "v": "IDOR"
+        },
+        {
+         "id": "B8.2:1yegt3g",
+         "f": "O que roda antes: promessa ou setTimeout 0?",
+         "v": "promessa"
+        },
+        {
+         "id": "B8.2:f8x70f",
+         "f": "OAuth e OpenID Connect?",
+         "v": "autorização e identidade"
+        },
+        {
+         "id": "B8.2:vy57g3",
+         "f": "Como guardar senha?",
+         "v": "Argon2id ou bcrypt"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B8.2:lybqg1",
+         "p": "Em que ordem sai: log A; setTimeout com B; promessa com C; log D?",
+         "r": "A, D, C, B."
+        },
+        {
+         "id": "B8.2:1gnxomk",
+         "p": "A rota GET /notas/88 confere se há login, mas não de quem é a nota. Que falha é?",
+         "r": "IDOR. Falta conferir o dono."
+        },
+        {
+         "id": "B8.2:b9xxm3",
+         "p": "Um comentário com <script> roda na tela de outros usuários. Nome e correção.",
+         "r": "XSS armazenado. Escapar na saída e usar CSP."
+        },
+        {
+         "id": "B8.2:af6y7b",
+         "p": "Um usuário foi demitido, e o JWT dele vale 24 h. Qual o problema, e como melhorar?",
+         "r": "Ele continua entrando. Vida curta, renovação cancelável ou lista de bloqueio."
+        },
+        {
+         "id": "B8.2:oim6vh",
+         "p": "Imagens fazem o texto pular enquanto a página carrega. Que medida piora, e como corrigir?",
+         "r": "CLS. Informar largura e altura das imagens."
+        }
+       ],
+       "fontes": "OWASP Cheat Sheets https://cheatsheetseries.owasp.org/ · web.dev, Core Web Vitals https://web.dev/articles/vitals",
        "depois": ""
       }
      ]
@@ -6838,15 +8051,141 @@
          "id": "B9.1:ynrdxi",
          "f": "Base da pirâmide?",
          "v": "testes unitários"
+        },
+        {
+         "id": "B9.1:rfl145",
+         "f": "Aceita de 18 a 65: que valores testar?",
+         "v": "17, 18, 65 e 66"
+        },
+        {
+         "id": "B9.1:49mjdx",
+         "f": "Stub e mock?",
+         "v": "resposta pronta; confere a chamada"
+        },
+        {
+         "id": "B9.1:7ibjcn",
+         "f": "O que é refatorar?",
+         "v": "mudar a forma sem mudar o resultado"
+        },
+        {
+         "id": "B9.1:b0hm1m",
+         "f": "Comentário bom explica o quê?",
+         "v": "o porquê"
         }
        ],
        "exercicios": [
         {
          "id": "B9.1:14fk1zt",
          "p": "Escreva 3 requisitos funcionais e 2 não funcionais do Lunário."
+        },
+        {
+         "id": "B9.1:1x0yedp",
+         "p": "\"O sistema deve ser fácil de usar.\" Reescreva para dar para testar.",
+         "r": "Exemplo: 9 em 10 pessoas novas criam a primeira tarefa em até 1 minuto, sem ajuda."
+        },
+        {
+         "id": "B9.1:z6vtbv",
+         "p": "Escreva o critério de aceite de \"recuperar senha\".",
+         "r": "Dado que tenho conta, quando peço a recuperação, então recebo um link que vale 30 minutos e uma vez só."
+        },
+        {
+         "id": "B9.1:13injxy",
+         "p": "Estimativas 1, 3 e 11 dias. Qual o valor ponderado?",
+         "r": "4 dias. (1 + 12 + 11)/6."
+        },
+        {
+         "id": "B9.1:1fgzr5i",
+         "p": "Um código tem if tipo == \"pix\", \"cartao\", \"boleto\" em cinco lugares. Que padrão ajuda?",
+         "r": "Strategy: uma classe por forma de pagamento."
+        },
+        {
+         "id": "B9.1:1spoyif",
+         "p": "Cobertura de 95% garante qualidade?",
+         "r": "Não. Diz que a linha rodou, não que o resultado foi conferido."
         }
        ],
        "fontes": "SWEBOK https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4 · Refactoring Guru, em português https://refactoring.guru/pt-br/design-patterns",
+       "depois": ""
+      },
+      {
+       "id": "B9.2",
+       "cod": "B9.2",
+       "nome": "Arquitetura e sistemas distribuídos",
+       "videos": [
+        {
+         "id": "128N3j5RFD8"
+        },
+        {
+         "id": "dQEt8uE63bU"
+        },
+        {
+         "id": "DQzstYrZwCA"
+        },
+        {
+         "id": "28kqe1-pCFg"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado a especialista. Não é preciso para a prova.",
+       "checks": [],
+       "frase": "em um sistema distribuído, a pergunta não é se algo vai falhar, e sim o que acontece com o resto quando falhar.",
+       "cartoes": [
+        {
+         "id": "B9.2:1ggr4vx",
+         "f": "Sem resposta: dá para saber se o pedido foi feito?",
+         "v": "não"
+        },
+        {
+         "id": "B9.2:6z64b5",
+         "f": "Como repetir sem cobrar duas vezes?",
+         "v": "id único e idempotência"
+        },
+        {
+         "id": "B9.2:l79lko",
+         "f": "CAP: a escolha acontece quando?",
+         "v": "quando a rede se parte"
+        },
+        {
+         "id": "B9.2:5l1xva",
+         "f": "Raft com 5 nós aguenta quantas quedas?",
+         "v": "2"
+        },
+        {
+         "id": "B9.2:1egnfad",
+         "f": "Gravar no banco e publicar evento sem perder nenhum?",
+         "v": "outbox"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B9.2:1a0ykrn",
+         "p": "Um site depende de 4 serviços em série, cada um com 99,9%. Qual a disponibilidade?",
+         "r": "Cerca de 99,6%. 0,999⁴."
+        },
+        {
+         "id": "B9.2:imk602",
+         "p": "5 milhões de pedidos por dia dão quantos por segundo, em média? E no pico de 5 vezes?",
+         "r": "Cerca de 58 e 290."
+        },
+        {
+         "id": "B9.2:1l0s3fj",
+         "p": "Um consumidor recebeu a mesma mensagem duas vezes e mandou dois e-mails. Correção?",
+         "r": "Guardar o id das mensagens já tratadas e ignorar a repetida."
+        },
+        {
+         "id": "B9.2:1q77wyw",
+         "p": "Carrinho de compras durante queda de rede entre regiões: consistência ou disponibilidade?",
+         "r": "Em geral, disponibilidade: aceitar e juntar depois. O pagamento é que pede consistência."
+        },
+        {
+         "id": "B9.2:llp76y",
+         "p": "Por que 4 nós não são melhores que 3 em um grupo Raft?",
+         "r": "A maioria de 4 é 3, então também aguenta só 1 queda."
+        }
+       ],
+       "fontes": "The System Design Primer https://github.com/donnemartin/system-design-primer · Google SRE, livro aberto https://sre.google/books/ · Raft, animação https://raft.github.io/",
        "depois": ""
       }
      ]
@@ -6896,6 +8235,26 @@
          "id": "B10.1:16iepfz",
          "f": "Pearson 0 garante que não há relação?",
          "v": "não"
+        },
+        {
+         "id": "B10.1:47pgao",
+         "f": "p95 de 900 ms?",
+         "v": "5% dos pedidos demoram mais que isso"
+        },
+        {
+         "id": "B10.1:6mkdg5",
+         "f": "Cauda à direita: média ou mediana maior?",
+         "v": "a média, em geral"
+        },
+        {
+         "id": "B10.1:15vsk0b",
+         "f": "Ganha em cada grupo e perde no total?",
+         "v": "paradoxo de Simpson"
+        },
+        {
+         "id": "B10.1:gq1fdp",
+         "f": "Correlação sobre posições?",
+         "v": "Spearman"
         }
        ],
        "exercicios": [
@@ -6903,6 +8262,31 @@
          "id": "B10.1:kmua88",
          "p": "Média e mediana de 1, 2, 3, 4 e 90.",
          "r": "20 e 3"
+        },
+        {
+         "id": "B10.1:1epih2x",
+         "p": "Dados 2, 4, 6, 8, 10. Calcule média, variância populacional e desvio.",
+         "r": "6, 8 e cerca de 2,83."
+        },
+        {
+         "id": "B10.1:1iwfzgi",
+         "p": "Tirei 7 em uma prova de média 5 e desvio 1, e 8 em outra de média 7 e desvio 2. Em qual fui melhor em relação à turma?",
+         "r": "Na primeira: z = 2 contra z = 0,5."
+        },
+        {
+         "id": "B10.1:mcx8ag",
+         "p": "Somo 10 a todos os dados. O que muda na média e no desvio? E se multiplico por 3?",
+         "r": "A média sobe 10 e o desvio não muda. Com 3, os dois triplicam."
+        },
+        {
+         "id": "B10.1:e7lgq2",
+         "p": "Qual a chance teórica de o primeiro dígito ser 2, em Benford?",
+         "r": "Cerca de 17,6%. log₁₀(1,5)."
+        },
+        {
+         "id": "B10.1:2fzojm",
+         "p": "A média de 9 números é 20. Entra o número 40. Qual a nova média?",
+         "r": "22. (180 + 40)/10."
         }
        ],
        "fontes": "",
@@ -6953,6 +8337,26 @@
          "id": "B10.2:1dodbx1",
          "f": "0 falhas em 30: limite superior aproximado?",
          "v": "10%"
+        },
+        {
+         "id": "B10.2:1q6o7dh",
+         "f": "Dois modelos nas mesmas perguntas: que teste?",
+         "v": "McNemar"
+        },
+        {
+         "id": "B10.2:l53mq3",
+         "f": "Intervalo para a mediana sem fórmula?",
+         "v": "bootstrap"
+        },
+        {
+         "id": "B10.2:1vpgnqc",
+         "f": "Poisson de média λ: chance de zero?",
+         "v": "e^(−λ)"
+        },
+        {
+         "id": "B10.2:1023qpm",
+         "f": "Mesmas pessoas antes e depois?",
+         "v": "teste pareado"
         }
        ],
        "exercicios": [
@@ -6960,9 +8364,117 @@
          "id": "B10.2:fy6htl",
          "p": "1% tem a doença; o teste acerta 99% dos doentes e dá falso positivo em 5% dos saudáveis. Deu positivo: qual a chance de ter?",
          "r": "cerca de 17%"
+        },
+        {
+         "id": "B10.2:1hjz906",
+         "p": "Amostra de 64, média 50, desvio 16. IC de 95% da média.",
+         "r": "De 46,08 a 53,92. Erro padrão 2."
+        },
+        {
+         "id": "B10.2:xntcdx",
+         "p": "2% das conexões são ataques. O alarme pega 95% deles e dispara em 3% das normais. Se disparou, qual a chance de ser ataque?",
+         "r": "Cerca de 39%. 0,019/(0,019 + 0,0294)."
+        },
+        {
+         "id": "B10.2:7ysybb",
+         "p": "Um site recebe 2 pedidos por segundo, em média. Chance de um segundo sem nenhum?",
+         "r": "Cerca de 13,5%. e⁻²."
+        },
+        {
+         "id": "B10.2:lok685",
+         "p": "Quanto aumentar a amostra para o erro cair a um terço?",
+         "r": "9 vezes."
+        },
+        {
+         "id": "B10.2:1t836zs",
+         "p": "0 ataques bem-sucedidos em 100 tentativas. Limite superior aproximado da taxa, com 95%?",
+         "r": "3%. Regra dos três."
         }
        ],
        "fontes": "Khan Academy https://pt.khanacademy.org/math/statistics-probability · OpenIntro Statistics https://www.openintro.org/book/os/",
+       "depois": ""
+      },
+      {
+       "id": "B10.3",
+       "cod": "B10.3",
+       "nome": "Estatística para pesquisa",
+       "videos": [
+        {
+         "id": "S3V5qJ1bxhk"
+        },
+        {
+         "id": "AkmyfLc-EOs"
+        },
+        {
+         "id": "FZHqrVyc104"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. É o que dá peso à avaliação de um experimento no mestrado.",
+       "checks": [],
+       "frase": "a análise se decide antes de ver os dados; depois, qualquer história parece convincente.",
+       "cartoes": [
+        {
+         "id": "B10.3:1okrf1c",
+         "f": "Amostra por grupo para d = 0,5, com poder de 80%?",
+         "v": "cerca de 64"
+        },
+        {
+         "id": "B10.3:1svuici",
+         "f": "De 40% para 10%: em pontos percentuais?",
+         "v": "30"
+        },
+        {
+         "id": "B10.3:kx2074",
+         "f": "Controlar por uma colisora faz o quê?",
+         "v": "cria relação falsa"
+        },
+        {
+         "id": "B10.3:1xesta6",
+         "f": "κ = 0 quer dizer?",
+         "v": "concordância igual à do acaso"
+        },
+        {
+         "id": "B10.3:1b80059",
+         "f": "Quando escrever a hipótese?",
+         "v": "antes de ver os dados"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B10.3:mmi6q8",
+         "p": "Quantas respostas para estimar uma proporção com margem de 3 pontos, no pior caso?",
+         "r": "Cerca de 1.068. 1,96² · 0,25/0,03²."
+        },
+        {
+         "id": "B10.3:1aq8c1v",
+         "p": "Dois avaliadores concordam em 90%, com 70% esperado por acaso. Qual o kappa?",
+         "r": "Cerca de 0,67. 0,2/0,3."
+        },
+        {
+         "id": "B10.3:40gtgq",
+         "p": "Quatro testes deram p = 0,010, 0,020, 0,030 e 0,040. Quais passam em Holm, com α de 5%?",
+         "r": "Só o primeiro. 0,010 < 0,0125; 0,020 > 0,0167, e para."
+        },
+        {
+         "id": "B10.3:n7pyhu",
+         "p": "Priori Beta(1, 1) e 8 sucessos em 10. Qual a média da posterior?",
+         "r": "0,75. 9/12."
+        },
+        {
+         "id": "B10.3:1dkfo59",
+         "p": "Comparei dois modelos em 20 perguntas, 5 vezes cada. Posso dizer que n = 100?",
+         "r": "Não. As repetições da mesma pergunta não são independentes. São 20 perguntas."
+        },
+        {
+         "id": "B10.3:majsj2",
+         "p": "Um efeito de d = 0,25 pede quantas pessoas por grupo, pela regra rápida?",
+         "r": "256. 16/0,0625."
+        }
+       ],
+       "fontes": "OpenIntro Statistics https://www.openintro.org/book/os/ · Statistics Done Wrong https://www.statisticsdonewrong.com/",
        "depois": ""
       }
      ]
