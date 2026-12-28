@@ -1,14 +1,16 @@
 import type { Pendencia } from '../lib/tipos'
 
+/** os horários que a pessoa pode mudar em Ajustes */
+export const TRABALHO = { ida: '07:10', entrada: '08:00', almoco: '12:00', volta: '13:00', saida: '17:00', casa: '18:00' }
 /** segunda a sexta, igual toda semana */
-export const FIXOS = [
-  { slug: 'manha', ini: '06:00', fim: '07:10', nome: 'Acordar, me arrumar e café' },
-  { slug: 'ida', ini: '07:10', fim: '08:00', nome: 'Fretado' },
-  { slug: 'trabalho1', ini: '08:00', fim: '12:00', nome: 'Trabalho' },
-  { slug: 'almoco', ini: '12:00', fim: '13:00', nome: 'Almoço' },
-  { slug: 'trabalho2', ini: '13:00', fim: '17:00', nome: 'Trabalho' },
-  { slug: 'volta', ini: '17:00', fim: '18:00', nome: 'Volta para casa' },
-] as const
+export const fixosDe = (t = TRABALHO) => [
+  { slug: 'manha', ini: '06:00', fim: t.ida, nome: 'Acordar, me arrumar e café' },
+  { slug: 'ida', ini: t.ida, fim: t.entrada, nome: 'Fretado' },
+  { slug: 'trabalho1', ini: t.entrada, fim: t.almoco, nome: 'Trabalho' },
+  { slug: 'almoco', ini: t.almoco, fim: t.volta, nome: 'Almoço' },
+  { slug: 'trabalho2', ini: t.volta, fim: t.saida, nome: 'Trabalho' },
+  { slug: 'volta', ini: t.saida, fim: t.casa, nome: 'Volta para casa' },
+]
 
 export const PENDENCIAS: Pendencia[] = [
   { id: 'p-taro', texto: 'Tiragem de tarô para 2027' },

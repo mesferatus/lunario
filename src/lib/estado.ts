@@ -14,7 +14,8 @@ export const novo = (): Estado => ({
     letra: 1, roupa: 'tema',
     noites: [], ferias: false, inicio: '2027-01-04',
     horas: { acordar: '06:00', skincare: '22:00', dormir: '22:30' },
-    lembretes: { ligado: false, manha: true, noite: true, preparar: true, dormir: true },
+    trabalho: { ida: '07:10', entrada: '08:00', almoco: '12:00', volta: '13:00', saida: '17:00', casa: '18:00' }, feriados: true, folgas: [],
+    lembretes: { ligado: false, manha: true, noite: true, preparar: true, dormir: true, hora: '06:20', pendencias: true, ciclo: true },
     ordem: ['base', 'ia', 'blue', 'java'],
   },
   checks: {}, notas: {}, respostas: {}, meusEx: {}, revisao: {}, revistos: {}, erros: [], provas: {},
@@ -22,6 +23,7 @@ export const novo = (): Estado => ({
   prontoTreino: {}, treinos: [], corpo: { pesos: [], medidas: [], plano: '' },
   materias: [], cuidados: structuredClone(CUIDADOS), tiragens: [], rituais: [], kali: '', cartaDoDia: {},
   metas: structuredClone(METAS), datas: structuredClone(DATAS), fichas: {}, matriz: [], artigosMeus: [],
+  pontos: {}, simulados: [], planoIta: {}, minhasFichas: {}, fechos: {}, ciclo: { periodos: [], dias: {} }, diario: {},
 })
 
 const objeto = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x)

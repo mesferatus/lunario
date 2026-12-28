@@ -1,13 +1,18 @@
-import { hora, iso, mais, segunda } from './datas'
+import { diaSemana, hora, iso, mais, segunda } from './datas'
+import type { Repete } from './tipos'
 
 /** Criação rápida: "prova sexta 14h" vira texto, data e hora. */
 const SEM = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado']
 const limpo = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
-export function entender(entrada: string, agora = new Date()): { texto: string; data?: string; hora?: string } {
-  let s = ` ${entrada.trim()} `, data: string | undefined, h: string | undefined
+export function entender(entrada: string, agora = new Date()): { texto: string; data?: string; hora?: string; repete?: Repete } {
+  let repete: Repete | undefined, s = ` ${entrada.trim()} `, data: string | undefined, h: string | undefined
   const h0 = iso(agora)
   const tira = (re: RegExp, f: (m: RegExpMatchArray) => boolean | void) => { const m = s.match(re); if (m && f(m) !== false) s = s.replace(m[0], ' ') }
+  tira(/\s(?:todos os dias|todo (?:santo )?dia)(?=[\s,.])/i, () => { repete = { cada: 1, unidade: 'dia' } })
+  if (!repete) tira(/\s(?:(?:em )?dias úteis|de segunda a sexta)(?=[\s,.])/i, () => { repete = { cada: 1, unidade: 'semana', dias: [1, 2, 3, 4, 5] } })
+  if (!repete) tira(/\s(?:toda|todo|todas as|todos os) ((?:domingo|segunda|ter[cç]a|quarta|quinta|sexta|s[aá]bado)s?(?:-feira)?(?:(?:, | e )(?:domingo|segunda|ter[cç]a|quarta|quinta|sexta|s[aá]bado)s?(?:-feira)?)*)(?=[\s,.])/i, m => { repete = { cada: 1, unidade: 'semana', dias: m[1].split(/, | e /).map(d => SEM.indexOf(limpo(d).replace(/-feira$/, '').replace(/s$/, ''))).sort((a, b) => a - b) } })
+  if (!repete) tira(/\s(?:toda semana|todo m[eê]s|a cada (\d{1,2}) (dias?|semanas?|m[eê]s(?:es)?))(?=[\s,.])/i, m => { const u = limpo(m[2] ?? m[0]); repete = { cada: Math.max(1, +(m[1] ?? 1)), unidade: u.includes('dia') ? 'dia' : u.includes('semana') ? 'semana' : 'mes' } })
   tira(/\s(?:às |as |à |a )?([01]?\d|2[0-3])(?:h([0-5]\d)?|:([0-5]\d))(?=[\s,.])/i, m => { h = hora(+m[1] * 60 + +(m[2] ?? m[3] ?? 0)) })
   tira(/\s(?:dia |em |até )?(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?(?=[\s,.])/i, m => {
     const d = +m[1], mes = +m[2]; let a = m[3] ? +m[3] + (m[3].length === 2 ? 2000 : 0) : agora.getFullYear()
@@ -23,5 +28,6 @@ export function entender(entrada: string, agora = new Date()): { texto: string; 
     data = mais(h0, d)
   })
   const texto = s.replace(/\s+/g, ' ').replace(/\s+([,.])/g, '$1').trim().replace(/[,\s]+$/, '')
-  return { texto: texto || entrada.trim(), data: data ?? (h ? h0 : undefined), hora: h }
+  if (repete && !data) data = repete.dias ? [0, 1, 2, 3, 4, 5, 6].map(n => mais(h0, n)).find(d => repete!.dias!.includes(diaSemana(d))) : h0
+  return { texto: texto || entrada.trim(), data: data ?? (h ? h0 : undefined), hora: h, ...(repete ? { repete } : {}) }
 }
