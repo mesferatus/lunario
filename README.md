@@ -84,8 +84,8 @@ O texto de origem fica em `conteudo/ESTUDOS_Lunario.md`. O comando `npm run cont
 |---|---|
 | Tópicos | 139 |
 | Vídeos principais | 518 |
-| Cartões de revisão | 864 |
-| Exercícios | 847 |
+| Cartões de revisão | 899 |
+| Exercícios | 882 |
 
 A revisão dos cartões volta em 1, 3, 7, 16 e 35 dias. O fluxo `Vídeos e links` confere todo mês o que ainda abre.
 

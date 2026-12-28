@@ -90,3 +90,8 @@ html { overflow-x: clip }
 
 /* no PC o mês ocupa a altura da tela, como uma folha de calendário */
 @media (min-width: 900px) { .mes-g > button { min-height: max(92px, calc((100vh - 215px) / 6)) } .mes-g:not(:has(> button:nth-of-type(36))) > button { min-height: max(92px, calc((100vh - 215px) / 5)) } }
+
+/* tabelas das anotações: a coluna de números fica estreita e nome de arquivo não quebra no meio */
+.tabela th, .tabela td { min-width: 0; padding-inline: 10px } .tabela code { overflow-wrap: normal; word-break: normal; padding-inline: 4px } .tabela td:last-child { min-width: 104px } .matriz th, .matriz td { min-width: 150px }
+/* brilho na borda enquanto ainda há coluna escondida: some ao chegar no fim */
+.tabela { --brilho: color-mix(in srgb, var(--acento) 38%, transparent); background: linear-gradient(to right, var(--papel) 50%, transparent) 0 0 / 40px 100% local no-repeat, linear-gradient(to left, var(--papel) 50%, transparent) 100% 0 / 40px 100% local no-repeat, linear-gradient(to right, var(--brilho), transparent) 0 0 / 16px 100% scroll no-repeat, linear-gradient(to left, var(--brilho), transparent) 100% 0 / 16px 100% scroll no-repeat, var(--papel) } .tabela td:last-child code { overflow-wrap: anywhere }
