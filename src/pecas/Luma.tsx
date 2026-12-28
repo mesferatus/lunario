@@ -92,7 +92,7 @@ function Costas({ roupa }: { roupa: Roupa }) {
 }
 
 /** A Luma. "cheia" vai de 0 (lua nova) a 1 (lua cheia). */
-export function Luma({ cheia = 1, humor = 'animada', roupa = 'broto', tamanho = 120, aoTocar, nome = 'Luma' }: { cheia?: number; humor?: Humor; roupa?: Roupa; tamanho?: number; aoTocar?: () => void; nome?: string }) {
+export function Luma({ cheia = 1, humor = 'animada', roupa = 'broto', tamanho = 120, aoTocar, nome = 'Luma', rotulo }: { rotulo?: string; cheia?: number; humor?: Humor; roupa?: Roupa; tamanho?: number; aoTocar?: () => void; nome?: string }) {
   const id = useId().replace(/:/g, ''), [pulo, setPulo] = useState(0)
   const toques = useRef<number[]>([]), jeito = pulo ? ['luma-pula', 'luma-gira', 'luma-danca'][pulo % 10 === 9 ? 2 : pulo % 4 === 3 ? 1 : 0] : ''
   const desenho = <svg key={pulo} className={`luma luma-${humor}${jeito && ` ${jeito}`}`} viewBox="0 0 120 112" width={tamanho} height={tamanho * 112 / 120} role="img" aria-label={`${nome}, a lua mascote`}>
@@ -109,5 +109,5 @@ export function Luma({ cheia = 1, humor = 'animada', roupa = 'broto', tamanho = 
     {humor === 'sono' && <g className="luma-z" fill="currentColor" fontFamily="Georgia, serif" fontStyle="italic"><text x="101" y="34" fontSize="13">z</text><text x="109" y="20" fontSize="10">z</text></g>}
     {humor === 'festa' && <g className="luma-brilho" fill="#ffe48a"><path d="M12 28l2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM108 24l2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM104 92l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.500Z" /></g>}
   </svg>
-  return aoTocar ? <button type="button" className="luma-botao" onClick={() => { const n = Date.now(); toques.current = [...toques.current.filter(x => n - x < 900), n]; setPulo(p => toques.current.length > 2 ? p - p % 10 + 19 : p % 10 === 8 ? p + 2 : p + 1); tocar('luma'); aoTocar() }} aria-label={`Tocar na ${nome}`}>{desenho}</button> : desenho
+  return aoTocar ? <button type="button" className="luma-botao" onClick={() => { const n = Date.now(); toques.current = [...toques.current.filter(x => n - x < 900), n]; setPulo(p => toques.current.length > 2 ? p - p % 10 + 19 : p % 10 === 8 ? p + 2 : p + 1); tocar('luma'); aoTocar() }} aria-label={rotulo ?? `Tocar na ${nome}`}>{desenho}</button> : desenho
 }

@@ -60,9 +60,18 @@ export const estado = () => atual
 export function mudar(f: (e: Estado) => void) {
   const depois = produce(atual, r => { f(r) })
   if (depois === atual) return
+  // letras digitadas em seguida viram um passo só no desfazer
+  const agora = Date.now(); if (agora - ultima > 700 || !antes.length) { antes.push(atual); if (antes.length > 60) antes.shift() }
+  ultima = agora; frente = []
   atual = depois; agendar(); avisa()
 }
-export async function trocarTudo(e: Estado) { atual = e; sujo = true; avisa(); await salvarJa() }
+let antes: Estado[] = [], frente: Estado[] = [], ultima = 0
+const anda = (de: Estado[], para: Estado[]) => { const x = de.pop(); if (!x) return false; para.push(atual); atual = x; ultima = 0; agendar(); avisa(); return true }
+export const desfazer = () => anda(antes, frente)
+export const refazer = () => anda(frente, antes)
+/** o que veio antes daqui não volta mais com o desfazer */
+export const esquecerPassos = () => { antes = []; frente = []; ultima = 0 }
+export async function trocarTudo(e: Estado) { esquecerPassos(); atual = e; sujo = true; avisa(); await salvarJa() }
 
 export async function carregar() {
   const g = await pegar<unknown>('estado')

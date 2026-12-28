@@ -52,4 +52,4 @@ function Tela() {
     <p className="nota-p">Tudo isto fica só neste aparelho. As datas são estimativas a partir do que você anotou: não servem para evitar gravidez nem substituem uma consulta.</p>
     {imp && <Importar aoFechar={() => setImp(false)} />}</>
 }
-export const Ciclo = () => <><Titulo volta="hoje" sub="Junto das fases da lua.">Ciclo</Titulo><Protegido parte="corpo"><Tela /></Protegido></>
+export const Ciclo = () => <><Titulo sub="Junto das fases da lua.">Ciclo</Titulo><Protegido parte="corpo"><Tela /></Protegido></>

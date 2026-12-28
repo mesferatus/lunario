@@ -45,7 +45,7 @@ input:not([type=checkbox], [type=file], [type=color]), select, textarea { min-he
 .janela-luma { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 20px 0 6px; text-align: center } .janela-luma .balao { border-radius: 16px; background: var(--fundo); max-width: 300px }
 
 /* início */
-.cabeca-pc { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) } .painel { display: flex; flex-direction: column; gap: 14px } .painel-a, .painel-b { display: contents } .painel .agenda-dia { order: -4 } .painel .ceu-cartaz { order: -3 } .painel .atalhos { order: -2 } .painel .faixa-ciclo { order: -1 }
+.cabeca-pc { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) } .painel { display: flex; flex-direction: column; gap: 14px } .painel-a, .painel-b { display: contents }
 .cartaz { display: flex; flex-direction: column; gap: 10px; min-width: 0 } .agenda-dia { padding: 13px 13px 16px }
 .tira { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; padding-bottom: 10px; border-bottom: 1px dashed var(--linha) } .tira button { min-height: 62px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px } .tira small { font-size: .74rem; text-transform: capitalize } .tira b { font: 650 1.05rem 'Sora Variable', sans-serif } .tira .e-hoje b { color: var(--acento) } .tira button[aria-pressed=true] { background: var(--acento); color: var(--sobre) } .tira button[aria-pressed=true] :is(small, b) { color: inherit }
 .dia-topo { display: flex; align-items: baseline; gap: 9px; padding: 0 5px } .dia-topo h2 { text-transform: capitalize } .dia-topo span { flex: 1; color: var(--tinta2); font-size: .86rem } .dia-topo b { font-size: .86rem } .agenda-dia > :is(.dia, .itens, .nota-p, .texto-botao) { margin-inline: 5px }
@@ -123,6 +123,6 @@ input:not([type=checkbox], [type=file], [type=color]), select, textarea { min-he
 @media print {
   :root, html { --fundo: #fff !important; --papel: #fff !important; --papel2: #fff !important; --tinta: #111 !important; --tinta2: #444 !important; --linha: #bbb !important; --acento: #222 !important; --acento2: #444 !important; background: #fff !important; color-scheme: light }
   .pular, .topo, .menu, .pe, .leitura-topo, .fundo, .ar, dialog { display: none !important } html, body, #root, .app, main, .leitura { display: block !important; position: static !important; overflow: visible !important; height: auto !important; min-height: 0 !important; transform: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important } .bloco, table, .formula { break-inside: avoid } h2, h3 { break-after: avoid }
-  body:has(.leitura) main > :not(.leitura) { display: none !important } .leitura > * + *, .nota > * + * { margin-top: 16px }
+  .leitura > * + *, .nota > * + * { margin-top: 16px }
 }
 .quadro { width: min(270px, 100%); align-self: center; border-radius: 16px; display: block; margin: 0 auto } .passos { padding-left: 1.3em; display: grid; gap: 6px }

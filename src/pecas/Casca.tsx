@@ -1,5 +1,5 @@
 import { Plus, Search } from 'lucide-react'
-import { useState } from 'react'
+import { Fragment, useState, type PointerEvent } from 'react'
 import { Logo } from './Logo'
 import { Luma } from './Luma'
 import { Folha } from './Ui'
@@ -8,6 +8,7 @@ import { useEstado } from '../lib/estado'
 import { contaDoDia, useHumor } from '../lib/humor'
 import { hoje } from '../lib/datas'
 import { ir } from '../lib/rota'
+import { daqui, mudarDaqui, useDaqui } from '../lib/aparelho'
 import { useTema } from '../lib/tema'
 
 // ícones da casa, no mesmo traço dos desenhos do almanaque
@@ -24,20 +25,26 @@ const TRACO: Record<string, string> = {
   ajustes: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5a2 2 0 1 0 .1 0M9 15a2 2 0 1 0 .1 0',
 }
 export const Traco = ({ k, t = 20 }: { k: string; t?: number }) => <svg viewBox="0 0 24 24" width={t} height={t} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={TRACO[k]} /></svg>
-export const NAV: [string, string][] = [['hoje', 'Início'], ['semana', 'Semana'], ['estudos', 'Estudos'], ['treino', 'Treino']]
-export const MAIS: [string, string, string, string][] = [['cuidados', 'Cuidados', 'Pele, casa, sono e humor', '#e57f9b,#b8476b'], ['ciclo', 'Ciclo', 'Calendário e previsão', '#d86a78,#93304d'], ['espirito', 'Espiritualidade', 'Tarô, lua e rituais', '#a98bea,#6646b4'], ['metas', 'Metas e datas', 'O que você quer e quando', '#e6b064,#a86a20'], ['ceu', 'Meu céu', 'Suas constelações', '#7f9df0,#3c57b3'], ['ajustes', 'Ajustes', 'Temas, avisos e backup', '#9c938d,#5f5651']]
+/** todas as telas, na ordem do menu: as quatro primeiras ficam na barra de baixo, até a pessoa trocar em Ajustes */
+export const TELAS: Record<string, { n: string; d: string; c: string }> = {
+  hoje: { n: 'Início', d: 'O seu dia', c: '#e8c98f,#b07a3c' }, semana: { n: 'Calendário', d: 'Mês, semana e lista', c: '#8fb4ee,#4a6fc0' }, estudos: { n: 'Estudos', d: 'Cursos, ITA e faculdade', c: '#8fd0b4,#3f8a6c' }, treino: { n: 'Treino', d: 'Fichas, cargas e corpo', c: '#f0a184,#b9573a' },
+  cuidados: { n: 'Cuidados', d: 'Pele, casa, sono e humor', c: '#e57f9b,#b8476b' }, ciclo: { n: 'Ciclo', d: 'Calendário e previsão', c: '#d86a78,#93304d' }, espirito: { n: 'Espiritualidade', d: 'Tarô, lua e rituais', c: '#a98bea,#6646b4' }, metas: { n: 'Metas', d: 'O que você quer e quando', c: '#e6b064,#a86a20' }, ceu: { n: 'Meu céu', d: 'Suas constelações', c: '#7f9df0,#3c57b3' }, ajustes: { n: 'Ajustes', d: 'Temas, avisos e backup', c: '#9c938d,#5f5651' },
+}
+export const NA_BARRA = 4
+export function telasNaOrdem(barra = daqui().barra) { const todas = Object.keys(TELAS), b = [...new Set(barra ?? [])].filter(k => k in TELAS).slice(0, NA_BARRA); return b.length === NA_BARRA ? [...b, ...todas.filter(k => !b.includes(k))] : todas }
+export const useTelas = () => telasNaOrdem(useDaqui().barra)
 
 export const saudacao = (nome?: string, h = new Date().getHours()) => `${h < 5 ? 'Boa madrugada' : h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'}${nome ? `, ${nome}` : ''}`
 
 /** a Luma do canto: mostra o humor do dia e abre a janelinha dela */
 function MiniLuma({ tamanho, aoAbrir }: { tamanho: number; aoAbrir: () => void }) {
   const e = useEstado(), t = useTema(), { humor, cheia } = useHumor()
-  return <Luma cheia={cheia} humor={humor} roupa={e.config.roupa === 'tema' ? t.roupa : e.config.roupa as never} tamanho={tamanho} nome={`Falar com a ${e.config.nomeLuma}`} aoTocar={aoAbrir} />
+  return <Luma cheia={cheia} humor={humor} roupa={e.config.roupa === 'tema' ? t.roupa : e.config.roupa as never} tamanho={tamanho} nome={e.config.nomeLuma} rotulo={`Falar com a ${e.config.nomeLuma}`} aoTocar={aoAbrir} />
 }
 function JanelaLuma({ fechar }: { fechar: () => void }) {
   const e = useEstado(), t = useTema(), { humor, cheia, falando } = useHumor(), { prontos, total } = contaDoDia(e, hoje()), [frase, setF] = useState(() => fala(falando, new Date().getDate()))
   const leva = (r: string) => { fechar(); ir(r) }
-  return <Folha titulo={e.config.nomeLuma} aoFechar={fechar}><div className="janela-luma"><Luma cheia={cheia} humor={humor} roupa={e.config.roupa === 'tema' ? t.roupa : e.config.roupa as never} tamanho={150} nome={e.config.nomeLuma} aoTocar={() => setF(fala('toque', Math.floor(Math.random() * FALAS.toque.length)))} /><p className="balao">{frase}</p>{total > 0 && <p className="nota-p">{prontos === total ? 'Dia completo, lua cheia.' : `${prontos} de ${total} de hoje. Cada item feito me deixa mais cheia.`}</p>}</div>
+  return <Folha titulo={e.config.nomeLuma} classe="folha-canto" aoFechar={fechar}><div className="janela-luma"><Luma cheia={cheia} humor={humor} roupa={e.config.roupa === 'tema' ? t.roupa : e.config.roupa as never} tamanho={150} nome={e.config.nomeLuma} aoTocar={() => setF(fala('toque', Math.floor(Math.random() * FALAS.toque.length)))} /><p className="balao">{frase}</p>{total > 0 && <p className="nota-p">{prontos === total ? 'Dia completo, lua cheia.' : `${prontos} de ${total} de hoje. Cada item feito me deixa mais cheia.`}</p>}</div>
     <div className="par"><button type="button" className="botao-2" onClick={() => leva('ceu')}>Ver meu céu</button><button type="button" className="botao-2" onClick={() => leva('ajustes/luma')}>Trocar roupinha</button></div></Folha>
 }
 
@@ -48,16 +55,17 @@ export function Topo({ aoMais, mais }: { aoMais: () => void; mais: boolean }) {
 }
 /** Barra de baixo no celular e menu do lado no computador. */
 export function Menu({ parte, tela, aoCriar, aoBuscar, curto, aoEncurtar }: { parte: string; tela: string; aoCriar: (leque: boolean) => void; aoBuscar: () => void; curto: boolean; aoEncurtar: () => void }) {
-  const e = useEstado(), [luma, setL] = useState(false), { falando } = useHumor(), toque = (k: string) => { if (parte === k && tela === k) document.getElementById('conteudo')?.scrollIntoView({ behavior: 'smooth' }); else ir(k) }
-  const item = (k: string, n: string, extra?: string) => <button type="button" key={k} className={`item${extra ?? ''}`} title={curto ? n : undefined} aria-label={n} aria-current={parte === k ? 'page' : undefined} onClick={() => toque(k)}><span className="item-ic"><Traco k={k} /></span><span className="item-n">{n}</span></button>
+  const e = useEstado(), [luma, setL] = useState(false), { falando } = useHumor(), telas = useTelas(), { larguraMenu = 248 } = useDaqui(), toque = (k: string) => { if (parte === k && tela === k) scrollTo({ top: 0, behavior: 'smooth' }); else ir(k) }
+  const puxar = (x: PointerEvent<HTMLDivElement>) => { x.preventDefault(); const w = (y: { clientX: number }) => Math.round(Math.min(360, Math.max(200, y.clientX))), raiz = document.querySelector<HTMLElement>('.app')!; raiz.classList.add('medindo'); const mv = (y: globalThis.PointerEvent) => raiz.style.setProperty('--menu', `${w(y)}px`), up = (y: globalThis.PointerEvent) => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); raiz.classList.remove('medindo'); mudarDaqui({ larguraMenu: w(y) }) }; addEventListener('pointermove', mv); addEventListener('pointerup', up) }
   return <><nav className="menu" aria-label="Principal">
-    <div className="menu-topo"><button type="button" className="menu-busca" aria-label="Buscar" onClick={aoBuscar}><Search size={17} /><span className="item-n">Buscar</span><kbd>Ctrl K</kbd></button><button type="button" className="menu-mais" aria-label="Nova pendência" title="Nova pendência (N)" onClick={() => aoCriar(false)}><Plus size={19} /></button></div>
-    {NAV.slice(0, 2).map(([k, n]) => item(k, n))}<button type="button" className="menu-centro" aria-label="Criar" aria-haspopup="dialog" onClick={() => aoCriar(true)}><Plus size={25} /></button>{NAV.slice(2).map(([k, n]) => item(k, n))}
-    <p className="menu-sec">Ferramentas</p>{MAIS.map(([k, n]) => item(k, n, ' item-pc'))}
-    <button type="button" className="item item-pc menu-curto" aria-label={curto ? 'Abrir o menu' : 'Recolher o menu'} onClick={aoEncurtar}><span className="item-ic">{curto ? '»' : '«'}</span><span className="item-n">Recolher menu</span></button>
+    <div className="menu-topo"><button type="button" className="menu-busca" aria-label="Buscar" onClick={aoBuscar}><Search size={17} /><span className="item-n">Buscar</span><kbd>Ctrl K</kbd></button><button type="button" className="menu-mais" aria-label="Criar aqui" title="Criar (N)" onClick={() => aoCriar(false)}><Plus size={19} /></button></div>
+    {telas.map((k, i) => <Fragment key={k}>{i === 2 && <button type="button" className="menu-centro" aria-label="Criar" aria-haspopup="dialog" onClick={() => aoCriar(true)}><Plus size={25} /></button>}{i === NA_BARRA && <p className="menu-sec">Ferramentas</p>}
+      <button type="button" className={`item${i < NA_BARRA ? '' : ' item-pc'}`} title={curto ? TELAS[k].n : undefined} aria-label={TELAS[k].n} aria-current={parte === k ? 'page' : undefined} onClick={() => toque(k)}><span className="item-ic"><Traco k={k} /></span><span className="item-n">{TELAS[k].n}</span><kbd>Alt {(i + 1) % 10}</kbd></button></Fragment>)}
+    <button type="button" className="item item-pc menu-curto" title={`${curto ? 'Abrir' : 'Recolher'} o menu (Ctrl B)`} aria-label={curto ? 'Abrir o menu' : 'Recolher o menu'} onClick={aoEncurtar}><span className="item-ic">{curto ? '»' : '«'}</span><span className="item-n">Recolher menu</span></button>
     {!e.config.esconderLuma && <div className="menu-luma"><MiniLuma tamanho={46} aoAbrir={() => setL(true)} /><p className="item-n"><b>{e.config.nomeLuma}</b> · {fala(falando, new Date().getDate())}<small><i />Salvo neste aparelho</small></p></div>}
-  </nav>{luma && <JanelaLuma fechar={() => setL(false)} />}</>
+  </nav>{!curto && <div className="menu-puxa" role="separator" aria-orientation="vertical" aria-label="Largura do menu" aria-valuenow={larguraMenu} title="Arraste para mudar a largura. Dois cliques voltam ao normal" onDoubleClick={() => { document.querySelector<HTMLElement>('.app')!.style.setProperty('--menu', '248px'); mudarDaqui({ larguraMenu: undefined }) }} onPointerDown={puxar} />}{luma && <JanelaLuma fechar={() => setL(false)} />}</>
 }
 export function GavetaMais({ fechar, buscar }: { fechar: () => void; buscar: () => void }) {
-  return <Folha titulo="Mais" aoFechar={fechar}><ul className="mais">{MAIS.map(([k, n, d, c]) => <li key={k}><button type="button" onClick={() => { fechar(); ir(k) }}><span className="mais-ic" style={{ background: `linear-gradient(140deg, ${c})` }}><Traco k={k} /></span><b>{n}</b><small>{d}</small></button></li>)}</ul><button type="button" className="botao-2 cheio" onClick={() => { fechar(); buscar() }}><Search size={18} />Buscar em tudo</button></Folha>
+  const telas = useTelas().slice(NA_BARRA)
+  return <Folha titulo="Mais telas" classe="folha-gaveta" aoFechar={fechar}><ul className="mais">{telas.map((k, i) => <li key={k} style={{ animationDelay: `${50 + i * 40}ms` }}><button type="button" onClick={() => { fechar(); ir(k) }}><span className="mais-ic" style={{ background: `linear-gradient(140deg, ${TELAS[k].c})` }}><Traco k={k} /></span><b>{TELAS[k].n}</b><small>{TELAS[k].d}</small></button></li>)}</ul><button type="button" className="botao-2 cheio" onClick={() => { fechar(); buscar() }}><Search size={18} />Buscar em tudo</button></Folha>
 }

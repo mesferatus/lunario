@@ -47,7 +47,7 @@ A Luma, uma muda de lua, cresce e troca de fase com o céu de verdade. Não exis
 | Tela | O que faz |
 |---|---|
 | Início | A semana no topo, blocos do dia com check em um toque, pendências que se repetem e avisam na hora, modo "dia corrido" e o que ficou para trás |
-| Semana | Sete dias montados pelas noites de aula, com troca de bloco só naquela semana, feriados e, se você ligar, os eventos do Google Agenda |
+| Calendário | Mês, semana, lista e ano; a semana se monta pelas noites de aula, com troca de bloco só naquela semana, feriados e, se você ligar, os eventos do Google Agenda |
 | ITA | Plano de estudo que se refaz quando sai a data da prova, simulado com relógio e correção, caderno de erros, fórmulas em PDF e leituras da pesquisa |
 | Estudos | Trilhas de base, inteligência artificial, segurança e Java; cada aula em abas: vídeos, anotações, cartões, exercícios e minhas notas |
 | Treino | Fichas A, B e C com pré-ativação, boneco animado por exercício, cargas, cronômetro, fichas editáveis e medidas |
@@ -57,6 +57,9 @@ A Luma, uma muda de lua, cresce e troca de fase com o céu de verdade. Não exis
 | Espiritualidade | Calendário da lua, rituais por fase, tarô com vários tipos de tiragem e diário |
 | Metas | Objetivos em passos, com prazo, que podem ir para o dia de hoje |
 | Meu céu | Cada módulo concluído acende uma constelação |
+| Ajustes | Índice com o estado de cada parte e busca |
+
+O `+` cria de qualquer tela, segurar uma pendência (ou o botão direito) abre as ações dela e, no computador, `Ctrl K` busca, `Ctrl Z` desfaz e `?` mostra todos os atalhos.
 
 Os bonecos do treino são desenhados pelo próprio app em SVG: a pose vem de um esqueleto articulado e os músculos trabalhados ficam em destaque.
 
