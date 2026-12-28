@@ -5,10 +5,20 @@ set -u
 P=com.lunario.app; R=0
 ligar() {
   local s=''; for _ in $(seq 40); do s=$(adb shell cat /proc/net/unix | tr -d '\r' | grep -o "webview_devtools_remote_$(adb shell pidof $P | tr -d '\r')$" | head -1); [ -n "$s" ] && break; sleep 1; done
-  echo "WebView: ${s:-nenhum}"; adb forward tcp:9222 "localabstract:$s"
+  echo "WebView: ${s:-nenhum}"; [ -n "$s" ] || quem; adb forward tcp:9222 "localabstract:$s"
 }
-abrir() { adb shell am force-stop $P; timeout 60 adb shell am start -W -n $P/.MainActivity; sleep "${1:-10}"; ligar; }
-conferir() { timeout 90 node .github/android/conferir.mjs "$@" || { echo "FALHOU: $*"; R=1; }; }
+# por que o app não está de pé: o que o Android anotou sobre ele
+quem() { echo "processo: $(adb shell pidof $P)"; adb logcat -d | grep "$P" | grep -E "ActivityManager|died|Killing|ANR|crash|lowmemory" | tail -15; }
+# O emulador novo atualiza os serviços do Google durante o teste, e o Android fecha junto quem está usando algo deles.
+# Só nesse caso, escrito pelo próprio Android, abre de novo uma vez e avisa; qualquer outra queda continua sendo falha.
+abrir() {
+  adb shell am force-stop $P; timeout 60 adb shell am start -W -n $P/.MainActivity; local pid; pid=$(adb shell pidof $P | tr -d '\r'); sleep "${1:-10}"
+  if [ -z "$(adb shell pidof $P | tr -d '\r')" ] && [ -n "$pid" ] && adb logcat -d | grep "Killing $pid:$P" | grep -q "depends on provider com.google.android.gms/"; then
+    echo "AVISO: o Android fechou o app junto com os serviços do Google; abrindo de novo"; timeout 60 adb shell am start -W -n $P/.MainActivity; sleep "${1:-10}"
+  fi
+  ligar
+}
+conferir() { timeout 90 node .github/android/conferir.mjs "$@" || { echo "FALHOU: $*"; quem; R=1; }; }
 servir() { [ -n "${S:-}" ] && kill "$S"; (cd "teste/$1" && exec python3 -m http.server 8123 >/dev/null 2>&1) & S=$!; sleep 1; }
 adb install -r teste/app-debug.apk || exit 1
 adb logcat -c
@@ -25,8 +35,8 @@ abrir; conferir versao 9.0.1
 echo "== versão que não abre"
 servir quebrada; abrir; conferir pronta 9000002
 adb shell input keyevent KEYCODE_HOME; sleep 28
-for _ in 1 2 3 4; do adb shell am force-stop $P; adb shell am start -W -n $P/.MainActivity; sleep 5; done
+for _ in 1 2 3 4; do abrir 5; done
 abrir; conferir versao "$(node -p "require('./package.json').version")"
-kill "$S"
-adb logcat -d | grep -A8 "FATAL EXCEPTION" | grep -A8 "$P" && R=1
+kill "$S"; adb logcat -d > saida/log.txt
+grep -A8 "FATAL EXCEPTION" saida/log.txt | grep -A8 "$P" && R=1
 exit $R
