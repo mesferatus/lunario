@@ -1435,7 +1435,87 @@ Uma máquina e uma réplica dão conta. Fazer a conta evita construir uma catedr
 
 **Exemplo: gestão de incidentes de segurança.** Os alertas entram por fila, porque chegam em rajada. O PostgreSQL guarda casos e auditoria. O arquivo de evidência vai para armazenamento próprio, com hash no banco. A tela lê uma réplica.
 
-**Erros comuns:** desenhar para milhões tendo cem usuários; pôr fila sem dizer o que acontece se a mensagem repetir; esquecer backup testado.`,"B10.1":`**Tipos.** Qualitativa nominal (cor), ordinal (satisfação); quantitativa discreta (filhos) e contínua (altura). O tipo decide o gráfico e a conta.
+**Erros comuns:** desenhar para milhões tendo cem usuários; pôr fila sem dizer o que acontece se a mensagem repetir; esquecer backup testado.
+
+**Exemplo resolvido: encurtador de links, passo a passo**
+1. **O que faz:** criar um link curto e redirecionar. Contar cliques fica para depois.
+2. **Quanto:** 100 milhões de links novos por mês dão uns 39 por segundo. Se cada um é lido 100 vezes, são cerca de 3.900 leituras por segundo, e perto de 19.000 no pico de 5 vezes.
+3. **Dados:** 500 bytes por link. Em 5 anos, 6 bilhões de links: 3 TB.
+4. **Código curto:** 7 letras de um alfabeto de 62 dão 62⁷ ≈ 3,5 trilhões. Sobra.
+5. **API:** \`POST /links\` devolve o código; \`GET /{codigo}\` responde 302 com o destino. O 301 é guardado pelo navegador para sempre: mais leve, mas você perde a contagem e não consegue mudar o destino.
+6. **Desenho:** serviço sem estado, cache na frente e um banco com chave primária no código.
+7. **Onde quebra primeiro:** na leitura. Um milhão de links quentes × 500 bytes = 500 MB. Cabe na memória de uma máquina, e o banco quase não trabalha.
+8. **Abuso:** links de golpe. Limite por conta, lista de destinos proibidos e botão de denúncia.
+
+**Como gerar o código sem repetir?**
+
+| Jeito | Bom | Ruim |
+|---|---|---|
+| Sortear e conferir | simples, difícil de adivinhar | uma ida a mais se repetir |
+| Contador em base 62 | nunca repete | dá para adivinhar o próximo |
+| Parte do hash do destino | mesmo link, mesmo código | precisa tratar colisão |
+
+**Números para ter de cabeça**
+
+| O quê | Ordem de grandeza |
+|---|---|
+| Ler da memória | 100 nanossegundos |
+| Ler de um SSD | 100 microssegundos |
+| Ida e volta no mesmo centro de dados | 0,5 milissegundo |
+| Ida e volta entre continentes | 150 milissegundos |
+
+Consequência: vinte consultas em sequência a um banco em outro continente já custam 3 segundos.
+
+**Lei de Little.** Pedidos dentro do sistema = chegada × tempo. Com 4.000 por segundo e 50 ms cada, há 200 ao mesmo tempo. Se o banco ficar lento e o tempo subir para 500 ms, viram 2.000: as conexões acabam, e tudo cai junto. É assim que uma lentidão pequena vira queda.
+
+**Que banco?** Comece com o relacional. Troque por um motivo: chave e valor para volume enorme com acesso simples; documentos para formato que varia muito; colunas para relatórios; busca textual para procurar por palavras. Cada banco a mais é uma cópia para manter igual.
+
+**Limite de taxa: balde de fichas**
+\`\`\`python
+class Balde:
+    def __init__(self, capacidade, por_segundo):
+        self.cap, self.taxa = capacidade, por_segundo
+        self.fichas, self.ultimo = capacidade, 0.0
+    def permite(self, agora):
+        self.fichas = min(self.cap, self.fichas + (agora - self.ultimo) * self.taxa)
+        self.ultimo = agora
+        if self.fichas >= 1:
+            self.fichas -= 1
+            return True
+        return False
+
+b = Balde(3, 1)
+print([b.permite(t) for t in (0, 0, 0, 0, 1, 1)])
+# [True, True, True, False, True, False]
+\`\`\`
+Aceita uma rajada até a capacidade e depois segue o ritmo. Com várias máquinas, o contador mora em um lugar comum, como o Redis. Recusou? Responda 429 com \`Retry-After\`.
+
+**Aprofundamento: dividir dados sem mudar tudo de lugar.** Com \`hash % n\`, ir de 3 para 4 máquinas muda cerca de 75% das chaves. No **hash consistente**, as máquinas ficam em um anel, e muda perto de 25%.
+\`\`\`python
+import bisect, hashlib
+def h(s): return int(hashlib.md5(s.encode()).hexdigest(), 16)
+def anel(nos, voltas=200):
+    return sorted((h(f"{n}-{i}"), n) for n in nos for i in range(voltas))
+def dono(a, chave):
+    return a[bisect.bisect(a, (h(chave),)) % len(a)][1]
+
+chaves = [f"user{i}" for i in range(10000)]
+a3, a4 = anel("ABC"), anel("ABCD")
+print(sum(dono(a3, c) != dono(a4, c) for c in chaves) / 10000)   # perto de 0.25
+print(sum(h(c) % 3 != h(c) % 4 for c in chaves) / 10000)         # perto de 0.75
+\`\`\`
+
+**Aprofundamento: escolher a chave de divisão.** Boa chave espalha a carga e deixa junto o que é lido junto. Dividir por data manda toda a escrita de hoje para uma máquina só. Dividir por cliente é bom até existir um cliente gigante: dê a ele um lugar próprio.
+
+**Aprofundamento: a manada.** Uma chave muito lida vence no cache, e mil pedidos vão juntos ao banco. Três defesas: só um recalcula e os outros esperam; servir o valor velho enquanto renova; e sortear a validade, como 5 minutos mais ou menos 30 segundos.
+
+**Aprofundamento: linha do tempo de rede social.** Escrever na caixa de cada seguidor deixa a leitura barata, mas uma pessoa com 10 milhões de seguidores gera 10 milhões de escritas. Montar na hora da leitura é o contrário. A saída real é **misturar**: entrega antecipada para contas comuns e busca na hora para as gigantes.
+
+**Aprofundamento: cair sem desabar.** Defina o que pode sumir. Recomendações fora do ar: mostre uma lista fixa. Pagamento fora do ar: guarde o pedido e avise. Limite cada dependência com tempo máximo, fila com tamanho e disjuntor (veja B9.2 e J4.3).
+
+**Aprofundamento: mais de uma região.** Ativo e reserva é simples, mas a reserva nunca testada não funciona no dia. Ativo e ativo exige resolver escrita nos dois lados. Escreva duas metas antes: **RPO**, quanto dado posso perder, e **RTO**, em quanto tempo volto.
+
+**Aprofundamento: na entrevista.** Pergunte antes de desenhar. Diga os números em voz alta. Faça o simples funcionar inteiro e só depois melhore **um** ponto. Para cada peça, fale o que ela custa. "Depende" só vale com o "de quê".`,"B10.1":`**Tipos.** Qualitativa nominal (cor), ordinal (satisfação); quantitativa discreta (filhos) e contínua (altura). O tipo decide o gráfico e a conta.
 
 **Centro**
 - **Média:** soma sobre quantidade. Sensível a extremos.

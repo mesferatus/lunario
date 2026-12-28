@@ -905,7 +905,89 @@ ip.addr == 10.0.0.5 && tcp.flags.syn == 1 && tcp.flags.ack == 0
 
 **E se está cifrado?** Ainda sobram nome do servidor, certificado, volume, horário e a impressão digital do cliente (JA3, JA4). São indícios, não prova sozinhos.
 
-**Erros comuns:** ignorar o fuso; esquecer que o NAT esconde a máquina real; abrir objeto extraído no computador de trabalho.`,"S5.4":`**Uma regra YARA**
+**Erros comuns:** ignorar o fuso; esquecer que o NAT esconde a máquina real; abrir objeto extraído no computador de trabalho.
+
+**Exemplo resolvido: de um alerta à história completa.** Dados inventados, na lógica de um caso real. Alerta às 14:07 na máquina 10.0.0.23.
+
+| Hora | Registro | O que mostra |
+|---|---|---|
+| 14:01:10 | \`dns.log\` | consulta a \`nota-fiscal.exemplo\` |
+| 14:01:11 | \`http.log\` | GET de \`/nf.zip\`, 200, 48 KB |
+| 14:03:02 | \`dns.log\` | consulta a \`api.painel.exemplo\` |
+| 14:03:03 | \`ssl.log\` e \`x509.log\` | certificado autoassinado, criado na véspera |
+| 14:03 a 15:40 | \`conn.log\` | uma conexão a cada 60 s, com 400 bytes |
+| 15:41:20 | \`conn.log\` | 310 MB **enviados** ao mesmo destino |
+
+Leitura: baixou um pacote, abriu, a máquina passou a chamar o controle e, uma hora e meia depois, saiu um volume grande. O que falta provar: **o que** saiu. A rede cifrada não diz; o disco e a memória da 10.0.0.23, talvez.
+
+**Ler o estado da conexão no \`conn.log\`**
+
+| Código | Significa | Pode sugerir |
+|---|---|---|
+| SF | abriu e fechou normal | conversa completa |
+| S0 | pediu e ninguém respondeu | varredura ou destino fora |
+| REJ | recusada | porta fechada, varredura |
+| RSTO | quem iniciou cortou | programa que desiste |
+
+Uma máquina com centenas de S0 e REJ para a porta 445 de vizinhos diferentes está varrendo a rede interna. **Direção importa:** \`orig_bytes\` é o que saiu de quem iniciou; \`resp_bytes\`, o que voltou.
+
+**Perguntas rápidas na linha de comando**
+\`\`\`bash
+# quem mais enviou dados para fora
+zeek-cut id.orig_h id.resp_h orig_bytes < conn.log | sort -k3 -nr | head
+# nomes pedidos, dos mais raros para os mais comuns
+zeek-cut query < dns.log | sort | uniq -c | sort -n | head -20
+# o mesmo, direto do PCAP
+tshark -r caso.pcap -Y "dns.flags.response == 0" -T fields -e frame.time_utc -e ip.src -e dns.qry.name
+\`\`\`
+O **raro** costuma valer mais que o frequente: um domínio que só uma máquina da empresa pediu merece um olhar.
+
+**Achar batimento e túnel de DNS**
+\`\`\`python
+import math, statistics as st
+from collections import Counter
+
+def ritmo(tempos):
+    d = [b - a for a, b in zip(tempos, tempos[1:])]
+    return st.mean(d), st.pstdev(d) / st.mean(d)      # média e variação
+
+def entropia(s):
+    return -sum(v / len(s) * math.log2(v / len(s)) for v in Counter(s).values())
+
+print([round(v, 3) for v in ritmo([0, 60, 121, 180, 241, 300])])   # [60, 0.015]
+print([round(v, 3) for v in ritmo([0, 4, 90, 95, 260, 300])])      # [60, 1.007]
+print(round(entropia("www"), 2), round(entropia("mzxw6ytboi4tqmrsgeza"), 2))   # -0.0 4.02
+\`\`\`
+As duas máquinas têm a **mesma média**, 60 s, mas só a primeira é regular. Malware atual sorteia o intervalo (jitter), então procure também tamanho constante e duração de dias.
+
+**Regra do Suricata, por partes**
+\`\`\`
+alert http $HOME_NET any -> $EXTERNAL_NET any (
+  msg:"LAB download de zip com agente estranho";
+  flow:established,to_server;
+  http.method; content:"GET";
+  http.uri; content:".zip"; endswith;
+  http.user_agent; content:"LabAgent";
+  classtype:trojan-activity; sid:1000001; rev:1;)
+\`\`\`
+- **Cabeçalho:** ação, protocolo, origem e destino.
+- **flow:** só conversa estabelecida, do cliente para o servidor.
+- **Conteúdo:** cada \`content\` olha o campo citado antes dele.
+- **sid:** número único. A faixa que começa em 1000000 é para regras locais.
+
+No arquivo, a regra fica em **uma linha só**. Teste com \`suricata -T\` e rode contra um PCAP que tem o caso e outro que não tem.
+
+**Onde pôr o sensor?** Na saída para a internet, ele vê comando e controle, mas não vê uma máquina atacando a vizinha. Para isso, espelhe também o tráfego entre servidores. Depois do NAT, todas as máquinas parecem uma só: prefira antes dele.
+
+**Aprofundamento: movimento lateral.** Procure estação falando com estação em SMB (445), RDP (3389) ou WinRM (5985). Estação costuma falar com servidor. No Zeek, \`smb_files.log\` e \`dce_rpc.log\` mostram arquivo copiado para \`ADMIN$\` seguido de criação de serviço, o rastro clássico de execução remota.
+
+**Aprofundamento: o que ainda se vê com TLS 1.3.** O certificado do servidor passa cifrado, e o nome do servidor também some quando há ECH. Restam IP, horário, volume, ritmo e a impressão digital do cliente. **JA4** resume o jeito como o programa abre a conversa: um "navegador" com impressão de script em Python é uma contradição útil. Muitos programas dividem a mesma impressão: serve para filtrar, não para acusar.
+
+**Aprofundamento: DNS sobre HTTPS.** O programa pergunta nomes por dentro de uma conexão web, e seu registro de DNS fica cego. Bloqueie os resolvedores públicos conhecidos, obrigue o uso do interno e trate uma máquina **sem nenhum DNS**, mas com muito tráfego, como suspeita.
+
+**Aprofundamento: pacotes perdidos.** Um sensor sobrecarregado descarta e não avisa na tela. Confira \`capture_loss.log\` no Zeek e os contadores \`capture.kernel_drops\` no Suricata. Dizer "não houve conexão" com 20% de perda é um erro de laudo.
+
+**Aprofundamento: evidência de rede no laudo.** Registre onde estava o sensor, o filtro usado, o relógio e sua diferença para a hora certa, a perda, o hash e quem teve acesso. Guarde o PCAP só pelo tempo previsto: ele tem conversa de gente que não é parte do caso.`,"S5.4":`**Uma regra YARA**
 \`\`\`
 rule Exemplo_Laboratorio
 {
@@ -952,7 +1034,104 @@ Não leia do começo ao fim. Parta de uma pergunta: "onde ele monta o endereço?
 
 **Limite legal.** Licença e lei importam. Treine com programa seu, desafio feito para isso ou amostra em contexto autorizado.
 
-**Erros comuns:** regra com texto que todo programa tem; confiar no decompilado como se fosse o original; perder dias sem uma pergunta.`,"S6.1":`**Princípios**
+**Erros comuns:** regra com texto que todo programa tem; confiar no decompilado como se fosse o original; perder dias sem uma pergunta.
+
+**Exemplo resolvido: ler uma conferência de senha.** Em C:
+\`\`\`c
+int confere(const char *s) {
+    int soma = 0;
+    for (int i = 0; s[i]; i++) soma += s[i] ^ 0x20;
+    return soma == 0x1A4;
+}
+\`\`\`
+Em montagem, enxugada para leitura, no padrão do Windows (primeiro argumento em \`rcx\`):
+\`\`\`
+        xor   eax, eax            ; soma = 0
+volta:  movsx edx, byte ptr [rcx] ; edx = letra atual
+        test  dl, dl              ; é zero? acabou o texto
+        jz    fim
+        xor   edx, 0x20           ; letra ^ 0x20
+        add   eax, edx            ; soma += ...
+        inc   rcx                 ; próxima letra
+        jmp   volta
+fim:    cmp   eax, 0x1A4          ; compara com o valor esperado
+        sete  al                  ; al = 1 se igual
+        movzx eax, al
+        ret
+\`\`\`
+**Como ler:** ache o laço (salto para trás), a condição de saída, a conta dentro dele e o que é devolvido. Não traduza linha a linha antes disso.
+
+Repare que não existe uma senha única: qualquer texto cuja soma dê 0x1A4 (420) passa. \`"ABCD"\` dá 97 + 98 + 99 + 100 = 394, e não passa.
+
+**Padrões que se repetem**
+
+| Você vê | Provavelmente é |
+|---|---|
+| salto para trás | laço |
+| \`test eax, eax\` depois de \`call\` | conferir se a função falhou |
+| \`xor\` de um registrador com ele mesmo | zerar |
+| \`xor\` com constante dentro de laço | decifrar texto |
+| muitos \`cmp\` e saltos seguidos | \`switch\`, talvez comandos do controle |
+| \`[rbp-0x10]\` | variável local |
+
+**Partes de um executável do Windows (PE)**
+
+| Parte | Tem | Suspeite se |
+|---|---|---|
+| \`.text\` | código | entropia perto de 8 |
+| \`.rdata\` | textos e importações | quase vazia |
+| \`.data\` | variáveis | — |
+| \`.rsrc\` | ícones e recursos | enorme, com outro programa dentro |
+
+**Quebrar um XOR de um byte.** São só 256 chaves: teste todas e procure algo conhecido.
+\`\`\`python
+cifrado = bytes(b ^ 0x5A for b in b"http://painel.exemplo/entrar")
+for chave in range(256):
+    texto = bytes(b ^ chave for b in cifrado)
+    if b"http" in texto:
+        print(hex(chave), texto.decode())   # 0x5a http://painel.exemplo/entrar
+\`\`\`
+Se a chave tem vários bytes e o arquivo tem trechos de zeros, a chave **aparece** neles, porque zero XOR chave = chave.
+
+**Da análise à regra.** Você achou o laço que decifra, um texto raro e o tamanho. Escreva:
+\`\`\`
+import "pe"
+
+rule Lab_Familia_Exemplo
+{
+    meta:
+        descricao = "Amostra de laboratorio"
+        data = "2026-12-28"
+    strings:
+        $ag = "LabAgent/1.0" ascii wide
+        $mx = "Global\\\\lab_mutex_01" ascii wide
+        $laco = { 80 34 0? 5A 48 FF C? 48 3B C? 72 }
+    condition:
+        pe.is_pe and filesize < 1MB and ($laco or all of ($ag, $mx))
+}
+\`\`\`
+Em \`$laco\`, os \`?\` aceitam qualquer registrador: o compilador muda a escolha, mas a ideia do laço continua.
+
+**Texto raro ou código?** Texto é fácil de achar e fácil de o autor trocar. Código de um algoritmo próprio dura mais. Combine os dois, e guarde na \`meta\` o hash da amostra que originou a regra.
+
+**Aprofundamento: YARA rápida.** Ela procura pedaços de 4 bytes antes de testar o resto. Texto muito curto, expressão começando com \`.*\` ou sequência só de zeros deixa a varredura lenta. Ponha primeiro o barato, como \`filesize\`. E use \`private rule\` para uma condição que várias regras dividem.
+
+**Aprofundamento: estático ou dinâmico?** Travou na leitura de uma função que decifra? Não reproduza a conta à mão: em máquina isolada, pare o depurador (x64dbg) **depois** dela e leia o resultado na memória. O caminho comum é alternar: Ghidra para entender, depurador para confirmar.
+
+**Aprofundamento: programa empacotado.** O código real só existe na memória. O roteiro:
+1. Deixe o empacotador trabalhar.
+2. Pare quando ele salta para a área recém-escrita: é a entrada original.
+3. Salve a memória e reconstrua a tabela de importações.
+
+Paradas em \`VirtualAlloc\` e \`VirtualProtect\` ajudam a achar o momento.
+
+**Aprofundamento: truques contra você.** Conferir se há depurador, medir o tempo entre dois pontos, procurar sinais de máquina virtual, dormir 10 minutos. Aparecem como comparação seguida de saída antecipada. Anote: o próprio truque é um bom indicador para a regra.
+
+**Aprofundamento: nem tudo é código de máquina.** Programa em .NET ou Java volta quase ao original com ILSpy ou com um decompilador de Java. Python empacotado guarda os arquivos compilados dentro. Go e Rust trazem as bibliotecas junto: o arquivo é enorme, e a primeira tarefa é separar o que é da biblioteca.
+
+**Aprofundamento: extrair a configuração.** O valor para a defesa está em endereços, chaves, identificador da campanha e intervalo de chamada. Escreva um extrator que lê a amostra e devolve isso em JSON. A segunda amostra da família passa a levar segundos.
+
+**Aprofundamento: escrever o resultado.** Separe **fato** ("a função em 0x401230 decifra textos com XOR 0x5A"), **interpretação** ("parece ser o módulo de comunicação") e **limite** ("não foi observado em execução"). Anote ferramenta, versão e hash, para outra pessoa repetir.`,"S6.1":`**Princípios**
 1. Não altere o original.
 2. Se precisar alterar, saiba por quê e anote.
 3. Registre tudo.

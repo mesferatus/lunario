@@ -1,4 +1,4 @@
-const e={"I1.1":`**Três jeitos de aprender**
+const a={"I1.1":`**Três jeitos de aprender**
 - **Supervisionado:** exemplos com resposta. Regressão prevê número; classificação, categoria.
 - **Não supervisionado:** sem resposta. Agrupa (k-means), reduz dimensões (PCA), acha o estranho.
 - **Por reforço:** tenta, ganha ou perde pontos e melhora.
@@ -486,7 +486,73 @@ Leia: "ando um pouco na direção do que vi, menos o que eu achava".
 
 **Burlar a recompensa.** O agente maximiza o que você **escreveu**, não o que você **quis**. Barco que gira em círculo pegando bônus e nunca termina a corrida é o exemplo clássico.
 
-**Erros comuns:** recompensa mal desenhada; julgar com uma semente só; usar reforço quando uma busca simples resolveria.`,"I4.1":`**Neurônio.** z = w₁x₁ + … + wₙxₙ + b, depois a = ativação(z). Sem ativação, empilhar camadas não adiantaria: seria sempre uma reta.
+**Erros comuns:** recompensa mal desenhada; julgar com uma semente só; usar reforço quando uma busca simples resolveria.
+
+**Exemplo resolvido: o corredor.** Há quatro casas, 0 a 3. Chegar à 3 dá recompensa 10 e termina. Cada outro passo custa 1. Com γ = 0,9, quanto vale cada casa se o agente sempre vai para a direita?
+- Casa 2: 10
+- Casa 1: −1 + 0,9 × 10 = 8
+- Casa 0: −1 + 0,9 × 8 = 6,2
+
+Leia de trás para frente: o valor da chegada "escorre" para as casas anteriores. Isso é a **equação de Bellman**: valor de agora = recompensa + γ × valor do próximo.
+
+**O mesmo problema, aprendido por tentativa**
+\`\`\`python
+import numpy as np
+rng = np.random.default_rng(0)
+Q = np.zeros((4, 2))                       # 4 casas; 0 = esquerda, 1 = direita
+alfa, gama, eps = 0.1, 0.9, 0.2
+for _ in range(2000):
+    s = 0
+    while s != 3:
+        a = int(rng.integers(2)) if rng.random() < eps else int(Q[s].argmax())
+        s2 = max(0, s - 1) if a == 0 else s + 1
+        r = 10 if s2 == 3 else -1
+        alvo = r + (0 if s2 == 3 else gama * Q[s2].max())
+        Q[s, a] += alfa * (alvo - Q[s, a])
+        s = s2
+print(Q[:3].round(1))
+# [[ 4.6  6.2]
+#  [ 4.6  8. ]
+#  [ 6.2 10. ]]
+\`\`\`
+A coluna da direita é a conta feita à mão. O agente não conhecia as regras: só agiu e viu o resultado. Repare no estado final: o alvo é só a recompensa. Esquecer isso é o erro mais comum em código de reforço.
+
+**Q-learning ou SARSA?** O Q-learning usa a **melhor** próxima ação, mesmo que não vá fazê-la. O SARSA usa a ação que **vai** fazer, já contando os tropeços da exploração. À beira de um penhasco, o SARSA aprende o caminho afastado e seguro; o Q-learning, o caminho curto pela borda, e cai de vez em quando enquanto explora.
+
+**Explorar com critério.** Comece com ε alto e diminua. Ou use **UCB**: some à média de cada opção um bônus maior para quem foi pouco testada. É a ideia por trás de testar anúncios sem gastar metade do público na opção ruim.
+
+**Quando a tabela não cabe: DQN.** Uma rede estima Q. Dois truques deram estabilidade:
+- **Memória de repetição:** guarda experiências e treina com um sorteio delas, porque passos seguidos são parecidos demais.
+- **Rede alvo:** uma cópia que muda devagar calcula o alvo. Sem ela, a rede persegue o próprio rabo.
+
+**Reforço é o que preciso?**
+
+| Situação | Melhor começar por |
+|---|---|
+| Tenho exemplos certos | aprendizado supervisionado |
+| Conheço as regras e o espaço é pequeno | busca ou programação dinâmica |
+| Uma decisão só, sem consequência depois | bandit |
+| Sequência de decisões, com simulador barato | reforço |
+| Sem simulador, e errar custa caro | regra escrita ou especialista |
+
+**Aprofundamento: gradiente de política.** Em vez de estimar valores, ajuste direto as chances de cada ação. Se a ação foi melhor que o esperado, aumente a chance dela; se foi pior, diminua. O "esperado" é a linha de base, e a diferença se chama **vantagem**.
+
+Exemplo: o estado vale 6, e a ação levou a um retorno de 9. Vantagem de 3: reforce. Com retorno de 4, a vantagem é −2: enfraqueça, mesmo a recompensa sendo positiva.
+
+**Aprofundamento: PPO.** Um passo grande demais estraga a política, e os próximos dados já nascem ruins. O PPO compara a chance nova com a antiga e **corta** o ganho quando a razão sai de uma faixa, como 0,8 a 1,2. Razão 1,5 com vantagem 2 rende 2,4, e não 3: não há prêmio por ir além.
+
+**Aprofundamento: reforço em modelos de linguagem.**
+- **RLHF:** pessoas comparam respostas, um modelo de recompensa aprende a preferência e a política é ajustada, com freio para não se afastar do original.
+- **DPO:** usa os pares direto, sem modelo de recompensa separado. Mais simples.
+- **Recompensa verificável:** a conta bate? O teste passa? Várias respostas são geradas para a mesma pergunta, e cada uma é comparada com a média do grupo, como no GRPO.
+
+Risco comum: **bajulação**. Se quem avalia prefere elogio, o modelo aprende a elogiar.
+
+**Aprofundamento: moldar a recompensa sem estragar.** Dar pontos por chegar perto ajuda, mas pode criar um círculo infinito de aproximar e afastar. A forma segura é somar γ × Φ(próximo) − Φ(atual), em que Φ mede o progresso. Ir e voltar não gera lucro, e a melhor política continua a mesma.
+
+**Aprofundamento: provar que funcionou.** Várias sementes, com média e variação. Compare com o agente aleatório e com uma regra simples. Avalie sem exploração. E **assista** ao agente: a curva sobe do mesmo jeito quando ele achou um defeito do simulador.
+
+**Aprofundamento: do simulador ao mundo real.** O simulador nunca é igual. Varie atrito, atraso e ruído no treino, para o agente não decorar um mundo só. Em sistema real, limite as ações por fora: a trava de segurança não pode depender do que foi aprendido.`,"I4.1":`**Neurônio.** z = w₁x₁ + … + wₙxₙ + b, depois a = ativação(z). Sem ativação, empilhar camadas não adiantaria: seria sempre uma reta.
 
 | Ativação | Uso |
 | --- | --- |
@@ -661,7 +727,83 @@ O ā começa perto de 1 (imagem limpa) e termina perto de 0 (só ruído).
 
 **O lado da perícia.** Detector de imagem falsa erra, ainda mais após compressão e recorte. Melhor somar indícios: origem do arquivo, metadados, coerência da cena, assinatura de procedência como **C2PA**. Metadado ausente não prova falsificação.
 
-**Erros comuns:** achar que ele cola pedaços de imagens; usar resultado de detector como prova única.`,"I5.1":`**Do texto ao número**
+**Erros comuns:** achar que ele cola pedaços de imagens; usar resultado de detector como prova única.
+
+**Exemplo resolvido: sujar um pixel.** O pixel vale 0,5, o ruído sorteado foi −1 e ā = 0,64.
+
+x = 0,8 × 0,5 + 0,6 × (−1) = −0,2
+
+Se a rede acertar o ruído, dá para voltar: x₀ = (x − 0,6 × ruído) / 0,8 = (−0,2 + 0,6) / 0,8 = 0,5. Prever o ruído e prever a imagem limpa são, no fundo, a mesma informação.
+
+**Por que muitos passos, se dá para voltar de uma vez?** Porque com muito ruído a rede só consegue dar um palpite **médio** de todas as imagens possíveis, que sai borrado. Ela anda um pouco nessa direção, olha de novo e refina. No começo decide a composição; no fim, os detalhes.
+
+**Difusão inteira, sem rede neural.** Aqui os dados são só dois pontos, −2 e 2, com um pouco de espalhamento. Nesse caso, o melhor palpite tem fórmula. Troque \`palpite\` por uma rede treinada e você tem a versão real.
+\`\`\`python
+import numpy as np
+rng = np.random.default_rng(0)
+T = 100
+beta = np.linspace(1e-4, 0.1, T)
+abar = np.cumprod(1 - beta)
+centros, dp = np.array([-2.0, 2.0]), 0.2
+
+def palpite(x, ab):                         # ruído esperado, dado x
+    var = ab * dp**2 + 1 - ab
+    d = x[:, None] - np.sqrt(ab) * centros
+    p = np.exp(-(d**2 - (d**2).min(1, keepdims=True)) / (2 * var))
+    p /= p.sum(1, keepdims=True)
+    return np.sqrt(1 - ab) * (p * d).sum(1) / var
+
+x = rng.normal(size=4000)                   # ruído puro
+for t in range(T - 1, -1, -1):
+    ab, ant = abar[t], abar[t - 1] if t else 1.0
+    e = palpite(x, ab)
+    x0 = (x - np.sqrt(1 - ab) * e) / np.sqrt(ab)
+    x = np.sqrt(ant) * x0 + np.sqrt(1 - ant) * e
+print(round(abar[-1], 3))                                  # 0.006
+print(round(x[x > 0].mean(), 1), round(x[x < 0].mean(), 1))  # 2.0 -2.0
+\`\`\`
+Do ruído puro, os pontos se separaram nos dois grupos. O último ā é quase 0: se não fosse, a geração começaria de um lugar que o treino nunca viu.
+
+**DDPM ou DDIM?** O DDPM soma um pouco de ruído novo a cada passo de volta. O DDIM, usado acima, não soma: a mesma semente dá a mesma imagem, e dá para pular passos. Com 20 a 50 já sai bom, em vez de 1.000.
+
+**Orientação, com números.** Previsão sem texto 0,2; com texto 0,5; força 7. Resultado: 0,2 + 7 × (0,5 − 0,2) = 2,3. Força 1 é só a previsão com texto. Força alta obedece mais, varia menos e satura.
+
+No treino, o texto é apagado em uma parte dos exemplos, perto de 10%, para a mesma rede aprender os dois casos.
+
+**Quanto o espaço latente economiza?** Imagem de 512 × 512 × 3 são 786.432 números. O latente de 64 × 64 × 4 tem 16.384: **48 vezes menos**. O preço é que texto miúdo e rostos pequenos se perdem na compressão.
+
+**Partes de um gerador de imagem**
+
+| Parte | Faz |
+|---|---|
+| Codificador de texto | transforma o pedido em vetores |
+| U-Net ou transformador | prevê o ruído |
+| Agendador | decide o tamanho de cada passo |
+| Decodificador | leva do latente ao pixel |
+
+**Ajustar para o seu caso**
+- **Só pedir melhor:** grátis, tente antes de tudo.
+- **LoRA:** treina poucas matrizes pequenas. Bom para estilo ou objeto, com dezenas de imagens.
+- **ControlNet:** guia por bordas, pose ou profundidade.
+- **Imagem para imagem:** começa de uma foto com ruído parcial. Pouco ruído, muda pouco.
+
+**Aprofundamento: a visão da seta.** Prever o ruído equivale a saber para que lado os dados ficam mais prováveis, a chamada **função score**: score = −ruído / √(1 − ā). Gerar é seguir essas setas até uma região com cara de dado real. Com essa leitura, a volta vira uma equação diferencial, e um bom método numérico precisa de menos passos.
+
+**Aprofundamento: casamento de fluxo (flow matching).** Em vez do caminho curvo da difusão, ligue ruído e imagem por uma **reta**: x = (1 − t) × ruído + t × imagem. A rede aprende a velocidade, que é imagem − ruído. Caminho mais reto, menos passos. Vários geradores recentes usam essa ideia.
+
+**Aprofundamento: destilar.** Um modelo aluno aprende a dar em um passo o que o professor faz em vários. Chega a 1 a 4 passos, com alguma perda de variedade.
+
+**Aprofundamento: medir qualidade.** **FID** compara a estatística de imagens geradas e reais: quanto menor, melhor, mas depende do número de amostras e do extrator. Só compare FID calculado do mesmo jeito. Similaridade entre texto e imagem mede obediência. Nenhum dos dois vê uma mão com seis dedos: use também avaliação humana às cegas.
+
+**Aprofundamento: o que o perito olha.**
+- **Origem primeiro:** quem enviou, por onde passou, existe o arquivo original?
+- **Ruído do sensor:** cada câmera deixa um padrão próprio. Ele falta em imagem gerada e se quebra em montagem.
+- **Geometria:** sombras, reflexos e pontos de fuga que não combinam.
+- **Compressão:** partes com histórico de JPEG diferente.
+
+Escreva "os indícios são compatíveis com geração artificial", com os limites, e nunca só a nota de um detector.
+
+**Aprofundamento: memorização e direitos.** Imagens repetidas muitas vezes no treino podem ser reproduzidas quase iguais. Tirar duplicatas reduz isso. Para uso sério, confira a licença do modelo, e não use o rosto de alguém sem autorização.`,"I5.1":`**Do texto ao número**
 1. **Token:** pedaço de palavra. Português costuma gastar mais tokens que inglês.
 2. **Embedding:** cada token vira um vetor. Sentidos parecidos ficam perto.
 3. **Posição:** sem ela, "gato morde cão" e "cão morde gato" seriam iguais.
@@ -1068,4 +1210,4 @@ Uma frase honesta para cada uma vale mais que um parágrafo de defesa.
 
 **Rotina leve.** Um artigo por semana, com ficha. Um parágrafo de escrita por dia de pesquisa. Diário do experimento com data: o que tentei, por quê e o que vi.
 
-**Erros comuns:** escolher o método antes da pergunta; esconder resultado negativo; citar sem ler; mudar três coisas entre duas rodadas.`};export{e as default};
+**Erros comuns:** escolher o método antes da pergunta; esconder resultado negativo; citar sem ler; mudar três coisas entre duas rodadas.`};export{a as default};

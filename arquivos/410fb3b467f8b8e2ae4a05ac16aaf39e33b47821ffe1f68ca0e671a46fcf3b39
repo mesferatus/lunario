@@ -1211,7 +1211,89 @@ No uso real, marcar e gravar o efeito devem ficar na mesma transação.
 
 **Contrato.** Mudar o formato quebra quem lê. Acrescente campo opcional, não renomeie. Um registro de esquemas ajuda a cobrar isso.
 
-**Erros comuns:** chave igual para tudo, que lota uma partição; usar Kafka onde um método bastava; mandar dado pessoal que ninguém precisa.`,"J7.3":`**O problema da escrita dupla.** Gravar no banco **e** publicar no Kafka são duas operações. Se cair no meio, um lado sabe e o outro não.
+**Erros comuns:** chave igual para tudo, que lota uma partição; usar Kafka onde um método bastava; mandar dado pessoal que ninguém precisa.
+
+**Exemplo resolvido: quantas partições?** Chegam 2.000 mensagens por segundo no pico, e cada leitor trata 120.
+- 2.000 / 120 ≈ 16,7, então 17 leitores no mínimo.
+- Folga para crescer e para recuperar atraso: 24 partições.
+
+Por que 24? Divide bem por 2, 3, 4, 6, 8 e 12 leitores. **Aumentar partições depois muda o destino das chaves**: a ordem de um pedido em andamento pode se perder. Escolha com folga no começo.
+
+**Quanto tempo para zerar o atraso?** O serviço parou 1 hora, com 1.000 por segundo chegando: 3,6 milhões acumuladas. Voltou tratando 1.500 por segundo, mas as novas não param: sobram 500 por segundo para o atraso. 3.600.000 / 500 = 7.200 s, ou **2 horas**. Sem folga de capacidade, o atraso nunca acaba.
+
+**Produtor confiável no Spring**
+\`\`\`yaml
+spring:
+  kafka:
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: true
+        delivery.timeout.ms: 120000
+    consumer:
+      group-id: avisos
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+\`\`\`
+\`\`\`java
+kafka.send("incidentes", e.incidenteId().toString(), e)
+     .whenComplete((ok, erro) -> {
+         if (erro != null) log.error("Falha ao publicar {}", e.eventoId(), erro);
+     });
+\`\`\`
+O \`send\` **não espera**. Quem ignora o retorno perde mensagem sem saber. O segundo argumento é a chave: garante a ordem de cada incidente.
+
+**O momento de confirmar a leitura**
+
+| Confirma | Se cair no meio | Nome |
+|---|---|---|
+| antes de tratar | perde a mensagem | no máximo uma vez |
+| depois de tratar | trata de novo | pelo menos uma vez |
+
+O Spring confirma depois que o método termina sem erro. Por isso, não engula a exceção: um \`catch\` vazio marca a falha como sucesso.
+
+**Erro: tentar, esperar e separar**
+\`\`\`java
+@Bean
+DefaultErrorHandler erros(KafkaTemplate<Object, Object> kafka) {
+    var espera = new ExponentialBackOff(1000, 2);
+    espera.setMaxElapsedTime(15000);
+    var h = new DefaultErrorHandler(new DeadLetterPublishingRecoverer(kafka), espera);
+    h.addNotRetryableExceptions(ValidationException.class);
+    return h;
+}
+\`\`\`
+Erro **passageiro** (banco fora) merece nova tentativa. Erro **permanente** (mensagem inválida) vai direto para o tópico de mortas. E alguém precisa olhar esse tópico: alarme, tela para ver o motivo e um jeito de reenviar.
+
+**A tabela que evita efeito duplo**
+\`\`\`sql
+CREATE TABLE evento_tratado (
+  grupo TEXT NOT NULL,
+  evento_id UUID NOT NULL,
+  tratado_em TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (grupo, evento_id)
+);
+INSERT INTO evento_tratado (grupo, evento_id) VALUES (?, ?) ON CONFLICT DO NOTHING;
+\`\`\`
+Inseriu 0 linhas? Já foi tratado: pare. Faça isso **na mesma transação** do efeito. É melhor que perguntar antes e gravar depois, porque dois leitores podem perguntar juntos.
+
+**Testar de verdade**
+- **Regra:** teste comum, chamando o método com o evento.
+- **Integração:** Testcontainers com Kafka. Publique, espere com Awaitility e confira o efeito.
+- **Repetição:** publique o mesmo evento duas vezes e confira que há **um** aviso.
+- **Erro:** publique um evento inválido e confira que chegou ao tópico de mortas.
+
+**Aprofundamento: rebalanceamento.** Quando um leitor entra, sai ou demora demais, as partições são redistribuídas. Se tratar um lote passa de \`max.poll.interval.ms\` (5 minutos por padrão), o Kafka acha que o leitor morreu, entrega a outro, e tudo repete em círculo. Sinais: atraso que não cai e mensagens tratadas várias vezes. Correções: diminuir \`max.poll.records\` ou tirar a tarefa longa de dentro do leitor.
+
+**Aprofundamento: guardar por tempo ou por chave.** Com **retenção**, a mensagem some depois de alguns dias. Com **compactação**, fica ao menos a última de cada chave: vira uma tabela de estado atual, ótima para um serviço novo se atualizar. Para apagar uma chave, publique valor nulo, a lápide. Isso ajuda em pedidos de exclusão pela LGPD.
+
+**Aprofundamento: "exatamente uma vez".** Existe **de Kafka para Kafka**: ler, transformar e escrever em uma transação, com leitores em \`read_committed\`. Não cobre o e-mail nem o seu banco. Para esses, continue com idempotência.
+
+**Aprofundamento: evoluir o formato.** Com registro de esquemas em modo compatível para trás, o leitor novo entende mensagem velha. Atualize primeiro os leitores, depois os produtores. Acrescentar campo com valor padrão é seguro. Mudar o sentido de um campo, sem mudar o nome, passa em qualquer verificação e quebra todo mundo: crie outro.
+
+**Aprofundamento: chave quente.** Um cliente responde por 60% das mensagens, e a partição dele não dá conta. Aumentar partições não ajuda. Opções: chave mais fina, como cliente e pedido, se a ordem por pedido basta; ou um tópico só para ele.
+
+**Aprofundamento: segurança e operação.** TLS e autenticação em todos os clientes. Permissão por tópico: o serviço de avisos **lê** \`incidentes\` e não escreve. Nomeie com padrão, como \`incidentes.criado.v1\`. Vigie atraso por grupo, partições sem cópia suficiente e disco. O Kafka 4 dispensa o ZooKeeper: aulas antigas que o instalam mostram outro tempo.`,"J7.3":`**O problema da escrita dupla.** Gravar no banco **e** publicar no Kafka são duas operações. Se cair no meio, um lado sabe e o outro não.
 
 **Outbox, a solução**
 1. Na **mesma transação**, grave o pedido e uma linha na tabela \`outbox\`
@@ -1250,4 +1332,89 @@ Compensar não apaga o passado: o cliente pode ver a cobrança e o estorno.
 
 **Precisa mesmo?** Se os dados mudam sempre juntos, talvez devam morar no mesmo serviço, com uma transação comum.
 
-**Erros comuns:** compensação que também falha e ninguém tenta de novo; publicar antes de confirmar a transação; saga sem registro do estado.`};export{e as default};
+**Erros comuns:** compensação que também falha e ninguém tenta de novo; publicar antes de confirmar a transação; saga sem registro do estado.
+
+**Exemplo resolvido: a compra que falha no meio**
+
+| Passo | Serviço | Resultado | Estado da saga |
+|---|---|---|---|
+| 1 | Pedidos | pedido criado como PENDENTE | INICIADA |
+| 2 | Estoque | 2 unidades reservadas | ESTOQUE OK |
+| 3 | Pagamentos | cartão recusado | COMPENSANDO |
+| 4 | Estoque | reserva devolvida | COMPENSANDO |
+| 5 | Pedidos | pedido CANCELADO | DESFEITA |
+
+Repare no **PENDENTE**: desde o começo, a tela e os outros serviços sabem que aquilo ainda não vale. Sem esse estado, alguém despacha um pedido que será cancelado.
+
+**O coordenador é uma máquina de estados**
+\`\`\`java
+import java.util.*;
+
+enum Passo { PEDIDO, ESTOQUE, PAGAMENTO }
+
+class Saga {
+    private final Deque<Passo> feitos = new ArrayDeque<>();
+    private final List<String> comandos = new ArrayList<>();
+    private boolean desfazendo;
+
+    void concluiu(Passo p) {
+        if (desfazendo || feitos.contains(p)) return;      // repetida ou tardia
+        feitos.push(p);
+        if (p.ordinal() + 1 < Passo.values().length)
+            comandos.add("FAZER " + Passo.values()[p.ordinal() + 1]);
+        else comandos.add("CONFIRMAR");
+    }
+    void falhou(Passo p) {
+        if (desfazendo) return;
+        desfazendo = true;
+        while (!feitos.isEmpty()) comandos.add("DESFAZER " + feitos.pop());
+    }
+    List<String> comandos() { return comandos; }
+}
+\`\`\`
+Com pedido e estoque concluídos e pagamento recusado, saem: FAZER ESTOQUE, FAZER PAGAMENTO, DESFAZER ESTOQUE, DESFAZER PEDIDO. A pilha dá a ordem inversa de graça. No uso real, o estado fica **no banco**, e cada comando sai pela outbox na mesma transação.
+
+**Três tipos de passo**
+- **Compensável:** dá para desfazer. Reservar estoque.
+- **Ponto sem volta:** depois dele, só se vai para frente. Cobrar, em muitos casos.
+- **Repetível:** acaba dando certo, tentando de novo. Emitir nota, avisar.
+
+Ordene assim: compensáveis, ponto sem volta, repetíveis. Assim, a falha difícil acontece enquanto ainda é barato desistir.
+
+**Publicador da outbox com vários servidores**
+\`\`\`sql
+BEGIN;
+SELECT id, tipo, dados FROM outbox
+ WHERE enviado_em IS NULL
+ ORDER BY criado_em
+ LIMIT 100
+ FOR UPDATE SKIP LOCKED;
+-- publica cada linha e espera a confirmação
+UPDATE outbox SET enviado_em = now() WHERE id = ANY(:ids);
+COMMIT;
+\`\`\`
+\`SKIP LOCKED\` faz cada servidor pegar linhas diferentes, sem esperar o outro. O preço: dois servidores podem publicar fora de ordem. Se a ordem importa, use um publicador só, ou um por faixa de chave.
+
+Ajude a consulta com um índice só do que falta: \`CREATE INDEX ON outbox (criado_em) WHERE enviado_em IS NULL;\`. E apague as enviadas com mais de alguns dias, senão a tabela cresce para sempre.
+
+**Do outro lado, a inbox.** Quem recebe grava o id do evento em uma tabela com chave única, na mesma transação do efeito. Outbox garante que **sai**; inbox garante que **vale uma vez**. As duas juntas dão, na prática, efeito único.
+
+**E se ninguém responder?** Silêncio não é falha nem sucesso. Todo passo tem prazo. Venceu o prazo da cobrança? **Pergunte** antes de desfazer: "a cobrança com a chave X existe?". Por isso cada pedido leva uma chave de idempotência gerada por você.
+
+**Aprofundamento: compensação também falha.** Ela precisa ser idempotente e repetida até dar certo, com espera crescente. Depois de um limite, vai para uma fila de pessoas, com o contexto todo. Um painel de "sagas paradas há mais de 1 hora" evita que o cliente seja o seu alarme.
+
+**Aprofundamento: compensação que chega antes.** Mensagens podem trocar de ordem: o "cancelar reserva" chega e a reserva ainda não existe. Se você ignorar, a reserva chega depois e fica presa para sempre. Grave o cancelamento mesmo assim e recuse a reserva atrasada.
+
+**Aprofundamento: falta o isolamento.** Em um banco só, ninguém vê a transação pela metade. Na saga, veem. Defesas:
+- **Trava de negócio:** o estado PENDENTE impede outras mudanças.
+- **Atualização que comuta:** \`saldo = saldo - 10\`, e não \`saldo = 90\`.
+- **Reler antes de agir:** a versão ainda é a que eu vi?
+- **Reservar em vez de baixar:** disponível, reservado e vendido em colunas separadas.
+
+**Aprofundamento: ler o log do banco.** O **Debezium** lê o log de transações e publica o que entrou na outbox, sem consulta repetida e quase na hora. Custa operar mais uma peça. No PostgreSQL, vigie o *replication slot*: com o leitor parado, o log se acumula e pode encher o disco do banco.
+
+**Aprofundamento: por que não 2PC?** No *commit* em duas fases, um coordenador pergunta "todos prontos?" e depois manda gravar. Se ele cair entre as duas fases, os participantes ficam com as travas presas. Muitas filas e APIs nem participam. Serve entre poucos bancos do mesmo dono, com cuidado.
+
+**Aprofundamento: conferir no fim do dia.** Mesmo com tudo certo, some e compare: pedidos pagos no seu banco contra cobranças no provedor. Trate cada diferença. Esse processo simples, a **conciliação**, encontra o defeito que nenhum teste previu. Em dinheiro, é obrigatório.
+
+**Aprofundamento: testar o caos.** Para cada passo, derrube o serviço **antes** do efeito, **depois** do efeito e antes de responder, e repita a mensagem. Em todos os casos, a saga deve terminar em CONFIRMADA ou DESFEITA, e a soma do estoque deve bater.`};export{e as default};
