@@ -23,10 +23,10 @@ function DeLado({ m, t, cor }: { m: Movimento; t: number; cor: Cor }) {
   return <>{Fundo?.(c, t)}
     <Braco m={c.braco2} cor={cor} longe /><Perna m={c.perna2} cor={cor} longe />
     <g transform={em(c.ombro, c.cabeca)}><path className="b-pele" d="M-4 2-3.5-10H4L5 2Z" /><path className="b-pele" d="M-8-17C-9-29 9-30 9.5-18 10-14 10.5-13 9.5-12 9-6 5-5 1-6-5-7-8-11-8-17Z" /><circle cx="-10.500" cy="-23" r="5" className="b-cabelo" /><path d="M8-23.500C7-31-8-32-9.500-21-10-15-8-9-4.500-7-3-10-3.500-13-2-16 3-17 6-20 8-23.500Z" className="b-cabelo" /><circle cx="5.600" cy="-16.500" r="1.100" className="b-olho" /><path d="M5.500-10.500q1.800.700 3-.300" className="b-boca" /></g>
-    <Perna m={c.perna} cor={cor} />
+    <g transform={em(c.quadril, giro)}><path className="b-pele" d="M0-13C-9-15-14.5-8-14.2 1-13.5 10-7 14-1 12L4 0Z" /></g><Perna m={c.perna} cor={cor} />
     <g transform={em(c.quadril, c.tronco)}><path className="b-pele" d="M-10 6C-13-6-7.5-14-9.5-24-13-38-10-48-5-54H4.500C11-48 13-38 9.5-26 7.5-16 10-6 9.5 5 4 10-5 10-10 6Z" />
       <path className={cor('peito')} d="M3-50C12-47 13.5-36 8.8-31.5 4.5-31 1.5-35 1.5-40Z" /><path className={cor('abdomen')} d="M4.5-29C8.5-27 6.5-16 8.2-1 5-1 3.3-4 3-10Z" /><path className="b-fio" d="M4-22H8M4-14.500H7.800M4.5-7.500H8.2" /><path className={cor('costas')} d="M-3.5-51C-12-48-12.5-33-8.5-21-3-23 .5-34-3.5-51Z" /><path className={cor('lombar')} d="M-8.7-19C-8-12-10.5-7-10.2-2-6-3-5-11-6-19Z" /><path className={cor('medio')} d="M2-13C-5-17-10-13-10.5-8L-6-2 3-1Z" /></g>
-    <g transform={em(c.quadril, giro)}><path className={`${cor('gluteo')} b-borda`} d="M-2-9C-13-13-18.5-3-15.5 7-12.5 14.5-4 13.5-1 7 1 1 1.5-6-2-9Z" /></g>
+    <g transform={em(c.quadril, giro)}><path className={cor('gluteo')} d="M-2-10.5C-9-12.5-13.2-6.5-12.8 1-12.2 8.5-7 11.5-2.5 9 1.5 5 2.5-5-2-10.5Z" /></g>
     <Braco m={c.braco} cor={cor} />{m.frente?.(c, t)}</>
 }
 
