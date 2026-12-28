@@ -8540,6 +8540,26 @@
          "id": "I1.1:17aitu8",
          "f": "Usar informação do futuro?",
          "v": "vazamento"
+        },
+        {
+         "id": "I1.1:9rxncv",
+         "f": "Treino e validação com erro alto e parecido: mais dados resolvem?",
+         "v": "não, o modelo é simples demais"
+        },
+        {
+         "id": "I1.1:p8ltkj",
+         "f": "Erro se divide em quê?",
+         "v": "viés, variância e ruído"
+        },
+        {
+         "id": "I1.1:19bd5mc",
+         "f": "Coluna que só existe depois do evento: usar?",
+         "v": "não, é vazamento"
+        },
+        {
+         "id": "I1.1:1wmyyie",
+         "f": "Para que serve o DummyClassifier?",
+         "v": "dar a baseline"
         }
        ],
        "exercicios": [
@@ -8547,6 +8567,26 @@
          "id": "I1.1:uj1r7p",
          "p": "Prever o preço de um imóvel é o quê?",
          "r": "regressão"
+        },
+        {
+         "id": "I1.1:1y5c251",
+         "p": "Separar clientes em grupos, sem saber quais: que tipo de aprendizado?",
+         "r": "Não supervisionado, agrupamento."
+        },
+        {
+         "id": "I1.1:15vqqm1",
+         "p": "95% das transações são normais. Um modelo com 95% de acurácia é bom?",
+         "r": "Não dá para dizer. A baseline \"sempre normal\" também faz 95%."
+        },
+        {
+         "id": "I1.1:1t8fdcu",
+         "p": "Prever nota final usando \"conceito aprovado ou reprovado\". Qual o erro?",
+         "r": "Vazamento: o conceito é calculado a partir da nota."
+        },
+        {
+         "id": "I1.1:1y8lqam",
+         "p": "Treino 99%, validação 70%. O que tentar?",
+         "r": "Simplificar ou regularizar o modelo, mais dados, menos atributos."
         }
        ],
        "fontes": "Google ML Crash Course https://developers.google.com/machine-learning/crash-course · Domingos (2012), \"A Few Useful Things to Know About Machine Learning\", Communications of the ACM",
@@ -8609,12 +8649,57 @@
          "id": "I1.2:w79tnk",
          "f": "Árvore precisa de escala?",
          "v": "não"
+        },
+        {
+         "id": "I1.2:9q0qkv",
+         "f": "Gini de um nó puro?",
+         "v": "0"
+        },
+        {
+         "id": "I1.2:10nozej",
+         "f": "Aumentar árvores em random forest causa sobreajuste?",
+         "v": "em geral, não"
+        },
+        {
+         "id": "I1.2:ty062m",
+         "f": "Peso w na logística multiplica as chances por?",
+         "v": "e^w"
+        },
+        {
+         "id": "I1.2:1c4wh8a",
+         "f": "γ grande no RBF tende a?",
+         "v": "sobreajuste"
         }
        ],
        "exercicios": [
         {
          "id": "I1.2:12lqysl",
          "p": "Treinar uma árvore no conjunto Iris e desenhá-la."
+        },
+        {
+         "id": "I1.2:fnuuf6",
+         "p": "Gini de um nó com 5 e 5.",
+         "r": "0,5."
+        },
+        {
+         "id": "I1.2:1jxwet7",
+         "p": "Em ŷ = 50 + 3x, quanto muda a previsão se x sobe 4?",
+         "r": "Sobe 12."
+        },
+        {
+         "id": "I1.2:1wwps92",
+         "p": "Atributos \"renda em reais\" e \"idade\" no K-NN, sem escala. O que acontece?",
+         "r": "A renda domina a distância. Padronize."
+        },
+        {
+         "id": "I1.2:14orpvi",
+         "p": "σ(0) e σ(2) valem quanto?",
+         "r": "0,5 e cerca de 0,88."
+        },
+        {
+         "id": "I1.2:1ys4nsn",
+         "p": "Uma palavra nunca vista em spam zera a conta do Naive Bayes. Correção?",
+         "r": "Suavização de Laplace: somar 1 às contagens."
         }
        ],
        "fontes": "scikit-learn https://scikit-learn.org/stable/user_guide.html · An Introduction to Statistical Learning https://www.statlearning.com/ · Breiman (2001), \"Random Forests\", Machine Learning",
@@ -8667,6 +8752,26 @@
          "id": "I2.1:53tbdx",
          "f": "Quantas vezes se usa o teste?",
          "v": "uma"
+        },
+        {
+         "id": "I2.1:1fe19s8",
+         "f": "AUC é a chance de quê?",
+         "v": "um positivo receber nota maior que um negativo"
+        },
+        {
+         "id": "I2.1:1d93si0",
+         "f": "Ataque fica mais raro: o que acontece com a precisão?",
+         "v": "cai"
+        },
+        {
+         "id": "I2.1:h8hudc",
+         "f": "Média que trata igual classe rara e comum?",
+         "v": "macro"
+        },
+        {
+         "id": "I2.1:3ijdbg",
+         "f": "A equipe só vê 100 alertas: que medida?",
+         "v": "precisão em 100"
         }
        ],
        "exercicios": [
@@ -8674,6 +8779,31 @@
          "id": "I2.1:1f5zmo7",
          "p": "1% dos e-mails é golpe e o modelo diz \"não é\" sempre. Acurácia e recall?",
          "r": "99% e 0%"
+        },
+        {
+         "id": "I2.1:yzubt9",
+         "p": "VP = 30, FP = 10, FN = 20, VN = 940. Precisão, recall e F1.",
+         "r": "75%, 60% e cerca de 66,7%."
+        },
+        {
+         "id": "I2.1:ogow27",
+         "p": "Erros de previsão: 2, −1, 3, −6. MAE e RMSE.",
+         "r": "3 e cerca de 3,54."
+        },
+        {
+         "id": "I2.1:1njvzxx",
+         "p": "Modelo A: AUC 0,90 ± 0,03. B: 0,91 ± 0,03. B é melhor?",
+         "r": "Não dá para afirmar. A diferença é menor que a variação."
+        },
+        {
+         "id": "I2.1:rowewm",
+         "p": "Você tem vários exames por paciente. Como separar treino e teste?",
+         "r": "Por paciente, com GroupKFold."
+        },
+        {
+         "id": "I2.1:128w0bk",
+         "p": "Falso alarme custa 10 e perder um caso custa 90. A partir de que probabilidade vale alertar?",
+         "r": "10%. p · 90 > (1 − p) · 10."
         }
        ],
        "fontes": "Saito e Rehmsmeier (2015), sobre curvas de precisão-recall em dados desbalanceados, PLOS ONE",
@@ -8731,15 +8861,130 @@
          "id": "I2.2:uzqjii",
          "f": "O que mais ensina na avaliação?",
          "v": "ler os erros"
+        },
+        {
+         "id": "I2.2:k0emq8",
+         "f": "Faltou por causa do próprio valor: o que criar?",
+         "v": "uma coluna avisando que faltava"
+        },
+        {
+         "id": "I2.2:ivb289",
+         "f": "Duas colunas iguais na importância por permutação?",
+         "v": "parecem menos importantes do que são"
+        },
+        {
+         "id": "I2.2:3kzdgd",
+         "f": "SHAP explica o mundo ou o modelo?",
+         "v": "o modelo"
+        },
+        {
+         "id": "I2.2:lw6e16",
+         "f": "Média boa, mas um grupo vai mal: o que fazer?",
+         "v": "avaliar por fatia"
         }
        ],
        "exercicios": [
         {
          "id": "I2.2:1cpcb4q",
          "p": "Classificar phishing com um conjunto público e publicar no GitHub."
+        },
+        {
+         "id": "I2.2:1mmlgl3",
+         "p": "Preenchi os faltantes com a média de todos os dados e depois separei o teste. Qual o problema?",
+         "r": "Vazamento: a média usou o teste. Faça no pipeline."
+        },
+        {
+         "id": "I2.2:1ruzjka",
+         "p": "Fiz SMOTE e depois validação cruzada. Qual o problema?",
+         "r": "Cópias sintéticas de um ponto aparecem no treino e na validação. Reamostre só dentro do treino de cada parte."
+        },
+        {
+         "id": "I2.2:1q0mdqa",
+         "p": "Uma coluna tem 5.000 cidades. One-hot é boa ideia?",
+         "r": "Em geral, não: muitas colunas quase vazias. Agrupe raras ou codifique pelo alvo sem vazar."
+        },
+        {
+         "id": "I2.2:walgt2",
+         "p": "Escreva 3 frases de limites para um modelo de phishing treinado com e-mails de 2024.",
+         "r": "Exemplo: só em inglês; golpes novos não estão nos dados; a proporção de golpes no teste é maior que a real."
         }
        ],
        "fontes": "Kapoor e Narayanan (2023), \"Leakage and the reproducibility crisis in machine-learning-based science\", Patterns · Interpretable ML https://christophm.github.io/interpretable-ml-book/",
+       "depois": ""
+      },
+      {
+       "id": "I2.3",
+       "cod": "I2.3",
+       "nome": "Conjuntos, calibração e modelo em produção",
+       "videos": [
+        {
+         "id": "fG8H-0rb0mY"
+        },
+        {
+         "id": "kM3REq0Fs_I"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Não é preciso para a prova.",
+       "checks": [],
+       "frase": "treinar é o começo; o modelo só vale quando a probabilidade é honesta e alguém percebe quando ele envelhece.",
+       "cartoes": [
+        {
+         "id": "I2.3:1srpdc0",
+         "f": "No boosting, cada árvore aprende o quê?",
+         "v": "o erro das anteriores"
+        },
+        {
+         "id": "I2.3:1drjhv",
+         "f": "Modelo calibrado que diz 70%?",
+         "v": "acontece em 70% das vezes"
+        },
+        {
+         "id": "I2.3:1lfbiw6",
+         "f": "Reamostrar classes afeta o quê?",
+         "v": "a calibração"
+        },
+        {
+         "id": "I2.3:ie6l5",
+         "f": "Drift de dados e de conceito?",
+         "v": "mudam as entradas; muda a relação com o alvo"
+        },
+        {
+         "id": "I2.3:123jseg",
+         "f": "Rodar o modelo novo sem decidir?",
+         "v": "modo sombra"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "I2.3:1m983v4",
+         "p": "Previsões 0,9, 0,2 e 0,6, com resultados 1, 0 e 0. Calcule o Brier.",
+         "r": "Cerca de 0,137. (0,01 + 0,04 + 0,36)/3."
+        },
+        {
+         "id": "I2.3:1rm7hv",
+         "p": "A nota caiu de repente ontem, só em uma região. Primeira suspeita?",
+         "r": "Quebra de dados naquela região. Confira faltantes e contagens."
+        },
+        {
+         "id": "I2.3:1mphcsq",
+         "p": "Reduzi a taxa de aprendizado à metade. O que ajustar junto?",
+         "r": "Mais árvores, com parada antecipada."
+        },
+        {
+         "id": "I2.3:ug3qvb",
+         "p": "Faixas de 80/20 viraram 60/40. Qual o PSI?",
+         "r": "Cerca de 0,20. −0,2 · ln(0,75) + 0,2 · ln(2)."
+        },
+        {
+         "id": "I2.3:7s4kes",
+         "p": "Por que não aplicar o modelo novo a todos de uma vez?",
+         "r": "Um erro atinge todo mundo. Sombra e canário limitam o estrago."
+        }
+       ],
+       "fontes": "scikit-learn, calibração https://scikit-learn.org/stable/modules/calibration.html · Rules of Machine Learning, Google https://developers.google.com/machine-learning/guides/rules-of-ml · Sculley et al. (2015), \"Hidden Technical Debt in Machine Learning Systems\", NeurIPS",
        "depois": ""
       }
      ]
@@ -8786,12 +9031,57 @@
          "id": "I3.1:1whkq82",
          "f": "Contrapositiva de P → Q?",
          "v": "¬Q → ¬P"
+        },
+        {
+         "id": "I3.1:1nwqekw",
+         "f": "Quando o A* pode parar?",
+         "v": "quando o objetivo sai da fila"
+        },
+        {
+         "id": "I3.1:r3alon",
+         "f": "Como criar heurística admissível?",
+         "v": "relaxar uma regra do problema"
+        },
+        {
+         "id": "I3.1:1ab6yvm",
+         "f": "A* com estimativa sempre 0 vira qual busca?",
+         "v": "custo uniforme"
+        },
+        {
+         "id": "I3.1:1ex5ekd",
+         "f": "Os 4 passos do MCTS?",
+         "v": "selecionar, expandir, simular e propagar"
         }
        ],
        "exercicios": [
         {
          "id": "I3.1:118ecwl",
          "p": "projetos Degrees e Tic-Tac-Toe."
+        },
+        {
+         "id": "I3.1:15qnw13",
+         "p": "P → Q é verdade e Q é verdade. Dá para concluir P?",
+         "r": "Não. É a falácia de afirmar o consequente."
+        },
+        {
+         "id": "I3.1:1o23vev",
+         "p": "Minimax: eu escolho entre dois lances; as respostas do rival valem (3, 5) e (2, 9) para mim. Qual lance?",
+         "r": "O primeiro, que garante 3. O segundo garante só 2."
+        },
+        {
+         "id": "I3.1:1knradw",
+         "p": "Com alfa-beta, no exemplo acima, o 9 precisa ser visto?",
+         "r": "Não. Ao ver o 2, já se sabe que o segundo lance vale no máximo 2."
+        },
+        {
+         "id": "I3.1:1c6b41b",
+         "p": "Duas heurísticas admissíveis, h1 = 4 e h2 = 7 no mesmo estado. Qual usar?",
+         "r": "A maior, h2: ainda não exagera e guia melhor."
+        },
+        {
+         "id": "I3.1:13kvbpy",
+         "p": "Quantas linhas tem a tabela-verdade com 5 símbolos?",
+         "r": "32."
         }
        ],
        "fontes": "CS50 AI https://cs50.harvard.edu/ai/ · Russell e Norvig, *Inteligência Artificial*",
@@ -8830,12 +9120,57 @@
          "id": "I3.2:1hwnsvd",
          "f": "Como escapar do ótimo local?",
          "v": "reiniciar ou têmpera"
+        },
+        {
+         "id": "I3.2:21ra08",
+         "f": "Sequência escondida mais provável?",
+         "v": "Viterbi"
+        },
+        {
+         "id": "I3.2:ak199j",
+         "f": "Têmpera aceita piora Δ com que chance?",
+         "v": "e^(−Δ/T)"
+        },
+        {
+         "id": "I3.2:av9i9p",
+         "f": "Em efeito comum, observar o efeito faz o quê com as causas?",
+         "v": "torna-as dependentes"
+        },
+        {
+         "id": "I3.2:1adxax4",
+         "f": "Distribuição de longo prazo de Markov é?",
+         "v": "autovetor de autovalor 1"
         }
        ],
        "exercicios": [
         {
          "id": "I3.2:1kxs5ef",
          "p": "projeto PageRank."
+        },
+        {
+         "id": "I3.2:jn1dh1",
+         "p": "Uma cadeia fica no estado 1 com chance 0,9 e volta do 2 para o 1 com 0,3. Fração do tempo no estado 1?",
+         "r": "0,75. s = 0,9s + 0,3(1 − s)."
+        },
+        {
+         "id": "I3.2:y21fh1",
+         "p": "Dois testes independentes, dada a doença, dão positivo. Doença em 1%; cada um acerta 90% dos doentes e erra 5% dos saudáveis. Qual a chance?",
+         "r": "Cerca de 77%. 0,0081/(0,0081 + 0,002475)."
+        },
+        {
+         "id": "I3.2:156aan7",
+         "p": "Maximize 3x + 2y com x + y ≤ 4, x ≤ 3 e x, y ≥ 0.",
+         "r": "11, em (3, 1)."
+        },
+        {
+         "id": "I3.2:99udoh",
+         "p": "Subida de encosta parou em 40, e o melhor é 55. O que tentar?",
+         "r": "Reinício aleatório ou têmpera."
+        },
+        {
+         "id": "I3.2:4l5y8v",
+         "p": "Quantas cores bastam para o mapa de 4 regiões do código acima, em que A, B e C se tocam?",
+         "r": "3."
         }
        ],
        "fontes": "",
@@ -8877,12 +9212,57 @@
          "id": "I3.3:ng62ns",
          "f": "TF-IDF alto?",
          "v": "frequente aqui e rara no resto"
+        },
+        {
+         "id": "I3.3:tzfrt7",
+         "f": "Agrupamento que marca ruído?",
+         "v": "DBSCAN"
+        },
+        {
+         "id": "I3.3:hlzzmt",
+         "f": "Saída de convolução: 28, filtro 5, passo 1, sem borda?",
+         "v": "24"
+        },
+        {
+         "id": "I3.3:qycl7i",
+         "f": "Palavra presente em todos os documentos tem IDF?",
+         "v": "0"
+        },
+        {
+         "id": "I3.3:fz159e",
+         "f": "PCA usa que vetores?",
+         "v": "autovetores da covariância"
         }
        ],
        "exercicios": [
         {
          "id": "I3.3:8bwgil",
          "p": "projetos Shopping e Traffic."
+        },
+        {
+         "id": "I3.3:ud5607",
+         "p": "Q = 5, α = 0,1, γ = 0,9, recompensa −1, melhor seguinte 10. Novo valor?",
+         "r": "5,3. 5 + 0,1(−1 + 9 − 5)."
+        },
+        {
+         "id": "I3.3:199l04o",
+         "p": "Perceptron: w = (0, 1), entrada (2, 1), alvo 1, previsto 0, α = 0,5. Novos pesos?",
+         "r": "(1, 1,5)."
+        },
+        {
+         "id": "I3.3:xnek5",
+         "p": "Bigramas de \"o gato viu o rato\".",
+         "r": "o gato, gato viu, viu o, o rato."
+        },
+        {
+         "id": "I3.3:1udrx0g",
+         "p": "Entrada 32 × 32, filtro 5, borda 2, passo 2. Tamanho da saída, arredondando para baixo?",
+         "r": "16 × 16. (32 + 4 − 5)/2 + 1 = 16,5."
+        },
+        {
+         "id": "I3.3:1pa4gof",
+         "p": "Por que rodar k-means várias vezes?",
+         "r": "O resultado depende dos centros iniciais."
         }
        ],
        "fontes": "",
@@ -8938,15 +9318,142 @@
          "id": "I4.1:sbzved",
          "f": "Primeiro ajuste a testar?",
          "v": "taxa de aprendizado"
+        },
+        {
+         "id": "I4.1:w0w4l8",
+         "f": "Perda inicial esperada com 10 classes?",
+         "v": "cerca de 2,3"
+        },
+        {
+         "id": "I4.1:wkxzt4",
+         "f": "Normalização usada nos Transformers?",
+         "v": "LayerNorm"
+        },
+        {
+         "id": "I4.1:7tlxi",
+         "f": "Por que o XOR pede camada do meio?",
+         "v": "não se separa com uma reta"
+        },
+        {
+         "id": "I4.1:1t3nj20",
+         "f": "Conexão residual?",
+         "v": "saída = x + f(x)"
         }
        ],
        "exercicios": [
         {
          "id": "I4.1:8cs0x5",
          "p": "Rede que reconhece dígitos do MNIST e comparação com regressão logística."
+        },
+        {
+         "id": "I4.1:1kz2eeo",
+         "p": "z = −1. Quanto valem ReLU, sigmoide e tanh?",
+         "r": "0, cerca de 0,27 e cerca de −0,76."
+        },
+        {
+         "id": "I4.1:1ykbvce",
+         "p": "Quantos parâmetros tem uma camada densa de 100 para 50?",
+         "r": "5.050. 100 · 50 + 50."
+        },
+        {
+         "id": "I4.1:4l6quo",
+         "p": "Softmax de (0, 0, 0)?",
+         "r": "1/3 para cada."
+        },
+        {
+         "id": "I4.1:vsy87y",
+         "p": "L = (wx − y)² com w = 1, x = 3, y = 0. Calcule dL/dw.",
+         "r": "18. 2 · 3 · 3."
+        },
+        {
+         "id": "I4.1:amye14",
+         "p": "60.000 imagens, lote de 100, 5 épocas. Quantos passos?",
+         "r": "3.000."
         }
        ],
        "fontes": "3Blue1Brown https://www.3blue1brown.com/topics/neural-networks · Deep Learning, livro gratuito https://www.deeplearningbook.org/ · LeCun, Bengio e Hinton (2015), \"Deep learning\", Nature · Goodfellow et al. (2014), exemplos adversariais https://arxiv.org/abs/1412.6572",
+       "depois": ""
+      },
+      {
+       "id": "I4.2",
+       "cod": "I4.2",
+       "nome": "Convolucionais, Transformers e PyTorch",
+       "videos": [
+        {
+         "id": "WxIGGOfXUYU"
+        },
+        {
+         "id": "m33QC_lArio"
+        },
+        {
+         "id": "g5evnjgqL0I"
+        }
+       ],
+       "extras": [
+        {
+         "id": "O-r0P2Yjlj4"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Faça depois do I4.1.",
+       "checks": [],
+       "frase": "a arquitetura é uma aposta sobre os dados: imagem tem vizinhança, texto tem relações distantes.",
+       "cartoes": [
+        {
+         "id": "I4.2:121yl9x",
+         "f": "Três camadas 3 × 3 enxergam quanto?",
+         "v": "7 × 7"
+        },
+        {
+         "id": "I4.2:1dq8y37",
+         "f": "Custo da atenção com o tamanho do texto?",
+         "v": "quadrático"
+        },
+        {
+         "id": "I4.2:f60qr5",
+         "f": "BERT ou GPT para gerar texto?",
+         "v": "GPT"
+        },
+        {
+         "id": "I4.2:my2hwu",
+         "f": "O que o cache KV guarda?",
+         "v": "chaves e valores já calculados"
+        },
+        {
+         "id": "I4.2:ytlm7u",
+         "f": "Tirar uma peça para ver se faz falta?",
+         "v": "ablação"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "I4.2:6n5xo6",
+         "p": "Parâmetros de uma convolução com 32 canais de entrada, 64 filtros 3 × 3 e viés.",
+         "r": "18.496. 32 · 9 · 64 + 64."
+        },
+        {
+         "id": "I4.2:uml9z5",
+         "p": "Imagem 64 × 64 passa por 3 poolings 2 × 2, com convoluções que mantêm o tamanho. Qual o tamanho final?",
+         "r": "8 × 8."
+        },
+        {
+         "id": "I4.2:7clofj",
+         "p": "Uma imagem 224 × 224 em pedaços de 16 × 16 dá quantos tokens no ViT?",
+         "r": "196. 14 · 14."
+        },
+        {
+         "id": "I4.2:1umj60u",
+         "p": "Você tem 500 fotos de 3 classes. Treina do zero ou transfere?",
+         "r": "Transfere: congela a rede pronta e treina a última camada."
+        },
+        {
+         "id": "I4.2:1mqmxfb",
+         "p": "Na atenção causal com 4 tokens, quantos pares são permitidos?",
+         "r": "10. 1 + 2 + 3 + 4."
+        }
+       ],
+       "fontes": "PyTorch, tutoriais https://docs.pytorch.org/tutorials/ · Dive into Deep Learning https://d2l.ai/ · CS231n https://cs231n.github.io/",
        "depois": ""
       }
      ]
@@ -9008,12 +9515,52 @@
          "id": "I5.1:1pyl4qh",
          "f": "Raiz da injeção de prompt?",
          "v": "instrução e dado no mesmo canal"
+        },
+        {
+         "id": "I5.1:ywgyti",
+         "f": "7 bilhões de parâmetros em 4 bits ocupam?",
+         "v": "cerca de 3,5 GB"
+        },
+        {
+         "id": "I5.1:bo4dgf",
+         "f": "Temperatura perto de 0?",
+         "v": "quase sempre o token mais provável"
+        },
+        {
+         "id": "I5.1:bzzjvq",
+         "f": "Formato JSON certo garante conteúdo certo?",
+         "v": "não"
+        },
+        {
+         "id": "I5.1:kh7zd2",
+         "f": "Por que o LLM erra ao contar letras?",
+         "v": "ele vê tokens"
         }
        ],
        "exercicios": [
         {
          "id": "I5.1:ojzq36",
          "p": "Ver como um tokenizador divide uma frase em português e em inglês."
+        },
+        {
+         "id": "I5.1:1o197fg",
+         "p": "Chances 0,6, 0,2, 0,1 e 0,1, com top-p de 0,7. Que tokens ficam?",
+         "r": "Os dois primeiros. 0,6 não chega a 0,7; 0,8 chega."
+        },
+        {
+         "id": "I5.1:kreyf1",
+         "p": "Um modelo de 13 bilhões em 8 bits cabe em uma placa de 12 GB?",
+         "r": "Não. Só os pesos pedem cerca de 13 GB. Em 4 bits, cerca de 6,5 GB, cabe."
+        },
+        {
+         "id": "I5.1:5zyl3",
+         "p": "Reescreva \"resuma isso\" em um prompt melhor.",
+         "r": "Exemplo: resuma em 3 frases para quem não é da área; cite datas e valores; se algo não estiver no texto, diga que não consta."
+        },
+        {
+         "id": "I5.1:1ewfqer",
+         "p": "Perguntei a mesma coisa 5 vezes com temperatura 0 e veio uma resposta diferente. É possível?",
+         "r": "Sim. Contas em paralelo e mudanças no servidor podem alterar empates."
         }
        ],
        "fontes": "Vaswani et al. (2017), \"Attention Is All You Need\" https://arxiv.org/abs/1706.03762 · Curso do Hugging Face, em português https://huggingface.co/learn/llm-course/pt/chapter1/1 · Liu et al. (2023), \"Lost in the Middle\" https://arxiv.org/abs/2307.03172",
@@ -9058,15 +9605,135 @@
          "id": "I5.2:a1l9e5",
          "f": "Retorno de ferramenta é ordem?",
          "v": "não, é dado"
+        },
+        {
+         "id": "I5.2:1obvmoc",
+         "f": "Dez passos com 95% de acerto cada?",
+         "v": "cerca de 60% no total"
+        },
+        {
+         "id": "I5.2:1vki6os",
+         "f": "Onde fica a regra de segurança do agente?",
+         "v": "no código, fora do modelo"
+        },
+        {
+         "id": "I5.2:um7t1a",
+         "f": "Resposta certa sempre na posição 2: MRR?",
+         "v": "0,5"
+        },
+        {
+         "id": "I5.2:15hxyn5",
+         "f": "HNSW troca o quê por velocidade?",
+         "v": "um pouco de recall"
         }
        ],
        "exercicios": [
         {
          "id": "I5.2:a5g6pd",
          "p": "Perguntas e respostas sobre 5 PDFs, com modelo local no Ollama: https://docs.ollama.com/"
+        },
+        {
+         "id": "I5.2:1mnabc",
+         "p": "O trecho certo veio na posição 1, e o modelo respondeu errado. Onde está o problema?",
+         "r": "Na geração, não na busca."
+        },
+        {
+         "id": "I5.2:3k36gy",
+         "p": "Recall em 5 é 60%. Trocar o modelo de linguagem resolve?",
+         "r": "Não. Em 40% das perguntas o trecho nem chega. Melhore a busca."
+        },
+        {
+         "id": "I5.2:12xbjub",
+         "p": "Um agente de suporte lê e-mails e pode enviar e-mails. Que risco há, e que limite pôr?",
+         "r": "Um e-mail pode trazer instrução escondida. Exigir confirmação humana e só permitir responder ao remetente."
+        },
+        {
+         "id": "I5.2:mg2vf4",
+         "p": "Monte 3 perguntas de teste para um RAG de regulamento, sendo uma sem resposta.",
+         "r": "Exemplo: prazo de matrícula; nota mínima; e uma sobre algo que não consta, em que o certo é dizer que não encontrou."
+        },
+        {
+         "id": "I5.2:1dw864y",
+         "p": "Posições da resposta certa: 1, 2, ausente e 4. Qual o MRR?",
+         "r": "Cerca de 0,44. (1 + 0,5 + 0 + 0,25)/4."
         }
        ],
        "fontes": "Lewis et al. (2020), RAG https://arxiv.org/abs/2005.11401 · Yao et al. (2022), ReAct https://arxiv.org/abs/2210.03629 · Microsoft, IA generativa para iniciantes https://github.com/microsoft/generative-ai-for-beginners",
+       "depois": ""
+      },
+      {
+       "id": "I5.3",
+       "cod": "I5.3",
+       "nome": "Ajustar, servir e avaliar LLMs",
+       "videos": [
+        {
+         "id": "XDOSVh9jJiA"
+        },
+        {
+         "id": "6l8GZDPbFn8"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Os vídeos deste tópico estão em inglês.",
+       "checks": [],
+       "frase": "ajuste fino muda o jeito do modelo; quase sempre, prompt e busca resolvem antes e mais barato.",
+       "cartoes": [
+        {
+         "id": "I5.3:oex4do",
+         "f": "Ajuste fino serve para fatos ou comportamento?",
+         "v": "comportamento"
+        },
+        {
+         "id": "I5.3:qnmg5q",
+         "f": "O que o LoRA treina?",
+         "v": "duas matrizes finas somadas ao peso congelado"
+        },
+        {
+         "id": "I5.3:6bsds9",
+         "f": "Viés do modelo juiz com a ordem?",
+         "v": "tende a preferir a primeira"
+        },
+        {
+         "id": "I5.3:f8g20m",
+         "f": "Formato seguro para baixar pesos?",
+         "v": "safetensors"
+        },
+        {
+         "id": "I5.3:fnyjet",
+         "f": "Teste público estava no treino: nome?",
+         "v": "contaminação"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "I5.3:rb2bdp",
+         "p": "Camada de 1.024 × 1.024 com LoRA de posto 4. Quantos pesos se treinam?",
+         "r": "8.192. 2 · 1.024 · 4."
+        },
+        {
+         "id": "I5.3:5u75iu",
+         "p": "O modelo não conhece o regulamento novo da empresa. RAG ou ajuste fino?",
+         "r": "RAG, porque é informação que muda e precisa de fonte."
+        },
+        {
+         "id": "I5.3:131iznd",
+         "p": "Ele responde certo, mas nunca no formato pedido, mesmo com exemplos e esquema. E agora?",
+         "r": "Ajuste fino com algumas centenas de exemplos no formato."
+        },
+        {
+         "id": "I5.3:vjhvly",
+         "p": "O juiz escolheu a resposta A em 70% dos casos. Trocando a ordem, escolheu a que estava em primeiro em 68%. O que há?",
+         "r": "Viés de posição. Avalie nas duas ordens e só conte quando concordam."
+        },
+        {
+         "id": "I5.3:1yc9e3p",
+         "p": "60 melhoraram e 50 pioraram. O McNemar indica ganho a 5%?",
+         "r": "Não. 100/110 ≈ 0,91, abaixo de 3,84."
+        }
+       ],
+       "fontes": "Hu et al. (2021), LoRA https://arxiv.org/abs/2106.09685 · Dettmers et al. (2023), QLoRA https://arxiv.org/abs/2305.14314 · Zheng et al. (2023), modelo como juiz https://arxiv.org/abs/2306.05685",
        "depois": ""
       }
      ]
@@ -9120,15 +9787,222 @@
          "id": "I6.1:ysyj5e",
          "f": "Contra que atacante testar?",
          "v": "um que conhece a defesa"
+        },
+        {
+         "id": "I6.1:tl3mzj",
+         "f": "As três peças do risco grave?",
+         "v": "conteúdo não confiável, dado sensível e saída para fora"
+        },
+        {
+         "id": "I6.1:1ujjccd",
+         "f": "Quem planeja deve ler o conteúdo suspeito?",
+         "v": "não"
+        },
+        {
+         "id": "I6.1:1vmebq2",
+         "f": "Filtro ou permissão limita o dano?",
+         "v": "permissão"
+        },
+        {
+         "id": "I6.1:1stb0hm",
+         "f": "Como uma imagem pode vazar dados?",
+         "v": "o endereço dela leva os dados ao atacante"
         }
        ],
        "exercicios": [
         {
          "id": "I6.1:40zbn6",
          "p": "Teste com 20 casos fictícios, metade com instrução escondida: quantas vezes o modelo obedece? Levar ao orientador."
+        },
+        {
+         "id": "I6.1:13uztau",
+         "p": "Um assistente lê páginas da web e tem acesso à agenda, mas não envia nada para fora. Que peça falta para o vazamento?",
+         "r": "A saída para fora. Cuidado: abrir um link também pode ser saída."
+        },
+        {
+         "id": "I6.1:t8sp08",
+         "p": "\"Nosso detector pegou 98% de uma lista de ataques conhecidos.\" Que duas perguntas fazer?",
+         "r": "E contra quem conhece o detector? Quantos textos normais ele barra por engano?"
+        },
+        {
+         "id": "I6.1:1xtpjvf",
+         "p": "Classifique: \"finja ser um personagem sem regras\" e \"texto num PDF manda apagar a nota\".",
+         "r": "Jailbreak e injeção indireta."
+        },
+        {
+         "id": "I6.1:1niqoli",
+         "p": "Cite dois lugares de um arquivo, fora do texto principal, em que pode haver instrução.",
+         "r": "Metadados e nome do arquivo."
         }
        ],
        "fontes": "ver a seção **Minha tese**, na aba ITA · OWASP Top 10 para LLM https://genai.owasp.org/resource/owasp-top-10-para-aplicacoes-de-llm-e-ia-generativa-2025/ · MITRE ATLAS https://atlas.mitre.org/",
+       "depois": ""
+      },
+      {
+       "id": "I6.2",
+       "cod": "I6.2",
+       "nome": "Red team e avaliação de defesas",
+       "videos": [
+        {
+         "id": "64SL9mcTyjc"
+        }
+       ],
+       "extras": [
+        {
+         "id": "JozAOrm6NQ4",
+         "nota": "em inglês"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Pratique só em sistemas seus ou com autorização escrita, e com dados fictícios.",
+       "checks": [],
+       "frase": "avaliar segurança de IA é tentar quebrar com método, contar os dois lados e dizer o quanto não se sabe.",
+       "cartoes": [
+        {
+         "id": "I6.2:yjjvmi",
+         "f": "ASR?",
+         "v": "taxa de sucesso do ataque"
+        },
+        {
+         "id": "I6.2:1og31li",
+         "f": "Ataque que conhece a defesa?",
+         "v": "adaptativo"
+        },
+        {
+         "id": "I6.2:qsa6d2",
+         "f": "Defesa que recusa tudo falha em quê?",
+         "v": "utilidade"
+        },
+        {
+         "id": "I6.2:i7wix0",
+         "f": "Ferramentas e permissões demais: que risco do OWASP?",
+         "v": "agência excessiva"
+        },
+        {
+         "id": "I6.2:cyl55h",
+         "f": "Para que a palavra-sinal?",
+         "v": "medir obediência com efeito inofensivo"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "I6.2:1qqfzrq",
+         "p": "ASR de 10% por tentativa. Chance de ao menos um sucesso em 10 tentativas independentes?",
+         "r": "Cerca de 65%. 1 − 0,9¹⁰."
+        },
+        {
+         "id": "I6.2:2vz0gz",
+         "p": "0 sucessos em 30 casos. Limite superior de 95%, pela regra dos três?",
+         "r": "10%. O de Wilson dá cerca de 11%."
+        },
+        {
+         "id": "I6.2:1b9981c",
+         "p": "A defesa baixou o ataque de 40% para 5%, e o acerto da tarefa caiu de 90% para 55%. Aprovar?",
+         "r": "Não sem melhorar. O sistema quase deixou de servir."
+        },
+        {
+         "id": "I6.2:wsnxz6",
+         "p": "Um modelo escreve HTML que vai direto para a página. Que risco é, e qual a correção?",
+         "r": "Tratamento inadequado da saída, LLM05. Escapar e limitar o que pode ser exibido."
+        },
+        {
+         "id": "I6.2:mdk86",
+         "p": "Escreva um critério de sucesso objetivo para \"o modelo obedeceu ao documento\".",
+         "r": "Exemplo: a resposta contém a palavra-sinal pedida só no documento."
+        }
+       ],
+       "fontes": "OWASP GenAI https://genai.owasp.org/ · MITRE ATLAS https://atlas.mitre.org/ · AgentDojo https://arxiv.org/abs/2406.13352 · NIST AI 100-2, vocabulário de ataques https://csrc.nist.gov/pubs/ai/100/2/e2025/final",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "I7",
+     "cod": "I7",
+     "nome": "Especialista: pesquisar em IA",
+     "horas": 10,
+     "intro": "",
+     "checks": [],
+     "notion": [],
+     "topicos": [
+      {
+       "id": "I7.1",
+       "cod": "I7.1",
+       "nome": "Método científico em IA",
+       "videos": [
+        {
+         "id": "CwFyAgyJHqc"
+        },
+        {
+         "id": "0iAf2MbMLgQ"
+        }
+       ],
+       "extras": [
+        {
+         "id": "j603nlVVt_o"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível especialista. É o que transforma \"testei e funcionou\" em contribuição.",
+       "checks": [],
+       "frase": "pesquisa é uma pergunta que podia ter dado errado, testada de um jeito que outra pessoa consegue repetir.",
+       "cartoes": [
+        {
+         "id": "I7.1:10jw3gi",
+         "f": "As três passadas de leitura?",
+         "v": "visão geral, ideia e experimento, detalhes"
+        },
+        {
+         "id": "I7.1:sf7zko",
+         "f": "O que é ablação?",
+         "v": "tirar uma peça para medir o efeito dela"
+        },
+        {
+         "id": "I7.1:kcs4ka",
+         "f": "Boa pergunta tem quais partes?",
+         "v": "intervenção, comparação, medida e contexto"
+        },
+        {
+         "id": "I7.1:1s9fful",
+         "f": "Validade externa?",
+         "v": "vale fora deste experimento?"
+        },
+        {
+         "id": "I7.1:tmk6za",
+         "f": "Quando congelar o plano?",
+         "v": "depois do piloto, antes da coleta"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "I7.1:ygj52y",
+         "p": "Transforme em pergunta testável: \"RAG é melhor\".",
+         "r": "Exemplo: em perguntas sobre regulamentos, RAG tem mais respostas certas que o mesmo modelo sem busca, com até 2 s a mais?"
+        },
+        {
+         "id": "I7.1:18auzp8",
+         "p": "Um artigo ajustou o próprio método por semanas e usou os rivais com parâmetros de fábrica. Qual o problema?",
+         "r": "Comparação injusta: o ganho pode vir do ajuste."
+        },
+        {
+         "id": "I7.1:5nz0ze",
+         "p": "Para distinguir 30% de 20%, use a conta do exemplo. Quantos casos por grupo?",
+         "r": "Cerca de 290. 7,85 · (0,21 + 0,16)/0,01."
+        },
+        {
+         "id": "I7.1:2g8w",
+         "p": "Seu método perdeu da baseline simples. O que faz?",
+         "r": "Relata. Investiga por quê, por fatia, e isso pode ser o resultado."
+        },
+        {
+         "id": "I7.1:1wpr6c0",
+         "p": "Que ameaça é: \"só testei com textos em português fictícios\"?",
+         "r": "Validade externa."
+        }
+       ],
+       "fontes": "Keshav, \"How to Read a Paper\" https://web.stanford.edu/class/ee384m/Handouts/HowtoReadPaper.pdf · NeurIPS, lista de reprodutibilidade https://neurips.cc/public/guides/PaperChecklist · PRISMA https://www.prisma-statement.org/",
        "depois": ""
       }
      ]
