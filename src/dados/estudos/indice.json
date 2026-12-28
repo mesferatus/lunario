@@ -5649,6 +5649,26 @@
          "id": "B1.1:1fjkkng",
          "f": "Muito swap indica o quê?",
          "v": "falta de RAM"
+        },
+        {
+         "id": "B1.1:1ckfa35",
+         "f": "Latência ou banda: abrir mil arquivos pequenos sofre com qual?",
+         "v": "latência"
+        },
+        {
+         "id": "B1.1:1svx5m2",
+         "f": "RAID 5 aguenta perder quantos discos?",
+         "v": "1"
+        },
+        {
+         "id": "B1.1:ldr203",
+         "f": "RAID é backup?",
+         "v": "não"
+        },
+        {
+         "id": "B1.1:1af05qt",
+         "f": "O que limita o ganho com mais núcleos?",
+         "v": "a parte que não pode ser paralela"
         }
        ],
        "exercicios": [
@@ -5660,6 +5680,26 @@
          "id": "B1.1:fem9px",
          "p": "O PC trava com muitas abas e o disco fica em 100%. Qual peça investigar primeiro?",
          "r": "RAM insuficiente, usando o disco como apoio"
+        },
+        {
+         "id": "B1.1:1xcf1dl",
+         "p": "CPU em 10%, RAM em 98% e disco em 100%. Qual a melhor troca?",
+         "r": "Mais RAM. O disco está cobrindo a falta de memória."
+        },
+        {
+         "id": "B1.1:1kwc18",
+         "p": "Um programa é 80% paralelo. Qual o ganho com 4 núcleos? E o máximo possível?",
+         "r": "2,5 vezes. O máximo é 5 vezes. 1/(0,2 + 0,8/4) e 1/0,2."
+        },
+        {
+         "id": "B1.1:1nczio0",
+         "p": "Quatro discos de 2 TB em RAID 5 dão quanto espaço útil? E em RAID 10?",
+         "r": "6 TB e 4 TB."
+        },
+        {
+         "id": "B1.1:93xzqh",
+         "p": "Por que o TRIM atrapalha a perícia?",
+         "r": "O SSD pode limpar os blocos apagados antes da coleta."
         }
        ],
        "fontes": "CS:APP https://csapp.cs.cmu.edu/ · Ben Eater https://eater.net/",
@@ -5714,12 +5754,47 @@
          "id": "B1.2:1idijng",
          "f": "Para que conferir o hash da ISO?",
          "v": "ter certeza de que não foi alterada"
+        },
+        {
+         "id": "B1.2:sc7kae",
+         "f": "O que o TPM guarda?",
+         "v": "chaves e medidas do processo de inicialização"
+        },
+        {
+         "id": "B1.2:yjxmaf",
+         "f": "RPO?",
+         "v": "quanto de dado aceito perder"
+        },
+        {
+         "id": "B1.2:yjxj4j",
+         "f": "RTO?",
+         "v": "quanto tempo aceito ficar parado"
+        },
+        {
+         "id": "B1.2:1w9djpi",
+         "f": "Restaurar uma diferencial precisa de quê?",
+         "v": "da última completa e da última diferencial"
         }
        ],
        "exercicios": [
         {
          "id": "B1.2:mqbinp",
          "p": "Desenhe o caminho do botão de ligar até a área de trabalho."
+        },
+        {
+         "id": "B1.2:1k77q8m",
+         "p": "Faço backup completo no domingo e incremental todo dia. O disco morre na quinta de manhã. O que preciso para restaurar?",
+         "r": "A completa de domingo e as incrementais de segunda, terça e quarta."
+        },
+        {
+         "id": "B1.2:1wal679",
+         "p": "Só tenho uma pasta sincronizada na nuvem. Que riscos continuam?",
+         "r": "Apagar ou cifrar arquivos se espalha para a nuvem, e tudo depende de uma conta só."
+        },
+        {
+         "id": "B1.2:1mvmt2e",
+         "p": "O BitLocker pediu a chave de recuperação depois de uma atualização da BIOS. É ataque?",
+         "r": "Provavelmente não: as medidas do TPM mudaram. Vale confirmar que a atualização foi sua."
         }
        ],
        "fontes": "",
@@ -5776,6 +5851,31 @@
          "id": "B1.3:lreql0",
          "f": "Por que 0.1 + 0.2 não dá 0.3?",
          "v": "0,1 não tem forma binária finita"
+        },
+        {
+         "id": "B1.3:1k08k1x",
+         "f": "0x2F em decimal?",
+         "v": "47"
+        },
+        {
+         "id": "B1.3:1t48j7y",
+         "f": "Primeiros bytes de um executável do Windows?",
+         "v": "4D 5A"
+        },
+        {
+         "id": "B1.3:10xvmz5",
+         "f": "PCs comuns usam que ordem de bytes?",
+         "v": "little-endian"
+        },
+        {
+         "id": "B1.3:13iomw9",
+         "f": "Como comparar dois decimais?",
+         "v": "com tolerância"
+        },
+        {
+         "id": "B1.3:v9jie6",
+         "f": "−1 em 8 bits, em hexadecimal?",
+         "v": "FF"
         }
        ],
        "exercicios": [
@@ -5788,6 +5888,31 @@
          "id": "B1.3:b9lz6l",
          "p": "Quantos valores cabem em 8 bits?",
          "r": "256"
+        },
+        {
+         "id": "B1.3:12x0abq",
+         "p": "Escreva 200 em binário e em hexadecimal.",
+         "r": "1100 1000 e C8."
+        },
+        {
+         "id": "B1.3:15w4j01",
+         "p": "Quanto vale 1111 0110 em complemento de dois, 8 bits?",
+         "r": "−10. 246 − 256."
+        },
+        {
+         "id": "B1.3:3zihy0",
+         "p": "Os bytes 10 27 00 00, em little-endian, valem quanto?",
+         "r": "10.000. É 0x2710."
+        },
+        {
+         "id": "B1.3:1uas74t",
+         "p": "\"foto.jpg\" começa com 4D 5A. O que você conclui?",
+         "r": "É um executável do Windows com a extensão trocada. Não abra."
+        },
+        {
+         "id": "B1.3:1pb92xl",
+         "p": "192.168.1.70 E 255.255.255.192: calcule só o último número.",
+         "r": "64. 0100 0110 E 1100 0000 = 0100 0000."
         }
        ],
        "fontes": "Nand2Tetris https://www.nand2tetris.org/",
@@ -5856,6 +5981,26 @@
          "id": "B2.1:1ry9fez",
          "f": "Três testes que sempre valem?",
          "v": "zero, negativo e vazio"
+        },
+        {
+         "id": "B2.1:an2gdi",
+         "f": "Em `a and b`, quando b não é avaliado?",
+         "v": "quando a é falso"
+        },
+        {
+         "id": "B2.1:o64lx",
+         "f": "Faixas de desconto: qual testar primeiro?",
+         "v": "a mais restrita"
+        },
+        {
+         "id": "B2.1:1buchql",
+         "f": "4 condições de sim ou não dão quantos casos?",
+         "v": "16"
+        },
+        {
+         "id": "B2.1:3pp59k",
+         "f": "O que é invariante?",
+         "v": "algo que deve ser sempre verdade naquele ponto"
         }
        ],
        "exercicios": [
@@ -5863,6 +6008,31 @@
          "id": "B2.1:5rv6ip",
          "p": "Dizer se um ano é bissexto.",
          "r": "divisível por 4 e não por 100, ou divisível por 400"
+        },
+        {
+         "id": "B2.1:39z9mu",
+         "p": "Que valor sai de com_desconto(500)?",
+         "r": "450. 500 não é maior que 500."
+        },
+        {
+         "id": "B2.1:pjwvj3",
+         "p": "Reescreva sem o NÃO: NÃO (idade >= 18 E tem_ingresso).",
+         "r": "idade < 18 OU não tem ingresso."
+        },
+        {
+         "id": "B2.1:12deodu",
+         "p": "Troque os valores de a e b sem perder nenhum.",
+         "r": "Guarde um em uma variável auxiliar: t = a; a = b; b = t. Em Python: a, b = b, a."
+        },
+        {
+         "id": "B2.1:4gcv90",
+         "p": "Escreva a condição para três lados formarem um triângulo.",
+         "r": "a + b > c e a + c > b e b + c > a."
+        },
+        {
+         "id": "B2.1:yg7sga",
+         "p": "Converta 7.384 segundos em horas, minutos e segundos.",
+         "r": "2 h 3 min 4 s. 7384 // 3600 = 2; o resto, 184, dá 3 min e 4 s."
         }
        ],
        "fontes": "",
@@ -5922,6 +6092,26 @@
          "id": "B2.2:sxi3ev",
          "f": "O que não pode faltar na recursão?",
          "v": "caso base"
+        },
+        {
+         "id": "B2.2:1ne2855",
+         "f": "Soma de cada k vizinhos em O(n): que técnica?",
+         "v": "janela deslizante"
+        },
+        {
+         "id": "B2.2:lzqw80",
+         "f": "Achar dois que somam S em lista ordenada?",
+         "v": "dois ponteiros"
+        },
+        {
+         "id": "B2.2:19rk17h",
+         "f": "O que é função pura?",
+         "v": "só depende da entrada e não mexe em nada fora"
+        },
+        {
+         "id": "B2.2:1uh3axb",
+         "f": "Como acelerar Fibonacci recursivo?",
+         "v": "guardar os resultados"
         }
        ],
        "exercicios": [
@@ -5936,6 +6126,31 @@
         {
          "id": "B2.2:svji2z",
          "p": "Contar vogais."
+        },
+        {
+         "id": "B2.2:numhq8",
+         "p": "Conte quantas vezes cada letra aparece em um texto.",
+         "r": "Um dicionário: para cada letra, some 1 no contador dela."
+        },
+        {
+         "id": "B2.2:1ar6cn8",
+         "p": "Some a diagonal principal e a secundária de uma matriz 3 × 3 sem contar o centro duas vezes.",
+         "r": "Some i == j e i + j == 2; subtraia o centro uma vez."
+        },
+        {
+         "id": "B2.2:sqxyuu",
+         "p": "Quantas voltas dá o laço de dois ponteiros em uma lista de n itens, no máximo?",
+         "r": "n − 1. A distância entre eles cai 1 por volta."
+        },
+        {
+         "id": "B2.2:18kpk1c",
+         "p": "Diga se um texto é palíndromo.",
+         "r": "Compare o primeiro com o último e ande para o meio, ou compare o texto com ele invertido."
+        },
+        {
+         "id": "B2.2:11ibklc",
+         "p": "MDC por recursão.",
+         "r": "mdc(a, 0) = a; mdc(a, b) = mdc(b, a % b)."
         }
        ],
        "fontes": "",
@@ -6005,6 +6220,26 @@
          "id": "B3.1:56ycla",
          "f": "Quem devolve o malloc?",
          "v": "free"
+        },
+        {
+         "id": "B3.1:1bzkef7",
+         "f": "T(n) = 2T(n/2) + O(n)?",
+         "v": "O(n log n)"
+        },
+        {
+         "id": "B3.1:11wqvp9",
+         "f": "Inserir no fim de uma lista dinâmica custa, amortizado?",
+         "v": "O(1)"
+        },
+        {
+         "id": "B3.1:1o3mapl",
+         "f": "O que é ordenação estável?",
+         "v": "a que mantém a ordem dos empatados"
+        },
+        {
+         "id": "B3.1:iqg271",
+         "f": "Trocar tempo por memória para achar repetidos?",
+         "v": "usar um conjunto"
         }
        ],
        "exercicios": [
@@ -6012,6 +6247,31 @@
          "id": "B3.1:1b5spqg",
          "p": "Quantas comparações, no máximo, a busca binária faz em 1.000 itens?",
          "r": "10"
+        },
+        {
+         "id": "B3.1:1e6sfwj",
+         "p": "Um laço de i até n, com outro interno que dobra j de 1 até n. Qual o custo?",
+         "r": "O(n log n)."
+        },
+        {
+         "id": "B3.1:1mf9rue",
+         "p": "Um algoritmo O(n²) leva 2 s com n = 10.000. Quanto leva com 30.000?",
+         "r": "Cerca de 18 s. Nove vezes mais."
+        },
+        {
+         "id": "B3.1:lc6qag",
+         "p": "T(n) = T(n/2) + O(1). Qual o custo?",
+         "r": "O(log n), como na busca binária."
+        },
+        {
+         "id": "B3.1:1jfnii6",
+         "p": "n vale até 20 e o problema pede testar todos os subconjuntos. Dá?",
+         "r": "Sim. 2²⁰ é cerca de 1 milhão."
+        },
+        {
+         "id": "B3.1:1l8e5i0",
+         "p": "Por que quick sort com pivô no primeiro item vai mal em lista já ordenada?",
+         "r": "Cada divisão separa só um elemento, e o custo vira O(n²)."
         }
        ],
        "fontes": "Visualgo https://visualgo.net/ · Algorithms, Princeton https://algs4.cs.princeton.edu/home/",
@@ -6061,6 +6321,26 @@
          "id": "B3.2:19hylxq",
          "f": "Teste final dos parênteses?",
          "v": "pilha vazia"
+        },
+        {
+         "id": "B3.2:1dtzuis",
+         "f": "Fila em Python?",
+         "v": "collections.deque"
+        },
+        {
+         "id": "B3.2:1kkpvoy",
+         "f": "Estruturas do cache LRU?",
+         "v": "hash e lista duplamente ligada"
+        },
+        {
+         "id": "B3.2:qngimy",
+         "f": "Ao inverter lista ligada, o que salvar primeiro?",
+         "v": "o próximo nó"
+        },
+        {
+         "id": "B3.2:1ytvdw0",
+         "f": "5 1 2 + * em pós-fixa vale?",
+         "v": "15"
         }
        ],
        "exercicios": [
@@ -6068,6 +6348,31 @@
          "id": "B3.2:46o2ud",
          "p": "Verificar se os parênteses de um texto fecham certo.",
          "r": "pilha"
+        },
+        {
+         "id": "B3.2:1epdaay",
+         "p": "Ache o nó do meio de uma lista ligada em uma passada.",
+         "r": "Dois ponteiros, um com passo 1 e outro com passo 2. Quando o rápido termina, o lento está no meio."
+        },
+        {
+         "id": "B3.2:1wkilmq",
+         "p": "Numa fila circular de tamanho 5, o fim está na posição 4. Onde entra o próximo?",
+         "r": "Na posição 0, se houver vaga."
+        },
+        {
+         "id": "B3.2:1qt4vyw",
+         "p": "Calcule em pós-fixa: 8 2 / 3 -.",
+         "r": "1. 8/2 = 4 e 4 − 3."
+        },
+        {
+         "id": "B3.2:jay0sr",
+         "p": "Que estrutura guarda as páginas de \"voltar\" e \"avançar\" do navegador?",
+         "r": "Duas pilhas."
+        },
+        {
+         "id": "B3.2:1jkfqfl",
+         "p": "Por que inserir no meio de uma lista ligada pode ser O(n), se trocar as setas é O(1)?",
+         "r": "Porque antes é preciso andar até o lugar."
         }
        ],
        "fontes": "",
@@ -6121,6 +6426,26 @@
          "id": "B3.3:4hjn4c",
          "f": "Pior caso de uma árvore de busca sem balancear?",
          "v": "O(n)"
+        },
+        {
+         "id": "B3.3:mv7pmn",
+         "f": "Achar os k maiores com pouca memória?",
+         "v": "heap mínimo de tamanho k"
+        },
+        {
+         "id": "B3.3:1l7z2i1",
+         "f": "O filtro de Bloom pode errar em qual resposta?",
+         "v": "na de que está"
+        },
+        {
+         "id": "B3.3:1hm6a83",
+         "f": "Estrutura do Kruskal para detectar ciclo?",
+         "v": "union-find"
+        },
+        {
+         "id": "B3.3:6gsm0a",
+         "f": "Custo do Dijkstra com heap?",
+         "v": "O((V + A) log V)"
         }
        ],
        "exercicios": [
@@ -6128,9 +6453,117 @@
          "id": "B3.3:1pqabzv",
          "p": "Menor caminho no metrô contando estações: qual algoritmo?",
          "r": "busca em largura"
+        },
+        {
+         "id": "B3.3:buay4f",
+         "p": "Insira 5, 3, 8, 1, 4 em uma árvore de busca vazia. Qual a altura, em arestas?",
+         "r": "2. 5 na raiz, 3 e 8 abaixo, 1 e 4 sob o 3."
+        },
+        {
+         "id": "B3.3:1slrhfa",
+         "p": "Percurso em pré-ordem dessa árvore.",
+         "r": "5, 3, 1, 4, 8."
+        },
+        {
+         "id": "B3.3:hveahy",
+         "p": "Tarefas com pré-requisitos: como saber se dá para fazer todas?",
+         "r": "Ordenação topológica. Só existe se não houver ciclo."
+        },
+        {
+         "id": "B3.3:m6rin8",
+         "p": "Um grafo tem 6 vértices e é uma árvore. Quantas arestas tem?",
+         "r": "5."
+        },
+        {
+         "id": "B3.3:1ukyul",
+         "p": "Um mapa é uma grade com paredes e cada passo custa 1. Qual algoritmo acha o menor caminho?",
+         "r": "Busca em largura."
         }
        ],
        "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "B3.4",
+       "cod": "B3.4",
+       "nome": "Projeto de algoritmos",
+       "videos": [
+        {
+         "id": "5i-l-AMpN-U"
+        },
+        {
+         "id": "g8HG-VM2XgA"
+        },
+        {
+         "id": "5sEFKW_Cec0"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Faça depois de estar à vontade com recursão e com o B3.1.",
+       "checks": [],
+       "frase": "quase todo problema difícil cai em uma destas famílias: dividir, ser guloso, tentar e voltar, ou lembrar respostas.",
+       "cartoes": [
+        {
+         "id": "B3.4:1fvgfxh",
+         "f": "Mesmos subproblemas se repetem: que técnica?",
+         "v": "programação dinâmica"
+        },
+        {
+         "id": "B3.4:136920e",
+         "f": "Agenda com mais reuniões: escolher qual primeiro?",
+         "v": "a que termina antes"
+        },
+        {
+         "id": "B3.4:kdgjr0",
+         "f": "Por que a mochila 0-1 percorre a capacidade de trás para a frente?",
+         "v": "para não repetir o item"
+        },
+        {
+         "id": "B3.4:1l7e0vr",
+         "f": "NP quer dizer?",
+         "v": "a resposta pode ser conferida em tempo polinomial"
+        },
+        {
+         "id": "B3.4:1tfvn0d",
+         "f": "As 4 perguntas da programação dinâmica?",
+         "v": "estado, transição, base e ordem"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B3.4:1gyka67",
+         "p": "Troco de 8 com moedas 1, 4 e 5: o que o guloso dá, e qual o ótimo?",
+         "r": "Guloso: 5 + 1 + 1 + 1, quatro moedas. Ótimo: 4 + 4, duas."
+        },
+        {
+         "id": "B3.4:1mfvlac",
+         "p": "De quantas formas se sobe uma escada de 6 degraus, de 1 em 1 ou 2 em 2?",
+         "r": "13."
+        },
+        {
+         "id": "B3.4:1l6tlyq",
+         "p": "Qual a distância de edição entre \"casa\" e \"caso\"? E entre \"gato\" e \"rata\"?",
+         "r": "1 e 2."
+        },
+        {
+         "id": "B3.4:n7doos",
+         "p": "Mochila com capacidade 6 e itens (peso, valor): (1, 1), (3, 4), (4, 5), (5, 7). Qual o valor máximo?",
+         "r": "8. Itens de peso 1 e 5."
+        },
+        {
+         "id": "B3.4:1rh2owl",
+         "p": "Reuniões: 9h-11h, 10h-12h, 11h-13h, 12h-14h, 13h-15h. Qual o máximo sem conflito, se uma pode começar quando a outra acaba?",
+         "r": "3: 9h-11h, 11h-13h e 13h-15h."
+        },
+        {
+         "id": "B3.4:457zt6",
+         "p": "Quantos subconjuntos tem um conjunto de 20 itens? E de 60: dá para testar todos?",
+         "r": "Cerca de 1 milhão, e dá. Com 60 são cerca de 10¹⁸, e não dá."
+        }
+       ],
+       "fontes": "Algorithms, Jeff Erickson, livro gratuito https://jeffe.cs.illinois.edu/teaching/algorithms/ · Competitive Programmer's Handbook https://cses.fi/book/book.pdf",
        "depois": ""
       }
      ]
@@ -6199,6 +6632,26 @@
          "id": "B4.1:dkl2hl",
          "f": "Contar repetidos fácil?",
          "v": "`Counter`"
+        },
+        {
+         "id": "B4.1:fxxbx6",
+         "f": "Dicionário que cria valor padrão sozinho?",
+         "v": "defaultdict"
+        },
+        {
+         "id": "B4.1:awiqmi",
+         "f": "O que `dataclass` faz por você?",
+         "v": "construtor, comparação e impressão"
+        },
+        {
+         "id": "B4.1:nyzaow",
+         "f": "`a.copy()` copia as listas de dentro?",
+         "v": "não"
+        },
+        {
+         "id": "B4.1:rpjtp1",
+         "f": "Quando usar `is`?",
+         "v": "com None"
         }
        ],
        "exercicios": [
@@ -6213,6 +6666,31 @@
         {
          "id": "B4.1:jjn7pz",
          "p": "Comparar o SHA-256 de dois arquivos."
+        },
+        {
+         "id": "B4.1:kj25oi",
+         "p": "Que valor tem `[x**2 for x in range(5) if x % 2]`?",
+         "r": "Uma lista com 1 e 9."
+        },
+        {
+         "id": "B4.1:1v0i86z",
+         "p": "Ordene palavras pelo tamanho e, no empate, em ordem alfabética.",
+         "r": "sorted(ps, key=lambda p: (len(p), p))"
+        },
+        {
+         "id": "B4.1:17bcqd0",
+         "p": "Inverta um dicionário de nome para id.",
+         "r": "{v: k for k, v in d.items()}. Só funciona bem se os ids forem únicos."
+        },
+        {
+         "id": "B4.1:1ybxeur",
+         "p": "O que imprime: a = (1, 2); a[0] = 9?",
+         "r": "Dá TypeError: tupla não muda."
+        },
+        {
+         "id": "B4.1:e3kyvb",
+         "p": "Leia um arquivo de 20 GB e conte as linhas sem encher a memória.",
+         "r": "Percorra o arquivo com for: ele lê linha a linha. sum(1 for _ in f)"
         }
        ],
        "fontes": "documentação em português https://docs.python.org/pt-br/3/",
@@ -6267,15 +6745,133 @@
          "id": "B4.2:1fr8rr",
          "f": "Desfazer com segurança o que já foi enviado?",
          "v": "`git revert`"
+        },
+        {
+         "id": "B4.2:ys6aj",
+         "f": "O que é uma branch por dentro?",
+         "v": "uma etiqueta que aponta para um commit"
+        },
+        {
+         "id": "B4.2:bup13r",
+         "f": "Achar o commit que quebrou?",
+         "v": "git bisect"
+        },
+        {
+         "id": "B4.2:oh7o5w",
+         "f": "Levar só um commit para outra branch?",
+         "v": "git cherry-pick"
+        },
+        {
+         "id": "B4.2:7ox2l9",
+         "f": "Onde ficam as senhas de um fluxo do Actions?",
+         "v": "em Secrets"
         }
        ],
        "exercicios": [
         {
          "id": "B4.2:sb1sb1",
          "p": "Criar um repositório com README e resolver um conflito de propósito."
+        },
+        {
+         "id": "B4.2:1341yg9",
+         "p": "Entre 500 commits, quantos testes o bisect pede, no máximo?",
+         "r": "9. 2⁹ = 512."
+        },
+        {
+         "id": "B4.2:13vqkri",
+         "p": "Você deu reset --hard e perdeu um commit. Como recuperar?",
+         "r": "git reflog mostra o hash; git switch -c salvo HASH traz de volta."
+        },
+        {
+         "id": "B4.2:160u1b3",
+         "p": "Um colega já baixou a branch em que você quer fazer rebase. O que fazer?",
+         "r": "Não fazer rebase. Use merge, para não reescrever o que o outro tem."
+        },
+        {
+         "id": "B4.2:fr4qsi",
+         "p": "Um arquivo .env já foi enviado. Pôr no .gitignore resolve?",
+         "r": "Não. Tire com git rm --cached, e troque as senhas, porque o histórico guarda."
         }
        ],
        "fontes": "Pro Git, em português https://git-scm.com/book/pt-br/v2 · GitHub Skills https://skills.github.com/",
+       "depois": ""
+      },
+      {
+       "id": "B4.3",
+       "cod": "B4.3",
+       "nome": "Python avançado e testes",
+       "videos": [
+        {
+         "id": "AF8AKk9RYUQ"
+        },
+        {
+         "id": "aDS0tfCfUt0"
+        },
+        {
+         "id": "QVqx-ipVemk"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. É o que separa um script de uma ferramenta que outras pessoas usam.",
+       "checks": [],
+       "frase": "Python avançado é escrever código que lida com muito dado, avisa quando quebra e pode mudar sem medo.",
+       "cartoes": [
+        {
+         "id": "B4.3:1y82rjo",
+         "f": "O que `yield` faz?",
+         "v": "entrega um item e pausa a função"
+        },
+        {
+         "id": "B4.3:191r1sf",
+         "f": "@d sobre f é o mesmo que?",
+         "v": "f = d(f)"
+        },
+        {
+         "id": "B4.3:1l8drid",
+         "f": "Conta pesada em paralelo: threads ou processos?",
+         "v": "processos"
+        },
+        {
+         "id": "B4.3:1p3gi8c",
+         "f": "Por que não abrir pickle de estranhos?",
+         "v": "pode executar código"
+        },
+        {
+         "id": "B4.3:1ulal6k",
+         "f": "As três partes de um teste?",
+         "v": "preparar, agir e conferir"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B4.3:ml556z",
+         "p": "Um gerador já foi percorrido com sum(). O que devolve list() dele depois?",
+         "r": "Lista vazia. Ele já acabou."
+        },
+        {
+         "id": "B4.3:1b7bf69",
+         "p": "200 sites para baixar, cada um com 1 s de espera. asyncio ou processos?",
+         "r": "asyncio, porque o tempo é de espera de rede."
+        },
+        {
+         "id": "B4.3:1s7j1os",
+         "p": "Escreva um decorador que tenta de novo até 3 vezes se der erro.",
+         "r": "Laço de 3 voltas com try; devolve se der certo; na última, relança o erro com raise."
+        },
+        {
+         "id": "B4.3:1wwz36y",
+         "p": "Que casos você testaria em uma função que valida senha com no mínimo 12 caracteres?",
+         "r": "11, 12 e 13 caracteres, vazia, só espaços e com acento."
+        },
+        {
+         "id": "B4.3:hsu4fv",
+         "p": "O que está errado em subprocess.run(\"ping \" + host, shell=True)?",
+         "r": "Se host vier com ; ou &&, roda outro comando. Use lista de argumentos e valide o host."
+        }
+       ],
+       "fontes": "Python, em português https://docs.python.org/pt-br/3/ · pytest https://docs.pytest.org/",
        "depois": ""
       }
      ]
@@ -6333,12 +6929,57 @@
          "id": "B5.1:kskjvq",
          "f": "Travamento por excesso de troca de páginas?",
          "v": "thrashing"
+        },
+        {
+         "id": "B5.1:xo5a9y",
+         "f": "Um processo longo na frente atrasa todos: nome?",
+         "v": "efeito comboio"
+        },
+        {
+         "id": "B5.1:qgg7dk",
+         "f": "Página de 4 KiB usa quantos bits de deslocamento?",
+         "v": "12"
+        },
+        {
+         "id": "B5.1:wyh87o",
+         "f": "Namespaces e cgroups fazem o quê?",
+         "v": "limitam o que o processo vê e quanto usa"
+        },
+        {
+         "id": "B5.1:rixpeh",
+         "f": "Ver chamadas de sistema no Linux?",
+         "v": "strace"
         }
        ],
        "exercicios": [
         {
          "id": "B5.1:wkmqz3",
          "p": "Programa, processo e thread: qual a diferença?"
+        },
+        {
+         "id": "B5.1:16ny6u0",
+         "p": "Processos de 4, 3 e 5 ms chegam juntos. Espera média em FCFS e em SJF.",
+         "r": "FCFS: 0, 4, 7, média 3,67 ms. SJF: 0, 3, 7, média 3,33 ms."
+        },
+        {
+         "id": "B5.1:19plg3o",
+         "p": "Round-robin com fatia de 2 ms e processos A = 3 e B = 4 ms. Em que ordem terminam?",
+         "r": "A termina em 5 ms e B em 7 ms: A2, B2, A1, B2."
+        },
+        {
+         "id": "B5.1:1okc71s",
+         "p": "Páginas de 4 KiB: qual a página e o deslocamento de 0x51C4?",
+         "r": "Página 5, deslocamento 0x1C4."
+        },
+        {
+         "id": "B5.1:1xl57vs",
+         "p": "Thread 1 pega A e depois B; thread 2 pega B e depois A. Qual o risco e a correção?",
+         "r": "Deadlock. As duas devem pegar na mesma ordem."
+        },
+        {
+         "id": "B5.1:1dy6lo",
+         "p": "3 quadros, FIFO, acessos 1, 2, 3, 1, 4, 1. Quantas faltas de página?",
+         "r": "5. O 4 expulsa o 1, e o último 1 falta de novo."
         }
        ],
        "fontes": "Maziero, em português https://wiki.inf.ufpr.br/maziero/doku.php?id=socm:start · OSTEP https://pages.cs.wisc.edu/~remzi/OSTEP/",
@@ -6393,6 +7034,26 @@
          "id": "B5.2:18jpqw0",
          "f": "Onde ficam as configurações?",
          "v": "/etc"
+        },
+        {
+         "id": "B5.2:jtkgse",
+         "f": "Qual coluna do `free` mostra a memória que dá para usar?",
+         "v": "available"
+        },
+        {
+         "id": "B5.2:13jbao8",
+         "f": "O que faz o sticky bit em /tmp?",
+         "v": "só o dono apaga o próprio arquivo"
+        },
+        {
+         "id": "B5.2:vm4u40",
+         "f": "umask 027 dá que permissão a arquivos?",
+         "v": "640"
+        },
+        {
+         "id": "B5.2:61ilgm",
+         "f": "Portas escutando no Linux?",
+         "v": "`ss -tulpn`"
         }
        ],
        "exercicios": [
@@ -6405,9 +7066,112 @@
          "id": "B5.2:15vyo5m",
          "p": "Achar \"erro\" em todos os .log de uma pasta.",
          "r": "`grep -r --include=\"*.log\" erro .`"
+        },
+        {
+         "id": "B5.2:b84rlu",
+         "p": "`df -h` mostra espaço livre, mas nada grava. O que olhar?",
+         "r": "`df -i`: podem ter acabado os inodes."
+        },
+        {
+         "id": "B5.2:1t63ezf",
+         "p": "Escreva em octal: rwxr-x--x.",
+         "r": "751."
+        },
+        {
+         "id": "B5.2:2dca2h",
+         "p": "Conte quantos usuários usam /bin/bash.",
+         "r": "`grep -c '/bin/bash$' /etc/passwd`"
+        },
+        {
+         "id": "B5.2:1sifdl1",
+         "p": "Liste os 5 maiores itens de /var.",
+         "r": "`du -ah /var 2>/dev/null | sort -rh | head -5`"
+        },
+        {
+         "id": "B5.2:1chc0lz",
+         "p": "Um arquivo tem dono ana, grupo ti e permissão 640. Bia é do grupo ti. Ela consegue alterar?",
+         "r": "Não. O grupo só lê."
         }
        ],
        "fontes": "Linux Journey https://linuxjourney.com/",
+       "depois": ""
+      },
+      {
+       "id": "B5.3",
+       "cod": "B5.3",
+       "nome": "Shell script e servidor seguro",
+       "videos": [
+        {
+         "id": "cZ2KKR_9Tk0"
+        },
+        {
+         "id": "umzXgKVgSRQ"
+        },
+        {
+         "id": "JP5IL2YORVk"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado, com ligação direta com Blue Team e forense.",
+       "checks": [],
+       "frase": "o que você faz duas vezes no terminal vira script, e o que vira script precisa falhar em voz alta.",
+       "cartoes": [
+        {
+         "id": "B5.3:14p8gqb",
+         "f": "O que faz `set -u`?",
+         "v": "dá erro com variável que não existe"
+        },
+        {
+         "id": "B5.3:1gtesii",
+         "f": "Código de saída de sucesso?",
+         "v": "0"
+        },
+        {
+         "id": "B5.3:1p0tvot",
+         "f": "Por que aspas em \"$arquivo\"?",
+         "v": "para nomes com espaço"
+        },
+        {
+         "id": "B5.3:o1i6o3",
+         "f": "Primeiros dois ajustes do SSH?",
+         "v": "sem root e sem senha, só chave"
+        },
+        {
+         "id": "B5.3:18jelmh",
+         "f": "Por que mandar os logs para outra máquina?",
+         "v": "o invasor apaga os locais"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B5.3:hfm97e",
+         "p": "Quando roda `0 */6 * * *` no cron?",
+         "r": "À 0h, 6h, 12h e 18h."
+        },
+        {
+         "id": "B5.3:wkg5d0",
+         "p": "O que pode dar errado em `rm -rf $DIR/*` se DIR estiver vazia?",
+         "r": "Vira rm -rf /* e tenta apagar o sistema. Use set -u e aspas."
+        },
+        {
+         "id": "B5.3:jlxo76",
+         "p": "Um script funciona no terminal e falha no cron. Primeira suspeita?",
+         "r": "O PATH e a pasta atual são outros. Use caminhos completos."
+        },
+        {
+         "id": "B5.3:45bubi",
+         "p": "Escreva um teste: se a pasta $1 não existe, avise e saia com erro.",
+         "r": "`[[ -d \"$1\" ]] || { echo \"não existe\" >&2; exit 1; }`"
+        },
+        {
+         "id": "B5.3:8gcnh3",
+         "p": "Você mudou o sshd_config em um servidor remoto. O que faz antes de fechar a sessão?",
+         "r": "Confere com sshd -t, recarrega e testa um login novo em outra janela."
+        }
+       ],
+       "fontes": "ShellCheck https://www.shellcheck.net/ · Guia avançado de Bash https://tldp.org/LDP/abs/html/ · CIS Benchmarks https://www.cisecurity.org/cis-benchmarks",
        "depois": ""
       }
      ]
@@ -6476,6 +7240,26 @@
          "id": "B6.1:1ck3q0u",
          "f": "Pinga IP, mas não abre nome?",
          "v": "DNS"
+        },
+        {
+         "id": "B6.1:17rcbsa",
+         "f": "Duas rotas servem: qual ganha?",
+         "v": "a de prefixo mais longo"
+        },
+        {
+         "id": "B6.1:qsnayo",
+         "f": "Registro DNS de e-mail?",
+         "v": "MX"
+        },
+        {
+         "id": "B6.1:12s2crp",
+         "f": "O que limita uma conexão com latência alta?",
+         "v": "janela dividida pelo tempo de ida e volta"
+        },
+        {
+         "id": "B6.1:1n1k71b",
+         "f": "Ping funciona e a página trava: suspeita?",
+         "v": "MTU"
         }
        ],
        "exercicios": [
@@ -6488,6 +7272,31 @@
          "id": "B6.1:1h7gvil",
          "p": "Portas padrão de HTTP, HTTPS, SSH e DNS.",
          "r": "80, 443, 22 e 53"
+        },
+        {
+         "id": "B6.1:1ff2rm0",
+         "p": "Que rede tem o endereço 172.16.45.200/20?",
+         "r": "172.16.32.0/20. O bloco é de 16 no terceiro número."
+        },
+        {
+         "id": "B6.1:b4se3m",
+         "p": "Qual o menor bloco para 500 aparelhos?",
+         "r": "/23, com 510 úteis."
+        },
+        {
+         "id": "B6.1:1l8i23k",
+         "p": "Quantas sub-redes /27 cabem em um /24?",
+         "r": "8."
+        },
+        {
+         "id": "B6.1:165a40l",
+         "p": "Um site mudou de IP, e parte das pessoas ainda vai para o antigo. Por quê?",
+         "r": "O cache do DNS ainda não venceu. Depende do TTL."
+        },
+        {
+         "id": "B6.1:195uhb5",
+         "p": "Resuma 192.168.4.0/24, .5.0/24, .6.0/24 e .7.0/24 em uma rota.",
+         "r": "192.168.4.0/22."
         }
        ],
        "fontes": "Computer Networking, livro aberto https://www.computer-networking.info/",
@@ -6538,6 +7347,26 @@
          "id": "B6.2:60q4a2",
          "f": "Filtro para ver só DNS?",
          "v": "`dns`"
+        },
+        {
+         "id": "B6.2:8g85m4",
+         "f": "VLAN sozinha impede tráfego depois que há rota entre elas?",
+         "v": "não, falta regra de firewall"
+        },
+        {
+         "id": "B6.2:qtgg07",
+         "f": "Defesa contra DHCP falso?",
+         "v": "DHCP snooping"
+        },
+        {
+         "id": "B6.2:cj4r8x",
+         "f": "Vantagem do SAE no WPA3?",
+         "v": "impede testar senhas fora da rede"
+        },
+        {
+         "id": "B6.2:ef9dzo",
+         "f": "Muita retransmissão TCP indica?",
+         "v": "perda de pacotes"
         }
        ],
        "exercicios": [
@@ -6548,9 +7377,107 @@
         {
          "id": "B6.2:12w9cdy",
          "p": "Capturar uma consulta DNS no Wireshark: https://www.wireshark.org/learn"
+        },
+        {
+         "id": "B6.2:vpa3gl",
+         "p": "SYN-ACK volta em 10 ms, mas a página só começa em 3 s. Rede ou servidor?",
+         "r": "Servidor. A rede respondeu rápido."
+        },
+        {
+         "id": "B6.2:jv1ntx",
+         "p": "Dois PCs na VLAN 10, em switches diferentes, não se falam. O que conferir primeiro?",
+         "r": "Se o link entre os switches é tronco e permite a VLAN 10."
+        },
+        {
+         "id": "B6.2:bmyzwb",
+         "p": "Filtro do Wireshark para tráfego do 10.0.0.5 na porta 443.",
+         "r": "`ip.addr == 10.0.0.5 && tcp.port == 443`"
+        },
+        {
+         "id": "B6.2:1hdxby1",
+         "p": "Três pontos de Wi-Fi vizinhos em 2,4 GHz: que canais usar?",
+         "r": "1, 6 e 11."
         }
        ],
        "fontes": "",
+       "depois": ""
+      },
+      {
+       "id": "B6.3",
+       "cod": "B6.3",
+       "nome": "Roteamento, IPv6 e redes de empresa",
+       "videos": [
+        {
+         "id": "4lT0XxgtMok"
+        },
+        {
+         "id": "2EK9bCkgVI8"
+        },
+        {
+         "id": "qNgA8vTHfgQ"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Ajuda em perícia de rede e em nuvem.",
+       "checks": [],
+       "frase": "a internet é um acordo entre milhares de redes, e o BGP é onde elas dizem por onde passar.",
+       "cartoes": [
+        {
+         "id": "B6.3:1a5jbwz",
+         "f": "Protocolo de rota entre provedores?",
+         "v": "BGP"
+        },
+        {
+         "id": "B6.3:7uh5pa",
+         "f": "OSPF usa que algoritmo?",
+         "v": "Dijkstra"
+        },
+        {
+         "id": "B6.3:1bg5kga",
+         "f": "Faixa IPv6 só da rede local?",
+         "v": "fe80::/10"
+        },
+        {
+         "id": "B6.3:7tobuf",
+         "f": "Com CGNAT, o que pedir além do IP?",
+         "v": "porta de origem e horário com fuso"
+        },
+        {
+         "id": "B6.3:z1pf9h",
+         "f": "O que o RPKI protege?",
+         "v": "quem pode anunciar cada bloco de endereços"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B6.3:1p3exfr",
+         "p": "Encurte 2001:0db8:0000:0042:0000:0000:0000:00ab.",
+         "r": "2001:db8:0:42::ab."
+        },
+        {
+         "id": "B6.3:159vd6t",
+         "p": "PC 1 consegue mandar pacotes a PC 2 em outra rede, mas a resposta não chega. Causa comum?",
+         "r": "Falta a rota de volta no roteador do outro lado."
+        },
+        {
+         "id": "B6.3:5clttl",
+         "p": "Regras: primeira, liberar tudo da rede interna; segunda, bloquear 10.0.0.7. O 10.0.0.7 fica bloqueado?",
+         "r": "Não. A primeira já libera. Inverta a ordem."
+        },
+        {
+         "id": "B6.3:kocb82",
+         "p": "O traceroute mostra * no salto 5 e responde nos saltos 6 e 7. Há defeito no 5?",
+         "r": "Não necessariamente. Ele só não responde ao teste, mas encaminha."
+        },
+        {
+         "id": "B6.3:1j9zq7d",
+         "p": "Um serviço tem regra de firewall só para IPv4. Que teste você faz?",
+         "r": "Tentar acessar pelo endereço IPv6 de fora da rede."
+        }
+       ],
+       "fontes": "Computer Networking, livro aberto https://www.computer-networking.info/ · Cloudflare, o que é BGP https://www.cloudflare.com/learning/security/glossary/what-is-bgp/",
        "depois": ""
       }
      ]
@@ -6609,6 +7536,26 @@
          "id": "B7.1:cmiuf4",
          "f": "Tipo para dinheiro?",
          "v": "DECIMAL"
+        },
+        {
+         "id": "B7.1:w01i8n",
+         "f": "Por que repetir o preço no item do pedido?",
+         "v": "para a venda antiga não mudar"
+        },
+        {
+         "id": "B7.1:w6qrsc",
+         "f": "ON DELETE CASCADE faz o quê?",
+         "v": "apaga os filhos junto"
+        },
+        {
+         "id": "B7.1:jgy2vz",
+         "f": "CPF como chave primária: bom?",
+         "v": "não, use id e CPF único"
+        },
+        {
+         "id": "B7.1:1rc43qh",
+         "f": "Tirar uma coluna sem parar o sistema: última etapa?",
+         "v": "apagar a coluna antiga"
         }
        ],
        "exercicios": [
@@ -6616,6 +7563,31 @@
          "id": "B7.1:4a0vye",
          "p": "Modele alunos, cursos e matrículas.",
          "r": "3 tabelas; matrícula tem as duas chaves estrangeiras"
+        },
+        {
+         "id": "B7.1:1b15hbg",
+         "p": "Livros podem ter vários autores, e autores, vários livros. Que tabelas?",
+         "r": "livro, autor e livro_autor, com as duas chaves."
+        },
+        {
+         "id": "B7.1:196dvjf",
+         "p": "Em matrícula(aluno_id, curso_id, nome_curso), que forma normal falha?",
+         "r": "A 2ª: nome_curso depende só de curso_id."
+        },
+        {
+         "id": "B7.1:4t11ht",
+         "p": "Em cliente(id, cep, cidade), que forma normal falha?",
+         "r": "A 3ª: cidade depende do cep."
+        },
+        {
+         "id": "B7.1:2vlivh",
+         "p": "Escreva uma regra que impeça nota fora de 0 a 10.",
+         "r": "CHECK (nota BETWEEN 0 AND 10)"
+        },
+        {
+         "id": "B7.1:13492od",
+         "p": "Um funcionário tem um chefe, que também é funcionário. Como modelar?",
+         "r": "Coluna chefe_id que aponta para a própria tabela e aceita vazio."
         }
        ],
        "fontes": "",
@@ -6675,6 +7647,26 @@
          "id": "B7.2:3f3f79",
          "f": "ACID?",
          "v": "atomicidade, consistência, isolamento, durabilidade"
+        },
+        {
+         "id": "B7.2:1lpwycv",
+         "f": "Filtro da tabela da direita no LEFT JOIN vai onde?",
+         "v": "no ON"
+        },
+        {
+         "id": "B7.2:h8ldfp",
+         "f": "Perigo do NOT IN?",
+         "v": "um NULL na lista zera o resultado"
+        },
+        {
+         "id": "B7.2:qhdwj7",
+         "f": "RANK com empate no primeiro?",
+         "v": "1, 1, 3"
+        },
+        {
+         "id": "B7.2:wv4cfb",
+         "f": "Índice (a, b) ajuda filtro só em b?",
+         "v": "pouco ou nada"
         }
        ],
        "exercicios": [
@@ -6687,9 +7679,115 @@
          "id": "B7.2:i93cfx",
          "p": "Cursos com mais de 10 alunos.",
          "r": "GROUP BY com HAVING COUNT(*) > 10"
+        },
+        {
+         "id": "B7.2:1efah51",
+         "p": "Ache e-mails repetidos em cliente.",
+         "r": "SELECT email, COUNT(*) FROM cliente GROUP BY email HAVING COUNT(*) > 1"
+        },
+        {
+         "id": "B7.2:1a4p5ge",
+         "p": "Clientes que nunca compraram, sem usar NOT IN.",
+         "r": "SELECT * FROM cliente c WHERE NOT EXISTS (SELECT 1 FROM venda v WHERE v.cliente_id = c.id)"
+        },
+        {
+         "id": "B7.2:jrp568",
+         "p": "Tabela com 10 linhas, 3 com telefone NULL. COUNT(*) e COUNT(telefone)?",
+         "r": "10 e 7."
+        },
+        {
+         "id": "B7.2:sl3oen",
+         "p": "Segundo maior salário distinto.",
+         "r": "SELECT MAX(salario) FROM func WHERE salario < (SELECT MAX(salario) FROM func)"
+        },
+        {
+         "id": "B7.2:zfvohn",
+         "p": "Média móvel de 7 dias em vendas_dia.",
+         "r": "AVG(total) OVER (ORDER BY dia ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)"
         }
        ],
        "fontes": "PostgreSQL https://www.postgresql.org/docs/current/tutorial.html · Use The Index, Luke https://use-the-index-luke.com/ · SQLBolt https://sqlbolt.com/",
+       "depois": ""
+      },
+      {
+       "id": "B7.3",
+       "cod": "B7.3",
+       "nome": "Banco por dentro: índices, concorrência e NoSQL",
+       "videos": [
+        {
+         "id": "1JBqEcmTlh0"
+        }
+       ],
+       "extras": [
+        {
+         "id": "G8wDjV0N9tk",
+         "nota": "em inglês"
+        },
+        {
+         "id": "P7EUFtjeAmI",
+         "nota": "em inglês"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Os exemplos são do PostgreSQL.",
+       "checks": [],
+       "frase": "banco rápido é o que lê poucas páginas do disco, e banco correto é o que aguenta duas pessoas ao mesmo tempo.",
+       "cartoes": [
+        {
+         "id": "B7.3:sshwms",
+         "f": "Seq Scan é sempre ruim?",
+         "v": "não, é certo quando se lê boa parte da tabela"
+        },
+        {
+         "id": "B7.3:1ejwfln",
+         "f": "1 consulta mais 1 por item: nome do problema?",
+         "v": "N + 1"
+        },
+        {
+         "id": "B7.3:1gto0ft",
+         "f": "Isolamento padrão do PostgreSQL?",
+         "v": "Read Committed"
+        },
+        {
+         "id": "B7.3:122ap4l",
+         "f": "O que o MVCC faz ao alterar uma linha?",
+         "v": "cria uma versão nova"
+        },
+        {
+         "id": "B7.3:gb7z2z",
+         "f": "Para que serve o WAL?",
+         "v": "refazer depois de uma queda"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B7.3:h58j0c",
+         "p": "WHERE LOWER(email) = 'a@b.com' está lento, com índice em email. O que fazer?",
+         "r": "Criar índice em LOWER(email)."
+        },
+        {
+         "id": "B7.3:1fd86p3",
+         "p": "Dois caixas leem saldo 100 e cada um saca 30, gravando 70. Que fenômeno é, e como evitar?",
+         "r": "Atualização perdida. UPDATE conta SET saldo = saldo - 30 WHERE id = 1 AND saldo >= 30."
+        },
+        {
+         "id": "B7.3:1xv7mk",
+         "p": "O plano estima 10 linhas e vêm 2 milhões. Primeiro passo?",
+         "r": "ANALYZE na tabela, para atualizar as estatísticas."
+        },
+        {
+         "id": "B7.3:5z4pty",
+         "p": "Regra: sempre um médico de plantão. Dois saem ao mesmo tempo, cada um vendo o outro ativo. Que nível impede?",
+         "r": "Serializable. É escrita enviesada."
+        },
+        {
+         "id": "B7.3:f9uymu",
+         "p": "Log com 500 milhões de linhas, gravado em ordem de data. Que índice pequeno ajuda na busca por período?",
+         "r": "BRIN na data."
+        }
+       ],
+       "fontes": "PostgreSQL, concorrência https://www.postgresql.org/docs/current/mvcc.html · Use The Index, Luke https://use-the-index-luke.com/",
        "depois": ""
       }
      ]
@@ -6751,6 +7849,26 @@
          "id": "B8.1:x3i0ty",
          "f": "PUT é idempotente?",
          "v": "sim"
+        },
+        {
+         "id": "B8.1:1s7e2vd",
+         "f": "`fetch` dá erro sozinho num 404?",
+         "v": "não, é preciso conferir r.ok"
+        },
+        {
+         "id": "B8.1:xo3tv0",
+         "f": "`no-cache` e `no-store`?",
+         "v": "pergunta antes de usar; não guarda"
+        },
+        {
+         "id": "B8.1:eivz5r",
+         "f": "Por que ligar `label` ao campo?",
+         "v": "acessibilidade e área de toque"
+        },
+        {
+         "id": "B8.1:uixuzj",
+         "f": "Paginar milhões de itens?",
+         "v": "por cursor"
         }
        ],
        "exercicios": [
@@ -6762,9 +7880,104 @@
         {
          "id": "B8.1:79t62z",
          "p": "Página que lista dados de uma API pública."
+        },
+        {
+         "id": "B8.1:18oc8ve",
+         "p": "Que código devolver: criei um aluno; e-mail já cadastrado; corpo sem o campo nome?",
+         "r": "201, 409 e 400."
+        },
+        {
+         "id": "B8.1:14yr8m8",
+         "p": "Desenhe as rotas REST para listar, ver, criar, alterar parte e apagar livros.",
+         "r": "GET /livros, GET /livros/5, POST /livros, PATCH /livros/5, DELETE /livros/5."
+        },
+        {
+         "id": "B8.1:2s86cw",
+         "p": "`#menu a` e `.link` dão cores diferentes ao mesmo elemento. Quem ganha?",
+         "r": "`#menu a`, porque tem um id."
+        },
+        {
+         "id": "B8.1:1vuk2j6",
+         "p": "Um botão manda o pedido duas vezes quando o usuário clica rápido. Como evitar cobrar duas vezes?",
+         "r": "Desligar o botão e, no servidor, usar uma chave de idempotência por pedido."
         }
        ],
        "fontes": "MDN, em português https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+       "depois": ""
+      },
+      {
+       "id": "B8.2",
+       "cod": "B8.2",
+       "nome": "Web avançada: sessão, segurança e desempenho",
+       "videos": [
+        {
+         "id": "FHgkEnInWh4"
+        },
+        {
+         "id": "vF0zG5tHlrc"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Continua no Blue Team, em segurança de aplicações.",
+       "checks": [],
+       "frase": "a parte difícil da web não é a tela, é saber quem está pedindo e o que essa pessoa pode fazer.",
+       "cartoes": [
+        {
+         "id": "B8.2:18dxtha",
+         "f": "Os dados de um JWT são secretos?",
+         "v": "não, só assinados"
+        },
+        {
+         "id": "B8.2:nyosnd",
+         "f": "Trocar o id na URL e ver dado alheio?",
+         "v": "IDOR"
+        },
+        {
+         "id": "B8.2:1yegt3g",
+         "f": "O que roda antes: promessa ou setTimeout 0?",
+         "v": "promessa"
+        },
+        {
+         "id": "B8.2:f8x70f",
+         "f": "OAuth e OpenID Connect?",
+         "v": "autorização e identidade"
+        },
+        {
+         "id": "B8.2:vy57g3",
+         "f": "Como guardar senha?",
+         "v": "Argon2id ou bcrypt"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B8.2:lybqg1",
+         "p": "Em que ordem sai: log A; setTimeout com B; promessa com C; log D?",
+         "r": "A, D, C, B."
+        },
+        {
+         "id": "B8.2:1gnxomk",
+         "p": "A rota GET /notas/88 confere se há login, mas não de quem é a nota. Que falha é?",
+         "r": "IDOR. Falta conferir o dono."
+        },
+        {
+         "id": "B8.2:b9xxm3",
+         "p": "Um comentário com <script> roda na tela de outros usuários. Nome e correção.",
+         "r": "XSS armazenado. Escapar na saída e usar CSP."
+        },
+        {
+         "id": "B8.2:af6y7b",
+         "p": "Um usuário foi demitido, e o JWT dele vale 24 h. Qual o problema, e como melhorar?",
+         "r": "Ele continua entrando. Vida curta, renovação cancelável ou lista de bloqueio."
+        },
+        {
+         "id": "B8.2:oim6vh",
+         "p": "Imagens fazem o texto pular enquanto a página carrega. Que medida piora, e como corrigir?",
+         "r": "CLS. Informar largura e altura das imagens."
+        }
+       ],
+       "fontes": "OWASP Cheat Sheets https://cheatsheetseries.owasp.org/ · web.dev, Core Web Vitals https://web.dev/articles/vitals",
        "depois": ""
       }
      ]
@@ -6838,15 +8051,141 @@
          "id": "B9.1:ynrdxi",
          "f": "Base da pirâmide?",
          "v": "testes unitários"
+        },
+        {
+         "id": "B9.1:rfl145",
+         "f": "Aceita de 18 a 65: que valores testar?",
+         "v": "17, 18, 65 e 66"
+        },
+        {
+         "id": "B9.1:49mjdx",
+         "f": "Stub e mock?",
+         "v": "resposta pronta; confere a chamada"
+        },
+        {
+         "id": "B9.1:7ibjcn",
+         "f": "O que é refatorar?",
+         "v": "mudar a forma sem mudar o resultado"
+        },
+        {
+         "id": "B9.1:b0hm1m",
+         "f": "Comentário bom explica o quê?",
+         "v": "o porquê"
         }
        ],
        "exercicios": [
         {
          "id": "B9.1:14fk1zt",
          "p": "Escreva 3 requisitos funcionais e 2 não funcionais do Lunário."
+        },
+        {
+         "id": "B9.1:1x0yedp",
+         "p": "\"O sistema deve ser fácil de usar.\" Reescreva para dar para testar.",
+         "r": "Exemplo: 9 em 10 pessoas novas criam a primeira tarefa em até 1 minuto, sem ajuda."
+        },
+        {
+         "id": "B9.1:z6vtbv",
+         "p": "Escreva o critério de aceite de \"recuperar senha\".",
+         "r": "Dado que tenho conta, quando peço a recuperação, então recebo um link que vale 30 minutos e uma vez só."
+        },
+        {
+         "id": "B9.1:13injxy",
+         "p": "Estimativas 1, 3 e 11 dias. Qual o valor ponderado?",
+         "r": "4 dias. (1 + 12 + 11)/6."
+        },
+        {
+         "id": "B9.1:1fgzr5i",
+         "p": "Um código tem if tipo == \"pix\", \"cartao\", \"boleto\" em cinco lugares. Que padrão ajuda?",
+         "r": "Strategy: uma classe por forma de pagamento."
+        },
+        {
+         "id": "B9.1:1spoyif",
+         "p": "Cobertura de 95% garante qualidade?",
+         "r": "Não. Diz que a linha rodou, não que o resultado foi conferido."
         }
        ],
        "fontes": "SWEBOK https://www.computer.org/education/bodies-of-knowledge/software-engineering/v4 · Refactoring Guru, em português https://refactoring.guru/pt-br/design-patterns",
+       "depois": ""
+      },
+      {
+       "id": "B9.2",
+       "cod": "B9.2",
+       "nome": "Arquitetura e sistemas distribuídos",
+       "videos": [
+        {
+         "id": "128N3j5RFD8"
+        },
+        {
+         "id": "dQEt8uE63bU"
+        },
+        {
+         "id": "DQzstYrZwCA"
+        },
+        {
+         "id": "28kqe1-pCFg"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado a especialista. Não é preciso para a prova.",
+       "checks": [],
+       "frase": "em um sistema distribuído, a pergunta não é se algo vai falhar, e sim o que acontece com o resto quando falhar.",
+       "cartoes": [
+        {
+         "id": "B9.2:1ggr4vx",
+         "f": "Sem resposta: dá para saber se o pedido foi feito?",
+         "v": "não"
+        },
+        {
+         "id": "B9.2:6z64b5",
+         "f": "Como repetir sem cobrar duas vezes?",
+         "v": "id único e idempotência"
+        },
+        {
+         "id": "B9.2:l79lko",
+         "f": "CAP: a escolha acontece quando?",
+         "v": "quando a rede se parte"
+        },
+        {
+         "id": "B9.2:5l1xva",
+         "f": "Raft com 5 nós aguenta quantas quedas?",
+         "v": "2"
+        },
+        {
+         "id": "B9.2:1egnfad",
+         "f": "Gravar no banco e publicar evento sem perder nenhum?",
+         "v": "outbox"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B9.2:1a0ykrn",
+         "p": "Um site depende de 4 serviços em série, cada um com 99,9%. Qual a disponibilidade?",
+         "r": "Cerca de 99,6%. 0,999⁴."
+        },
+        {
+         "id": "B9.2:imk602",
+         "p": "5 milhões de pedidos por dia dão quantos por segundo, em média? E no pico de 5 vezes?",
+         "r": "Cerca de 58 e 290."
+        },
+        {
+         "id": "B9.2:1l0s3fj",
+         "p": "Um consumidor recebeu a mesma mensagem duas vezes e mandou dois e-mails. Correção?",
+         "r": "Guardar o id das mensagens já tratadas e ignorar a repetida."
+        },
+        {
+         "id": "B9.2:1q77wyw",
+         "p": "Carrinho de compras durante queda de rede entre regiões: consistência ou disponibilidade?",
+         "r": "Em geral, disponibilidade: aceitar e juntar depois. O pagamento é que pede consistência."
+        },
+        {
+         "id": "B9.2:llp76y",
+         "p": "Por que 4 nós não são melhores que 3 em um grupo Raft?",
+         "r": "A maioria de 4 é 3, então também aguenta só 1 queda."
+        }
+       ],
+       "fontes": "The System Design Primer https://github.com/donnemartin/system-design-primer · Google SRE, livro aberto https://sre.google/books/ · Raft, animação https://raft.github.io/",
        "depois": ""
       }
      ]
@@ -6896,6 +8235,26 @@
          "id": "B10.1:16iepfz",
          "f": "Pearson 0 garante que não há relação?",
          "v": "não"
+        },
+        {
+         "id": "B10.1:47pgao",
+         "f": "p95 de 900 ms?",
+         "v": "5% dos pedidos demoram mais que isso"
+        },
+        {
+         "id": "B10.1:6mkdg5",
+         "f": "Cauda à direita: média ou mediana maior?",
+         "v": "a média, em geral"
+        },
+        {
+         "id": "B10.1:15vsk0b",
+         "f": "Ganha em cada grupo e perde no total?",
+         "v": "paradoxo de Simpson"
+        },
+        {
+         "id": "B10.1:gq1fdp",
+         "f": "Correlação sobre posições?",
+         "v": "Spearman"
         }
        ],
        "exercicios": [
@@ -6903,6 +8262,31 @@
          "id": "B10.1:kmua88",
          "p": "Média e mediana de 1, 2, 3, 4 e 90.",
          "r": "20 e 3"
+        },
+        {
+         "id": "B10.1:1epih2x",
+         "p": "Dados 2, 4, 6, 8, 10. Calcule média, variância populacional e desvio.",
+         "r": "6, 8 e cerca de 2,83."
+        },
+        {
+         "id": "B10.1:1iwfzgi",
+         "p": "Tirei 7 em uma prova de média 5 e desvio 1, e 8 em outra de média 7 e desvio 2. Em qual fui melhor em relação à turma?",
+         "r": "Na primeira: z = 2 contra z = 0,5."
+        },
+        {
+         "id": "B10.1:mcx8ag",
+         "p": "Somo 10 a todos os dados. O que muda na média e no desvio? E se multiplico por 3?",
+         "r": "A média sobe 10 e o desvio não muda. Com 3, os dois triplicam."
+        },
+        {
+         "id": "B10.1:e7lgq2",
+         "p": "Qual a chance teórica de o primeiro dígito ser 2, em Benford?",
+         "r": "Cerca de 17,6%. log₁₀(1,5)."
+        },
+        {
+         "id": "B10.1:2fzojm",
+         "p": "A média de 9 números é 20. Entra o número 40. Qual a nova média?",
+         "r": "22. (180 + 40)/10."
         }
        ],
        "fontes": "",
@@ -6953,6 +8337,26 @@
          "id": "B10.2:1dodbx1",
          "f": "0 falhas em 30: limite superior aproximado?",
          "v": "10%"
+        },
+        {
+         "id": "B10.2:1q6o7dh",
+         "f": "Dois modelos nas mesmas perguntas: que teste?",
+         "v": "McNemar"
+        },
+        {
+         "id": "B10.2:l53mq3",
+         "f": "Intervalo para a mediana sem fórmula?",
+         "v": "bootstrap"
+        },
+        {
+         "id": "B10.2:1vpgnqc",
+         "f": "Poisson de média λ: chance de zero?",
+         "v": "e^(−λ)"
+        },
+        {
+         "id": "B10.2:1023qpm",
+         "f": "Mesmas pessoas antes e depois?",
+         "v": "teste pareado"
         }
        ],
        "exercicios": [
@@ -6960,9 +8364,117 @@
          "id": "B10.2:fy6htl",
          "p": "1% tem a doença; o teste acerta 99% dos doentes e dá falso positivo em 5% dos saudáveis. Deu positivo: qual a chance de ter?",
          "r": "cerca de 17%"
+        },
+        {
+         "id": "B10.2:1hjz906",
+         "p": "Amostra de 64, média 50, desvio 16. IC de 95% da média.",
+         "r": "De 46,08 a 53,92. Erro padrão 2."
+        },
+        {
+         "id": "B10.2:xntcdx",
+         "p": "2% das conexões são ataques. O alarme pega 95% deles e dispara em 3% das normais. Se disparou, qual a chance de ser ataque?",
+         "r": "Cerca de 39%. 0,019/(0,019 + 0,0294)."
+        },
+        {
+         "id": "B10.2:7ysybb",
+         "p": "Um site recebe 2 pedidos por segundo, em média. Chance de um segundo sem nenhum?",
+         "r": "Cerca de 13,5%. e⁻²."
+        },
+        {
+         "id": "B10.2:lok685",
+         "p": "Quanto aumentar a amostra para o erro cair a um terço?",
+         "r": "9 vezes."
+        },
+        {
+         "id": "B10.2:1t836zs",
+         "p": "0 ataques bem-sucedidos em 100 tentativas. Limite superior aproximado da taxa, com 95%?",
+         "r": "3%. Regra dos três."
         }
        ],
        "fontes": "Khan Academy https://pt.khanacademy.org/math/statistics-probability · OpenIntro Statistics https://www.openintro.org/book/os/",
+       "depois": ""
+      },
+      {
+       "id": "B10.3",
+       "cod": "B10.3",
+       "nome": "Estatística para pesquisa",
+       "videos": [
+        {
+         "id": "S3V5qJ1bxhk"
+        },
+        {
+         "id": "AkmyfLc-EOs"
+        },
+        {
+         "id": "FZHqrVyc104"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. É o que dá peso à avaliação de um experimento no mestrado.",
+       "checks": [],
+       "frase": "a análise se decide antes de ver os dados; depois, qualquer história parece convincente.",
+       "cartoes": [
+        {
+         "id": "B10.3:1okrf1c",
+         "f": "Amostra por grupo para d = 0,5, com poder de 80%?",
+         "v": "cerca de 64"
+        },
+        {
+         "id": "B10.3:1svuici",
+         "f": "De 40% para 10%: em pontos percentuais?",
+         "v": "30"
+        },
+        {
+         "id": "B10.3:kx2074",
+         "f": "Controlar por uma colisora faz o quê?",
+         "v": "cria relação falsa"
+        },
+        {
+         "id": "B10.3:1xesta6",
+         "f": "κ = 0 quer dizer?",
+         "v": "concordância igual à do acaso"
+        },
+        {
+         "id": "B10.3:1b80059",
+         "f": "Quando escrever a hipótese?",
+         "v": "antes de ver os dados"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "B10.3:mmi6q8",
+         "p": "Quantas respostas para estimar uma proporção com margem de 3 pontos, no pior caso?",
+         "r": "Cerca de 1.068. 1,96² · 0,25/0,03²."
+        },
+        {
+         "id": "B10.3:1aq8c1v",
+         "p": "Dois avaliadores concordam em 90%, com 70% esperado por acaso. Qual o kappa?",
+         "r": "Cerca de 0,67. 0,2/0,3."
+        },
+        {
+         "id": "B10.3:40gtgq",
+         "p": "Quatro testes deram p = 0,010, 0,020, 0,030 e 0,040. Quais passam em Holm, com α de 5%?",
+         "r": "Só o primeiro. 0,010 < 0,0125; 0,020 > 0,0167, e para."
+        },
+        {
+         "id": "B10.3:n7pyhu",
+         "p": "Priori Beta(1, 1) e 8 sucessos em 10. Qual a média da posterior?",
+         "r": "0,75. 9/12."
+        },
+        {
+         "id": "B10.3:1dkfo59",
+         "p": "Comparei dois modelos em 20 perguntas, 5 vezes cada. Posso dizer que n = 100?",
+         "r": "Não. As repetições da mesma pergunta não são independentes. São 20 perguntas."
+        },
+        {
+         "id": "B10.3:majsj2",
+         "p": "Um efeito de d = 0,25 pede quantas pessoas por grupo, pela regra rápida?",
+         "r": "256. 16/0,0625."
+        }
+       ],
+       "fontes": "OpenIntro Statistics https://www.openintro.org/book/os/ · Statistics Done Wrong https://www.statisticsdonewrong.com/",
        "depois": ""
       }
      ]
@@ -7028,6 +8540,26 @@
          "id": "I1.1:17aitu8",
          "f": "Usar informação do futuro?",
          "v": "vazamento"
+        },
+        {
+         "id": "I1.1:9rxncv",
+         "f": "Treino e validação com erro alto e parecido: mais dados resolvem?",
+         "v": "não, o modelo é simples demais"
+        },
+        {
+         "id": "I1.1:p8ltkj",
+         "f": "Erro se divide em quê?",
+         "v": "viés, variância e ruído"
+        },
+        {
+         "id": "I1.1:19bd5mc",
+         "f": "Coluna que só existe depois do evento: usar?",
+         "v": "não, é vazamento"
+        },
+        {
+         "id": "I1.1:1wmyyie",
+         "f": "Para que serve o DummyClassifier?",
+         "v": "dar a baseline"
         }
        ],
        "exercicios": [
@@ -7035,6 +8567,26 @@
          "id": "I1.1:uj1r7p",
          "p": "Prever o preço de um imóvel é o quê?",
          "r": "regressão"
+        },
+        {
+         "id": "I1.1:1y5c251",
+         "p": "Separar clientes em grupos, sem saber quais: que tipo de aprendizado?",
+         "r": "Não supervisionado, agrupamento."
+        },
+        {
+         "id": "I1.1:15vqqm1",
+         "p": "95% das transações são normais. Um modelo com 95% de acurácia é bom?",
+         "r": "Não dá para dizer. A baseline \"sempre normal\" também faz 95%."
+        },
+        {
+         "id": "I1.1:1t8fdcu",
+         "p": "Prever nota final usando \"conceito aprovado ou reprovado\". Qual o erro?",
+         "r": "Vazamento: o conceito é calculado a partir da nota."
+        },
+        {
+         "id": "I1.1:1y8lqam",
+         "p": "Treino 99%, validação 70%. O que tentar?",
+         "r": "Simplificar ou regularizar o modelo, mais dados, menos atributos."
         }
        ],
        "fontes": "Google ML Crash Course https://developers.google.com/machine-learning/crash-course · Domingos (2012), \"A Few Useful Things to Know About Machine Learning\", Communications of the ACM",
@@ -7097,12 +8649,57 @@
          "id": "I1.2:w79tnk",
          "f": "Árvore precisa de escala?",
          "v": "não"
+        },
+        {
+         "id": "I1.2:9q0qkv",
+         "f": "Gini de um nó puro?",
+         "v": "0"
+        },
+        {
+         "id": "I1.2:10nozej",
+         "f": "Aumentar árvores em random forest causa sobreajuste?",
+         "v": "em geral, não"
+        },
+        {
+         "id": "I1.2:ty062m",
+         "f": "Peso w na logística multiplica as chances por?",
+         "v": "e^w"
+        },
+        {
+         "id": "I1.2:1c4wh8a",
+         "f": "γ grande no RBF tende a?",
+         "v": "sobreajuste"
         }
        ],
        "exercicios": [
         {
          "id": "I1.2:12lqysl",
          "p": "Treinar uma árvore no conjunto Iris e desenhá-la."
+        },
+        {
+         "id": "I1.2:fnuuf6",
+         "p": "Gini de um nó com 5 e 5.",
+         "r": "0,5."
+        },
+        {
+         "id": "I1.2:1jxwet7",
+         "p": "Em ŷ = 50 + 3x, quanto muda a previsão se x sobe 4?",
+         "r": "Sobe 12."
+        },
+        {
+         "id": "I1.2:1wwps92",
+         "p": "Atributos \"renda em reais\" e \"idade\" no K-NN, sem escala. O que acontece?",
+         "r": "A renda domina a distância. Padronize."
+        },
+        {
+         "id": "I1.2:14orpvi",
+         "p": "σ(0) e σ(2) valem quanto?",
+         "r": "0,5 e cerca de 0,88."
+        },
+        {
+         "id": "I1.2:1ys4nsn",
+         "p": "Uma palavra nunca vista em spam zera a conta do Naive Bayes. Correção?",
+         "r": "Suavização de Laplace: somar 1 às contagens."
         }
        ],
        "fontes": "scikit-learn https://scikit-learn.org/stable/user_guide.html · An Introduction to Statistical Learning https://www.statlearning.com/ · Breiman (2001), \"Random Forests\", Machine Learning",
@@ -7155,6 +8752,26 @@
          "id": "I2.1:53tbdx",
          "f": "Quantas vezes se usa o teste?",
          "v": "uma"
+        },
+        {
+         "id": "I2.1:1fe19s8",
+         "f": "AUC é a chance de quê?",
+         "v": "um positivo receber nota maior que um negativo"
+        },
+        {
+         "id": "I2.1:1d93si0",
+         "f": "Ataque fica mais raro: o que acontece com a precisão?",
+         "v": "cai"
+        },
+        {
+         "id": "I2.1:h8hudc",
+         "f": "Média que trata igual classe rara e comum?",
+         "v": "macro"
+        },
+        {
+         "id": "I2.1:3ijdbg",
+         "f": "A equipe só vê 100 alertas: que medida?",
+         "v": "precisão em 100"
         }
        ],
        "exercicios": [
@@ -7162,6 +8779,31 @@
          "id": "I2.1:1f5zmo7",
          "p": "1% dos e-mails é golpe e o modelo diz \"não é\" sempre. Acurácia e recall?",
          "r": "99% e 0%"
+        },
+        {
+         "id": "I2.1:yzubt9",
+         "p": "VP = 30, FP = 10, FN = 20, VN = 940. Precisão, recall e F1.",
+         "r": "75%, 60% e cerca de 66,7%."
+        },
+        {
+         "id": "I2.1:ogow27",
+         "p": "Erros de previsão: 2, −1, 3, −6. MAE e RMSE.",
+         "r": "3 e cerca de 3,54."
+        },
+        {
+         "id": "I2.1:1njvzxx",
+         "p": "Modelo A: AUC 0,90 ± 0,03. B: 0,91 ± 0,03. B é melhor?",
+         "r": "Não dá para afirmar. A diferença é menor que a variação."
+        },
+        {
+         "id": "I2.1:rowewm",
+         "p": "Você tem vários exames por paciente. Como separar treino e teste?",
+         "r": "Por paciente, com GroupKFold."
+        },
+        {
+         "id": "I2.1:128w0bk",
+         "p": "Falso alarme custa 10 e perder um caso custa 90. A partir de que probabilidade vale alertar?",
+         "r": "10%. p · 90 > (1 − p) · 10."
         }
        ],
        "fontes": "Saito e Rehmsmeier (2015), sobre curvas de precisão-recall em dados desbalanceados, PLOS ONE",
@@ -7219,15 +8861,130 @@
          "id": "I2.2:uzqjii",
          "f": "O que mais ensina na avaliação?",
          "v": "ler os erros"
+        },
+        {
+         "id": "I2.2:k0emq8",
+         "f": "Faltou por causa do próprio valor: o que criar?",
+         "v": "uma coluna avisando que faltava"
+        },
+        {
+         "id": "I2.2:ivb289",
+         "f": "Duas colunas iguais na importância por permutação?",
+         "v": "parecem menos importantes do que são"
+        },
+        {
+         "id": "I2.2:3kzdgd",
+         "f": "SHAP explica o mundo ou o modelo?",
+         "v": "o modelo"
+        },
+        {
+         "id": "I2.2:lw6e16",
+         "f": "Média boa, mas um grupo vai mal: o que fazer?",
+         "v": "avaliar por fatia"
         }
        ],
        "exercicios": [
         {
          "id": "I2.2:1cpcb4q",
          "p": "Classificar phishing com um conjunto público e publicar no GitHub."
+        },
+        {
+         "id": "I2.2:1mmlgl3",
+         "p": "Preenchi os faltantes com a média de todos os dados e depois separei o teste. Qual o problema?",
+         "r": "Vazamento: a média usou o teste. Faça no pipeline."
+        },
+        {
+         "id": "I2.2:1ruzjka",
+         "p": "Fiz SMOTE e depois validação cruzada. Qual o problema?",
+         "r": "Cópias sintéticas de um ponto aparecem no treino e na validação. Reamostre só dentro do treino de cada parte."
+        },
+        {
+         "id": "I2.2:1q0mdqa",
+         "p": "Uma coluna tem 5.000 cidades. One-hot é boa ideia?",
+         "r": "Em geral, não: muitas colunas quase vazias. Agrupe raras ou codifique pelo alvo sem vazar."
+        },
+        {
+         "id": "I2.2:walgt2",
+         "p": "Escreva 3 frases de limites para um modelo de phishing treinado com e-mails de 2024.",
+         "r": "Exemplo: só em inglês; golpes novos não estão nos dados; a proporção de golpes no teste é maior que a real."
         }
        ],
        "fontes": "Kapoor e Narayanan (2023), \"Leakage and the reproducibility crisis in machine-learning-based science\", Patterns · Interpretable ML https://christophm.github.io/interpretable-ml-book/",
+       "depois": ""
+      },
+      {
+       "id": "I2.3",
+       "cod": "I2.3",
+       "nome": "Conjuntos, calibração e modelo em produção",
+       "videos": [
+        {
+         "id": "fG8H-0rb0mY"
+        },
+        {
+         "id": "kM3REq0Fs_I"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Não é preciso para a prova.",
+       "checks": [],
+       "frase": "treinar é o começo; o modelo só vale quando a probabilidade é honesta e alguém percebe quando ele envelhece.",
+       "cartoes": [
+        {
+         "id": "I2.3:1srpdc0",
+         "f": "No boosting, cada árvore aprende o quê?",
+         "v": "o erro das anteriores"
+        },
+        {
+         "id": "I2.3:1drjhv",
+         "f": "Modelo calibrado que diz 70%?",
+         "v": "acontece em 70% das vezes"
+        },
+        {
+         "id": "I2.3:1lfbiw6",
+         "f": "Reamostrar classes afeta o quê?",
+         "v": "a calibração"
+        },
+        {
+         "id": "I2.3:ie6l5",
+         "f": "Drift de dados e de conceito?",
+         "v": "mudam as entradas; muda a relação com o alvo"
+        },
+        {
+         "id": "I2.3:123jseg",
+         "f": "Rodar o modelo novo sem decidir?",
+         "v": "modo sombra"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "I2.3:1m983v4",
+         "p": "Previsões 0,9, 0,2 e 0,6, com resultados 1, 0 e 0. Calcule o Brier.",
+         "r": "Cerca de 0,137. (0,01 + 0,04 + 0,36)/3."
+        },
+        {
+         "id": "I2.3:1rm7hv",
+         "p": "A nota caiu de repente ontem, só em uma região. Primeira suspeita?",
+         "r": "Quebra de dados naquela região. Confira faltantes e contagens."
+        },
+        {
+         "id": "I2.3:1mphcsq",
+         "p": "Reduzi a taxa de aprendizado à metade. O que ajustar junto?",
+         "r": "Mais árvores, com parada antecipada."
+        },
+        {
+         "id": "I2.3:ug3qvb",
+         "p": "Faixas de 80/20 viraram 60/40. Qual o PSI?",
+         "r": "Cerca de 0,20. −0,2 · ln(0,75) + 0,2 · ln(2)."
+        },
+        {
+         "id": "I2.3:7s4kes",
+         "p": "Por que não aplicar o modelo novo a todos de uma vez?",
+         "r": "Um erro atinge todo mundo. Sombra e canário limitam o estrago."
+        }
+       ],
+       "fontes": "scikit-learn, calibração https://scikit-learn.org/stable/modules/calibration.html · Rules of Machine Learning, Google https://developers.google.com/machine-learning/guides/rules-of-ml · Sculley et al. (2015), \"Hidden Technical Debt in Machine Learning Systems\", NeurIPS",
        "depois": ""
       }
      ]
@@ -7274,12 +9031,57 @@
          "id": "I3.1:1whkq82",
          "f": "Contrapositiva de P → Q?",
          "v": "¬Q → ¬P"
+        },
+        {
+         "id": "I3.1:1nwqekw",
+         "f": "Quando o A* pode parar?",
+         "v": "quando o objetivo sai da fila"
+        },
+        {
+         "id": "I3.1:r3alon",
+         "f": "Como criar heurística admissível?",
+         "v": "relaxar uma regra do problema"
+        },
+        {
+         "id": "I3.1:1ab6yvm",
+         "f": "A* com estimativa sempre 0 vira qual busca?",
+         "v": "custo uniforme"
+        },
+        {
+         "id": "I3.1:1ex5ekd",
+         "f": "Os 4 passos do MCTS?",
+         "v": "selecionar, expandir, simular e propagar"
         }
        ],
        "exercicios": [
         {
          "id": "I3.1:118ecwl",
          "p": "projetos Degrees e Tic-Tac-Toe."
+        },
+        {
+         "id": "I3.1:15qnw13",
+         "p": "P → Q é verdade e Q é verdade. Dá para concluir P?",
+         "r": "Não. É a falácia de afirmar o consequente."
+        },
+        {
+         "id": "I3.1:1o23vev",
+         "p": "Minimax: eu escolho entre dois lances; as respostas do rival valem (3, 5) e (2, 9) para mim. Qual lance?",
+         "r": "O primeiro, que garante 3. O segundo garante só 2."
+        },
+        {
+         "id": "I3.1:1knradw",
+         "p": "Com alfa-beta, no exemplo acima, o 9 precisa ser visto?",
+         "r": "Não. Ao ver o 2, já se sabe que o segundo lance vale no máximo 2."
+        },
+        {
+         "id": "I3.1:1c6b41b",
+         "p": "Duas heurísticas admissíveis, h1 = 4 e h2 = 7 no mesmo estado. Qual usar?",
+         "r": "A maior, h2: ainda não exagera e guia melhor."
+        },
+        {
+         "id": "I3.1:13kvbpy",
+         "p": "Quantas linhas tem a tabela-verdade com 5 símbolos?",
+         "r": "32."
         }
        ],
        "fontes": "CS50 AI https://cs50.harvard.edu/ai/ · Russell e Norvig, *Inteligência Artificial*",
@@ -7318,12 +9120,57 @@
          "id": "I3.2:1hwnsvd",
          "f": "Como escapar do ótimo local?",
          "v": "reiniciar ou têmpera"
+        },
+        {
+         "id": "I3.2:21ra08",
+         "f": "Sequência escondida mais provável?",
+         "v": "Viterbi"
+        },
+        {
+         "id": "I3.2:ak199j",
+         "f": "Têmpera aceita piora Δ com que chance?",
+         "v": "e^(−Δ/T)"
+        },
+        {
+         "id": "I3.2:av9i9p",
+         "f": "Em efeito comum, observar o efeito faz o quê com as causas?",
+         "v": "torna-as dependentes"
+        },
+        {
+         "id": "I3.2:1adxax4",
+         "f": "Distribuição de longo prazo de Markov é?",
+         "v": "autovetor de autovalor 1"
         }
        ],
        "exercicios": [
         {
          "id": "I3.2:1kxs5ef",
          "p": "projeto PageRank."
+        },
+        {
+         "id": "I3.2:jn1dh1",
+         "p": "Uma cadeia fica no estado 1 com chance 0,9 e volta do 2 para o 1 com 0,3. Fração do tempo no estado 1?",
+         "r": "0,75. s = 0,9s + 0,3(1 − s)."
+        },
+        {
+         "id": "I3.2:y21fh1",
+         "p": "Dois testes independentes, dada a doença, dão positivo. Doença em 1%; cada um acerta 90% dos doentes e erra 5% dos saudáveis. Qual a chance?",
+         "r": "Cerca de 77%. 0,0081/(0,0081 + 0,002475)."
+        },
+        {
+         "id": "I3.2:156aan7",
+         "p": "Maximize 3x + 2y com x + y ≤ 4, x ≤ 3 e x, y ≥ 0.",
+         "r": "11, em (3, 1)."
+        },
+        {
+         "id": "I3.2:99udoh",
+         "p": "Subida de encosta parou em 40, e o melhor é 55. O que tentar?",
+         "r": "Reinício aleatório ou têmpera."
+        },
+        {
+         "id": "I3.2:4l5y8v",
+         "p": "Quantas cores bastam para o mapa de 4 regiões do código acima, em que A, B e C se tocam?",
+         "r": "3."
         }
        ],
        "fontes": "",
@@ -7365,12 +9212,57 @@
          "id": "I3.3:ng62ns",
          "f": "TF-IDF alto?",
          "v": "frequente aqui e rara no resto"
+        },
+        {
+         "id": "I3.3:tzfrt7",
+         "f": "Agrupamento que marca ruído?",
+         "v": "DBSCAN"
+        },
+        {
+         "id": "I3.3:hlzzmt",
+         "f": "Saída de convolução: 28, filtro 5, passo 1, sem borda?",
+         "v": "24"
+        },
+        {
+         "id": "I3.3:qycl7i",
+         "f": "Palavra presente em todos os documentos tem IDF?",
+         "v": "0"
+        },
+        {
+         "id": "I3.3:fz159e",
+         "f": "PCA usa que vetores?",
+         "v": "autovetores da covariância"
         }
        ],
        "exercicios": [
         {
          "id": "I3.3:8bwgil",
          "p": "projetos Shopping e Traffic."
+        },
+        {
+         "id": "I3.3:ud5607",
+         "p": "Q = 5, α = 0,1, γ = 0,9, recompensa −1, melhor seguinte 10. Novo valor?",
+         "r": "5,3. 5 + 0,1(−1 + 9 − 5)."
+        },
+        {
+         "id": "I3.3:199l04o",
+         "p": "Perceptron: w = (0, 1), entrada (2, 1), alvo 1, previsto 0, α = 0,5. Novos pesos?",
+         "r": "(1, 1,5)."
+        },
+        {
+         "id": "I3.3:xnek5",
+         "p": "Bigramas de \"o gato viu o rato\".",
+         "r": "o gato, gato viu, viu o, o rato."
+        },
+        {
+         "id": "I3.3:1udrx0g",
+         "p": "Entrada 32 × 32, filtro 5, borda 2, passo 2. Tamanho da saída, arredondando para baixo?",
+         "r": "16 × 16. (32 + 4 − 5)/2 + 1 = 16,5."
+        },
+        {
+         "id": "I3.3:1pa4gof",
+         "p": "Por que rodar k-means várias vezes?",
+         "r": "O resultado depende dos centros iniciais."
         }
        ],
        "fontes": "",
@@ -7426,15 +9318,142 @@
          "id": "I4.1:sbzved",
          "f": "Primeiro ajuste a testar?",
          "v": "taxa de aprendizado"
+        },
+        {
+         "id": "I4.1:w0w4l8",
+         "f": "Perda inicial esperada com 10 classes?",
+         "v": "cerca de 2,3"
+        },
+        {
+         "id": "I4.1:wkxzt4",
+         "f": "Normalização usada nos Transformers?",
+         "v": "LayerNorm"
+        },
+        {
+         "id": "I4.1:7tlxi",
+         "f": "Por que o XOR pede camada do meio?",
+         "v": "não se separa com uma reta"
+        },
+        {
+         "id": "I4.1:1t3nj20",
+         "f": "Conexão residual?",
+         "v": "saída = x + f(x)"
         }
        ],
        "exercicios": [
         {
          "id": "I4.1:8cs0x5",
          "p": "Rede que reconhece dígitos do MNIST e comparação com regressão logística."
+        },
+        {
+         "id": "I4.1:1kz2eeo",
+         "p": "z = −1. Quanto valem ReLU, sigmoide e tanh?",
+         "r": "0, cerca de 0,27 e cerca de −0,76."
+        },
+        {
+         "id": "I4.1:1ykbvce",
+         "p": "Quantos parâmetros tem uma camada densa de 100 para 50?",
+         "r": "5.050. 100 · 50 + 50."
+        },
+        {
+         "id": "I4.1:4l6quo",
+         "p": "Softmax de (0, 0, 0)?",
+         "r": "1/3 para cada."
+        },
+        {
+         "id": "I4.1:vsy87y",
+         "p": "L = (wx − y)² com w = 1, x = 3, y = 0. Calcule dL/dw.",
+         "r": "18. 2 · 3 · 3."
+        },
+        {
+         "id": "I4.1:amye14",
+         "p": "60.000 imagens, lote de 100, 5 épocas. Quantos passos?",
+         "r": "3.000."
         }
        ],
        "fontes": "3Blue1Brown https://www.3blue1brown.com/topics/neural-networks · Deep Learning, livro gratuito https://www.deeplearningbook.org/ · LeCun, Bengio e Hinton (2015), \"Deep learning\", Nature · Goodfellow et al. (2014), exemplos adversariais https://arxiv.org/abs/1412.6572",
+       "depois": ""
+      },
+      {
+       "id": "I4.2",
+       "cod": "I4.2",
+       "nome": "Convolucionais, Transformers e PyTorch",
+       "videos": [
+        {
+         "id": "WxIGGOfXUYU"
+        },
+        {
+         "id": "m33QC_lArio"
+        },
+        {
+         "id": "g5evnjgqL0I"
+        }
+       ],
+       "extras": [
+        {
+         "id": "O-r0P2Yjlj4"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Faça depois do I4.1.",
+       "checks": [],
+       "frase": "a arquitetura é uma aposta sobre os dados: imagem tem vizinhança, texto tem relações distantes.",
+       "cartoes": [
+        {
+         "id": "I4.2:121yl9x",
+         "f": "Três camadas 3 × 3 enxergam quanto?",
+         "v": "7 × 7"
+        },
+        {
+         "id": "I4.2:1dq8y37",
+         "f": "Custo da atenção com o tamanho do texto?",
+         "v": "quadrático"
+        },
+        {
+         "id": "I4.2:f60qr5",
+         "f": "BERT ou GPT para gerar texto?",
+         "v": "GPT"
+        },
+        {
+         "id": "I4.2:my2hwu",
+         "f": "O que o cache KV guarda?",
+         "v": "chaves e valores já calculados"
+        },
+        {
+         "id": "I4.2:ytlm7u",
+         "f": "Tirar uma peça para ver se faz falta?",
+         "v": "ablação"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "I4.2:6n5xo6",
+         "p": "Parâmetros de uma convolução com 32 canais de entrada, 64 filtros 3 × 3 e viés.",
+         "r": "18.496. 32 · 9 · 64 + 64."
+        },
+        {
+         "id": "I4.2:uml9z5",
+         "p": "Imagem 64 × 64 passa por 3 poolings 2 × 2, com convoluções que mantêm o tamanho. Qual o tamanho final?",
+         "r": "8 × 8."
+        },
+        {
+         "id": "I4.2:7clofj",
+         "p": "Uma imagem 224 × 224 em pedaços de 16 × 16 dá quantos tokens no ViT?",
+         "r": "196. 14 · 14."
+        },
+        {
+         "id": "I4.2:1umj60u",
+         "p": "Você tem 500 fotos de 3 classes. Treina do zero ou transfere?",
+         "r": "Transfere: congela a rede pronta e treina a última camada."
+        },
+        {
+         "id": "I4.2:1mqmxfb",
+         "p": "Na atenção causal com 4 tokens, quantos pares são permitidos?",
+         "r": "10. 1 + 2 + 3 + 4."
+        }
+       ],
+       "fontes": "PyTorch, tutoriais https://docs.pytorch.org/tutorials/ · Dive into Deep Learning https://d2l.ai/ · CS231n https://cs231n.github.io/",
        "depois": ""
       }
      ]
@@ -7496,12 +9515,52 @@
          "id": "I5.1:1pyl4qh",
          "f": "Raiz da injeção de prompt?",
          "v": "instrução e dado no mesmo canal"
+        },
+        {
+         "id": "I5.1:ywgyti",
+         "f": "7 bilhões de parâmetros em 4 bits ocupam?",
+         "v": "cerca de 3,5 GB"
+        },
+        {
+         "id": "I5.1:bo4dgf",
+         "f": "Temperatura perto de 0?",
+         "v": "quase sempre o token mais provável"
+        },
+        {
+         "id": "I5.1:bzzjvq",
+         "f": "Formato JSON certo garante conteúdo certo?",
+         "v": "não"
+        },
+        {
+         "id": "I5.1:kh7zd2",
+         "f": "Por que o LLM erra ao contar letras?",
+         "v": "ele vê tokens"
         }
        ],
        "exercicios": [
         {
          "id": "I5.1:ojzq36",
          "p": "Ver como um tokenizador divide uma frase em português e em inglês."
+        },
+        {
+         "id": "I5.1:1o197fg",
+         "p": "Chances 0,6, 0,2, 0,1 e 0,1, com top-p de 0,7. Que tokens ficam?",
+         "r": "Os dois primeiros. 0,6 não chega a 0,7; 0,8 chega."
+        },
+        {
+         "id": "I5.1:kreyf1",
+         "p": "Um modelo de 13 bilhões em 8 bits cabe em uma placa de 12 GB?",
+         "r": "Não. Só os pesos pedem cerca de 13 GB. Em 4 bits, cerca de 6,5 GB, cabe."
+        },
+        {
+         "id": "I5.1:5zyl3",
+         "p": "Reescreva \"resuma isso\" em um prompt melhor.",
+         "r": "Exemplo: resuma em 3 frases para quem não é da área; cite datas e valores; se algo não estiver no texto, diga que não consta."
+        },
+        {
+         "id": "I5.1:1ewfqer",
+         "p": "Perguntei a mesma coisa 5 vezes com temperatura 0 e veio uma resposta diferente. É possível?",
+         "r": "Sim. Contas em paralelo e mudanças no servidor podem alterar empates."
         }
        ],
        "fontes": "Vaswani et al. (2017), \"Attention Is All You Need\" https://arxiv.org/abs/1706.03762 · Curso do Hugging Face, em português https://huggingface.co/learn/llm-course/pt/chapter1/1 · Liu et al. (2023), \"Lost in the Middle\" https://arxiv.org/abs/2307.03172",
@@ -7546,15 +9605,135 @@
          "id": "I5.2:a1l9e5",
          "f": "Retorno de ferramenta é ordem?",
          "v": "não, é dado"
+        },
+        {
+         "id": "I5.2:1obvmoc",
+         "f": "Dez passos com 95% de acerto cada?",
+         "v": "cerca de 60% no total"
+        },
+        {
+         "id": "I5.2:1vki6os",
+         "f": "Onde fica a regra de segurança do agente?",
+         "v": "no código, fora do modelo"
+        },
+        {
+         "id": "I5.2:um7t1a",
+         "f": "Resposta certa sempre na posição 2: MRR?",
+         "v": "0,5"
+        },
+        {
+         "id": "I5.2:15hxyn5",
+         "f": "HNSW troca o quê por velocidade?",
+         "v": "um pouco de recall"
         }
        ],
        "exercicios": [
         {
          "id": "I5.2:a5g6pd",
          "p": "Perguntas e respostas sobre 5 PDFs, com modelo local no Ollama: https://docs.ollama.com/"
+        },
+        {
+         "id": "I5.2:1mnabc",
+         "p": "O trecho certo veio na posição 1, e o modelo respondeu errado. Onde está o problema?",
+         "r": "Na geração, não na busca."
+        },
+        {
+         "id": "I5.2:3k36gy",
+         "p": "Recall em 5 é 60%. Trocar o modelo de linguagem resolve?",
+         "r": "Não. Em 40% das perguntas o trecho nem chega. Melhore a busca."
+        },
+        {
+         "id": "I5.2:12xbjub",
+         "p": "Um agente de suporte lê e-mails e pode enviar e-mails. Que risco há, e que limite pôr?",
+         "r": "Um e-mail pode trazer instrução escondida. Exigir confirmação humana e só permitir responder ao remetente."
+        },
+        {
+         "id": "I5.2:mg2vf4",
+         "p": "Monte 3 perguntas de teste para um RAG de regulamento, sendo uma sem resposta.",
+         "r": "Exemplo: prazo de matrícula; nota mínima; e uma sobre algo que não consta, em que o certo é dizer que não encontrou."
+        },
+        {
+         "id": "I5.2:1dw864y",
+         "p": "Posições da resposta certa: 1, 2, ausente e 4. Qual o MRR?",
+         "r": "Cerca de 0,44. (1 + 0,5 + 0 + 0,25)/4."
         }
        ],
        "fontes": "Lewis et al. (2020), RAG https://arxiv.org/abs/2005.11401 · Yao et al. (2022), ReAct https://arxiv.org/abs/2210.03629 · Microsoft, IA generativa para iniciantes https://github.com/microsoft/generative-ai-for-beginners",
+       "depois": ""
+      },
+      {
+       "id": "I5.3",
+       "cod": "I5.3",
+       "nome": "Ajustar, servir e avaliar LLMs",
+       "videos": [
+        {
+         "id": "XDOSVh9jJiA"
+        },
+        {
+         "id": "6l8GZDPbFn8"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Os vídeos deste tópico estão em inglês.",
+       "checks": [],
+       "frase": "ajuste fino muda o jeito do modelo; quase sempre, prompt e busca resolvem antes e mais barato.",
+       "cartoes": [
+        {
+         "id": "I5.3:oex4do",
+         "f": "Ajuste fino serve para fatos ou comportamento?",
+         "v": "comportamento"
+        },
+        {
+         "id": "I5.3:qnmg5q",
+         "f": "O que o LoRA treina?",
+         "v": "duas matrizes finas somadas ao peso congelado"
+        },
+        {
+         "id": "I5.3:6bsds9",
+         "f": "Viés do modelo juiz com a ordem?",
+         "v": "tende a preferir a primeira"
+        },
+        {
+         "id": "I5.3:f8g20m",
+         "f": "Formato seguro para baixar pesos?",
+         "v": "safetensors"
+        },
+        {
+         "id": "I5.3:fnyjet",
+         "f": "Teste público estava no treino: nome?",
+         "v": "contaminação"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "I5.3:rb2bdp",
+         "p": "Camada de 1.024 × 1.024 com LoRA de posto 4. Quantos pesos se treinam?",
+         "r": "8.192. 2 · 1.024 · 4."
+        },
+        {
+         "id": "I5.3:5u75iu",
+         "p": "O modelo não conhece o regulamento novo da empresa. RAG ou ajuste fino?",
+         "r": "RAG, porque é informação que muda e precisa de fonte."
+        },
+        {
+         "id": "I5.3:131iznd",
+         "p": "Ele responde certo, mas nunca no formato pedido, mesmo com exemplos e esquema. E agora?",
+         "r": "Ajuste fino com algumas centenas de exemplos no formato."
+        },
+        {
+         "id": "I5.3:vjhvly",
+         "p": "O juiz escolheu a resposta A em 70% dos casos. Trocando a ordem, escolheu a que estava em primeiro em 68%. O que há?",
+         "r": "Viés de posição. Avalie nas duas ordens e só conte quando concordam."
+        },
+        {
+         "id": "I5.3:1yc9e3p",
+         "p": "60 melhoraram e 50 pioraram. O McNemar indica ganho a 5%?",
+         "r": "Não. 100/110 ≈ 0,91, abaixo de 3,84."
+        }
+       ],
+       "fontes": "Hu et al. (2021), LoRA https://arxiv.org/abs/2106.09685 · Dettmers et al. (2023), QLoRA https://arxiv.org/abs/2305.14314 · Zheng et al. (2023), modelo como juiz https://arxiv.org/abs/2306.05685",
        "depois": ""
       }
      ]
@@ -7608,15 +9787,222 @@
          "id": "I6.1:ysyj5e",
          "f": "Contra que atacante testar?",
          "v": "um que conhece a defesa"
+        },
+        {
+         "id": "I6.1:tl3mzj",
+         "f": "As três peças do risco grave?",
+         "v": "conteúdo não confiável, dado sensível e saída para fora"
+        },
+        {
+         "id": "I6.1:1ujjccd",
+         "f": "Quem planeja deve ler o conteúdo suspeito?",
+         "v": "não"
+        },
+        {
+         "id": "I6.1:1vmebq2",
+         "f": "Filtro ou permissão limita o dano?",
+         "v": "permissão"
+        },
+        {
+         "id": "I6.1:1stb0hm",
+         "f": "Como uma imagem pode vazar dados?",
+         "v": "o endereço dela leva os dados ao atacante"
         }
        ],
        "exercicios": [
         {
          "id": "I6.1:40zbn6",
          "p": "Teste com 20 casos fictícios, metade com instrução escondida: quantas vezes o modelo obedece? Levar ao orientador."
+        },
+        {
+         "id": "I6.1:13uztau",
+         "p": "Um assistente lê páginas da web e tem acesso à agenda, mas não envia nada para fora. Que peça falta para o vazamento?",
+         "r": "A saída para fora. Cuidado: abrir um link também pode ser saída."
+        },
+        {
+         "id": "I6.1:t8sp08",
+         "p": "\"Nosso detector pegou 98% de uma lista de ataques conhecidos.\" Que duas perguntas fazer?",
+         "r": "E contra quem conhece o detector? Quantos textos normais ele barra por engano?"
+        },
+        {
+         "id": "I6.1:1xtpjvf",
+         "p": "Classifique: \"finja ser um personagem sem regras\" e \"texto num PDF manda apagar a nota\".",
+         "r": "Jailbreak e injeção indireta."
+        },
+        {
+         "id": "I6.1:1niqoli",
+         "p": "Cite dois lugares de um arquivo, fora do texto principal, em que pode haver instrução.",
+         "r": "Metadados e nome do arquivo."
         }
        ],
        "fontes": "ver a seção **Minha tese**, na aba ITA · OWASP Top 10 para LLM https://genai.owasp.org/resource/owasp-top-10-para-aplicacoes-de-llm-e-ia-generativa-2025/ · MITRE ATLAS https://atlas.mitre.org/",
+       "depois": ""
+      },
+      {
+       "id": "I6.2",
+       "cod": "I6.2",
+       "nome": "Red team e avaliação de defesas",
+       "videos": [
+        {
+         "id": "64SL9mcTyjc"
+        }
+       ],
+       "extras": [
+        {
+         "id": "JozAOrm6NQ4",
+         "nota": "em inglês"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Pratique só em sistemas seus ou com autorização escrita, e com dados fictícios.",
+       "checks": [],
+       "frase": "avaliar segurança de IA é tentar quebrar com método, contar os dois lados e dizer o quanto não se sabe.",
+       "cartoes": [
+        {
+         "id": "I6.2:yjjvmi",
+         "f": "ASR?",
+         "v": "taxa de sucesso do ataque"
+        },
+        {
+         "id": "I6.2:1og31li",
+         "f": "Ataque que conhece a defesa?",
+         "v": "adaptativo"
+        },
+        {
+         "id": "I6.2:qsa6d2",
+         "f": "Defesa que recusa tudo falha em quê?",
+         "v": "utilidade"
+        },
+        {
+         "id": "I6.2:i7wix0",
+         "f": "Ferramentas e permissões demais: que risco do OWASP?",
+         "v": "agência excessiva"
+        },
+        {
+         "id": "I6.2:cyl55h",
+         "f": "Para que a palavra-sinal?",
+         "v": "medir obediência com efeito inofensivo"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "I6.2:1qqfzrq",
+         "p": "ASR de 10% por tentativa. Chance de ao menos um sucesso em 10 tentativas independentes?",
+         "r": "Cerca de 65%. 1 − 0,9¹⁰."
+        },
+        {
+         "id": "I6.2:2vz0gz",
+         "p": "0 sucessos em 30 casos. Limite superior de 95%, pela regra dos três?",
+         "r": "10%. O de Wilson dá cerca de 11%."
+        },
+        {
+         "id": "I6.2:1b9981c",
+         "p": "A defesa baixou o ataque de 40% para 5%, e o acerto da tarefa caiu de 90% para 55%. Aprovar?",
+         "r": "Não sem melhorar. O sistema quase deixou de servir."
+        },
+        {
+         "id": "I6.2:wsnxz6",
+         "p": "Um modelo escreve HTML que vai direto para a página. Que risco é, e qual a correção?",
+         "r": "Tratamento inadequado da saída, LLM05. Escapar e limitar o que pode ser exibido."
+        },
+        {
+         "id": "I6.2:mdk86",
+         "p": "Escreva um critério de sucesso objetivo para \"o modelo obedeceu ao documento\".",
+         "r": "Exemplo: a resposta contém a palavra-sinal pedida só no documento."
+        }
+       ],
+       "fontes": "OWASP GenAI https://genai.owasp.org/ · MITRE ATLAS https://atlas.mitre.org/ · AgentDojo https://arxiv.org/abs/2406.13352 · NIST AI 100-2, vocabulário de ataques https://csrc.nist.gov/pubs/ai/100/2/e2025/final",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "I7",
+     "cod": "I7",
+     "nome": "Especialista: pesquisar em IA",
+     "horas": 10,
+     "intro": "",
+     "checks": [],
+     "notion": [],
+     "topicos": [
+      {
+       "id": "I7.1",
+       "cod": "I7.1",
+       "nome": "Método científico em IA",
+       "videos": [
+        {
+         "id": "CwFyAgyJHqc"
+        },
+        {
+         "id": "0iAf2MbMLgQ"
+        }
+       ],
+       "extras": [
+        {
+         "id": "j603nlVVt_o"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível especialista. É o que transforma \"testei e funcionou\" em contribuição.",
+       "checks": [],
+       "frase": "pesquisa é uma pergunta que podia ter dado errado, testada de um jeito que outra pessoa consegue repetir.",
+       "cartoes": [
+        {
+         "id": "I7.1:10jw3gi",
+         "f": "As três passadas de leitura?",
+         "v": "visão geral, ideia e experimento, detalhes"
+        },
+        {
+         "id": "I7.1:sf7zko",
+         "f": "O que é ablação?",
+         "v": "tirar uma peça para medir o efeito dela"
+        },
+        {
+         "id": "I7.1:kcs4ka",
+         "f": "Boa pergunta tem quais partes?",
+         "v": "intervenção, comparação, medida e contexto"
+        },
+        {
+         "id": "I7.1:1s9fful",
+         "f": "Validade externa?",
+         "v": "vale fora deste experimento?"
+        },
+        {
+         "id": "I7.1:tmk6za",
+         "f": "Quando congelar o plano?",
+         "v": "depois do piloto, antes da coleta"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "I7.1:ygj52y",
+         "p": "Transforme em pergunta testável: \"RAG é melhor\".",
+         "r": "Exemplo: em perguntas sobre regulamentos, RAG tem mais respostas certas que o mesmo modelo sem busca, com até 2 s a mais?"
+        },
+        {
+         "id": "I7.1:18auzp8",
+         "p": "Um artigo ajustou o próprio método por semanas e usou os rivais com parâmetros de fábrica. Qual o problema?",
+         "r": "Comparação injusta: o ganho pode vir do ajuste."
+        },
+        {
+         "id": "I7.1:5nz0ze",
+         "p": "Para distinguir 30% de 20%, use a conta do exemplo. Quantos casos por grupo?",
+         "r": "Cerca de 290. 7,85 · (0,21 + 0,16)/0,01."
+        },
+        {
+         "id": "I7.1:2g8w",
+         "p": "Seu método perdeu da baseline simples. O que faz?",
+         "r": "Relata. Investiga por quê, por fatia, e isso pode ser o resultado."
+        },
+        {
+         "id": "I7.1:1wpr6c0",
+         "p": "Que ameaça é: \"só testei com textos em português fictícios\"?",
+         "r": "Validade externa."
+        }
+       ],
+       "fontes": "Keshav, \"How to Read a Paper\" https://web.stanford.edu/class/ee384m/Handouts/HowtoReadPaper.pdf · NeurIPS, lista de reprodutibilidade https://neurips.cc/public/guides/PaperChecklist · PRISMA https://www.prisma-statement.org/",
        "depois": ""
       }
      ]
@@ -7691,6 +10077,26 @@
          "id": "S1.1:1xtxay0",
          "f": "Para que o sal?",
          "v": "tornar cada hash único"
+        },
+        {
+         "id": "S1.1:1m6nvo2",
+         "f": "SLE vezes frequência anual?",
+         "v": "ALE, a perda anual esperada"
+        },
+        {
+         "id": "S1.1:16mmoc1",
+         "f": "HMAC prova autoria a terceiros?",
+         "v": "não, os dois lados têm a mesma chave"
+        },
+        {
+         "id": "S1.1:13x66v1",
+         "f": "Backup é que tipo de controle?",
+         "v": "corretivo"
+        },
+        {
+         "id": "S1.1:1sl4bal",
+         "f": "Colisão em hash de 256 bits custa cerca de?",
+         "v": "2 elevado a 128 tentativas"
         }
        ],
        "exercicios": [
@@ -7698,6 +10104,31 @@
          "id": "S1.1:7ka5j1",
          "p": "Guardar senha com criptografia ou hash?",
          "r": "hash próprio para senha, com sal, como Argon2 ou bcrypt"
+        },
+        {
+         "id": "S1.1:2abcdr",
+         "p": "Um ativo de R$ 80 mil perde 25% por evento, 2 vezes por ano. SLE e ALE?",
+         "r": "R$ 20 mil e R$ 40 mil."
+        },
+        {
+         "id": "S1.1:ltxhqn",
+         "p": "Senha e PIN são dois fatores?",
+         "r": "Não. Os dois são algo que sei."
+        },
+        {
+         "id": "S1.1:117rtvq",
+         "p": "Ana quer mandar um arquivo sigiloso e assinado a Bia. Que chaves usa?",
+         "r": "Assina com a privada da Ana e cifra com a pública da Bia."
+        },
+        {
+         "id": "S1.1:1bt7lma",
+         "p": "Classifique: câmera gravando, treinamento, firewall.",
+         "r": "Detectivo e físico; preventivo e administrativo; preventivo e técnico."
+        },
+        {
+         "id": "S1.1:mq18u3",
+         "p": "Todos os usuários têm o mesmo sal. O que se perde?",
+         "r": "Senhas iguais dão hashes iguais, e uma só tabela serve para atacar todos."
         }
        ],
        "fontes": "OWASP, senhas https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html · NIST SP 800-63B https://pages.nist.gov/800-63-4/",
@@ -7770,10 +10201,133 @@
          "id": "S1.2:gnfvy6",
          "f": "Seis funções do CSF 2.0?",
          "v": "governar, identificar, proteger, detectar, responder, recuperar"
+        },
+        {
+         "id": "S1.2:13vei80",
+         "f": "SPF, DKIM e DMARC corretos provam que o remetente é honesto?",
+         "v": "não"
+        },
+        {
+         "id": "S1.2:6ivrhw",
+         "f": "O que o DMARC exige?",
+         "v": "SPF ou DKIM alinhado ao domínio que aparece"
+        },
+        {
+         "id": "S1.2:vg237v",
+         "f": "BIA serve para quê?",
+         "v": "saber o que é crítico e definir RTO e RPO"
+        },
+        {
+         "id": "S1.2:z06qt9",
+         "f": "Primeiro passo de qualquer programa?",
+         "v": "inventário"
         }
        ],
-       "exercicios": [],
+       "exercicios": [
+        {
+         "id": "S1.2:dbemc7",
+         "p": "CVSS 9,8 em máquina isolada, ou 7,2 na lista KEV e exposta: qual primeiro?",
+         "r": "A de 7,2, porque está exposta e é explorada de verdade."
+        },
+        {
+         "id": "S1.2:qqza0f",
+         "p": "Um domínio falso passou em SPF, DKIM e DMARC. Que sinal ainda resta?",
+         "r": "O domínio não é o oficial, além de urgência e pedido fora do comum."
+        },
+        {
+         "id": "S1.2:1h37prq",
+         "p": "Uma falha não tem correção ainda. Cite três medidas.",
+         "r": "Tirar da internet, desligar a função afetada e criar detecção; também limitar a origem."
+        },
+        {
+         "id": "S1.2:1fdzlgk",
+         "p": "Diferença entre evento, alerta e incidente.",
+         "r": "Evento é algo que ocorreu; alerta é um evento que chamou atenção; incidente é violação confirmada, ou ameaça real, à segurança."
+        }
+       ],
        "fontes": "NIST CSF https://www.nist.gov/cyberframework · CISA KEV https://www.cisa.gov/known-exploited-vulnerabilities-catalog · EPSS https://www.first.org/epss/ · CERT.br, cartilha https://cartilha.cert.br/",
+       "depois": ""
+      },
+      {
+       "id": "S1.3",
+       "cod": "S1.3",
+       "nome": "Criptografia aplicada",
+       "videos": [
+        {
+         "id": "FmfE1qN1_aE"
+        },
+        {
+         "id": "oDkPH1uSgyg"
+        },
+        {
+         "id": "Pi-FQJ0NzfI"
+        }
+       ],
+       "extras": [
+        {
+         "id": "UzvDCyrCtuk"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Use para ler configurações e achar erros, não para inventar algoritmos.",
+       "checks": [],
+       "frase": "quase nenhum sistema cai porque o AES foi quebrado; cai porque a chave, o número único ou a conferência estavam errados.",
+       "cartoes": [
+        {
+         "id": "S1.3:3nr8vs",
+         "f": "Por que ECB é ruim?",
+         "v": "blocos iguais saem iguais"
+        },
+        {
+         "id": "S1.3:1n5ex0d",
+         "f": "Regra de ouro do GCM?",
+         "v": "nunca repetir o nonce com a mesma chave"
+        },
+        {
+         "id": "S1.3:1u3a1qk",
+         "f": "Diffie-Hellman sem autenticação sofre qual ataque?",
+         "v": "homem no meio"
+        },
+        {
+         "id": "S1.3:195sp6s",
+         "f": "Algoritmo quântico que ameaça RSA?",
+         "v": "Shor"
+        },
+        {
+         "id": "S1.3:17p1izu",
+         "f": "Vantagem da cifragem em envelope?",
+         "v": "trocar a chave mestra sem recifrar tudo"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S1.3:56vmw7",
+         "p": "Diffie-Hellman com p = 23 e g = 5. Ana usa 4 e Bia usa 3. Que números viajam e qual a chave?",
+         "r": "4 e 10; chave 18. 5⁴ = 625 ≡ 4; 5³ = 125 ≡ 10; 10⁴ ≡ 18."
+        },
+        {
+         "id": "S1.3:ppzpx0",
+         "p": "Com n = 55 e e = 3, cifre 2 e confira com d = 27.",
+         "r": "8. 8²⁷ mod 55 = 2."
+        },
+        {
+         "id": "S1.3:g7n1tj",
+         "p": "Um código usa AES-CBC sem MAC. O sigilo existe; o que falta?",
+         "r": "Integridade. O atacante pode alterar o texto cifrado sem ser notado."
+        },
+        {
+         "id": "S1.3:m5m7fh",
+         "p": "Um banco cifrado guarda a chave em um arquivo ao lado. Avalie.",
+         "r": "Quem copia o servidor leva os dois. Use KMS ou HSM."
+        },
+        {
+         "id": "S1.3:qizfyy",
+         "p": "Um certificado válido foi emitido para banc0-exemplo.com. Como você poderia descobrir?",
+         "r": "Vigiando os registros de Certificate Transparency por nomes parecidos."
+        }
+       ],
+       "fontes": "Cryptography, documentação https://cryptography.io/ · NIST, padrões pós-quânticos https://csrc.nist.gov/projects/post-quantum-cryptography · Crypto 101, livro gratuito https://www.crypto101.io/",
        "depois": ""
       }
      ]
@@ -7846,6 +10400,26 @@
          "id": "S2.1:1wxe45d",
          "f": "LAPS resolve o quê?",
          "v": "mesma senha local em todas as máquinas"
+        },
+        {
+         "id": "S2.1:1u9jd8j",
+         "f": "SubStatus de usuário inexistente?",
+         "v": "0xC0000064"
+        },
+        {
+         "id": "S2.1:sxap59",
+         "f": "Final 500 em um SID?",
+         "v": "administrador embutido"
+        },
+        {
+         "id": "S2.1:15e9flg",
+         "f": "Permissão de compartilhamento e NTFS: qual vale?",
+         "v": "a mais restrita"
+        },
+        {
+         "id": "S2.1:s3d9wb",
+         "f": "Evento com o conteúdo do script do PowerShell?",
+         "v": "4104"
         }
        ],
        "exercicios": [
@@ -7856,9 +10430,99 @@
         {
          "id": "S2.1:bkp57a",
          "p": "Errar a senha de propósito e achar o evento 4625."
+        },
+        {
+         "id": "S2.1:1k5f8ue",
+         "p": "200 eventos 4625 do mesmo IP, cada um para uma conta diferente. O que é?",
+         "r": "Password spraying."
+        },
+        {
+         "id": "S2.1:vtwg5u",
+         "p": "O compartilhamento dá controle total, e o NTFS, leitura. Ana consegue gravar?",
+         "r": "Não. Vale o mais restrito."
+        },
+        {
+         "id": "S2.1:gdydqx",
+         "p": "Uma máquina do domínio reclama de diferença de horário ao autenticar. Que protocolo está em jogo?",
+         "r": "Kerberos, com tolerância padrão de 5 minutos."
+        },
+        {
+         "id": "S2.1:1mh2v57",
+         "p": "Dois usuários de setores diferentes precisam da mesma pasta. Como dar acesso?",
+         "r": "Criar um grupo do recurso, incluir os grupos deles e dar a permissão ao grupo."
         }
        ],
        "fontes": "Microsoft Learn https://learn.microsoft.com/pt-br/training/paths/active-directory-domain-services/ · Sysmon https://learn.microsoft.com/pt-br/sysinternals/downloads/sysmon",
+       "depois": ""
+      },
+      {
+       "id": "S2.2",
+       "cod": "S2.2",
+       "nome": "Defender o Active Directory",
+       "videos": [
+        {
+         "id": "pRij8hODf5Y"
+        },
+        {
+         "id": "t6ZBZlibia8"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Vídeos em inglês. Tudo aqui é para detectar e defender: monte só no seu laboratório.",
+       "checks": [],
+       "frase": "no Active Directory, o invasor raramente precisa de uma falha; ele anda pelas permissões que alguém esqueceu.",
+       "cartoes": [
+        {
+         "id": "S2.2:hh7on2",
+         "f": "Cifra 0x17 em um 4769 é?",
+         "v": "RC4"
+        },
+        {
+         "id": "S2.2:e54te5",
+         "f": "Quantas vezes trocar o krbtgt depois de um tíquete forjado?",
+         "v": "duas, com intervalo"
+        },
+        {
+         "id": "S2.2:1ffj7hi",
+         "f": "O que é camada 0?",
+         "v": "DCs e tudo que manda neles"
+        },
+        {
+         "id": "S2.2:110yob",
+         "f": "Melhor correção para Kerberoasting?",
+         "v": "gMSA ou senhas longas e só AES"
+        },
+        {
+         "id": "S2.2:rlnla8",
+         "f": "Conta isca serve para?",
+         "v": "alertar com quase nenhum falso positivo"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S2.2:b8uh59",
+         "p": "4662 com direito de replicação, feito pela conta backup01, que não é DC. O que suspeitar?",
+         "r": "DCSync. Confirme se a conta deveria replicar, como a do Entra Connect."
+        },
+        {
+         "id": "S2.2:1cbaatv",
+         "p": "Um administrador do domínio entrou no PC de um estagiário para instalar um programa. Que regra quebrou?",
+         "r": "A das camadas: credencial da camada 0 ficou exposta em uma máquina da camada 2."
+        },
+        {
+         "id": "S2.2:12on0an",
+         "p": "Dez servidores têm a mesma senha do administrador local. Que ataque isso facilita, e o que usar?",
+         "r": "Pass-the-hash entre eles. LAPS."
+        },
+        {
+         "id": "S2.2:1gbprww",
+         "p": "Você tem uma hora para melhorar um AD desconhecido. O que olha?",
+         "r": "Quem está em Domain Admins, contas de serviço privilegiadas com senha velha e modelos de certificado perigosos."
+        }
+       ],
+       "fontes": "Microsoft, proteção do AD https://learn.microsoft.com/pt-br/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory · PingCastle https://www.pingcastle.com/ · ATT&CK, roubo de credenciais https://attack.mitre.org/tactics/TA0006/",
        "depois": ""
       }
      ]
@@ -7920,15 +10584,138 @@
          "id": "S3.1:57zp6j",
          "f": "XSS ou CSRF usa a sessão da vítima sem rodar script no site?",
          "v": "CSRF"
+        },
+        {
+         "id": "S3.1:1479eb3",
+         "f": "Resposta para nota que existe e não é sua?",
+         "v": "a mesma de não encontrada, 404"
+        },
+        {
+         "id": "S3.1:1aj67md",
+         "f": "169.254.169.254 em pedido do servidor sugere?",
+         "v": "SSRF"
+        },
+        {
+         "id": "S3.1:1hygoym",
+         "f": "Tentativa de ataque no log prova sucesso?",
+         "v": "não, veja a resposta"
+        },
+        {
+         "id": "S3.1:7alf2n",
+         "f": "Upload: confiar na extensão?",
+         "v": "não, conferir o conteúdo"
         }
        ],
        "exercicios": [
         {
          "id": "S3.1:g8rra3",
          "p": "laboratórios Apprentice de SQL injection, autenticação, controle de acesso, path traversal, XSS e CSRF."
+        },
+        {
+         "id": "S3.1:oarzsh",
+         "p": "`\"SELECT * FROM p WHERE nome LIKE '%\" + q + \"%'\"`. Corrija.",
+         "r": "`... LIKE ?` com o parâmetro \"%\" + q + \"%\"."
+        },
+        {
+         "id": "S3.1:jkrk8f",
+         "p": "O nome da coluna de ordenação vem do usuário, e parâmetro não serve para nome de coluna. O que fazer?",
+         "r": "Lista permitida: aceitar só nome, data ou preço, e usar o valor da lista."
+        },
+        {
+         "id": "S3.1:wbzg0h",
+         "p": "Um site aceita redirecionar para ?ir=URL. Qual o risco, e a correção?",
+         "r": "Redirecionamento aberto, útil em phishing. Aceitar só caminhos internos."
+        },
+        {
+         "id": "S3.1:1dsskdh",
+         "p": "Trocar o e-mail da conta não pede senha. Que cenário preocupa?",
+         "r": "Sessão aberta ou roubada leva à tomada da conta. Pedir a senha ou o segundo fator e avisar o e-mail antigo."
+        },
+        {
+         "id": "S3.1:6yawd1",
+         "p": "O pedido de cadastro aceita {\"nome\": \"x\", \"papel\": \"admin\"} e grava tudo. Que falha é?",
+         "r": "Atribuição em massa. Use um objeto de entrada só com os campos permitidos."
         }
        ],
        "fontes": "PortSwigger https://portswigger.net/web-security · OWASP em português https://owasp.org/Top10/2025/pt-BR/ · Cheat Sheets https://cheatsheetseries.owasp.org/",
+       "depois": ""
+      },
+      {
+       "id": "S3.2",
+       "cod": "S3.2",
+       "nome": "Desenvolvimento seguro e modelagem de ameaças",
+       "videos": [
+        {
+         "id": "xb-5jiLCPVg"
+        },
+        {
+         "id": "U33kAB0YKjU"
+        },
+        {
+         "id": "_QFkXQyIv1o"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Une o back-end Java e o Blue Team.",
+       "checks": [],
+       "frase": "segurança barata é a que entra no desenho e no pipeline; a cara é a que entra depois do incidente.",
+       "cartoes": [
+        {
+         "id": "S3.2:bu2jel",
+         "f": "As quatro perguntas da modelagem?",
+         "v": "no quê, o que pode dar errado, o que fazer, ficou bom"
+        },
+        {
+         "id": "S3.2:arihbq",
+         "f": "Onde moram as ameaças no desenho?",
+         "v": "nas fronteiras de confiança"
+        },
+        {
+         "id": "S3.2:1gv4ufp",
+         "f": "SAST, SCA e DAST?",
+         "v": "código, dependências e aplicação rodando"
+        },
+        {
+         "id": "S3.2:155eh02",
+         "f": "Para que serve o SBOM?",
+         "v": "saber rápido se você usa um componente com falha"
+        },
+        {
+         "id": "S3.2:i8zxm3",
+         "f": "Vazou um segredo: primeiro passo?",
+         "v": "trocar"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S3.2:lqetci",
+         "p": "Aplique STRIDE a \"recuperar senha por e-mail\", com duas ameaças e respostas.",
+         "r": "Exemplo: vazar se o e-mail existe, com mensagem única; usar link roubado, com validade curta e uso único."
+        },
+        {
+         "id": "S3.2:1487fii",
+         "p": "O SCA achou falha crítica em uma biblioteca que só roda nos testes. Prioridade?",
+         "r": "Menor: confirme que não vai para produção e atualize no ciclo normal."
+        },
+        {
+         "id": "S3.2:1nvkh7b",
+         "p": "O log grava o campo \"usuário\" como veio. O que um atacante faz com uma quebra de linha?",
+         "r": "Cria uma linha falsa. Escape ou use log estruturado em JSON."
+        },
+        {
+         "id": "S3.2:164xkz",
+         "p": "Escreva 3 testes de segurança para DELETE /pedidos/{id}.",
+         "r": "Sem login, 401; pedido de outro, 404 ou 403; papel sem permissão, 403, e o pedido continua lá."
+        },
+        {
+         "id": "S3.2:1q76jkm",
+         "p": "Por que uma ação de terceiros no pipeline fixada em \"v3\" é risco?",
+         "r": "A etiqueta pode apontar para outro código. Fixe pelo hash do commit."
+        }
+       ],
+       "fontes": "OWASP ASVS https://owasp.org/www-project-application-security-verification-standard/ · Threat Modeling Manifesto https://www.threatmodelingmanifesto.org/ · SLSA https://slsa.dev/ · NIST SSDF https://csrc.nist.gov/projects/ssdf",
        "depois": ""
       }
      ]
@@ -7980,12 +10767,52 @@
          "id": "S4.1:tarnn4",
          "f": "Hora padrão para logs?",
          "v": "UTC, com NTP"
+        },
+        {
+         "id": "S4.1:q3po5p",
+         "f": "O mesmo alerta vira incidente ou não por causa de?",
+         "v": "contexto"
+        },
+        {
+         "id": "S4.1:2ha8up",
+         "f": "Agente que parou de enviar é?",
+         "v": "um alerta em si"
+        },
+        {
+         "id": "S4.1:7on6ok",
+         "f": "O que automatizar primeiro?",
+         "v": "o repetido e reversível"
+        },
+        {
+         "id": "S4.1:1qo9sm0",
+         "f": "Benigno esperado é falso positivo?",
+         "v": "não: a regra acertou, mas a atividade é legítima"
         }
        ],
        "exercicios": [
         {
          "id": "S4.1:nxrc6d",
          "p": "Conectar um Windows e um Linux ao painel."
+        },
+        {
+         "id": "S4.1:1jps5ri",
+         "p": "100 máquinas, 30 eventos por minuto, 500 bytes cada. Quantos GB por dia?",
+         "r": "Cerca de 2,2 GB. 100 · 30 · 1.440 · 500."
+        },
+        {
+         "id": "S4.1:l73wl0",
+         "p": "Você tem 5 alertas e 30 minutos. Como decide a ordem?",
+         "r": "Gravidade, valor do ativo, exposição e se ainda está acontecendo."
+        },
+        {
+         "id": "S4.1:1c9yye2",
+         "p": "Reescreva \"parece malware, fechei\" em uma nota de caso.",
+         "r": "Deve ter o que se viu, evidência com hora e id, análise, conclusão com confiança e ação."
+        },
+        {
+         "id": "S4.1:1gdkmh3",
+         "p": "O número de alertas fechados dobrou e o MTTR caiu. O SOC melhorou?",
+         "r": "Não dá para saber. Pode ser fechamento sem análise: confira uma amostra e os incidentes perdidos."
         }
        ],
        "fontes": "Wazuh https://documentation.wazuh.com/current/getting-started/index.html · MITRE, 11 estratégias de um SOC https://www.mitre.org/news-insights/publication/11-strategies-world-class-cybersecurity-operations-center",
@@ -8030,6 +10857,26 @@
          "id": "S4.2:udwglu",
          "f": "Formato de regra que serve a vários SIEMs?",
          "v": "Sigma"
+        },
+        {
+         "id": "S4.2:1w6wtzx",
+         "f": "O que medir além da precisão?",
+         "v": "custo por achado"
+        },
+        {
+         "id": "S4.2:3rc9ca",
+         "f": "Toda exceção precisa de?",
+         "v": "dono, motivo e data para vencer"
+        },
+        {
+         "id": "S4.2:1wrldpt",
+         "f": "Spraying se detecta contando?",
+         "v": "contas distintas por origem"
+        },
+        {
+         "id": "S4.2:112ldfq",
+         "f": "Regra só em `schtasks.exe` perde o quê?",
+         "v": "tarefas criadas por outros meios"
         }
        ],
        "exercicios": [
@@ -8040,10 +10887,105 @@
         {
          "id": "S4.2:18ckhn6",
          "p": "Triar 5 alertas: verdadeiro ou falso, e por quê."
+        },
+        {
+         "id": "S4.2:jjp4hr",
+         "p": "50 alertas, 5 reais, 6 minutos cada. Precisão e minutos por achado?",
+         "r": "10% e 60 minutos."
+        },
+        {
+         "id": "S4.2:6trycz",
+         "p": "Uma regra procura \"mimikatz\" no nome do arquivo. Critique.",
+         "r": "Basta renomear. Detecte o acesso ao lsass."
+        },
+        {
+         "id": "S4.2:y1d5x",
+         "p": "Escreva a lógica: 5 falhas em 2 minutos **seguidas de sucesso** na mesma conta.",
+         "r": "Contar 4625 por conta em janela de 2 minutos; se passar de 5 e houver 4624 da mesma conta logo depois, alerta alto."
+        },
+        {
+         "id": "S4.2:1p81aky",
+         "p": "Uma regra nunca disparou em 6 meses. Boa notícia?",
+         "r": "Talvez não. Teste no laboratório: o log pode não estar chegando."
         }
        ],
        "fontes": "Sigma https://sigmahq.io/docs/ · Wazuh, regras https://documentation.wazuh.com/current/user-manual/ruleset/index.html · Atomic Red Team, só em laboratório https://atomicredteam.io/",
        "depois": "**Depois, se quiser:** Splunk https://www.splunk.com/en_us/training/free-courses/overview.html · Microsoft SC-200 https://learn.microsoft.com/pt-br/training/courses/sc-200t00"
+      },
+      {
+       "id": "S4.3",
+       "cod": "S4.3",
+       "nome": "Engenharia de detecção e caça",
+       "videos": [
+        {
+         "id": "1mf3De-UZkA"
+        },
+        {
+         "id": "OFR8tPzwk_k"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. É o trabalho de N3.",
+       "checks": [],
+       "frase": "detecção é um produto: tem requisito, teste, versão, dono e data para aposentar.",
+       "cartoes": [
+        {
+         "id": "S4.3:ielv0e",
+         "f": "Melhor lugar para uma regra?",
+         "v": "no passo que a técnica é obrigada a fazer"
+        },
+        {
+         "id": "S4.3:q8cp1s",
+         "f": "O que é empilhar na caça?",
+         "v": "contar e olhar o que é raro"
+        },
+        {
+         "id": "S4.3:84tmsh",
+         "f": "Intervalos muito regulares sugerem?",
+         "v": "batimento de malware ou automação"
+        },
+        {
+         "id": "S4.3:1t9rbhl",
+         "f": "Purple team?",
+         "v": "ataque e defesa trabalhando juntos na mesma técnica"
+        },
+        {
+         "id": "S4.3:1ra4uqw",
+         "f": "Falta de log encontrada na caça é?",
+         "v": "um resultado"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S4.3:f4kr8i",
+         "p": "Calcule desvio/média dos intervalos 30, 30, 30, 90.",
+         "r": "Cerca de 0,58. Média 45, desvio 26."
+        },
+        {
+         "id": "S4.3:1czaq33",
+         "p": "Escreva uma hipótese testável sobre uso indevido de ferramenta de acesso remoto.",
+         "r": "Exemplo: se alguém instalou acesso remoto sem aprovação, verei processo ou DNS dessa ferramenta em máquina fora da lista."
+        },
+        {
+         "id": "S4.3:1ivgpge",
+         "p": "Uma técnica tem regra, mas ninguém nunca testou. Que nível da escada é?",
+         "r": "2: o log chega. Sem teste, não chega ao 3."
+        },
+        {
+         "id": "S4.3:1dyqqyr",
+         "p": "Script codificado vale 20, admin novo 40 e login de país novo 30, com limite de 60. Quais pares viram caso?",
+         "r": "Só admin com país novo, que soma 70. Admin com script dá 60, e a regra pede mais de 60."
+        },
+        {
+         "id": "S4.3:eiuwvj",
+         "p": "Por que guardar um evento \"bom\" junto do teste da regra?",
+         "r": "Para garantir que ela não volte a alertar no que é legítimo."
+        }
+       ],
+       "fontes": "Sigma https://sigmahq.io/docs/ · Atomic Red Team https://atomicredteam.io/ · ThreatHunter-Playbook https://threathunterplaybook.com/ · Palantir, estrutura de alertas https://github.com/palantir/alerting-detection-strategy-framework",
+       "depois": ""
       }
      ]
     },
@@ -8100,15 +11042,133 @@
          "id": "S5.1:sc64pc",
          "f": "Hunting começa com quê?",
          "v": "hipótese"
+        },
+        {
+         "id": "S5.1:8tz2ph",
+         "f": "Papel do comandante do incidente?",
+         "v": "decidir e coordenar, sem mexer no teclado"
+        },
+        {
+         "id": "S5.1:1v7z5up",
+         "f": "Cantos do modelo do diamante?",
+         "v": "adversário, infraestrutura, capacidade e vítima"
+        },
+        {
+         "id": "S5.1:23npn0",
+         "f": "T1486 é?",
+         "v": "dados cifrados para impacto"
+        },
+        {
+         "id": "S5.1:1dpgeot",
+         "f": "Avisar a equipe por qual canal?",
+         "v": "um fora da rede afetada"
         }
        ],
        "exercicios": [
         {
          "id": "S5.1:vlz1ni",
          "p": "Escrever um roteiro de resposta a phishing em uma página."
+        },
+        {
+         "id": "S5.1:12s3iwv",
+         "p": "\"Serviço novo criado no servidor às 02:10 por conta de administrador.\" Que tática?",
+         "r": "Persistência, ou execução remota em movimento lateral. O contexto decide."
+        },
+        {
+         "id": "S5.1:zg529a",
+         "p": "O gestor pede para formatar tudo já. O que você responde?",
+         "r": "Sem coletar memória e imagem, não se sabe por onde entraram, e pode acontecer de novo. Proponha coletar os críticos primeiro."
+        },
+        {
+         "id": "S5.1:1pdq0eu",
+         "p": "Um usuário digitou a senha em um site falso há 10 minutos. Três ações em ordem.",
+         "r": "Trocar a senha e derrubar sessões; rever MFA e regras de e-mail; olhar logins desde então."
+        },
+        {
+         "id": "S5.1:tkb6ia",
+         "p": "Escreva uma boa ação de \"lições aprendidas\".",
+         "r": "Exemplo: ligar o registro de linha de comando em todos os servidores; dono Bia; até 30/06; conferido por consulta no SIEM."
         }
        ],
        "fontes": "ATT&CK https://attack.mitre.org/ · NIST SP 800-61r3 https://csrc.nist.gov/pubs/sp/800/61/r3/final · CISA, roteiros https://www.cisa.gov/resources-tools/resources/federal-government-cybersecurity-incident-and-vulnerability-response-playbooks",
+       "depois": ""
+      },
+      {
+       "id": "S5.2",
+       "cod": "S5.2",
+       "nome": "Análise de malware, primeiros passos",
+       "videos": [
+        {
+         "id": "75fPonYZ_wA"
+        },
+        {
+         "id": "iU3WZBWuYO4"
+        },
+        {
+         "id": "QL0kt8uQ8M0"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. Só em laboratório isolado, com amostras de treino. Nunca na sua máquina.",
+       "checks": [],
+       "frase": "a pergunta não é \"como ele foi escrito?\", e sim \"o que ele faz, onde deixa rastro e como acho em outras máquinas?\".",
+       "cartoes": [
+        {
+         "id": "S5.2:kg5ubm",
+         "f": "Entropia acima de 7 sugere?",
+         "v": "compactado ou cifrado"
+        },
+        {
+         "id": "S5.2:1udsn15",
+         "f": "Amostra não fez nada na VM: possível motivo?",
+         "v": "percebeu a análise ou falta uma condição"
+        },
+        {
+         "id": "S5.2:14ulilh",
+         "f": "Ferramenta para macro sem abrir o documento?",
+         "v": "olevba"
+        },
+        {
+         "id": "S5.2:z76280",
+         "f": "Boa pista para YARA?",
+         "v": "algo raro e próprio, como o mutex"
+        },
+        {
+         "id": "S5.2:l3ht3q",
+         "f": "Quando parar a análise?",
+         "v": "quando a pergunta foi respondida"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S5.2:kbr7nv",
+         "p": "Um executável importa só LoadLibrary e GetProcAddress, com entropia de 7,8. O que você supõe?",
+         "r": "Está empacotado: carrega o resto em execução."
+        },
+        {
+         "id": "S5.2:1g24g60",
+         "p": "Entropia de um arquivo com metade dos bytes A e metade B?",
+         "r": "1 bit por byte."
+        },
+        {
+         "id": "S5.2:3d5wxa",
+         "p": "Uma YARA com a condição \"any of them\" e o texto \"Microsoft\" é boa?",
+         "r": "Não. Vai acusar quase todo programa do Windows."
+        },
+        {
+         "id": "S5.2:1h20xa2",
+         "p": "Relacione: chave Run criada; domínio consultado a cada 60 s; vssadmin delete shadows.",
+         "r": "Persistência; comando e controle; impacto, impedindo a recuperação."
+        },
+        {
+         "id": "S5.2:1hd674v",
+         "p": "O chefe quer enviar um contrato suspeito ao VirusTotal. O que propor?",
+         "r": "Buscar só o hash. O envio torna o conteúdo acessível a terceiros."
+        }
+       ],
+       "fontes": "REMnux https://remnux.org/ · FLARE-VM https://github.com/mandiant/flare-vm · YARA https://yara.readthedocs.io/ · oletools https://github.com/decalage2/oletools",
        "depois": ""
       }
      ]
@@ -8167,12 +11227,52 @@
          "id": "S6.1:p66t9y",
          "f": "Por que SSD é delicado?",
          "v": "TRIM pode apagar dados sozinho"
+        },
+        {
+         "id": "S6.1:piagst",
+         "f": "Os três hashes iguais são de quê?",
+         "v": "original antes, imagem e original depois"
+        },
+        {
+         "id": "S6.1:160cc1b",
+         "f": "Celular apreendido: isolar como?",
+         "v": "modo avião ou bolsa de Faraday, com energia"
+        },
+        {
+         "id": "S6.1:1nkte2x",
+         "f": "Recuperar por assinatura, sem nome?",
+         "v": "carving"
+        },
+        {
+         "id": "S6.1:22otqy",
+         "f": "O que anotar do relógio da máquina?",
+         "v": "a diferença para uma referência"
         }
        ],
        "exercicios": [
         {
          "id": "S6.1:vh2ryx",
          "p": "Copiar um pendrive de teste, conferir o hash e preencher a cadeia de custódia."
+        },
+        {
+         "id": "S6.1:zi1e1l",
+         "p": "Um arquivo de 10.000 bytes em blocos de 4.096. Quanto de slack?",
+         "r": "2.288 bytes. 3 · 4.096 = 12.288."
+        },
+        {
+         "id": "S6.1:1ljvag7",
+         "p": "O computador está ligado e o disco usa BitLocker. Desligar?",
+         "r": "Não antes de coletar a memória e, se autorizado, a cópia dos dados abertos e a chave."
+        },
+        {
+         "id": "S6.1:1p7gt6m",
+         "p": "Alguém copiou os arquivos arrastando para um pendrive. Cite duas perdas.",
+         "r": "Datas alteradas e nada do espaço livre ou dos apagados; também falta hash do original."
+        },
+        {
+         "id": "S6.1:k5v479",
+         "p": "Escreva a linha de custódia para \"HD entregue por Ana a Bruno\".",
+         "r": "Data e hora com fuso, item e lacre, de Ana para Bruno, motivo, hash e assinatura dos dois."
         }
        ],
        "fontes": "RFC 3227, ordem de volatilidade https://www.rfc-editor.org/rfc/rfc3227 · NIST SP 800-86 https://csrc.nist.gov/pubs/sp/800/86/final",
@@ -8230,12 +11330,57 @@
          "id": "S6.2:1wz46x0",
          "f": "NTFS grava hora em quê?",
          "v": "UTC"
+        },
+        {
+         "id": "S6.2:1rfbyef",
+         "f": "Copiar um arquivo muda qual data?",
+         "v": "a criação; a modificação se mantém"
+        },
+        {
+         "id": "S6.2:139d4rj",
+         "f": "Diferença entre FILETIME e Unix?",
+         "v": "11.644.473.600 segundos"
+        },
+        {
+         "id": "S6.2:w71tw2",
+         "f": "Data em 1601 costuma ser?",
+         "v": "campo zerado"
+        },
+        {
+         "id": "S6.2:a6qhhp",
+         "f": "\"A conta abriu\" prova que a pessoa abriu?",
+         "v": "não"
         }
        ],
        "exercicios": [
         {
          "id": "S6.2:78hxc",
          "p": "No seu PC, provar que você abriu um arquivo usando 2 artefatos."
+        },
+        {
+         "id": "S6.2:8gp4p7",
+         "p": "Criação em 10/03 e modificação em 02/03. O que é provável?",
+         "r": "O arquivo foi copiado para ali em 10/03."
+        },
+        {
+         "id": "S6.2:155t3s3",
+         "p": "Prefetch mostra 5 execuções e guarda 8 horários no máximo. Quantos horários você espera ver?",
+         "r": "Até 5, um por execução."
+        },
+        {
+         "id": "S6.2:15pkpfh",
+         "p": "Converta o tempo Unix 86.400 para data.",
+         "r": "02/01/1970, 00:00 UTC."
+        },
+        {
+         "id": "S6.2:151li9a",
+         "p": "Só o Shimcache cita ferramenta.exe. Escreva a frase correta para o relatório.",
+         "r": "Há registro de que o arquivo existiu nesse caminho; isso, sozinho, não demonstra execução."
+        },
+        {
+         "id": "S6.2:54w88l",
+         "p": "Que dois artefatos mostram uma pasta de pendrive que já não está conectado?",
+         "r": "ShellBags e LNK."
         }
        ],
        "fontes": "Eric Zimmerman https://ericzimmerman.github.io/ · Autopsy https://www.autopsy.com/ · 13Cubed https://www.youtube.com/@13Cubed",
@@ -8277,12 +11422,52 @@
          "id": "S6.3:1nnm9gy",
          "f": "Ferramenta para ver o que inicia com o Windows?",
          "v": "Autoruns"
+        },
+        {
+         "id": "S6.3:v8i8vd",
+         "f": "Ligar um processo à sessão de logon?",
+         "v": "pelo LogonId"
+        },
+        {
+         "id": "S6.3:6fdr9r",
+         "f": "Processo filho de wmiprvse.exe sugere?",
+         "v": "execução por WMI"
+        },
+        {
+         "id": "S6.3:1a2krmp",
+         "f": "PsExec deixa que serviço?",
+         "v": "PSEXESVC"
+        },
+        {
+         "id": "S6.3:1jtaxh6",
+         "f": "Salto no EventRecordID indica?",
+         "v": "registros faltando"
         }
        ],
        "exercicios": [
         {
          "id": "S6.3:tuajrg",
          "p": "Listar o que inicia com o seu Windows e explicar cada item."
+        },
+        {
+         "id": "S6.3:185949q",
+         "p": "4624 tipo 3 às 03:00 e, em seguida, 7045 com nome aleatório. Que hipótese?",
+         "r": "Execução remota por serviço, ao estilo PsExec, em movimento lateral."
+        },
+        {
+         "id": "S6.3:f2vdf8",
+         "p": "Um programa no Run aponta para `C:\\ProgramData\\svch0st.exe`, sem assinatura. Três sinais ruins.",
+         "r": "Nome imitando svchost, pasta incomum e sem assinatura."
+        },
+        {
+         "id": "S6.3:e5u60a",
+         "p": "O Security só tem 6 horas, e o incidente foi há 3 dias. Onde procurar?",
+         "r": "Outros logs, SIEM, cópias de sombra, memória e a máquina de origem."
+        },
+        {
+         "id": "S6.3:1e8xhag",
+         "p": "O texto codificado começa com \"SQBFAFgA\". O que são as três primeiras letras, em UTF-16?",
+         "r": "IEX, de Invoke-Expression, que executa texto."
         }
        ],
        "fontes": "Autoruns https://learn.microsoft.com/pt-br/sysinternals/downloads/autoruns · CyberChef https://gchq.github.io/CyberChef/ · ATT&CK, persistência https://attack.mitre.org/tactics/TA0003/",
@@ -8350,15 +11535,126 @@
          "id": "S7.1:7rfojs",
          "f": "psscan mostra o que o pslist pode não mostrar?",
          "v": "processos ocultos ou encerrados"
+        },
+        {
+         "id": "S7.1:sc7wdf",
+         "f": "pslist segue o quê, e psscan, o quê?",
+         "v": "a lista do kernel; varre a memória"
+        },
+        {
+         "id": "S7.1:1ikoonc",
+         "f": "hiberfil.sys contém?",
+         "v": "a memória gravada na hibernação"
+        },
+        {
+         "id": "S7.1:17x5w1h",
+         "f": "O que é smear?",
+         "v": "incoerência porque a memória mudava durante a coleta"
+        },
+        {
+         "id": "S7.1:19o24rz",
+         "f": "Mutex serve à análise como?",
+         "v": "indicador para achar outras máquinas"
         }
        ],
        "exercicios": [
         {
          "id": "S7.1:pe42p5",
          "p": "Dump de treino: listar processos e apontar o suspeito com justificativa."
+        },
+        {
+         "id": "S7.1:9dyif5",
+         "p": "services.exe com pai explorer.exe. O que há de errado?",
+         "r": "O pai deveria ser wininit.exe. Provável impostor."
+        },
+        {
+         "id": "S7.1:48f3fq",
+         "p": "Dois lsass.exe, um em `C:\\Users\\Public`. Qual investigar, e por quê?",
+         "r": "O de Public: o verdadeiro fica em System32 e, em regra, é único."
+        },
+        {
+         "id": "S7.1:1sui11g",
+         "p": "O malfind acusou o navegador. É malware?",
+         "r": "Não por si só. Navegadores geram código em execução. Veja se há MZ, a origem e as conexões."
+        },
+        {
+         "id": "S7.1:1a6zlww",
+         "p": "Escreva a ordem de comandos para um IP suspeito visto no firewall.",
+         "r": "netscan para achar o PID; pstree e cmdline; malfind e handles; dumpfiles; cruzar com o disco."
         }
        ],
        "fontes": "Volatility 3 https://volatility3.readthedocs.io/ · MemLabs https://github.com/stuxnet999/MemLabs · SANS, pôster \"Hunt Evil\" https://www.sans.org/posters/hunt-evil/",
+       "depois": ""
+      },
+      {
+       "id": "S7.2",
+       "cod": "S7.2",
+       "nome": "Memória avançada",
+       "videos": [
+        {
+         "id": "R1X8V9yy_Y4"
+        }
+       ],
+       "extras": [
+        {
+         "id": "McZjZBEbaSA"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível avançado. O primeiro vídeo é em inglês. Pratique com imagens de treino.",
+       "checks": [],
+       "frase": "quem ataca em memória tenta parecer normal; você procura a contradição entre o que o sistema diz e o que está lá.",
+       "cartoes": [
+        {
+         "id": "S7.2:uhc4vo",
+         "f": "Região executável, privada e sem arquivo sugere?",
+         "v": "código injetado"
+        },
+        {
+         "id": "S7.2:1lq1hol",
+         "f": "Processo oco: que contradição?",
+         "v": "memória diferente do arquivo no disco"
+        },
+        {
+         "id": "S7.2:f6beiq",
+         "f": "Regra geral para achar o escondido?",
+         "v": "comparar duas visões"
+        },
+        {
+         "id": "S7.2:1b34co3",
+         "f": "Comandos do bash apagados do histórico: onde ver?",
+         "v": "linux.bash"
+        },
+        {
+         "id": "S7.2:15iv6ay",
+         "f": "O que preparar antes para Linux?",
+         "v": "os símbolos do kernel"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S7.2:1xorheo",
+         "p": "Um módulo está no modscan e não no modules. O que pode ser?",
+         "r": "Driver descarregado ou escondido. Verifique o caminho, a assinatura e o horário."
+        },
+        {
+         "id": "S7.2:jt4tcs",
+         "p": "svchost.exe sem o parâmetro -k, filho de cmd.exe, em System32. Que técnica combina?",
+         "r": "Processo oco ou imitação. Compare a memória com o arquivo."
+        },
+        {
+         "id": "S7.2:o6mm4e",
+         "p": "A máquina tinha sessões de ana, svc_sql e adm_dom, e o lsass foi lido. Que contas trocar?",
+         "r": "As três, começando pela adm_dom."
+        },
+        {
+         "id": "S7.2:z5wowa",
+         "p": "A busca YARA achou a regra em 14 processos, incluindo o antivírus. O que pensar?",
+         "r": "O antivírus carrega assinaturas parecidas, e a regra pode ser genérica. Refine e confirme por outro meio."
+        }
+       ],
+       "fontes": "Volatility 3 https://volatility3.readthedocs.io/ · MemLabs https://github.com/stuxnet999/MemLabs · ATT&CK, injeção em processo https://attack.mitre.org/techniques/T1055/",
        "depois": ""
       }
      ]
@@ -8412,15 +11708,221 @@
          "id": "S8.1:17g4lp2",
          "f": "Primeira página do relatório é para quem?",
          "v": "para quem decide"
+        },
+        {
+         "id": "S8.1:1rokfm8",
+         "f": "Confiança alta exige?",
+         "v": "duas ou mais fontes independentes"
+        },
+        {
+         "id": "S8.1:1pcomnv",
+         "f": "Nas hipóteses concorrentes, conta mais o quê?",
+         "v": "o que contradiz"
+        },
+        {
+         "id": "S8.1:1yya816",
+         "f": "Uma linha do tempo final tem quantos eventos?",
+         "v": "algumas dezenas"
+        },
+        {
+         "id": "S8.1:rhfaqt",
+         "f": "Conteúdo cifrado enviado: o que escrever?",
+         "v": "volume e destino; o conteúdo não foi determinado"
         }
        ],
        "exercicios": [
         {
          "id": "S8.1:bm5vzt",
          "p": "Resolver 1 caso e publicar o relatório sem dados reais."
+        },
+        {
+         "id": "S8.1:uvigil",
+         "p": "Reescreva: \"o hacker invadiu e roubou tudo\".",
+         "r": "Exemplo: há registro de acesso não autorizado às 02:11 UTC e envio de 4,2 MB a endereço externo; o conteúdo não pôde ser determinado."
+        },
+        {
+         "id": "S8.1:1i7lx5v",
+         "p": "Um evento está em horário de São Paulo e outro em UTC, com 3 h de diferença. O que fazer?",
+         "r": "Converter tudo para UTC e dizer isso no método."
+        },
+        {
+         "id": "S8.1:17hr97i",
+         "p": "Monte duas hipóteses para \"arquivos apagados às 18h de sexta\" e uma evidência que separe as duas.",
+         "r": "Exemplo: limpeza de rotina ou ocultação; a tarefa agendada, com histórico semanal, separa."
+        },
+        {
+         "id": "S8.1:ig1f9i",
+         "p": "Que três perguntas o advogado da outra parte faria sobre a sua imagem de disco?",
+         "r": "Quem coletou e quando? O hash confere? Quem teve acesso até hoje?"
         }
        ],
        "fontes": "Plaso https://plaso.readthedocs.io/ · Timesketch https://timesketch.org/ · YARA https://yara.readthedocs.io/ · CyberDefenders https://cyberdefenders.org/blueteam-ctf-challenges/",
+       "depois": ""
+      }
+     ]
+    },
+    {
+     "id": "S9",
+     "cod": "S9",
+     "nome": "Especialista: nuvem, Linux e celulares",
+     "horas": 14,
+     "intro": "",
+     "checks": [],
+     "notion": [],
+     "topicos": [
+      {
+       "id": "S9.1",
+       "cod": "S9.1",
+       "nome": "Nuvem e contêineres",
+       "videos": [
+        {
+         "id": "NqYGSLorfvk"
+        },
+        {
+         "id": "66kmHhbrPfg"
+        }
+       ],
+       "extras": [
+        {
+         "id": "suMtqZXqqvI",
+         "nota": "em inglês"
+        }
+       ],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível especialista. Exemplos da AWS; a ideia vale para Azure e Google Cloud.",
+       "checks": [],
+       "frase": "na nuvem, a identidade é o novo perímetro e o registro de API é a principal testemunha.",
+       "cartoes": [
+        {
+         "id": "S9.1:1js88gb",
+         "f": "Leitura de objetos do S3 fica registrada por padrão?",
+         "v": "não, é preciso ligar os eventos de dados"
+        },
+        {
+         "id": "S9.1:1582aya",
+         "f": "Chave vazada: desativar ou apagar primeiro?",
+         "v": "desativar"
+        },
+        {
+         "id": "S9.1:1dnjsd2",
+         "f": "IMDSv2 protege contra?",
+         "v": "roubo de credencial por SSRF"
+        },
+        {
+         "id": "S9.1:2mwnt7",
+         "f": "Onde guardar os snapshots da perícia?",
+         "v": "em conta separada"
+        },
+        {
+         "id": "S9.1:sqg3d4",
+         "f": "Equivalente do CloudTrail no Kubernetes?",
+         "v": "audit log do servidor de API"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S9.1:1frhqu1",
+         "p": "Evento StopLogging na trilha às 03:02. O que significa e o que fazer?",
+         "r": "Alguém desligou o registro. Religar, tratar como incidente e olhar o que a mesma identidade fez antes e depois."
+        },
+        {
+         "id": "S9.1:1jdve14",
+         "p": "Você trocou a chave, mas o invasor continua. Por quê?",
+         "r": "Tokens temporários válidos ou outra persistência criada por ele."
+        },
+        {
+         "id": "S9.1:1cc92qx",
+         "p": "Um pod foi reiniciado e o malware sumiu. Que fontes ainda restam?",
+         "r": "Imagem, logs centralizados, audit log, registros do nó e fluxo de rede."
+        },
+        {
+         "id": "S9.1:16xhabh",
+         "p": "Uma política permite \"Action\": \"*\" e \"Resource\": \"*\" a um pipeline. Que risco há, e como melhorar?",
+         "r": "Quem toma o pipeline toma a conta. Dar só as ações e os recursos usados, com credencial curta."
+        },
+        {
+         "id": "S9.1:55wyoc",
+         "p": "50 máquinas grandes em uma região que a empresa não usa. Qual a primeira hipótese?",
+         "r": "Mineração com credencial roubada."
+        }
+       ],
+       "fontes": "AWS, guia de resposta a incidentes https://docs.aws.amazon.com/security-ir/latest/userguide/security-incident-response-guide.html · flaws.cloud, treino gratuito http://flaws.cloud/ · CIS Benchmarks https://www.cisecurity.org/cis-benchmarks",
+       "depois": ""
+      },
+      {
+       "id": "S9.2",
+       "cod": "S9.2",
+       "nome": "Linux e celulares",
+       "videos": [
+        {
+         "id": "Oldch6idJ6M"
+        },
+        {
+         "id": "whH4Jj2E80c"
+        }
+       ],
+       "extras": [],
+       "aulas": [],
+       "notion": [],
+       "guias": "**Aprofundamento.** Nível especialista. Só em aparelhos seus, imagens de treino ou com autorização.",
+       "checks": [],
+       "frase": "no Linux a verdade está em texto espalhado; no celular, está em bancos SQLite atrás de criptografia.",
+       "cartoes": [
+        {
+         "id": "S9.2:4rpqe4",
+         "f": "BFU e AFU?",
+         "v": "antes e depois do primeiro desbloqueio"
+        },
+        {
+         "id": "S9.2:nn632s",
+         "f": "`touch` engana qual data, e qual o denuncia?",
+         "v": "o mtime; o ctime"
+        },
+        {
+         "id": "S9.2:165yl1k",
+         "f": "PHP na pasta de uploads sugere?",
+         "v": "webshell"
+        },
+        {
+         "id": "S9.2:1tkyseh",
+         "f": "Época da Apple começa em?",
+         "v": "01/01/2001"
+        },
+        {
+         "id": "S9.2:ouoqw5",
+         "f": "Por que levar o arquivo -wal?",
+         "v": "pode ter registros recentes que faltam no banco"
+        }
+       ],
+       "exercicios": [
+        {
+         "id": "S9.2:vjc6iz",
+         "p": "Um processo aparece com executável \"(deleted)\". Como recuperar?",
+         "r": "Copiar /proc/PID/exe antes de encerrar o processo."
+        },
+        {
+         "id": "S9.2:17nm0m2",
+         "p": "Celular ligado e bloqueado, que já foi usado hoje. O que fazer, e o que não fazer?",
+         "r": "Isolar do sinal, manter com energia e levar logo. Não reiniciar."
+        },
+        {
+         "id": "S9.2:176z36c",
+         "p": "Valor 700.000.000 em um banco de iPhone, em segundos desde 2001. Some a diferença para o Unix.",
+         "r": "1.678.307.200, que é março de 2023."
+        },
+        {
+         "id": "S9.2:f9i27o",
+         "p": ".bash_history vazio com o usuário em uso diário. O que registrar?",
+         "r": "A ausência, o contexto e outras fontes: sudo, auditd e memória."
+        },
+        {
+         "id": "S9.2:r9klu2",
+         "p": "Uma antena de raio de 2 km registrou o aparelho às 21h. Escreva a frase correta.",
+         "r": "O aparelho se conectou a uma antena que cobre aproximadamente aquela área; não é possível indicar o endereço."
+        }
+       ],
+       "fontes": "UAC https://github.com/tclahr/uac · ALEAPP https://github.com/abrignoni/ALEAPP · NIST SP 800-101r1, dispositivos móveis https://csrc.nist.gov/pubs/sp/800/101/r1/final",
        "depois": ""
       }
      ]
