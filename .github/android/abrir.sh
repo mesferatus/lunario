@@ -3,9 +3,10 @@
 # conferindo a cada passo se o que foi marcado continua lá.
 set -u
 P=com.lunario.app; R=0
+# neste emulador só o Lunário abre a porta de inspeção; procurar pelo número do processo às vezes não a achava, mesmo aberta
 ligar() {
-  s=''; for _ in $(seq 20); do s=$(adb shell cat /proc/net/unix | tr -d '\r' | grep -o "webview_devtools_remote_$(adb shell pidof $P | tr -d '\r')$" | head -1); [ -n "$s" ] && break; sleep 1; done
-  echo "WebView: ${s:-nenhum}"; [ -n "$s" ] || quem; adb forward tcp:9222 "localabstract:$s"
+  s=''; for _ in $(seq 20); do s=$(adb shell cat /proc/net/unix | tr -d '\r' | grep -o "webview_devtools_remote_[0-9]*" | tail -1); [ -n "$s" ] && break; sleep 1; done
+  echo "WebView: ${s:-nenhum} (processo $(adb shell pidof $P | tr -d '\r'))"; [ -n "$s" ] || quem; adb forward tcp:9222 "localabstract:$s"
 }
 # por que o app não está de pé: o que o Android anotou sobre ele
 quem() { echo "processo: $(adb shell pidof $P)"; adb logcat -d | grep "$P" | grep -E "ActivityManager|died|Killing|ANR|crash|lowmemory" | tail -15; }
