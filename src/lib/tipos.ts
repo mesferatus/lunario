@@ -33,7 +33,7 @@ export interface Estado {
   v: number
   boasVindas?: string
   config: {
-    nomeLuma: string; esconderLuma: boolean; pouco: boolean
+    nome?: string; letraTema?: boolean; menuCurto?: boolean; nomeLuma: string; esconderLuma: boolean; pouco: boolean
     temaModo: 'sistema' | 'horario' | 'lua' | 'fixo'; temaEscuro: string; temaClaro: string; tema: string; meuTema?: MeuTema
     /** o que flutua no fundo: só no céu de Hoje, em todas as telas ou em nenhuma */
     ar: 'ceu' | 'tudo' | 'nada'; sons: boolean; vibra: boolean

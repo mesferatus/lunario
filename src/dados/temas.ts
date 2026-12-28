@@ -27,6 +27,7 @@ const c = (s: string): Cores => { const [fundo, papel, papel2, linha, tinta, tin
 const d = (s: string) => { const [fundo, tinta, acento, segundo] = s.split(' ').map(x => `#${x}`); return derivar(fundo, tinta, acento, segundo) }
 
 export const TEMAS: Tema[] = [
+  { id: 'cafe', nome: 'Café com lua', escuro: true, frase: 'Café, cobre e luar creme', fonte: 'fell', cena: 'montanhas', motivo: 'luas', roupa: 'nenhuma', pasta: 'astros', ar: 'estrelas', cor: c('0b0806 1a1310 251b16 3a2c24 fffbff b3a198 f1dabf 1d140f e6a87c') },
   { id: 'bosque', nome: 'Bosque da lua', escuro: true, frase: 'Musgo, pinheiros e luz dourada', fonte: 'fell', cena: 'bosque', motivo: 'folhas', roupa: 'broto', pasta: 'ervas', ar: 'vagalumes', cor: c('0f1f19 172a22 20372d 3a5846 eef3e6 a9bda9 dfca80 1b2416 8fc49a') },
   { id: 'herbario', nome: 'Herbário', escuro: false, frase: 'Folhas prensadas em papel verde', fonte: 'fell', cena: 'bosque', motivo: 'folhas', roupa: 'broto', pasta: 'ervas', ar: 'folhas', cor: c('e9eedb f8faf0 dce5cb b5c39f 1e2c20 465946 2a6241 ffffff 8a4f18') },
   { id: 'cogumelos', nome: 'Anel de cogumelos', escuro: true, frase: 'Clareira úmida e chapéus vermelhos', fonte: 'fell', cena: 'cogumelos', motivo: 'cogumelos', roupa: 'cogumelo', pasta: 'ervas', ar: 'vagalumes', cor: d('14170f f2ecdc e98a6d b9c98a') },

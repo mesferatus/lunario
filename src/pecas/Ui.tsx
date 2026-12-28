@@ -21,8 +21,9 @@ export const Titulo = ({ children, sub, acao, volta }: { children: ReactNode; su
 </header>
 export const Secao = ({ titulo, acao, children, id }: { titulo: string; acao?: ReactNode; children: ReactNode; id?: string }) => <section className="secao" id={id}><header><h2>{titulo}</h2>{acao}</header>{children}</section>
 export function Abas({ itens, atual, aoMudar, nome }: { itens: [string, string][]; atual: string; aoMudar: (k: string) => void; nome: string }) {
-  return <div className="abas" role="group" aria-label={nome}>{itens.map(([k, n]) => <button type="button" key={k} aria-pressed={k === atual} onClick={() => aoMudar(k)}>{n}</button>)}</div>
+  return <div className={itens.length < 5 && itens.map(i => i[1]).join('').length < 37 ? 'abas seg' : 'abas'} role="group" aria-label={nome}>{itens.map(([k, n]) => <button type="button" key={k} aria-pressed={k === atual} onClick={() => aoMudar(k)}>{n}</button>)}</div>
 }
+export const AbasEstudo = ({ atual }: { atual: string }) => <Abas nome="Partes dos estudos" atual={atual} aoMudar={ir} itens={[['estudos', 'Cursos'], ['ita', 'ITA'], ['faculdade', 'Faculdade']]} />
 export const Chave = ({ nome, sub, on, aoMudar }: { nome: string; sub?: string; on: boolean; aoMudar: (v: boolean) => void }) => <label className="chave"><span>{nome}{sub && <small>{sub}</small>}</span><input type="checkbox" role="switch" checked={on} onChange={x => aoMudar(x.target.checked)} /></label>
 export const Campo = ({ nome, children, sub }: { nome: string; children: ReactNode; sub?: string }) => <label className="campo"><span>{nome}</span>{children}{sub && <small>{sub}</small>}</label>
 export const Barra = ({ v, total, nome }: { v: number; total: number; nome: string }) => <div className="barra" role="progressbar" aria-label={nome} aria-valuemin={0} aria-valuemax={total} aria-valuenow={v}><span style={{ width: `${total ? v / total * 100 : 0}%` }} /></div>

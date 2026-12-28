@@ -16,6 +16,6 @@ export function feriados(ano: number): Feriado[] {
   cache.set(ano, xs); return xs
 }
 type Conf = Pick<Estado, 'config'>
-export const feriadosDe = (e: Conf, ano: number) => [...(e.config.feriados ? feriados(ano) : []), ...e.config.folgas.filter(f => f.data.startsWith(String(ano)))]
+export const feriadosDe = (e: Conf, ano: number): Feriado[] => [...(e.config.feriados ? feriados(ano) : []), ...e.config.folgas.filter(f => f.data.startsWith(String(ano)))]
 /** nome do feriado ou da folga que tira o trabalho deste dia */
 export const folgaEm = (e: Conf, data: string) => e.config.folgas.find(f => f.data === data)?.nome ?? (e.config.feriados ? feriados(+data.slice(0, 4)).find(f => f.data === data && !f.facultativo)?.nome : undefined)

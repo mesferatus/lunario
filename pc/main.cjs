@@ -42,7 +42,7 @@ ipcMain.on('pronto', (e, v) => { if (e.sender === win?.webContents && v === emUs
 
 function abrir() {
   const lugar = ler()
-  win = new BrowserWindow({ ...(cabe(lugar) ? lugar : { width: 1080, height: 820 }), minWidth: 380, minHeight: 560, show: false, icon: ICONE, title: 'Lunário', backgroundColor: '#0f1f19', webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true } })
+  win = new BrowserWindow({ ...(cabe(lugar) ? lugar : { width: 1080, height: 820 }), minWidth: 380, minHeight: 560, show: false, icon: ICONE, title: 'Lunário', backgroundColor: '#0b0806', webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true } })
   win.once('ready-to-show', () => win.show())
   win.on('close', () => { try { fs.writeFileSync(LUGAR, JSON.stringify(win.getNormalBounds())) } catch { /* perde só a posição da janela */ } })
   // links de fora abrem no navegador da pessoa; a janela nunca sai do app

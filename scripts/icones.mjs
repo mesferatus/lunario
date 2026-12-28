@@ -1,24 +1,26 @@
-// Gera todos os ícones a partir de public/luma.svg: npm run icones (usa o Chromium do Playwright)
+// Gera todos os ícones a partir de public/logo.svg: npm run icones (usa o Chromium do Playwright)
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { chromium } from '@playwright/test'
 
-const raiz = join(import.meta.dirname, '..'), luma = readFileSync(join(raiz, 'public/luma.svg'), 'utf8'), res = join(raiz, 'android/app/src/main/res')
+const raiz = join(import.meta.dirname, '..'), logo = readFileSync(join(raiz, 'public/logo.svg'), 'utf8'), res = 'android/app/src/main/res'
+const FUNDO = /<rect [^>]*\/>/, so = logo.replace(FUNDO, '')
 const b = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {}), p = await b.newPage()
-/** parte: quanto do quadro a Luma ocupa; canto: raio do fundo, em % */
-async function tirar(arquivo, lado, parte, canto, fundo = true) {
+/** canto: null usa o ícone como ele é; número redesenha o fundo até a borda com esse raio, em %. parte: quanto do quadro o desenho ocupa */
+async function tirar(arquivo, lado, { canto = null, parte = 1, fundo = true } = {}) {
   await p.setViewportSize({ width: lado, height: lado })
-  await p.setContent(`<style>*{margin:0}body{width:${lado}px;height:${lado}px;display:grid;place-items:center;overflow:hidden;border-radius:${canto}%;${fundo ? 'background:radial-gradient(circle at 50% 42%,#3b6a53,#1d3a2e 62%,#142a21)' : ''}}svg{width:${parte * 100}%;height:auto}</style>${luma}`)
+  const cor = canto !== null && fundo ? 'background:linear-gradient(135deg,#4a3222,#1f1610)' : ''
+  await p.setContent(`<style>*{margin:0}div{width:${lado}px;height:${lado}px;display:grid;place-items:center;overflow:hidden;border-radius:${canto ?? 0}%;${cor}}svg{width:${parte * 100}%;height:auto}</style><div>${canto === null ? logo : so}</div>`)
   writeFileSync(join(raiz, arquivo), await p.screenshot({ omitBackground: true }))
 }
-await tirar('public/icone-192.png', 192, .82, 24)
-await tirar('public/icone-512.png', 512, .82, 24)
-await tirar('public/icone-mascara-512.png', 512, .62, 0)
-await tirar('pc/icon.png', 256, .82, 24)
+await tirar('public/icone-192.png', 192)
+await tirar('public/icone-512.png', 512)
+await tirar('public/icone-mascara-512.png', 512, { canto: 0, parte: .86 })
+await tirar('pc/icon.png', 256)
 for (const [nome, k] of Object.entries({ mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 })) {
-  const pasta = join(res, `mipmap-${nome}`).slice(raiz.length + 1)
-  await tirar(`${pasta}/ic_launcher.png`, 48 * k, .8, 22)
-  await tirar(`${pasta}/ic_launcher_round.png`, 48 * k, .74, 50)
-  await tirar(`${pasta}/ic_launcher_foreground.png`, 108 * k, .5, 0, false)
+  const pasta = `${res}/mipmap-${nome}`
+  await tirar(`${pasta}/ic_launcher.png`, 48 * k)
+  await tirar(`${pasta}/ic_launcher_round.png`, 48 * k, { canto: 50, parte: .94 })
+  await tirar(`${pasta}/ic_launcher_foreground.png`, 108 * k, { canto: 0, parte: .78, fundo: false })
 }
 await b.close()

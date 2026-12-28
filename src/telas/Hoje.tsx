@@ -1,31 +1,32 @@
-import { CloudMoon, Plus, Sparkles } from 'lucide-react'
+import { CloudMoon, ListPlus, Plus, Sparkles, Timer } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Luma, type Humor } from '../pecas/Luma'
 import { Ar, Festa, Paisagem } from '../pecas/Ceu'
 import { Desliza } from '../pecas/Desliza'
-import { Revisao } from '../pecas/Cartoes'
-import { useFoco } from '../pecas/Foco'
 import { avisar, Campo, Folha, Marca, Secao } from '../pecas/Ui'
-import { fala, FALAS } from '../dados/falas'
+import { Detalhe, EditarPendencia } from '../pecas/Pendencia'
+import { Um } from '../pecas/Diario'
+import { alternar } from '../lib/pendencias'
+import { useEventos } from '../lib/fonteAgenda'
+import { feriadosDe } from '../lib/feriados'
+import { FaixaCiclo } from './Ciclo'
+import { Fechamento } from './Fechamento'
 import { continuar, topicoDoIta } from '../lib/conteudo'
 import { cuidadosDe } from '../lib/cuidados'
-import { curta, DIAS, diaSemana, duracao, entre, extenso, falaHora, hoje, mais, minutos, relativa } from '../lib/datas'
+import { curta, DIAS, DIAS_CURTOS, diaSemana, duracao, entre, extenso, falaHora, hoje, iso, mais, minutos, relativa, segunda } from '../lib/datas'
 import { mudar, novoId, useEstado } from '../lib/estado'
-import { entender } from '../lib/frase'
 import { desenhoLuz, fase, proxima } from '../lib/lua'
 import { paraHoje } from '../lib/revisao'
 import { CURTOS, diaDe, resumoSemana, tipoDoDia } from '../lib/rotina'
 import { linha } from '../lib/texto'
+import { useAgora, contaDoDia } from '../lib/humor'
+import { guardarPendencia, Lido, type Criacao } from '../pecas/Criar'
+import { saudacao } from '../pecas/Casca'
 import { ir } from '../lib/rota'
 import { tocar } from '../lib/som'
 import { useTema } from '../lib/tema'
 import type { Bloco, Estado } from '../lib/tipos'
 
-export function useAgora() {
-  const [d, setD] = useState(() => new Date())
-  useEffect(() => { const f = () => setD(new Date()), t = setInterval(f, 30_000); addEventListener('visibilitychange', f); return () => { clearInterval(t); removeEventListener('visibilitychange', f) } }, [])
-  return d
-}
+export { useAgora }
 export function LuaReal({ data, tamanho = 34 }: { data: Date; tamanho?: number }) {
   const f = fase(data)
   return <svg viewBox="0 0 40 40" width={tamanho} height={tamanho} aria-hidden="true"><circle cx="20" cy="20" r="17" className="lua-escura" /><path d={desenhoLuz(f.giro, 20, 20, 17)} className="lua-clara" transform="rotate(180 20 20)" /></svg>
@@ -47,22 +48,24 @@ export function atrasados(e: Estado, h: string): Atrasado[] {
   return xs.sort((a, b) => b.data.localeCompare(a.data)).slice(0, 3)
 }
 
-export function Hoje() {
-  const e = useEstado(), agora = useAgora(), h = hoje(), t = useTema(), foco = useFoco(), dia = e.dias[h], feitos = dia?.feitos ?? [], blocos = useMemo(() => diaDe(e, h), [e, h]), min = agora.getHours() * 60 + agora.getMinutes()
-  const [entrada, setEntrada] = useState(''), [rev, setRev] = useState<string[] | null>(null), [editar, setEd] = useState<string | null>(null), [frase, setFrase] = useState<string | null>(null), [mover, setMover] = useState<Atrasado | null>(null), [inteiro, setInteiro] = useState(false)
+function OutroDia({ d }: { d: string }) {
+  const e = useEstado(), evs = useEventos().filter(x => x.data === d), xs = [...diaDe(e, d).filter(b => b.marca).map(b => ({ id: b.id, h: b.ini, n: b.nome, ok: e.dias[d]?.feitos.includes(b.id) })), ...e.pendencias.filter(p => !p.largada && (p.data === d || p.feita === d)).map(p => ({ id: p.id, h: p.hora ?? '', n: p.texto, ok: !!p.feita })), ...evs.map(v => ({ id: v.id, h: v.ini ?? '', n: v.nome, ok: false }))].sort((a, b) => a.h.localeCompare(b.h))
+  return xs.length ? <ul className="dia">{xs.map(x => <li key={x.id} className={x.ok ? 'feito' : undefined}><time>{x.h && falaHora(x.h)}</time><span className="item-texto">{x.n}</span></li>)}</ul> : <p className="nota-p">Nada marcado para este dia.</p>
+}
+
+export function Hoje({ criar }: { criar: (c: Criacao) => void }) {
+  const e = useEstado(), agora = useAgora(), h = hoje(), t = useTema(), dia = e.dias[h], feitos = dia?.feitos ?? [], blocos = useMemo(() => diaDe(e, h), [e, h]), min = agora.getHours() * 60 + agora.getMinutes()
+  const [entrada, setEntrada] = useState(''), [sel, setSel] = useState(h), [editar, setEd] = useState<string | null>(null), [fecho, setFecho] = useState(false), [mover, setMover] = useState<Atrasado | null>(null), [inteiro, setInteiro] = useState(false)
   const pend = e.pendencias.filter(p => !p.largada && (p.feita ? p.feita === h : !p.data || p.data === h)).sort((a, b) => (a.hora ?? (a.data ? '98' : '99')).localeCompare(b.hora ?? (b.data ? '98' : '99')))
   const doDia = pend.filter(p => p.data === h || p.feita === h), soltas = pend.filter(p => !p.data && !p.feita)
   const prazos = e.materias.flatMap(m => m.prazos.filter(p => p.data >= h && entre(h, p.data) <= 7 && !p.feito).map(p => ({ ...p, m }))), cuidados = cuidadosDe(e, h), erros = e.erros.filter(x => !x.refeito && x.volta && x.volta <= h).slice(0, 5)
-  const marcas = blocos.filter(b => b.marca && !b.opcional), corrido = !!dia?.corrido, fezCurto = CURTOS.some(c => feitos.includes(c.id))
-  const total = marcas.length + doDia.length + (corrido ? 1 : 0), prontos = marcas.filter(b => feitos.includes(b.id)).length + doDia.filter(p => p.feita).length + (corrido && fezCurto ? 1 : 0), cheia = total ? prontos / total : 0
+  const corrido = !!dia?.corrido
+  const { total, prontos } = contaDoDia(e, h), cheia = total ? prontos / total : 0
   const agoraB = blocos.find(b => minutos(b.ini) <= min && min < minutos(b.fim)), prox = blocos.find(b => minutos(b.ini) > min && b.tipo !== 'pausa' && !feitos.includes(b.id)), destaque = agoraB && agoraB.marca && !feitos.includes(agoraB.id) ? agoraB : prox
-  const tarde = agora.getHours() >= 22 || agora.getHours() < 5
-  const humor: Humor = cheia === 1 ? 'festa' : foco ? 'foco' : tarde ? 'sono' : agoraB?.tipo === 'treino' ? 'treino' : agoraB && ['ita', 'estudos', 'facul', 'aula'].includes(agoraB.tipo) ? 'foco' : 'animada'
-  const n = Number(h.slice(-2)), k: keyof typeof FALAS = cheia === 1 ? 'cheia' : h < e.config.inicio ? 'antes' : tarde ? (cheia < .3 && total > 0 && agora.getHours() >= 22 ? 'vazia' : 'sono') : humor === 'treino' ? 'treino' : humor === 'foco' ? 'foco' : agora.getHours() < 12 ? 'manha' : agora.getHours() < 18 ? 'tarde' : 'noite'
   const marcarBloco = (id: string) => mudar(x => { const d = (x.dias[h] ??= { feitos: [] }), i = d.feitos.indexOf(id); if (i < 0) d.feitos.push(id); else d.feitos.splice(i, 1) })
-  const concluirPend = (id: string) => mudar(x => { const p = x.pendencias.find(y => y.id === id); if (!p) return; if (p.feita) delete p.feita; else { p.feita = h; if (id === 'p-roupa') x.prontoTreino.roupa = h; if (id === 'p-academia') x.prontoTreino.academia = h } })
-  const criar = () => { if (!entrada.trim()) return; const x = entender(entrada); mudar(y => { y.pendencias.push({ id: novoId(), ...x }) }); setEntrada(''); avisar(x.data ? `Guardei para ${relativa(x.data)}${x.hora ? `, ${falaHora(x.hora)}` : ''}.` : 'Guardei nas pendências.') }
-  const resumo = resumoSemana(e, h), fila = paraHoje(e, h), atras = atrasados(e, h), real = fase(agora), cheiaEm = proxima(agora, .5), lido = entrada.trim() ? entender(entrada) : null
+  const concluirPend = (id: string) => mudar(x => { alternar(x, id, h, novoId) })
+  const anotar = () => { if (!entrada.trim()) return; guardarPendencia(entrada); setEntrada('') }
+  const resumo = resumoSemana(e, h), fila = paraHoje(e, h), atras = atrasados(e, h), real = fase(agora), cheiaEm = proxima(agora, .5)
   const tiraAtrasado = (a: Atrasado, data?: string) => mudar(x => {
     if (a.pend) { const p = x.pendencias.find(y => y.id === a.pend)!; if (data) p.data = data; else p.largada = h; return }
     const d = (x.dias[a.data] ??= { feitos: [] }); (d.largados ??= []).push(a.bloco!.id)
@@ -71,21 +74,21 @@ export function Hoje() {
   const cheiaAntes = useRef(cheia), [festa, setFesta] = useState(false)
   useEffect(() => { const antes = cheiaAntes.current; cheiaAntes.current = cheia; if (cheia !== 1 || antes === 1) return; tocar('festa'); setFesta(true); const f = setTimeout(() => setFesta(false), 3200); return () => { clearTimeout(f); setFesta(false) } }, [cheia])
   const adiar = (id: string) => { const antes = e.pendencias.find(p => p.id === id)?.data; mudar(x => { x.pendencias.find(p => p.id === id)!.data = mais(h, 1) }); avisar('Ficou para amanhã.', () => mudar(x => { const p = x.pendencias.find(y => y.id === id); if (p) { if (antes) p.data = antes; else delete p.data } })) }
-  const linhas = [...blocos.filter(b => inteiro || b.marca).map(b => ({ hora: b.ini, b, p: undefined })), ...doDia.filter(p => p.hora).map(p => ({ hora: p.hora!, p, b: undefined }))].sort((a, b) => a.hora.localeCompare(b.hora))
-  const linhaPend = (p: (typeof pend)[number]) => <Desliza key={p.id} className={p.feita ? 'feito' : undefined} aoFazer={() => { tocar(p.feita ? 'desfeito' : 'feito'); concluirPend(p.id) }} aoAdiar={p.feita ? undefined : () => adiar(p.id)}><Marca nome={p.texto} feito={!!p.feita} aoMudar={() => concluirPend(p.id)} /><button type="button" className="item-texto" onClick={() => setEd(p.id)}>{p.texto}{p.de && <small>de outro dia</small>}</button></Desliza>
-  const ed = e.pendencias.find(p => p.id === editar)
+  const eventos = useEventos().filter(x => x.data === h), feriado = feriadosDe(e, +h.slice(0, 4)).find(f => f.data === h), marcados = e.cuidados.filter(c => c.marcado?.data === h), fase4 = [0, 2, 4, 6].indexOf(Math.round(real.giro * 8) % 8), rituais = e.rituais.filter(r => r.fase !== undefined && r.fase === fase4 && (!r.feito || r.feito === h || entre(r.feito, h) > 14))
+  const linhas = [...blocos.filter(b => inteiro || b.marca).map(b => ({ hora: b.ini, b, p: undefined, v: undefined })), ...doDia.filter(p => p.hora).map(p => ({ hora: p.hora!, p, b: undefined, v: undefined })), ...[...eventos.filter(x => x.ini).map(x => ({ hora: x.ini!, nome: x.nome, sub: x.onde })), ...marcados.filter(c => c.marcado!.hora).map(c => ({ hora: c.marcado!.hora!, nome: c.nome, sub: c.marcado!.onde ?? 'horário marcado' }))].map(v => ({ hora: v.hora, v, b: undefined, p: undefined }))].sort((a, b) => a.hora.localeCompare(b.hora))
+  const linhaPend = (p: (typeof pend)[number]) => <Desliza key={p.id} className={p.feita ? 'feito' : undefined} aoFazer={() => { tocar(p.feita ? 'desfeito' : 'feito'); concluirPend(p.id) }} aoAdiar={p.feita ? undefined : () => adiar(p.id)}><Marca nome={p.texto} feito={!!p.feita} aoMudar={() => concluirPend(p.id)} /><button type="button" className="item-texto" onClick={() => setEd(p.id)}>{p.texto}<Detalhe p={p} /></button></Desliza>
 
+  const seg = segunda(h), semana = Array.from({ length: 7 }, (_, i) => mais(seg, i)), ehHoje = sel === h
   return <>{festa && <Festa />}
-    <section className="ceu">
-      <Paisagem cena={t.cena} escuro={t.escuro} />{e.config.ar === 'ceu' && <Ar tipo={t.ar} />}
-      <div className="ceu-data"><h1>{DIAS[diaSemana(h)]}</h1><p>{extenso(h)}</p><p className="ceu-tipo">{tipoDoDia(e, h)}</p></div>
-      <div className="ceu-real" title={`${Math.round(real.luz * 100)}% iluminada`}><LuaReal data={agora} /><p>{real.nome}<small>cheia em {curta(`${cheiaEm.getFullYear()}-${String(cheiaEm.getMonth() + 1).padStart(2, '0')}-${String(cheiaEm.getDate()).padStart(2, '0')}`)}</small></p></div>
-      {!e.config.esconderLuma && <div className="ceu-luma"><p className="balao">{frase ?? fala(k, n)}</p><Luma cheia={cheia} humor={humor} roupa={e.config.roupa === 'tema' ? t.roupa : e.config.roupa as never} tamanho={148} nome={e.config.nomeLuma} aoTocar={() => setFrase(fala('toque', Math.floor(Math.random() * 9)))} /></div>}
-    </section>
-    {destaque && <section className="destaque"><div><p>{destaque === agoraB ? 'Agora' : `A seguir, ${falaHora(destaque.ini)}`}</p><h2>{destaque.nome}</h2>{destaque.tipo === 'ita' && topicoDoIta(e, h) && diaSemana(h) > 0 && diaSemana(h) < 6 && <p>{topicoDoIta(e, h)!.t.nome}</p>}</div>{destino(e, destaque, h) && <button type="button" className="botao" onClick={() => ir(destino(e, destaque, h)!)}>Abrir</button>}</section>}
-
-    {total > 0 && <Secao titulo={corrido ? 'Só o essencial' : 'Efemérides do dia'} acao={<span className="nota-p">{prontos} de {total}</span>}>
-      {linhas.length > 0 && <ul className="dia">{linhas.map(({ b, p }) => p ? <li key={p.id} className={p.feita ? 'feito' : undefined}><time>{falaHora(p.hora!)}</time><button type="button" className="item-texto" onClick={() => setEd(p.id)}>{p.texto}</button><Marca nome={p.texto} feito={!!p.feita} aoMudar={() => concluirPend(p.id)} /></li>
+    <header className="cabeca-pc"><h1>{saudacao(e.config.nome)}</h1><p>{DIAS[diaSemana(h)]}, {extenso(h)}</p></header>
+    <div className="painel"><div className="painel-a">
+      <section className="cartaz agenda-dia">
+        <div className="tira sem-deslize" role="group" aria-label="Dias da semana">{semana.map(d => <button type="button" key={d} aria-pressed={d === sel} aria-label={`${DIAS[diaSemana(d)]}, ${extenso(d)}`} className={d === h ? 'e-hoje' : undefined} onClick={() => setSel(d)}><small>{DIAS_CURTOS[diaSemana(d)]}</small><b>{+d.slice(8)}</b></button>)}</div>
+        <div className="dia-topo"><h2>{ehHoje ? 'Hoje' : DIAS[diaSemana(sel)]}</h2><span>{ehHoje ? corrido ? 'Só o essencial' : tipoDoDia(e, h) : tipoDoDia(e, sel)}{ehHoje && feriado?.facultativo && `, ${feriado.nome}`}</span>{ehHoje && total > 0 && <b>{prontos} de {total}</b>}</div>
+        {!ehHoje ? <><OutroDia d={sel} /><button type="button" className="texto-botao" onClick={() => setSel(h)}>Voltar para hoje</button></> : <>
+          {destaque && <div className="agora-faixa"><div><small>{destaque === agoraB ? 'Agora' : `A seguir, ${falaHora(destaque.ini)}`}</small><b>{destaque.nome}</b>{destaque.tipo === 'ita' && topicoDoIta(e, h) && diaSemana(h) > 0 && diaSemana(h) < 6 && <small>{topicoDoIta(e, h)!.t.nome}</small>}</div>{destino(e, destaque, h) && <button type="button" className="botao" onClick={() => ir(destino(e, destaque, h)!)}>Abrir</button>}</div>}
+    {(eventos.some(x => !x.ini) || marcados.some(c => !c.marcado!.hora)) && <ul className="dia-todo" aria-label="O dia todo">{[...eventos.filter(x => !x.ini).map(x => x.nome), ...marcados.filter(c => !c.marcado!.hora).map(c => c.nome)].map((x, i) => <li key={i}>{x}</li>)}</ul>}
+      {linhas.length > 0 && <ul className="dia">{linhas.map(({ b, p, v }) => v ? <li key={`${v.hora}${v.nome}`} className="evento"><time>{falaHora(v.hora)}</time><span className="item-texto">{v.nome}<small>{v.sub ?? 'da sua agenda'}</small></span></li> : p ? <li key={p.id} className={p.feita ? 'feito' : undefined}><time>{falaHora(p.hora!)}</time><button type="button" className="item-texto" onClick={() => setEd(p.id)}>{p.texto}<Detalhe p={p} /></button><Marca nome={p.texto} feito={!!p.feita} aoMudar={() => concluirPend(p.id)} /></li>
         : <li key={b!.id} className={`${feitos.includes(b!.id) ? 'feito' : ''}${b!.marca ? '' : ' fundo'}${b === agoraB ? ' agora' : ''}`}><time>{falaHora(b!.ini)}</time>
           {destino(e, b!, h) ? <button type="button" className="item-texto" onClick={() => ir(destino(e, b!, h)!)}>{b!.nome}{b!.opcional && <small>se quiser</small>}{b!.solto && <small>até {falaHora(b!.fim)}</small>}</button> : <span className="item-texto">{b!.nome}</span>}
           {b!.marca && <Marca nome={b!.nome} feito={feitos.includes(b!.id)} aoMudar={() => marcarBloco(b!.id)} />}</li>)}</ul>}
@@ -93,31 +96,34 @@ export function Hoje() {
       {corrido && <ul className="itens curto">{CURTOS.map(c => <li key={c.id} className={feitos.includes(c.id) ? 'feito' : undefined}><Marca nome={c.nome} feito={feitos.includes(c.id)} aoMudar={() => marcarBloco(c.id)} /><button type="button" className="item-texto" onClick={() => ir(c.tipo === 'treino' ? 'treino/curto' : destino(e, { tipo: 'ita', id: '1:x', dia: 1 }, h)!)}>{c.nome}</button></li>)}<li className="nota-p">Um dos dois basta.</li></ul>}
       {doDia.filter(p => !p.hora).length > 0 && <ul className="itens">{doDia.filter(p => !p.hora).map(linhaPend)}</ul>}
       {h >= e.config.inicio && <button type="button" className="texto-botao" onClick={() => mudar(x => { const d = (x.dias[h] ??= { feitos: [] }); d.corrido = !d.corrido })}><CloudMoon size={19} />{corrido ? 'Voltar ao dia completo' : 'Dia corrido: ficar só com o mínimo'}</button>}
-    </Secao>}
-    {h < e.config.inicio && <Secao titulo="Antes do começo"><p>A rotina começa em {extenso(e.config.inicio)}. Até lá, ficam só as suas pendências e datas.</p><button type="button" className="botao-2" onClick={() => mudar(x => { x.config.inicio = h })}>Começar hoje</button></Secao>}
-
-    {(cuidados.length > 0 || prazos.length > 0 || erros.length > 0) && <Secao titulo="Também hoje"><ul className="itens">
-      {prazos.map(p => <li key={p.id}><Marca nome={p.nome} feito={false} aoMudar={() => mudar(x => { for (const m of x.materias) for (const y of m.prazos) if (y.id === p.id) y.feito = h })} /><button type="button" className="item-texto" onClick={() => ir('faculdade')}>{p.nome}<small>{p.m.nome}, {relativa(p.data)}</small></button></li>)}
-      {erros.map(x => <li key={x.id}><Marca nome={`Refazer: ${x.questao}`} feito={false} aoMudar={() => mudar(y => { y.erros.find(z => z.id === x.id)!.refeito = h })} /><button type="button" className="item-texto" onClick={() => ir('ita/erros')}>Refazer: {linha(x.questao)}<small>{x.tema}</small></button></li>)}
-      {cuidados.map(c => <li key={c.id}><Marca nome={c.nome} feito={false} aoMudar={() => { const antes = c.ultima; mudar(x => { x.cuidados.find(y => y.id === c.id)!.ultima = h }); avisar('Feito! Já marquei a próxima vez.', () => mudar(x => { const y = x.cuidados.find(z => z.id === c.id)!; if (antes) y.ultima = antes; else delete y.ultima })) }} /><button type="button" className="item-texto" onClick={() => ir('cuidados')}>{c.nome}</button></li>)}
-    </ul></Secao>}
-
-    <Secao titulo="Pendências">
-      <form className="rapida" onSubmit={x => { x.preventDefault(); criar() }}><input value={entrada} onChange={x => setEntrada(x.target.value)} aria-label="Nova pendência" placeholder="Ligar para a clínica sexta 14h" enterKeyHint="done" /><button className="botao" aria-label="Adicionar"><Plus size={22} /></button></form>
-      {lido?.data && <p className="nota-p" aria-live="polite">{lido.texto}, {relativa(lido.data)}{lido.hora ? ` às ${falaHora(lido.hora)}` : ''}</p>}
-      {soltas.length > 0 ? <ul className="itens">{soltas.map(linhaPend)}</ul> : <p className="nota-p">Nada solto por aqui.</p>}
-    </Secao>
-
+          {!linhas.length && !doDia.length && <p className="nota-p">{h < e.config.inicio ? `Dia livre. A rotina começa em ${extenso(e.config.inicio)}.` : 'Dia livre por aqui.'}</p>}
+          {h < e.config.inicio && <button type="button" className="botao-2" onClick={() => mudar(x => { x.config.inicio = h })}>Começar a rotina hoje</button>}</>}
+      </section>
+      <Secao titulo="Pendências" acao={<span className="nota-p">{soltas.length > 0 && `${soltas.length} sem data`}</span>}>
+        <form className="rapida" onSubmit={x => { x.preventDefault(); anotar() }}><input value={entrada} onChange={x => setEntrada(x.target.value)} aria-label="Nova pendência" placeholder="Ligar para a clínica sexta 14h" enterKeyHint="done" /><button className="botao" aria-label="Adicionar"><Plus size={22} /></button></form>
+        <Lido texto={entrada} />{soltas.length > 0 ? <ul className="itens">{soltas.map(linhaPend)}</ul> : <p className="nota-p">Nada solto por aqui.</p>}
+      </Secao>
     {atras.length > 0 && <Secao titulo="Ficou para trás"><ul className="itens">{atras.map(a => <li key={a.id} className="atras"><p>{a.texto}<small>{relativa(a.data)}</small></p><div className="linha-botoes"><button type="button" className="botao-2" onClick={() => tiraAtrasado(a, h)}>Fazer hoje</button><button type="button" className="botao-2" onClick={() => setMover(a)}>Reagendar</button><button type="button" className="texto-botao" onClick={() => tiraAtrasado(a)}>Deixar pra lá</button></div></li>)}</ul></Secao>}
 
-    {fila.length > 0 && <section className="revisao-chamada"><Sparkles size={24} /><div><h2>5 minutos com a {e.config.nomeLuma}</h2><p>{fila.length} {fila.length === 1 ? 'cartão pronto' : 'cartões prontos'}. Cabe no almoço ou no fretado.</p></div><button type="button" className="botao" onClick={() => setRev(fila)}>Revisar</button></section>}
+    </div><div className="painel-b">
+      <section className="cartaz ceu-cartaz"><Paisagem cena={t.cena} escuro={t.escuro} />{e.config.ar === 'ceu' && <Ar tipo={t.ar} />}
+        <div className="ceu-num"><small>{total ? 'Feito hoje' : 'Lua de hoje'}</small><b>{total ? `${Math.round(cheia * 100)}%` : real.nome}</b><p>{total ? `${real.nome}, ` : ''}cheia em {curta(iso(cheiaEm))}</p></div><LuaReal data={agora} tamanho={84} />
+        <dl><div><dt>ITA na semana</dt><dd>{duracao(resumo.ita)}</dd></div><div><dt>Treinos</dt><dd>{resumo.treinos}</dd></div><div><dt>Aulas</dt><dd>{resumo.topicos}</dd></div></dl></section>
+      <div className="atalhos"><button type="button" onClick={() => criar('pendencia')}><i><ListPlus size={19} /></i>Pendência</button><button type="button" onClick={() => criar('foco')}><i><Timer size={19} /></i>Foco</button><button type="button" onClick={() => criar('revisar')}><i><Sparkles size={19} /></i>Cartões{fila.length > 0 && <em aria-label={`${fila.length} para hoje`}>{fila.length}</em>}</button></div>
+      <FaixaCiclo />
+      <section className="cartaz toques"><Um qual="sono" titulo="Como dormi" /><Um qual="humor" titulo="Como estou" /></section>
+    {(cuidados.length > 0 || prazos.length > 0 || erros.length > 0 || rituais.length > 0) && <Secao titulo="Também hoje"><ul className="itens">
+      {rituais.map(r => <li key={r.id} className={r.feito === h ? 'feito' : undefined}><Marca nome={r.nome} feito={r.feito === h} aoMudar={() => mudar(x => { const y = x.rituais.find(z => z.id === r.id)!; if (y.feito === h) delete y.feito; else y.feito = h })} /><button type="button" className="item-texto" onClick={() => ir('espirito')}>{r.nome}<small>{real.nome}</small></button></li>)}
+      {prazos.map(p => <li key={p.id}><Marca nome={p.nome} feito={false} aoMudar={() => mudar(x => { for (const m of x.materias) for (const y of m.prazos) if (y.id === p.id) y.feito = h })} /><button type="button" className="item-texto" onClick={() => ir('faculdade')}>{p.nome}<small>{p.m.nome}, {relativa(p.data)}</small></button></li>)}
+      {erros.map(x => <li key={x.id}><Marca nome={`Refazer: ${x.questao}`} feito={false} aoMudar={() => mudar(y => { y.erros.find(z => z.id === x.id)!.refeito = h })} /><button type="button" className="item-texto" onClick={() => ir('ita/erros')}>Refazer: {linha(x.questao)}<small>{x.tema}</small></button></li>)}
+      {cuidados.map(c => <li key={c.id}><Marca nome={c.nome} feito={false} aoMudar={() => { const antes = c.ultima; mudar(x => { const y = x.cuidados.find(z => z.id === c.id)!; (y.historico ??= antes ? [antes] : []).push(h); y.ultima = h }); avisar('Feito! Já marquei a próxima vez.', () => mudar(x => { const y = x.cuidados.find(z => z.id === c.id)!; if (antes) y.ultima = antes; else delete y.ultima; y.historico?.pop() })) }} /><button type="button" className="item-texto" onClick={() => ir('cuidados')}>{c.nome}</button></li>)}
+    </ul></Secao>}
 
-    <section className="semana-resumo" aria-label="Resumo da semana"><p><b>{resumo.treinos}</b>{resumo.treinos === 1 ? 'treino' : 'treinos'}</p><p><b>{duracao(resumo.ita)}</b>de ITA</p><p><b>{resumo.topicos}</b>{resumo.topicos === 1 ? 'aula concluída' : 'aulas concluídas'}</p></section>
+    {diaSemana(h) === 0 && h >= e.config.inicio && <section className="revisao-chamada"><CloudMoon size={24} /><div><h2>Fechar a semana</h2><p>O que andou e o que ajustar, em 2 minutos.</p></div><button type="button" className="botao" onClick={() => setFecho(true)}>{e.fechos[seg] ? 'Rever' : 'Fechar'}</button></section>}
+    </div></div>
 
-    {rev && <Folha titulo={`5 minutos com a ${e.config.nomeLuma}`} aoFechar={() => setRev(null)}><Revisao ids={rev} aoFim={() => setRev(null)} /></Folha>}
     {mover && <Folha titulo="Reagendar" aoFechar={() => setMover(null)}><p>{mover.texto}</p><div className="linha-botoes">{[1, 2, 3, 7].map(d => <button type="button" key={d} className="botao-2" onClick={() => { tiraAtrasado(mover, mais(h, d)); setMover(null) }}>{relativa(mais(h, d))}</button>)}</div><Campo nome="Outro dia"><input type="date" min={h} onChange={x => { if (x.target.value >= h) { tiraAtrasado(mover, x.target.value); setMover(null) } }} /></Campo></Folha>}
-    {ed && <Folha titulo="Pendência" aoFechar={() => setEd(null)}><Campo nome="O que é"><textarea rows={2} defaultValue={ed.texto} onBlur={x => { const v = x.target.value.trim(); if (v) mudar(y => { y.pendencias.find(p => p.id === ed.id)!.texto = v }) }} /></Campo>
-      <div className="dois"><Campo nome="Dia"><input type="date" value={ed.data ?? ''} onChange={x => mudar(y => { const p = y.pendencias.find(z => z.id === ed.id)!; if (x.target.value) p.data = x.target.value; else { delete p.data; delete p.hora } })} /></Campo><Campo nome="Hora"><input type="time" value={ed.hora ?? ''} onChange={x => mudar(y => { const p = y.pendencias.find(z => z.id === ed.id)!; if (x.target.value) { p.hora = x.target.value; p.data ??= h } else delete p.hora })} /></Campo></div>
-      <button type="button" className="botao-2 cheio" onClick={() => { const antes = ed; setEd(null); mudar(x => { x.pendencias = x.pendencias.filter(p => p.id !== antes.id) }); avisar('Pendência apagada.', () => mudar(x => { x.pendencias.push(antes) })) }}>Apagar</button></Folha>}
+    {editar && <EditarPendencia key={editar} id={editar} aoFechar={() => setEd(null)} />}
+    {fecho && <Fechamento seg={seg} aoFechar={() => setFecho(false)} />}
   </>
 }

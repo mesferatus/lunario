@@ -2,10 +2,17 @@ import { Capacitor, registerPlugin } from '@capacitor/core'
 import { estado } from './estado'
 
 export const nativo = Capacitor.isNativePlatform()
-interface Aparelho { widget(o: { dias: string }): Promise<void>; telaAcesa(o: { ligado: boolean }): Promise<void> }
+interface Aparelho { widget(o: { dias: string }): Promise<void>; telaAcesa(o: { ligado: boolean }): Promise<void>; temDigital(): Promise<{ tem: boolean }>; digital(): Promise<{ ok: boolean }>; esconder(o: { ligado: boolean }): Promise<void>; imprimir(o: { nome: string }): Promise<void> }
 const plugin = registerPlugin<Aparelho>('Aparelho')
 const quieto = (p: Promise<unknown>) => void p.catch(() => { /* recurso que este aparelho não tem */ })
 export const atualizarWidget = (dias: () => Record<string, { titulo: string; linhas: string }>) => { if (nativo) quieto(plugin.widget({ dias: JSON.stringify(dias()) })) }
+
+export const temDigital = async () => { if (!nativo) return false; try { return (await plugin.temDigital()).tem } catch { return false } }
+export const digital = async () => { try { return (await plugin.digital()).ok } catch { return false } }
+/** tira o conteúdo da lista de apps recentes e bloqueia prints enquanto há algo protegido na tela */
+export const esconder = (ligado: boolean) => { if (nativo) quieto(plugin.esconder({ ligado })) }
+/** abre a tela de impressão, onde dá para salvar em PDF */
+export const imprimir = (nome: string) => { if (nativo) quieto(plugin.imprimir({ nome })); else { const antes = document.title; document.title = nome; print(); document.title = antes } }
 
 let trava: { release(): Promise<void> } | undefined
 export function telaAcesa(ligado: boolean) {

@@ -1,6 +1,6 @@
 import { ArrowUp } from 'lucide-react'
 import { useState } from 'react'
-import { Abas, avisar, Secao, Titulo } from '../pecas/Ui'
+import { Abas, AbasEstudo, avisar, Secao, Titulo } from '../pecas/Ui'
 import { AVULSO, continuar, ESTUDOS, NOMES, partesNaOrdem, previsao } from '../lib/conteudo'
 import { mesAno } from '../lib/datas'
 import { mudar, useEstado } from '../lib/estado'
@@ -14,7 +14,7 @@ const limpo = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').
 export function Estudos() {
   const e = useEstado(), [filtro, setF] = useState('tudo'), [q, setQ] = useState(''), c = continuar(e), p = previsao(e), ps = partesNaOrdem(e).filter(x => filtro === 'tudo' || x.id === filtro), achados = LIVROS.filter(l => !q.trim() || limpo(`${l.nome} ${l.grupo}`).includes(limpo(q.trim())))
   const subir = (id: string) => { mudar(x => { const o = partesNaOrdem(e).map(y => y.id), i = o.indexOf(id); [o[i - 1], o[i]] = [o[i], o[i - 1]]; x.config.ordem = o }); avisar('Ordem trocada.') }
-  return <><Titulo sub={`${ESTUDOS.reduce((s, x) => s + x.modulos.length, 0)} módulos numa lista só`}>Estudos</Titulo>
+  return <><Titulo sub={`${ESTUDOS.reduce((s, x) => s + x.modulos.length, 0)} módulos numa lista só`}>Estudos</Titulo><AbasEstudo atual="estudos" />
     {c && <section className="continuar"><div><p>Continuar de onde parei</p><h2>{c.t.nome}</h2><p>{NOMES[c.p.id]} · {c.m.nome}</p></div><button type="button" className="botao" onClick={() => ir(`topico/${c.t.id}`)}>Continuar</button></section>}
     {p.falta > 0 && <p className="nota-p">Faltam cerca de {p.falta}h. {p.real ? `No seu ritmo das últimas 4 semanas (${p.ritmo.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}h por semana)` : 'Com 1h30 por semana até a prova do ITA e 8h depois'}, isso leva até {mesAno(p.fim)}, mais ou menos.</p>}
     <Abas nome="Filtrar por parte" atual={filtro} aoMudar={setF} itens={[['tudo', 'Tudo'], ...partesNaOrdem(e).map(x => [x.id, NOMES[x.id]] as [string, string])]} />

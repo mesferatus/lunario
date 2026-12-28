@@ -1,8 +1,8 @@
 /* Almanaque encantado: papel, tinta e uma luz de lua. As cores chegam do tema (src/dados/temas.ts). */
 :root {
   --fundo: #0f1f19; --papel: #172a22; --papel2: #20372d; --linha: #3a5846; --tinta: #eef3e6; --tinta2: #a9bda9; --acento: #dfca80; --sobre: #1b2416; --acento2: #8fc49a;
-  --titulo: Georgia, serif; --escala: 1; --motivo: none; --letra: 1; --pe: 76px;
-  font: 400 17px/1.5 'Alegreya Sans', system-ui, sans-serif; color: var(--tinta); background: var(--fundo); font-variant-numeric: lining-nums;
+  --titulo: 'Sora Variable', 'Figtree Variable', 'Segoe UI', system-ui, sans-serif; --magico: Georgia, serif; --escala-m: 1; --escala: 1; --motivo: none; --letra: 1; --pe: 76px;
+  font: 400 16px/1.5 'Figtree Variable', 'Segoe UI', system-ui, sans-serif; color: var(--tinta); background: var(--fundo); font-variant-numeric: lining-nums;
   -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 }
 *, *::before, *::after { box-sizing: border-box }
@@ -35,13 +35,6 @@ main:focus { outline: 0 }
 /* fio duplo do almanaque: só no alto das seções */
 .secao > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; border-top: 3px double var(--linha); padding-top: 10px }
 .secao > header .linha-botoes { flex-wrap: nowrap }
-.buscar.icone { position: absolute; top: max(14px, env(safe-area-inset-top)); right: max(12px, calc(50% - 320px)); z-index: 5; background: var(--papel); border: 1px solid var(--linha) }
-.pe { position: fixed; inset: auto 0 0; z-index: 20 }
-nav { display: flex; justify-content: center; background: var(--papel); border-top: 1px solid var(--linha); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)) }
-nav button { flex: 1 1 0; min-width: 0; max-width: 112px; min-height: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: .84rem; color: var(--tinta2); border-radius: 16px }
-nav button[aria-current] { color: var(--acento); font-weight: 700 } nav button[aria-current] svg { fill: color-mix(in srgb, var(--acento) 24%, transparent) }
-.mais { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
-.mais button { width: 100%; min-height: 86px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; background: var(--papel2); border-radius: 18px; font-weight: 500 } .mais svg { color: var(--acento) }
 
 /* ---------- botões e campos ---------- */
 .botao, .botao-2 { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 9px 20px; border-radius: 24px; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer }
@@ -90,25 +83,23 @@ select { appearance: none; padding-right: 34px; background-image: linear-gradien
 .dobra > :not(summary) { margin-bottom: 10px } .dobra ul:not([class]), .dobra ol:not([class]) { padding-left: 20px; display: grid; gap: 6px }
 
 /* ---------- hoje ---------- */
-.ceu { position: relative; overflow: hidden; min-height: 356px; margin: calc(-1 * max(20px, env(safe-area-inset-top))) -18px 0; padding: max(24px, calc(env(safe-area-inset-top) + 10px)) 20px 0; border-radius: 0 0 34px 34px; background: radial-gradient(ellipse 95% 80% at 72% 78%, color-mix(in srgb, var(--acento) 26%, transparent), transparent 70%), linear-gradient(var(--papel2), var(--papel)) }
+
 .paisagem { position: absolute; inset: auto 0 0; width: 100%; height: 100%; pointer-events: none } .longe { fill: color-mix(in srgb, var(--acento2) 34%, var(--papel)) } .perto { fill: color-mix(in srgb, var(--acento2) 24%, var(--fundo)) }
 .pisca { animation: pisca 4s ease-in-out infinite alternate } @keyframes pisca { to { opacity: .1 } }
-.ceu-data { position: relative; padding-right: 60px } .ceu-data h1 { font-size: calc(2.9rem * var(--escala)); line-height: 1 } .ceu-data h1::first-letter { text-transform: uppercase } .ceu-data p { margin-top: 5px } .ceu-tipo { color: var(--acento); font-weight: 700 }
-.ceu-real { position: relative; margin-top: 12px; display: flex; gap: 9px; align-items: center; font-size: .9rem; line-height: 1.25; } .ceu-real svg { flex: none } .ceu-real small { display: block; color: var(--tinta); font-size: .82rem }
+
 .lua-escura { fill: color-mix(in srgb, var(--tinta) 20%, var(--papel)); stroke: var(--tinta2); stroke-width: 1 } .lua-clara { fill: var(--acento) }
-.ceu-luma { position: absolute; inset: auto 14px 26px 20px; display: flex; align-items: center; justify-content: flex-end; gap: 12px }
+
 .balao { flex: 0 1 auto; max-width: 240px; padding: 10px 15px; border-radius: 18px 18px 5px 18px; background: var(--papel); border: 1px solid var(--linha); font-size: .96rem; line-height: 1.3 }
 .luma { display: block; overflow: visible } .luma-botao { border-radius: 50% } .luma-pula { animation: pula .55s } @keyframes pula { 30% { transform: translateY(-14px) rotate(-7deg) } 65% { transform: translateY(0) scale(1.05, .95) } }
 .luma-olhos { animation: pisca-olho 5.5s infinite; transform-origin: 60px 62px } @keyframes pisca-olho { 0%, 95%, 100% { transform: none } 97.5% { transform: scaleY(.1) } }
 .luma-z { animation: pisca 2.4s ease-in-out infinite alternate } .luma-brilho { animation: pisca 1.3s ease-in-out 6 alternate }
-.destaque, .continuar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 20px; border-radius: 24px; background: var(--papel); border: 1px solid var(--linha); outline: 1px solid var(--linha); outline-offset: -6px } .destaque p, .continuar p { color: var(--tinta2) } .destaque h2, .continuar h2 { margin: 2px 0 } .destaque .botao, .continuar .botao { flex: none } .destaque > div, .continuar > div { min-width: 0 }
+
 .atras { flex-direction: column; align-items: stretch !important; gap: 8px !important; padding: 12px 0 } .atras .botao-2 { padding: 8px 15px }
 .revisao-chamada { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: center; padding: 18px 20px; border-radius: 24px; background: var(--papel2) } .revisao-chamada > svg { color: var(--acento) } .revisao-chamada .botao { grid-column: 1 / -1; margin-top: 10px }
-.semana-resumo { display: flex; justify-content: space-between; gap: 8px; border-block: 3px double var(--linha); padding: 14px 6px; text-align: center } .semana-resumo p { flex: 1; color: var(--tinta2); font-size: .93rem; line-height: 1.25 } .semana-resumo b { display: block; color: var(--tinta); font-size: 1.5rem; line-height: 1.2 }
 
 /* ---------- semana ---------- */
 .navega { display: flex; align-items: center; justify-content: space-between; margin-bottom: -10px }
-.navega h2 { font: 500 1.25rem 'Alegreya Sans', sans-serif }
+.navega h2 { font: 500 1.25rem var(--titulo) }
 .bloco-truque > h3 + p::first-letter, .bloco-erro > h3 + p::first-letter { text-transform: uppercase }
 .noites { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px } .noites button { min-height: 52px; border-radius: 16px; border: 1px solid var(--linha); background: var(--papel) } .noites button[aria-pressed=true] { background: var(--acento); color: var(--sobre); font-weight: 700; border-color: var(--acento) }
 .sete { display: flex; flex-direction: column } .sete section { padding: 14px 0; border-top: 1px solid var(--linha) } .sete header { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap } .sete header span { color: var(--tinta2) } .sete em { margin-left: auto; font-style: normal; color: var(--tinta2); font-size: .92rem } .sete h3::first-letter { text-transform: uppercase } .sete .e-hoje h3 { color: var(--acento) }
@@ -162,7 +153,7 @@ sup, sub { font-size: .7em; line-height: 0 }
 .preparo li { align-items: flex-start !important } .preparo li > details { flex: 1; min-width: 0 } .preparo li summary small { flex: none } .preparo li .marca { margin-top: 3px }
 .boneco { border-radius: 20px; overflow: hidden; border: 1px solid var(--linha); background: var(--papel) } .boneco > button { display: block; width: 100%; position: relative; background: radial-gradient(ellipse at 50% 60%, var(--papel2), var(--papel) 75%) } .boneco svg { display: block; width: 100%; max-height: 300px } .boneco button > span { position: absolute; right: 12px; top: 10px; font-size: .86rem; color: var(--tinta) }
 .boneco figcaption { padding: 12px 16px 15px; display: flex; flex-direction: column; gap: 7px } .boneco figcaption p { display: flex; gap: 10px; transition: color .3s; line-height: 1.4 } .boneco figcaption p b { color: var(--acento) } .boneco .apagado { color: var(--tinta2) } .boneco ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .92rem } .boneco li::before { content: ''; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; background: #d8433b } .boneco .l-medio::before { background: #efa38f }
-.b-pele { fill: #cfc8c4; stroke: #6f6764; stroke-width: .8; stroke-linejoin: round } .b-junta { stroke: none } .b-musculo { fill: #bcb3ae; stroke: #8d837f; stroke-width: .6 } .b-forte { fill: #d8433b; stroke: #8f221d; stroke-width: .7 } .b-medio { fill: #efa38f; stroke: #b0604e; stroke-width: .6 } .b-fio { fill: none; stroke: #8d837f; stroke-width: .6 } .b-longe { filter: brightness(.72) }
+.b-pele { fill: #cfc8c4; stroke: #6f6764; stroke-width: .8; stroke-linejoin: round } .b-junta { stroke: none } .b-cabelo { fill: #6a4334; stroke: #3f261d; stroke-width: .7 } .b-olho { fill: #33241f } .b-boca { fill: none; stroke: #8a4a42; stroke-width: 1; stroke-linecap: round } .b-musculo { fill: #bcb3ae; stroke: #8d837f; stroke-width: .6 } .b-forte { fill: #d8433b; stroke: #8f221d; stroke-width: .7 } .b-medio { fill: #efa38f; stroke: #b0604e; stroke-width: .6 } .b-fio { fill: none; stroke: #8d837f; stroke-width: .6 } .b-longe { filter: brightness(.72) }
 .b-chao { stroke: var(--tinta2); stroke-width: 1.5 } .b-estofado, .b-metal, .b-cabo, .b-aro { fill: none; stroke-linecap: round; stroke-linejoin: round } .b-estofado { stroke: color-mix(in srgb, var(--acento2) 60%, var(--fundo)); stroke-width: 9 } .b-metal { stroke: color-mix(in srgb, var(--tinta2) 75%, var(--papel)); stroke-width: 3.5 } .b-rolo { fill: color-mix(in srgb, var(--acento2) 60%, var(--fundo)) } .b-cabo { stroke: var(--tinta2); stroke-width: 1.2 } .b-colchao { stroke: color-mix(in srgb, var(--acento2) 60%, var(--papel)); stroke-width: 5; stroke-linecap: round } .b-parede { stroke: var(--tinta2); stroke-width: 6 } .b-peso { fill: #3b4147; stroke: #90989e; stroke-width: .8 } .b-aro { stroke: #7b848b } .b-furo { fill: #cfd4d8 }
 .grafico svg { width: 100%; overflow: visible; touch-action: pan-y } .grafico text { fill: var(--tinta2); font-size: 11px } .grafico b { font: 400 calc(1.4rem * var(--escala)) var(--titulo) } .grade { stroke: var(--linha); stroke-width: 1 } .risco { fill: none; stroke: var(--acento); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round } .ponto { fill: var(--acento); stroke: var(--fundo); stroke-width: 2 } .cru { fill: var(--tinta2); opacity: .55 }
 .barras { list-style: none; display: flex; flex-direction: column; gap: 11px } .barras li { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; align-items: center } .barras span { grid-column: 1 / -1 } .barras i { height: 12px; border-radius: 0 6px 6px 0; background: var(--acento); min-width: 5px } .barras li { grid-template-columns: 1fr 30px } .barras b { text-align: right }
@@ -176,15 +167,11 @@ sup, sub { font-size: .7em; line-height: 0 }
 .boas { min-height: 100dvh; display: flex; flex-direction: column } .boas-ceu { position: relative; flex: 1; min-height: 280px; display: grid; place-items: center; background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--acento) 28%, transparent), transparent 62%), linear-gradient(var(--papel2), var(--papel)) } .boas-ceu .luma { position: relative } .boas section { width: 100%; max-width: 520px; margin: 0 auto; padding: 26px 22px calc(30px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px } .boas h1 { font-size: calc(2.7rem * var(--escala)) }
 
 /* ---------- por cima ---------- */
-.folha { width: min(100%, 560px); max-width: 100%; max-height: 90dvh; margin: auto auto 0; padding: 0; border: 0; border-radius: 28px 28px 0 0; background: var(--papel); color: var(--tinta); overflow-y: auto; overscroll-behavior: contain } .folha[open] { animation: sobe .24s ease-out } @keyframes sobe { from { transform: translateY(40px); opacity: 0 } } .folha::backdrop { background: rgb(0 0 0 / .58) }
+.folha { width: min(100%, 560px); max-width: 100%; max-height: 90dvh; margin: auto auto 0; padding: 0; border: 0; border-radius: 28px 28px 0 0; background: var(--papel); color: var(--tinta); overflow-y: auto; overscroll-behavior: contain } .folha[open] { animation: abre .24s ease-out } @keyframes abre { from { transform: translateY(40px); opacity: 0 } } .folha::backdrop { background: rgb(0 0 0 / .58) }
 .folha-dentro { padding: 10px 20px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px } .folha-dentro > header { display: flex; align-items: center; justify-content: space-between; gap: 10px; position: sticky; top: 0; z-index: 2; background: var(--papel); padding: 6px 0; margin-right: -8px } .folha-dentro > * { min-width: 0 } .folha-larga { width: min(100%, 680px) }
-.avisos > div { width: max-content; max-width: calc(100% - 28px); margin: 0 auto 10px; display: flex; align-items: center; gap: 14px; padding: 11px 19px; border-radius: 22px; background: var(--tinta); color: var(--fundo); animation: sobe .2s } .avisos button { font-weight: 700; text-decoration: underline; min-height: 32px }
+.avisos > div { width: max-content; max-width: calc(100% - 28px); margin: 0 auto 10px; display: flex; align-items: center; gap: 14px; padding: 11px 19px; border-radius: 22px; background: var(--tinta); color: var(--fundo); animation: abre .2s } .avisos button { font-weight: 700; text-decoration: underline; min-height: 32px }
 .faixa-foco { display: flex; align-items: center; gap: 6px; padding: 5px max(14px, calc(50% - 310px)); background: var(--acento); color: var(--sobre) } .faixa-foco span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis } .faixa-foco b { font-variant-numeric: lining-nums tabular-nums } .faixa-foco .icone, .faixa-foco .texto-botao { color: inherit; padding: 0 6px } .faixa-foco .icone { padding: 0 }
 
-@media (min-width: 900px) {
-  .app { padding-left: 104px } .pe { left: 104px } nav { position: fixed; inset: 0 auto 0 0; width: 104px; flex-direction: column; justify-content: center; gap: 8px; border-top: 0; border-right: 1px solid var(--linha) } nav button { flex: none; width: 100%; min-height: 72px }
-  .buscar.icone { right: 20px } .tela { padding-bottom: 90px } .ceu { border-radius: 34px; margin-top: 0 } .folha { margin: auto; border-radius: 28px } .sete { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30px }
-}
 .pouco *, .pouco *::before, .pouco *::after { animation: none !important; transition: none !important }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
 
