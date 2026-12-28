@@ -87,3 +87,6 @@ html { overflow-x: clip }
   .folha-canto { margin: auto auto 18px 18px; width: 340px } .folha-canto::backdrop { background: none; backdrop-filter: none } .folha-dentro { padding-top: 16px }
 }
 @media print { body:has(.leitura) .passa > :not(.leitura) { display: none !important } .passa { display: block !important; animation: none !important } .puxar, .flutua-fundo { display: none !important } }
+
+/* no PC o mês ocupa a altura da tela, como uma folha de calendário */
+@media (min-width: 900px) { .mes-g > button { min-height: max(92px, calc((100vh - 215px) / 6)) } .mes-g:not(:has(> button:nth-of-type(36))) > button { min-height: max(92px, calc((100vh - 215px) / 5)) } }
