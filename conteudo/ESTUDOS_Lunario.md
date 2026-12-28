@@ -6013,14 +6013,99 @@ Uma máquina e uma réplica dão conta. Fazer a conta evita construir uma catedr
 
 **Erros comuns:** desenhar para milhões tendo cem usuários; pôr fila sem dizer o que acontece se a mensagem repetir; esquecer backup testado.
 
+**Exemplo resolvido: encurtador de links, passo a passo**
+1. **O que faz:** criar um link curto e redirecionar. Contar cliques fica para depois.
+2. **Quanto:** 100 milhões de links novos por mês dão uns 39 por segundo. Se cada um é lido 100 vezes, são cerca de 3.900 leituras por segundo, e perto de 19.000 no pico de 5 vezes.
+3. **Dados:** 500 bytes por link. Em 5 anos, 6 bilhões de links: 3 TB.
+4. **Código curto:** 7 letras de um alfabeto de 62 dão 62⁷ ≈ 3,5 trilhões. Sobra.
+5. **API:** `POST /links` devolve o código; `GET /{codigo}` responde 302 com o destino. O 301 é guardado pelo navegador para sempre: mais leve, mas você perde a contagem e não consegue mudar o destino.
+6. **Desenho:** serviço sem estado, cache na frente e um banco com chave primária no código.
+7. **Onde quebra primeiro:** na leitura. Um milhão de links quentes × 500 bytes = 500 MB. Cabe na memória de uma máquina, e o banco quase não trabalha.
+8. **Abuso:** links de golpe. Limite por conta, lista de destinos proibidos e botão de denúncia.
+
+**Como gerar o código sem repetir?**
+
+| Jeito | Bom | Ruim |
+|---|---|---|
+| Sortear e conferir | simples, difícil de adivinhar | uma ida a mais se repetir |
+| Contador em base 62 | nunca repete | dá para adivinhar o próximo |
+| Parte do hash do destino | mesmo link, mesmo código | precisa tratar colisão |
+
+**Números para ter de cabeça**
+
+| O quê | Ordem de grandeza |
+|---|---|
+| Ler da memória | 100 nanossegundos |
+| Ler de um SSD | 100 microssegundos |
+| Ida e volta no mesmo centro de dados | 0,5 milissegundo |
+| Ida e volta entre continentes | 150 milissegundos |
+
+Consequência: vinte consultas em sequência a um banco em outro continente já custam 3 segundos.
+
+**Lei de Little.** Pedidos dentro do sistema = chegada × tempo. Com 4.000 por segundo e 50 ms cada, há 200 ao mesmo tempo. Se o banco ficar lento e o tempo subir para 500 ms, viram 2.000: as conexões acabam, e tudo cai junto. É assim que uma lentidão pequena vira queda.
+
+**Que banco?** Comece com o relacional. Troque por um motivo: chave e valor para volume enorme com acesso simples; documentos para formato que varia muito; colunas para relatórios; busca textual para procurar por palavras. Cada banco a mais é uma cópia para manter igual.
+
+**Limite de taxa: balde de fichas**
+```python
+class Balde:
+    def __init__(self, capacidade, por_segundo):
+        self.cap, self.taxa = capacidade, por_segundo
+        self.fichas, self.ultimo = capacidade, 0.0
+    def permite(self, agora):
+        self.fichas = min(self.cap, self.fichas + (agora - self.ultimo) * self.taxa)
+        self.ultimo = agora
+        if self.fichas >= 1:
+            self.fichas -= 1
+            return True
+        return False
+
+b = Balde(3, 1)
+print([b.permite(t) for t in (0, 0, 0, 0, 1, 1)])
+# [True, True, True, False, True, False]
+```
+Aceita uma rajada até a capacidade e depois segue o ritmo. Com várias máquinas, o contador mora em um lugar comum, como o Redis. Recusou? Responda 429 com `Retry-After`.
+
+**Aprofundamento: dividir dados sem mudar tudo de lugar.** Com `hash % n`, ir de 3 para 4 máquinas muda cerca de 75% das chaves. No **hash consistente**, as máquinas ficam em um anel, e muda perto de 25%.
+```python
+import bisect, hashlib
+def h(s): return int(hashlib.md5(s.encode()).hexdigest(), 16)
+def anel(nos, voltas=200):
+    return sorted((h(f"{n}-{i}"), n) for n in nos for i in range(voltas))
+def dono(a, chave):
+    return a[bisect.bisect(a, (h(chave),)) % len(a)][1]
+
+chaves = [f"user{i}" for i in range(10000)]
+a3, a4 = anel("ABC"), anel("ABCD")
+print(sum(dono(a3, c) != dono(a4, c) for c in chaves) / 10000)   # perto de 0.25
+print(sum(h(c) % 3 != h(c) % 4 for c in chaves) / 10000)         # perto de 0.75
+```
+
+**Aprofundamento: escolher a chave de divisão.** Boa chave espalha a carga e deixa junto o que é lido junto. Dividir por data manda toda a escrita de hoje para uma máquina só. Dividir por cliente é bom até existir um cliente gigante: dê a ele um lugar próprio.
+
+**Aprofundamento: a manada.** Uma chave muito lida vence no cache, e mil pedidos vão juntos ao banco. Três defesas: só um recalcula e os outros esperam; servir o valor velho enquanto renova; e sortear a validade, como 5 minutos mais ou menos 30 segundos.
+
+**Aprofundamento: linha do tempo de rede social.** Escrever na caixa de cada seguidor deixa a leitura barata, mas uma pessoa com 10 milhões de seguidores gera 10 milhões de escritas. Montar na hora da leitura é o contrário. A saída real é **misturar**: entrega antecipada para contas comuns e busca na hora para as gigantes.
+
+**Aprofundamento: cair sem desabar.** Defina o que pode sumir. Recomendações fora do ar: mostre uma lista fixa. Pagamento fora do ar: guarde o pedido e avise. Limite cada dependência com tempo máximo, fila com tamanho e disjuntor (veja B9.2 e J4.3).
+
+**Aprofundamento: mais de uma região.** Ativo e reserva é simples, mas a reserva nunca testada não funciona no dia. Ativo e ativo exige resolver escrita nos dois lados. Escreva duas metas antes: **RPO**, quanto dado posso perder, e **RTO**, em quanto tempo volto.
+
+**Aprofundamento: na entrevista.** Pergunte antes de desenhar. Diga os números em voz alta. Faça o simples funcionar inteiro e só depois melhore **um** ponto. Para cada peça, fale o que ela custa. "Depende" só vale com o "de quê".
+
 **Cartões**
 - Primeira pergunta de um desenho? → o que ele precisa fazer e quanto
 - 99,9% ao ano é quanto parado? → perto de 8,8 horas
 - Quando separar um serviço? → quando há motivo de equipe, escala ou risco
+- Lei de Little? → no sistema = chegada × tempo
+- 301 ou 302 para contar cliques no encurtador? → 302
+- Como adicionar uma máquina sem mudar quase todas as chaves? → hash consistente
+- RPO e RTO? → quanto dado posso perder; em quanto tempo volto
+- Cache venceu e mil pedidos vão ao banco: uma defesa? → só um recalcula, ou servir o valor velho
 
 **Fontes:** System Design Primer https://github.com/donnemartin/system-design-primer · Google SRE, livro gratuito https://sre.google/books/
 
-**Exercícios:** (1) 200 mil usuários fazem 20 pedidos por dia. Quantos por segundo, em média? [4.000.000 ÷ 86.400 ≈ 46.] (2) Três peças de 99% em sequência dão quanto? [0,99³ ≈ 97%.] (3) Desenhar um encurtador de links em uma página: rotas, tabela, cache e o primeiro ponto que quebra.
+**Exercícios:** (1) 200 mil usuários fazem 20 pedidos por dia. Quantos por segundo, em média? [4.000.000 ÷ 86.400 ≈ 46.] (2) Três peças de 99% em sequência dão quanto? [0,99³ ≈ 97%.] (3) Desenhar um encurtador de links em uma página: rotas, tabela, cache e o primeiro ponto que quebra. (4) Chegam 800 pedidos por segundo, e cada um leva 250 ms. Quantos ficam em andamento? [200. 800 × 0,25.] (5) Quantos códigos diferentes cabem em 6 letras de um alfabeto de 62? [Cerca de 56,8 bilhões. 62⁶.] (6) 30 milhões de fotos novas por mês, com 2 MB cada. Quanto espaço por ano, com 3 cópias? [2.160 TB, ou 2,16 PB. 30 milhões × 2 MB × 12 × 3.] (7) Um balde tem capacidade 5 e repõe 2 por segundo. Ficou vazio agora. Quantos pedidos passam daqui a 1,5 s, de uma vez? [3.] (8) Um sistema de mensagens foi dividido por data de envio. Que problema aparece? [Toda a escrita do dia cai em uma máquina só. Dividir por conversa espalha melhor.]
 
 ### B10. Estatística e probabilidade (12h)
 
@@ -6944,14 +7029,85 @@ Leia: "ando um pouco na direção do que vi, menos o que eu achava".
 
 **Erros comuns:** recompensa mal desenhada; julgar com uma semente só; usar reforço quando uma busca simples resolveria.
 
+**Exemplo resolvido: o corredor.** Há quatro casas, 0 a 3. Chegar à 3 dá recompensa 10 e termina. Cada outro passo custa 1. Com γ = 0,9, quanto vale cada casa se o agente sempre vai para a direita?
+- Casa 2: 10
+- Casa 1: −1 + 0,9 × 10 = 8
+- Casa 0: −1 + 0,9 × 8 = 6,2
+
+Leia de trás para frente: o valor da chegada "escorre" para as casas anteriores. Isso é a **equação de Bellman**: valor de agora = recompensa + γ × valor do próximo.
+
+**O mesmo problema, aprendido por tentativa**
+```python
+import numpy as np
+rng = np.random.default_rng(0)
+Q = np.zeros((4, 2))                       # 4 casas; 0 = esquerda, 1 = direita
+alfa, gama, eps = 0.1, 0.9, 0.2
+for _ in range(2000):
+    s = 0
+    while s != 3:
+        a = int(rng.integers(2)) if rng.random() < eps else int(Q[s].argmax())
+        s2 = max(0, s - 1) if a == 0 else s + 1
+        r = 10 if s2 == 3 else -1
+        alvo = r + (0 if s2 == 3 else gama * Q[s2].max())
+        Q[s, a] += alfa * (alvo - Q[s, a])
+        s = s2
+print(Q[:3].round(1))
+# [[ 4.6  6.2]
+#  [ 4.6  8. ]
+#  [ 6.2 10. ]]
+```
+A coluna da direita é a conta feita à mão. O agente não conhecia as regras: só agiu e viu o resultado. Repare no estado final: o alvo é só a recompensa. Esquecer isso é o erro mais comum em código de reforço.
+
+**Q-learning ou SARSA?** O Q-learning usa a **melhor** próxima ação, mesmo que não vá fazê-la. O SARSA usa a ação que **vai** fazer, já contando os tropeços da exploração. À beira de um penhasco, o SARSA aprende o caminho afastado e seguro; o Q-learning, o caminho curto pela borda, e cai de vez em quando enquanto explora.
+
+**Explorar com critério.** Comece com ε alto e diminua. Ou use **UCB**: some à média de cada opção um bônus maior para quem foi pouco testada. É a ideia por trás de testar anúncios sem gastar metade do público na opção ruim.
+
+**Quando a tabela não cabe: DQN.** Uma rede estima Q. Dois truques deram estabilidade:
+- **Memória de repetição:** guarda experiências e treina com um sorteio delas, porque passos seguidos são parecidos demais.
+- **Rede alvo:** uma cópia que muda devagar calcula o alvo. Sem ela, a rede persegue o próprio rabo.
+
+**Reforço é o que preciso?**
+
+| Situação | Melhor começar por |
+|---|---|
+| Tenho exemplos certos | aprendizado supervisionado |
+| Conheço as regras e o espaço é pequeno | busca ou programação dinâmica |
+| Uma decisão só, sem consequência depois | bandit |
+| Sequência de decisões, com simulador barato | reforço |
+| Sem simulador, e errar custa caro | regra escrita ou especialista |
+
+**Aprofundamento: gradiente de política.** Em vez de estimar valores, ajuste direto as chances de cada ação. Se a ação foi melhor que o esperado, aumente a chance dela; se foi pior, diminua. O "esperado" é a linha de base, e a diferença se chama **vantagem**.
+
+Exemplo: o estado vale 6, e a ação levou a um retorno de 9. Vantagem de 3: reforce. Com retorno de 4, a vantagem é −2: enfraqueça, mesmo a recompensa sendo positiva.
+
+**Aprofundamento: PPO.** Um passo grande demais estraga a política, e os próximos dados já nascem ruins. O PPO compara a chance nova com a antiga e **corta** o ganho quando a razão sai de uma faixa, como 0,8 a 1,2. Razão 1,5 com vantagem 2 rende 2,4, e não 3: não há prêmio por ir além.
+
+**Aprofundamento: reforço em modelos de linguagem.**
+- **RLHF:** pessoas comparam respostas, um modelo de recompensa aprende a preferência e a política é ajustada, com freio para não se afastar do original.
+- **DPO:** usa os pares direto, sem modelo de recompensa separado. Mais simples.
+- **Recompensa verificável:** a conta bate? O teste passa? Várias respostas são geradas para a mesma pergunta, e cada uma é comparada com a média do grupo, como no GRPO.
+
+Risco comum: **bajulação**. Se quem avalia prefere elogio, o modelo aprende a elogiar.
+
+**Aprofundamento: moldar a recompensa sem estragar.** Dar pontos por chegar perto ajuda, mas pode criar um círculo infinito de aproximar e afastar. A forma segura é somar γ × Φ(próximo) − Φ(atual), em que Φ mede o progresso. Ir e voltar não gera lucro, e a melhor política continua a mesma.
+
+**Aprofundamento: provar que funcionou.** Várias sementes, com média e variação. Compare com o agente aleatório e com uma regra simples. Avalie sem exploração. E **assista** ao agente: a curva sobe do mesmo jeito quando ele achou um defeito do simulador.
+
+**Aprofundamento: do simulador ao mundo real.** O simulador nunca é igual. Varie atrito, atraso e ruído no treino, para o agente não decorar um mundo só. Em sistema real, limite as ações por fora: a trava de segurança não pode depender do que foi aprendido.
+
 **Cartões**
 - O que é política? → a regra que escolhe a ação em cada estado
 - O que faz o γ? → diminui o peso da recompensa futura
 - O que é burlar a recompensa? → ganhar pontos sem cumprir o objetivo
+- Equação de Bellman em palavras? → recompensa mais γ vezes o valor do próximo estado
+- Q-learning ou SARSA: qual conta com os tropeços da exploração? → SARSA
+- Para que serve a memória de repetição do DQN? → quebrar a semelhança entre passos seguidos
+- O que é vantagem? → quanto a ação foi melhor que o esperado naquele estado
+- Alvo do Q-learning no estado final? → só a recompensa
 
 **Fontes:** Sutton e Barto, livro gratuito http://incompleteideas.net/book/the-book-2nd.html · Spinning Up https://spinningup.openai.com/ · Gymnasium https://gymnasium.farama.org/
 
-**Exercícios:** (1) γ = 0,5 e recompensas 4, 2, 8. Qual o retorno? [4 + 1 + 2 = 7.] (2) Resolver o FrozenLake com Q-learning e desenhar a curva de recompensa com cinco sementes.
+**Exercícios:** (1) γ = 0,5 e recompensas 4, 2, 8. Qual o retorno? [4 + 1 + 2 = 7.] (2) Resolver o FrozenLake com Q-learning e desenhar a curva de recompensa com cinco sementes. (3) No corredor, com γ = 0,5, quanto valem as casas 2, 1 e 0? [10, 4 e 1. Casa 1: −1 + 5. Casa 0: −1 + 2.] (4) Q(s, a) = 2, α = 0,5, recompensa 4, e o próximo estado é final. Qual o novo Q? [3. 2 + 0,5 × (4 − 2).] (5) Um robô ganha 1 ponto a cada aspirada de sujeira. O que ele pode aprender de errado? [Sujar de novo para aspirar de novo. Recompense o chão limpo ao final.] (6) A vantagem é 4, e a razão entre a chance nova e a antiga é 1,6. Com corte em 1,2, qual o ganho no PPO? [4,8. 1,2 × 4.] (7) Para escolher entre 3 títulos de um site, sem efeito no futuro, você usaria DQN? [Não. É um problema de bandit: UCB ou ε-guloso bastam.]
 
 ### I4. Redes neurais (18h)
 
@@ -7185,14 +7341,95 @@ O ā começa perto de 1 (imagem limpa) e termina perto de 0 (só ruído).
 
 **Erros comuns:** achar que ele cola pedaços de imagens; usar resultado de detector como prova única.
 
+**Exemplo resolvido: sujar um pixel.** O pixel vale 0,5, o ruído sorteado foi −1 e ā = 0,64.
+
+x = 0,8 × 0,5 + 0,6 × (−1) = −0,2
+
+Se a rede acertar o ruído, dá para voltar: x₀ = (x − 0,6 × ruído) / 0,8 = (−0,2 + 0,6) / 0,8 = 0,5. Prever o ruído e prever a imagem limpa são, no fundo, a mesma informação.
+
+**Por que muitos passos, se dá para voltar de uma vez?** Porque com muito ruído a rede só consegue dar um palpite **médio** de todas as imagens possíveis, que sai borrado. Ela anda um pouco nessa direção, olha de novo e refina. No começo decide a composição; no fim, os detalhes.
+
+**Difusão inteira, sem rede neural.** Aqui os dados são só dois pontos, −2 e 2, com um pouco de espalhamento. Nesse caso, o melhor palpite tem fórmula. Troque `palpite` por uma rede treinada e você tem a versão real.
+```python
+import numpy as np
+rng = np.random.default_rng(0)
+T = 100
+beta = np.linspace(1e-4, 0.1, T)
+abar = np.cumprod(1 - beta)
+centros, dp = np.array([-2.0, 2.0]), 0.2
+
+def palpite(x, ab):                         # ruído esperado, dado x
+    var = ab * dp**2 + 1 - ab
+    d = x[:, None] - np.sqrt(ab) * centros
+    p = np.exp(-(d**2 - (d**2).min(1, keepdims=True)) / (2 * var))
+    p /= p.sum(1, keepdims=True)
+    return np.sqrt(1 - ab) * (p * d).sum(1) / var
+
+x = rng.normal(size=4000)                   # ruído puro
+for t in range(T - 1, -1, -1):
+    ab, ant = abar[t], abar[t - 1] if t else 1.0
+    e = palpite(x, ab)
+    x0 = (x - np.sqrt(1 - ab) * e) / np.sqrt(ab)
+    x = np.sqrt(ant) * x0 + np.sqrt(1 - ant) * e
+print(round(abar[-1], 3))                                  # 0.006
+print(round(x[x > 0].mean(), 1), round(x[x < 0].mean(), 1))  # 2.0 -2.0
+```
+Do ruído puro, os pontos se separaram nos dois grupos. O último ā é quase 0: se não fosse, a geração começaria de um lugar que o treino nunca viu.
+
+**DDPM ou DDIM?** O DDPM soma um pouco de ruído novo a cada passo de volta. O DDIM, usado acima, não soma: a mesma semente dá a mesma imagem, e dá para pular passos. Com 20 a 50 já sai bom, em vez de 1.000.
+
+**Orientação, com números.** Previsão sem texto 0,2; com texto 0,5; força 7. Resultado: 0,2 + 7 × (0,5 − 0,2) = 2,3. Força 1 é só a previsão com texto. Força alta obedece mais, varia menos e satura.
+
+No treino, o texto é apagado em uma parte dos exemplos, perto de 10%, para a mesma rede aprender os dois casos.
+
+**Quanto o espaço latente economiza?** Imagem de 512 × 512 × 3 são 786.432 números. O latente de 64 × 64 × 4 tem 16.384: **48 vezes menos**. O preço é que texto miúdo e rostos pequenos se perdem na compressão.
+
+**Partes de um gerador de imagem**
+
+| Parte | Faz |
+|---|---|
+| Codificador de texto | transforma o pedido em vetores |
+| U-Net ou transformador | prevê o ruído |
+| Agendador | decide o tamanho de cada passo |
+| Decodificador | leva do latente ao pixel |
+
+**Ajustar para o seu caso**
+- **Só pedir melhor:** grátis, tente antes de tudo.
+- **LoRA:** treina poucas matrizes pequenas. Bom para estilo ou objeto, com dezenas de imagens.
+- **ControlNet:** guia por bordas, pose ou profundidade.
+- **Imagem para imagem:** começa de uma foto com ruído parcial. Pouco ruído, muda pouco.
+
+**Aprofundamento: a visão da seta.** Prever o ruído equivale a saber para que lado os dados ficam mais prováveis, a chamada **função score**: score = −ruído / √(1 − ā). Gerar é seguir essas setas até uma região com cara de dado real. Com essa leitura, a volta vira uma equação diferencial, e um bom método numérico precisa de menos passos.
+
+**Aprofundamento: casamento de fluxo (flow matching).** Em vez do caminho curvo da difusão, ligue ruído e imagem por uma **reta**: x = (1 − t) × ruído + t × imagem. A rede aprende a velocidade, que é imagem − ruído. Caminho mais reto, menos passos. Vários geradores recentes usam essa ideia.
+
+**Aprofundamento: destilar.** Um modelo aluno aprende a dar em um passo o que o professor faz em vários. Chega a 1 a 4 passos, com alguma perda de variedade.
+
+**Aprofundamento: medir qualidade.** **FID** compara a estatística de imagens geradas e reais: quanto menor, melhor, mas depende do número de amostras e do extrator. Só compare FID calculado do mesmo jeito. Similaridade entre texto e imagem mede obediência. Nenhum dos dois vê uma mão com seis dedos: use também avaliação humana às cegas.
+
+**Aprofundamento: o que o perito olha.**
+- **Origem primeiro:** quem enviou, por onde passou, existe o arquivo original?
+- **Ruído do sensor:** cada câmera deixa um padrão próprio. Ele falta em imagem gerada e se quebra em montagem.
+- **Geometria:** sombras, reflexos e pontos de fuga que não combinam.
+- **Compressão:** partes com histórico de JPEG diferente.
+
+Escreva "os indícios são compatíveis com geração artificial", com os limites, e nunca só a nota de um detector.
+
+**Aprofundamento: memorização e direitos.** Imagens repetidas muitas vezes no treino podem ser reproduzidas quase iguais. Tirar duplicatas reduz isso. Para uso sério, confira a licença do modelo, e não use o rosto de alguém sem autorização.
+
 **Cartões**
 - O que a rede de difusão prevê? → o ruído
 - Por que usar espaço latente? → sai bem mais barato
 - Detector de imagem falsa basta como prova? → não, é só um indício
+- DDIM com a mesma semente dá o quê? → a mesma imagem
+- Força da orientação alta demais causa? → imagem saturada e pouca variedade
+- Por que gerar em vários passos? → com muito ruído o palpite é uma média borrada
+- LoRA treina o quê? → matrizes pequenas somadas ao modelo pronto
+- FID maior é melhor? → não, menor é melhor
 
 **Fontes:** DDPM https://arxiv.org/abs/2006.11239 · Difusão latente https://arxiv.org/abs/2112.10752 · Curso da Hugging Face https://huggingface.co/learn/diffusion-course · C2PA https://c2pa.org/
 
-**Exercícios:** (1) Com ā = 0,64, quais os pesos da imagem e do ruído? [√0,64 = 0,8 e √0,36 = 0,6.] (2) Treinar uma difusão pequena em dígitos e salvar as etapas da geração.
+**Exercícios:** (1) Com ā = 0,64, quais os pesos da imagem e do ruído? [√0,64 = 0,8 e √0,36 = 0,6.] (2) Treinar uma difusão pequena em dígitos e salvar as etapas da geração. (3) Pixel 1, ruído 0,5 e ā = 0,36. Quanto vale o pixel com ruído? [1,0. 0,6 × 1 + 0,8 × 0,5.] (4) Previsão sem texto 0,1, com texto 0,3 e força 5. Qual a previsão final? [1,1. 0,1 + 5 × 0,2.] (5) Uma imagem de 1024 × 1024 × 3 vira um latente de 128 × 128 × 4. Quantas vezes menor? [48.] (6) Um detector deu 92% de chance de imagem falsa em uma foto que passou pelo WhatsApp. O que você escreve no laudo? [Que é um indício fraco, porque a recompressão afeta o detector. Pedir o original e somar outras análises.] (7) Você tem 30 fotos de um produto e quer gerá-lo em cenários novos. Treina do zero? [Não. LoRA em um modelo pronto.]
 
 ### I5. LLMs e agentes (24h)
 📖 3b44e8bf2445816bb854d068f34b1e53 · 3b44e8bf244581ca9ab1dd14f8202895 · 3b44e8bf244581289e2fc46218c0ec83
@@ -8956,14 +9193,101 @@ ip.addr == 10.0.0.5 && tcp.flags.syn == 1 && tcp.flags.ack == 0
 
 **Erros comuns:** ignorar o fuso; esquecer que o NAT esconde a máquina real; abrir objeto extraído no computador de trabalho.
 
+**Exemplo resolvido: de um alerta à história completa.** Dados inventados, na lógica de um caso real. Alerta às 14:07 na máquina 10.0.0.23.
+
+| Hora | Registro | O que mostra |
+|---|---|---|
+| 14:01:10 | `dns.log` | consulta a `nota-fiscal.exemplo` |
+| 14:01:11 | `http.log` | GET de `/nf.zip`, 200, 48 KB |
+| 14:03:02 | `dns.log` | consulta a `api.painel.exemplo` |
+| 14:03:03 | `ssl.log` e `x509.log` | certificado autoassinado, criado na véspera |
+| 14:03 a 15:40 | `conn.log` | uma conexão a cada 60 s, com 400 bytes |
+| 15:41:20 | `conn.log` | 310 MB **enviados** ao mesmo destino |
+
+Leitura: baixou um pacote, abriu, a máquina passou a chamar o controle e, uma hora e meia depois, saiu um volume grande. O que falta provar: **o que** saiu. A rede cifrada não diz; o disco e a memória da 10.0.0.23, talvez.
+
+**Ler o estado da conexão no `conn.log`**
+
+| Código | Significa | Pode sugerir |
+|---|---|---|
+| SF | abriu e fechou normal | conversa completa |
+| S0 | pediu e ninguém respondeu | varredura ou destino fora |
+| REJ | recusada | porta fechada, varredura |
+| RSTO | quem iniciou cortou | programa que desiste |
+
+Uma máquina com centenas de S0 e REJ para a porta 445 de vizinhos diferentes está varrendo a rede interna. **Direção importa:** `orig_bytes` é o que saiu de quem iniciou; `resp_bytes`, o que voltou.
+
+**Perguntas rápidas na linha de comando**
+```bash
+# quem mais enviou dados para fora
+zeek-cut id.orig_h id.resp_h orig_bytes < conn.log | sort -k3 -nr | head
+# nomes pedidos, dos mais raros para os mais comuns
+zeek-cut query < dns.log | sort | uniq -c | sort -n | head -20
+# o mesmo, direto do PCAP
+tshark -r caso.pcap -Y "dns.flags.response == 0" -T fields -e frame.time_utc -e ip.src -e dns.qry.name
+```
+O **raro** costuma valer mais que o frequente: um domínio que só uma máquina da empresa pediu merece um olhar.
+
+**Achar batimento e túnel de DNS**
+```python
+import math, statistics as st
+from collections import Counter
+
+def ritmo(tempos):
+    d = [b - a for a, b in zip(tempos, tempos[1:])]
+    return st.mean(d), st.pstdev(d) / st.mean(d)      # média e variação
+
+def entropia(s):
+    return -sum(v / len(s) * math.log2(v / len(s)) for v in Counter(s).values())
+
+print([round(v, 3) for v in ritmo([0, 60, 121, 180, 241, 300])])   # [60, 0.015]
+print([round(v, 3) for v in ritmo([0, 4, 90, 95, 260, 300])])      # [60, 1.007]
+print(round(entropia("www"), 2), round(entropia("mzxw6ytboi4tqmrsgeza"), 2))   # -0.0 4.02
+```
+As duas máquinas têm a **mesma média**, 60 s, mas só a primeira é regular. Malware atual sorteia o intervalo (jitter), então procure também tamanho constante e duração de dias.
+
+**Regra do Suricata, por partes**
+```
+alert http $HOME_NET any -> $EXTERNAL_NET any (
+  msg:"LAB download de zip com agente estranho";
+  flow:established,to_server;
+  http.method; content:"GET";
+  http.uri; content:".zip"; endswith;
+  http.user_agent; content:"LabAgent";
+  classtype:trojan-activity; sid:1000001; rev:1;)
+```
+- **Cabeçalho:** ação, protocolo, origem e destino.
+- **flow:** só conversa estabelecida, do cliente para o servidor.
+- **Conteúdo:** cada `content` olha o campo citado antes dele.
+- **sid:** número único. A faixa que começa em 1000000 é para regras locais.
+
+No arquivo, a regra fica em **uma linha só**. Teste com `suricata -T` e rode contra um PCAP que tem o caso e outro que não tem.
+
+**Onde pôr o sensor?** Na saída para a internet, ele vê comando e controle, mas não vê uma máquina atacando a vizinha. Para isso, espelhe também o tráfego entre servidores. Depois do NAT, todas as máquinas parecem uma só: prefira antes dele.
+
+**Aprofundamento: movimento lateral.** Procure estação falando com estação em SMB (445), RDP (3389) ou WinRM (5985). Estação costuma falar com servidor. No Zeek, `smb_files.log` e `dce_rpc.log` mostram arquivo copiado para `ADMIN$` seguido de criação de serviço, o rastro clássico de execução remota.
+
+**Aprofundamento: o que ainda se vê com TLS 1.3.** O certificado do servidor passa cifrado, e o nome do servidor também some quando há ECH. Restam IP, horário, volume, ritmo e a impressão digital do cliente. **JA4** resume o jeito como o programa abre a conversa: um "navegador" com impressão de script em Python é uma contradição útil. Muitos programas dividem a mesma impressão: serve para filtrar, não para acusar.
+
+**Aprofundamento: DNS sobre HTTPS.** O programa pergunta nomes por dentro de uma conexão web, e seu registro de DNS fica cego. Bloqueie os resolvedores públicos conhecidos, obrigue o uso do interno e trate uma máquina **sem nenhum DNS**, mas com muito tráfego, como suspeita.
+
+**Aprofundamento: pacotes perdidos.** Um sensor sobrecarregado descarta e não avisa na tela. Confira `capture_loss.log` no Zeek e os contadores `capture.kernel_drops` no Suricata. Dizer "não houve conexão" com 20% de perda é um erro de laudo.
+
+**Aprofundamento: evidência de rede no laudo.** Registre onde estava o sensor, o filtro usado, o relógio e sua diferença para a hora certa, a perda, o hash e quem teve acesso. Guarde o PCAP só pelo tempo previsto: ele tem conversa de gente que não é parte do caso.
+
 **Cartões**
 - O que liga os registros do Zeek? → o uid
 - Primeira coisa a fazer com um PCAP? → calcular o hash
 - Tráfego cifrado não serve para nada? → serve: destino, certificado, volume e ritmo
+- Muitos S0 e REJ para a porta 445 de vários vizinhos? → varredura interna
+- `orig_bytes` é o quê? → o que saiu de quem iniciou a conexão
+- Estação falando SMB com outra estação sugere? → movimento lateral
+- Sensor depois do NAT tem que problema? → todas as máquinas parecem uma só
+- Antes de afirmar que não houve conexão, confira? → a perda de pacotes do sensor
 
 **Fontes:** Exercícios com PCAP https://www.malware-traffic-analysis.net/ · Zeek https://docs.zeek.org/ · Suricata https://docs.suricata.io/
 
-**Exercícios:** (1) Conexões às 10:00:00, 10:05:01, 10:09:59 e 10:15:00 para o mesmo IP. O que sugere? [Batimento de uns 5 minutos. Conferir processo, destino e certificado.] (2) Resolver um exercício do malware-traffic-analysis e escrever: vítima, hora, destino e indicadores.
+**Exercícios:** (1) Conexões às 10:00:00, 10:05:01, 10:09:59 e 10:15:00 para o mesmo IP. O que sugere? [Batimento de uns 5 minutos. Conferir processo, destino e certificado.] (2) Resolver um exercício do malware-traffic-analysis e escrever: vítima, hora, destino e indicadores. (3) Duas máquinas conectam a cada 60 s em média. Uma tem variação 0,01 e a outra, 1,0. Qual olhar primeiro? [A de 0,01. Regularidade é sinal de máquina, não de gente.] (4) O conn.log mostra orig_bytes de 900 MB e resp_bytes de 2 MB, de madrugada, para um IP nunca visto. Qual a hipótese? [Saída de dados. Confira o processo, o destino e se é cópia de segurança.] (5) Uma consulta DNS é a3f9c1e07b.x.exemplo, e há 4.000 parecidas em uma hora. O que é, e que outro campo olhar? [Provável túnel de DNS. Tipo do registro, tamanho da resposta e a máquina de origem.] (6) Escreva um filtro do Wireshark para RDP vindo de 10.0.0.23. [ip.src == 10.0.0.23 && tcp.dstport == 3389] (7) O alerta mostra o IP do firewall como origem. Como achar a máquina real? [Pelo registro de NAT, com IP, porta e hora exata, ou por um sensor antes do NAT.]
 
 #### S5.4 YARA e engenharia reversa
 ▶ BM23_H2GGMA · fu71CljrxsU · fTGTnrgjuGA
@@ -9023,14 +9347,116 @@ Não leia do começo ao fim. Parta de uma pergunta: "onde ele monta o endereço?
 
 **Erros comuns:** regra com texto que todo programa tem; confiar no decompilado como se fosse o original; perder dias sem uma pergunta.
 
+**Exemplo resolvido: ler uma conferência de senha.** Em C:
+```c
+int confere(const char *s) {
+    int soma = 0;
+    for (int i = 0; s[i]; i++) soma += s[i] ^ 0x20;
+    return soma == 0x1A4;
+}
+```
+Em montagem, enxugada para leitura, no padrão do Windows (primeiro argumento em `rcx`):
+```
+        xor   eax, eax            ; soma = 0
+volta:  movsx edx, byte ptr [rcx] ; edx = letra atual
+        test  dl, dl              ; é zero? acabou o texto
+        jz    fim
+        xor   edx, 0x20           ; letra ^ 0x20
+        add   eax, edx            ; soma += ...
+        inc   rcx                 ; próxima letra
+        jmp   volta
+fim:    cmp   eax, 0x1A4          ; compara com o valor esperado
+        sete  al                  ; al = 1 se igual
+        movzx eax, al
+        ret
+```
+**Como ler:** ache o laço (salto para trás), a condição de saída, a conta dentro dele e o que é devolvido. Não traduza linha a linha antes disso.
+
+Repare que não existe uma senha única: qualquer texto cuja soma dê 0x1A4 (420) passa. `"ABCD"` dá 97 + 98 + 99 + 100 = 394, e não passa.
+
+**Padrões que se repetem**
+
+| Você vê | Provavelmente é |
+|---|---|
+| salto para trás | laço |
+| `test eax, eax` depois de `call` | conferir se a função falhou |
+| `xor` de um registrador com ele mesmo | zerar |
+| `xor` com constante dentro de laço | decifrar texto |
+| muitos `cmp` e saltos seguidos | `switch`, talvez comandos do controle |
+| `[rbp-0x10]` | variável local |
+
+**Partes de um executável do Windows (PE)**
+
+| Parte | Tem | Suspeite se |
+|---|---|---|
+| `.text` | código | entropia perto de 8 |
+| `.rdata` | textos e importações | quase vazia |
+| `.data` | variáveis | — |
+| `.rsrc` | ícones e recursos | enorme, com outro programa dentro |
+
+**Quebrar um XOR de um byte.** São só 256 chaves: teste todas e procure algo conhecido.
+```python
+cifrado = bytes(b ^ 0x5A for b in b"http://painel.exemplo/entrar")
+for chave in range(256):
+    texto = bytes(b ^ chave for b in cifrado)
+    if b"http" in texto:
+        print(hex(chave), texto.decode())   # 0x5a http://painel.exemplo/entrar
+```
+Se a chave tem vários bytes e o arquivo tem trechos de zeros, a chave **aparece** neles, porque zero XOR chave = chave.
+
+**Da análise à regra.** Você achou o laço que decifra, um texto raro e o tamanho. Escreva:
+```
+import "pe"
+
+rule Lab_Familia_Exemplo
+{
+    meta:
+        descricao = "Amostra de laboratorio"
+        data = "2026-12-28"
+    strings:
+        $ag = "LabAgent/1.0" ascii wide
+        $mx = "Global\\lab_mutex_01" ascii wide
+        $laco = { 80 34 0? 5A 48 FF C? 48 3B C? 72 }
+    condition:
+        pe.is_pe and filesize < 1MB and ($laco or all of ($ag, $mx))
+}
+```
+Em `$laco`, os `?` aceitam qualquer registrador: o compilador muda a escolha, mas a ideia do laço continua.
+
+**Texto raro ou código?** Texto é fácil de achar e fácil de o autor trocar. Código de um algoritmo próprio dura mais. Combine os dois, e guarde na `meta` o hash da amostra que originou a regra.
+
+**Aprofundamento: YARA rápida.** Ela procura pedaços de 4 bytes antes de testar o resto. Texto muito curto, expressão começando com `.*` ou sequência só de zeros deixa a varredura lenta. Ponha primeiro o barato, como `filesize`. E use `private rule` para uma condição que várias regras dividem.
+
+**Aprofundamento: estático ou dinâmico?** Travou na leitura de uma função que decifra? Não reproduza a conta à mão: em máquina isolada, pare o depurador (x64dbg) **depois** dela e leia o resultado na memória. O caminho comum é alternar: Ghidra para entender, depurador para confirmar.
+
+**Aprofundamento: programa empacotado.** O código real só existe na memória. O roteiro:
+1. Deixe o empacotador trabalhar.
+2. Pare quando ele salta para a área recém-escrita: é a entrada original.
+3. Salve a memória e reconstrua a tabela de importações.
+
+Paradas em `VirtualAlloc` e `VirtualProtect` ajudam a achar o momento.
+
+**Aprofundamento: truques contra você.** Conferir se há depurador, medir o tempo entre dois pontos, procurar sinais de máquina virtual, dormir 10 minutos. Aparecem como comparação seguida de saída antecipada. Anote: o próprio truque é um bom indicador para a regra.
+
+**Aprofundamento: nem tudo é código de máquina.** Programa em .NET ou Java volta quase ao original com ILSpy ou com um decompilador de Java. Python empacotado guarda os arquivos compilados dentro. Go e Rust trazem as bibliotecas junto: o arquivo é enorme, e a primeira tarefa é separar o que é da biblioteca.
+
+**Aprofundamento: extrair a configuração.** O valor para a defesa está em endereços, chaves, identificador da campanha e intervalo de chamada. Escreva um extrator que lê a amostra e devolve isso em JSON. A segunda amostra da família passa a levar segundos.
+
+**Aprofundamento: escrever o resultado.** Separe **fato** ("a função em 0x401230 decifra textos com XOR 0x5A"), **interpretação** ("parece ser o módulo de comunicação") e **limite** ("não foi observado em execução"). Anote ferramenta, versão e hash, para outra pessoa repetir.
+
 **Cartões**
 - O que é 0x5A4D no começo do arquivo? → a assinatura MZ de programa Windows
 - XOR duas vezes com a mesma chave dá o quê? → o original
 - Por onde começar no Ghidra? → por um texto ou função importada e por quem os usa
+- Salto para trás na montagem costuma ser? → um laço
+- XOR com constante dentro de um laço sugere? → decifrar texto
+- Quantas chaves testar em um XOR de um byte? → 256
+- Travou em uma função que decifra: atalho? → parar o depurador depois dela e ler a memória
+- Primeiro argumento de uma função no Windows de 64 bits? → rcx
 
 **Fontes:** YARA https://yara.readthedocs.io/ · Ghidra https://github.com/NationalSecurityAgency/ghidra · Desafios para treinar https://crackmes.one/ · OpenSecurityTraining2 https://opensecuritytraining.info/
 
-**Exercícios:** (1) Qual o resultado de 0x5A xor 0x13? [0x49.] (2) Escrever um programa pequeno em C que pede senha, abrir no Ghidra e achar a comparação. (3) Fazer uma regra YARA para ele e medir falso alarme na pasta do sistema.
+**Exercícios:** (1) Qual o resultado de 0x5A xor 0x13? [0x49.] (2) Escrever um programa pequeno em C que pede senha, abrir no Ghidra e achar a comparação. (3) Fazer uma regra YARA para ele e medir falso alarme na pasta do sistema. (4) O que faz: xor eax, eax; add eax, [rcx]; add eax, [rcx+4]; ret? [Devolve a soma de dois inteiros de 32 bits que estão no endereço recebido.] (5) Os bytes 2B 2C 29 foram cifrados com XOR 0x4A. Que texto é? [afc. 0x2B xor 0x4A = 0x61, 0x2C dá 0x66 e 0x29 dá 0x63.] (6) Uma área que devia ter zeros mostra 13 37 13 37 13 37. O que isso revela sobre a cifra? [XOR com a chave 13 37, de dois bytes.] (7) Uma regra usa só o texto "kernel32.dll". Por que é ruim, e o que somar? [Quase todo programa tem. Some texto raro, trecho de código e tamanho.] (8) Um executável tem 8 MB, sem importações úteis e com textos da linguagem Go. Está empacotado? [Não necessariamente. Go traz as bibliotecas junto. Confira a entropia das seções.]
 
 ### S6. Forense de Windows (24h)
 📖 3b24e8bf2445817187d1ce894694f70d · 3b24e8bf244581dbb7ebdc7e64fa66cd · 3b24e8bf244581f1a8e4dbe9d36623a2 · 3b24e8bf2445814fa42ef6b9c89629a1 · 3b24e8bf244581489b4cccc131b3ac46
@@ -11718,14 +12144,101 @@ No uso real, marcar e gravar o efeito devem ficar na mesma transação.
 
 **Erros comuns:** chave igual para tudo, que lota uma partição; usar Kafka onde um método bastava; mandar dado pessoal que ninguém precisa.
 
+**Exemplo resolvido: quantas partições?** Chegam 2.000 mensagens por segundo no pico, e cada leitor trata 120.
+- 2.000 / 120 ≈ 16,7, então 17 leitores no mínimo.
+- Folga para crescer e para recuperar atraso: 24 partições.
+
+Por que 24? Divide bem por 2, 3, 4, 6, 8 e 12 leitores. **Aumentar partições depois muda o destino das chaves**: a ordem de um pedido em andamento pode se perder. Escolha com folga no começo.
+
+**Quanto tempo para zerar o atraso?** O serviço parou 1 hora, com 1.000 por segundo chegando: 3,6 milhões acumuladas. Voltou tratando 1.500 por segundo, mas as novas não param: sobram 500 por segundo para o atraso. 3.600.000 / 500 = 7.200 s, ou **2 horas**. Sem folga de capacidade, o atraso nunca acaba.
+
+**Produtor confiável no Spring**
+```yaml
+spring:
+  kafka:
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: true
+        delivery.timeout.ms: 120000
+    consumer:
+      group-id: avisos
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+```
+```java
+kafka.send("incidentes", e.incidenteId().toString(), e)
+     .whenComplete((ok, erro) -> {
+         if (erro != null) log.error("Falha ao publicar {}", e.eventoId(), erro);
+     });
+```
+O `send` **não espera**. Quem ignora o retorno perde mensagem sem saber. O segundo argumento é a chave: garante a ordem de cada incidente.
+
+**O momento de confirmar a leitura**
+
+| Confirma | Se cair no meio | Nome |
+|---|---|---|
+| antes de tratar | perde a mensagem | no máximo uma vez |
+| depois de tratar | trata de novo | pelo menos uma vez |
+
+O Spring confirma depois que o método termina sem erro. Por isso, não engula a exceção: um `catch` vazio marca a falha como sucesso.
+
+**Erro: tentar, esperar e separar**
+```java
+@Bean
+DefaultErrorHandler erros(KafkaTemplate<Object, Object> kafka) {
+    var espera = new ExponentialBackOff(1000, 2);
+    espera.setMaxElapsedTime(15000);
+    var h = new DefaultErrorHandler(new DeadLetterPublishingRecoverer(kafka), espera);
+    h.addNotRetryableExceptions(ValidationException.class);
+    return h;
+}
+```
+Erro **passageiro** (banco fora) merece nova tentativa. Erro **permanente** (mensagem inválida) vai direto para o tópico de mortas. E alguém precisa olhar esse tópico: alarme, tela para ver o motivo e um jeito de reenviar.
+
+**A tabela que evita efeito duplo**
+```sql
+CREATE TABLE evento_tratado (
+  grupo TEXT NOT NULL,
+  evento_id UUID NOT NULL,
+  tratado_em TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (grupo, evento_id)
+);
+INSERT INTO evento_tratado (grupo, evento_id) VALUES (?, ?) ON CONFLICT DO NOTHING;
+```
+Inseriu 0 linhas? Já foi tratado: pare. Faça isso **na mesma transação** do efeito. É melhor que perguntar antes e gravar depois, porque dois leitores podem perguntar juntos.
+
+**Testar de verdade**
+- **Regra:** teste comum, chamando o método com o evento.
+- **Integração:** Testcontainers com Kafka. Publique, espere com Awaitility e confira o efeito.
+- **Repetição:** publique o mesmo evento duas vezes e confira que há **um** aviso.
+- **Erro:** publique um evento inválido e confira que chegou ao tópico de mortas.
+
+**Aprofundamento: rebalanceamento.** Quando um leitor entra, sai ou demora demais, as partições são redistribuídas. Se tratar um lote passa de `max.poll.interval.ms` (5 minutos por padrão), o Kafka acha que o leitor morreu, entrega a outro, e tudo repete em círculo. Sinais: atraso que não cai e mensagens tratadas várias vezes. Correções: diminuir `max.poll.records` ou tirar a tarefa longa de dentro do leitor.
+
+**Aprofundamento: guardar por tempo ou por chave.** Com **retenção**, a mensagem some depois de alguns dias. Com **compactação**, fica ao menos a última de cada chave: vira uma tabela de estado atual, ótima para um serviço novo se atualizar. Para apagar uma chave, publique valor nulo, a lápide. Isso ajuda em pedidos de exclusão pela LGPD.
+
+**Aprofundamento: "exatamente uma vez".** Existe **de Kafka para Kafka**: ler, transformar e escrever em uma transação, com leitores em `read_committed`. Não cobre o e-mail nem o seu banco. Para esses, continue com idempotência.
+
+**Aprofundamento: evoluir o formato.** Com registro de esquemas em modo compatível para trás, o leitor novo entende mensagem velha. Atualize primeiro os leitores, depois os produtores. Acrescentar campo com valor padrão é seguro. Mudar o sentido de um campo, sem mudar o nome, passa em qualquer verificação e quebra todo mundo: crie outro.
+
+**Aprofundamento: chave quente.** Um cliente responde por 60% das mensagens, e a partição dele não dá conta. Aumentar partições não ajuda. Opções: chave mais fina, como cliente e pedido, se a ordem por pedido basta; ou um tópico só para ele.
+
+**Aprofundamento: segurança e operação.** TLS e autenticação em todos os clientes. Permissão por tópico: o serviço de avisos **lê** `incidentes` e não escreve. Nomeie com padrão, como `incidentes.criado.v1`. Vigie atraso por grupo, partições sem cópia suficiente e disco. O Kafka 4 dispensa o ZooKeeper: aulas antigas que o instalam mostram outro tempo.
+
 **Cartões**
 - Onde o Kafka garante ordem? → dentro da partição
 - 4 partições e 6 leitores no grupo, quantos trabalham? → 4
 - Mensagem que sempre falha vai para onde? → tópico de mensagens mortas
+- Confirmar a leitura antes de tratar arrisca? → perder a mensagem
+- Um leitor demora mais que max.poll.interval.ms: o que ocorre? → rebalanceia e outro trata de novo
+- Tópico compactado guarda o quê? → ao menos a última mensagem de cada chave
+- Mensagem inválida deve ser repetida? → não, vai direto ao tópico de mortas
+- "Exatamente uma vez" do Kafka cobre o envio de e-mail? → não, só de Kafka para Kafka
 
 **Fontes:** Kafka https://kafka.apache.org/documentation/ · Spring Kafka https://docs.spring.io/spring-kafka/reference/
 
-**Exercícios:** (1) Chegam 1.000 mensagens por segundo e cada leitor trata 150. Quantas partições, no mínimo? [7, pois 1000 ÷ 150 ≈ 6,7.] (2) Publicar "incidente criado", consumir em outro serviço e provar com teste que a repetição não duplica o aviso.
+**Exercícios:** (1) Chegam 1.000 mensagens por segundo e cada leitor trata 150. Quantas partições, no mínimo? [7, pois 1000 ÷ 150 ≈ 6,7.] (2) Publicar "incidente criado", consumir em outro serviço e provar com teste que a repetição não duplica o aviso. (3) Chegam 800 mensagens por segundo, e o grupo trata 1.000. Há 120.000 atrasadas. Em quanto tempo zera? [10 minutos. 120.000 / 200 = 600 s.] (4) O método do leitor tem try e catch que só registra o erro. O que acontece com a mensagem que falhou? [É confirmada como tratada e se perde. Deixe a exceção subir.] (5) Dois eventos do mesmo pedido chegaram fora de ordem. Dê duas causas prováveis. [Foram publicados sem a mesma chave, ou o número de partições mudou.] (6) Escreva a chave e o tópico para "status de entrega", em que a ordem importa por entrega. [Tópico entregas.status.v1, com o id da entrega como chave.] (7) Um serviço novo precisa do endereço atual de todos os clientes. Que tipo de tópico ajuda? [Compactado, com o id do cliente como chave.]
 
 #### J7.3 Saga, outbox e consistência
 ▶ Q5qZVWTQQOE · Qk8zM-SpbUY · Fl_zXWvK2F8
@@ -11777,14 +12290,104 @@ Compensar não apaga o passado: o cliente pode ver a cobrança e o estorno.
 
 **Erros comuns:** compensação que também falha e ninguém tenta de novo; publicar antes de confirmar a transação; saga sem registro do estado.
 
+**Exemplo resolvido: a compra que falha no meio**
+
+| Passo | Serviço | Resultado | Estado da saga |
+|---|---|---|---|
+| 1 | Pedidos | pedido criado como PENDENTE | INICIADA |
+| 2 | Estoque | 2 unidades reservadas | ESTOQUE OK |
+| 3 | Pagamentos | cartão recusado | COMPENSANDO |
+| 4 | Estoque | reserva devolvida | COMPENSANDO |
+| 5 | Pedidos | pedido CANCELADO | DESFEITA |
+
+Repare no **PENDENTE**: desde o começo, a tela e os outros serviços sabem que aquilo ainda não vale. Sem esse estado, alguém despacha um pedido que será cancelado.
+
+**O coordenador é uma máquina de estados**
+```java
+import java.util.*;
+
+enum Passo { PEDIDO, ESTOQUE, PAGAMENTO }
+
+class Saga {
+    private final Deque<Passo> feitos = new ArrayDeque<>();
+    private final List<String> comandos = new ArrayList<>();
+    private boolean desfazendo;
+
+    void concluiu(Passo p) {
+        if (desfazendo || feitos.contains(p)) return;      // repetida ou tardia
+        feitos.push(p);
+        if (p.ordinal() + 1 < Passo.values().length)
+            comandos.add("FAZER " + Passo.values()[p.ordinal() + 1]);
+        else comandos.add("CONFIRMAR");
+    }
+    void falhou(Passo p) {
+        if (desfazendo) return;
+        desfazendo = true;
+        while (!feitos.isEmpty()) comandos.add("DESFAZER " + feitos.pop());
+    }
+    List<String> comandos() { return comandos; }
+}
+```
+Com pedido e estoque concluídos e pagamento recusado, saem: FAZER ESTOQUE, FAZER PAGAMENTO, DESFAZER ESTOQUE, DESFAZER PEDIDO. A pilha dá a ordem inversa de graça. No uso real, o estado fica **no banco**, e cada comando sai pela outbox na mesma transação.
+
+**Três tipos de passo**
+- **Compensável:** dá para desfazer. Reservar estoque.
+- **Ponto sem volta:** depois dele, só se vai para frente. Cobrar, em muitos casos.
+- **Repetível:** acaba dando certo, tentando de novo. Emitir nota, avisar.
+
+Ordene assim: compensáveis, ponto sem volta, repetíveis. Assim, a falha difícil acontece enquanto ainda é barato desistir.
+
+**Publicador da outbox com vários servidores**
+```sql
+BEGIN;
+SELECT id, tipo, dados FROM outbox
+ WHERE enviado_em IS NULL
+ ORDER BY criado_em
+ LIMIT 100
+ FOR UPDATE SKIP LOCKED;
+-- publica cada linha e espera a confirmação
+UPDATE outbox SET enviado_em = now() WHERE id = ANY(:ids);
+COMMIT;
+```
+`SKIP LOCKED` faz cada servidor pegar linhas diferentes, sem esperar o outro. O preço: dois servidores podem publicar fora de ordem. Se a ordem importa, use um publicador só, ou um por faixa de chave.
+
+Ajude a consulta com um índice só do que falta: `CREATE INDEX ON outbox (criado_em) WHERE enviado_em IS NULL;`. E apague as enviadas com mais de alguns dias, senão a tabela cresce para sempre.
+
+**Do outro lado, a inbox.** Quem recebe grava o id do evento em uma tabela com chave única, na mesma transação do efeito. Outbox garante que **sai**; inbox garante que **vale uma vez**. As duas juntas dão, na prática, efeito único.
+
+**E se ninguém responder?** Silêncio não é falha nem sucesso. Todo passo tem prazo. Venceu o prazo da cobrança? **Pergunte** antes de desfazer: "a cobrança com a chave X existe?". Por isso cada pedido leva uma chave de idempotência gerada por você.
+
+**Aprofundamento: compensação também falha.** Ela precisa ser idempotente e repetida até dar certo, com espera crescente. Depois de um limite, vai para uma fila de pessoas, com o contexto todo. Um painel de "sagas paradas há mais de 1 hora" evita que o cliente seja o seu alarme.
+
+**Aprofundamento: compensação que chega antes.** Mensagens podem trocar de ordem: o "cancelar reserva" chega e a reserva ainda não existe. Se você ignorar, a reserva chega depois e fica presa para sempre. Grave o cancelamento mesmo assim e recuse a reserva atrasada.
+
+**Aprofundamento: falta o isolamento.** Em um banco só, ninguém vê a transação pela metade. Na saga, veem. Defesas:
+- **Trava de negócio:** o estado PENDENTE impede outras mudanças.
+- **Atualização que comuta:** `saldo = saldo - 10`, e não `saldo = 90`.
+- **Reler antes de agir:** a versão ainda é a que eu vi?
+- **Reservar em vez de baixar:** disponível, reservado e vendido em colunas separadas.
+
+**Aprofundamento: ler o log do banco.** O **Debezium** lê o log de transações e publica o que entrou na outbox, sem consulta repetida e quase na hora. Custa operar mais uma peça. No PostgreSQL, vigie o *replication slot*: com o leitor parado, o log se acumula e pode encher o disco do banco.
+
+**Aprofundamento: por que não 2PC?** No *commit* em duas fases, um coordenador pergunta "todos prontos?" e depois manda gravar. Se ele cair entre as duas fases, os participantes ficam com as travas presas. Muitas filas e APIs nem participam. Serve entre poucos bancos do mesmo dono, com cuidado.
+
+**Aprofundamento: conferir no fim do dia.** Mesmo com tudo certo, some e compare: pedidos pagos no seu banco contra cobranças no provedor. Trate cada diferença. Esse processo simples, a **conciliação**, encontra o defeito que nenhum teste previu. Em dinheiro, é obrigatório.
+
+**Aprofundamento: testar o caos.** Para cada passo, derrube o serviço **antes** do efeito, **depois** do efeito e antes de responder, e repita a mensagem. Em todos os casos, a saga deve terminar em CONFIRMADA ou DESFEITA, e a soma do estoque deve bater.
+
 **Cartões**
 - Que problema o outbox resolve? → gravar no banco e publicar sem perder um dos dois
 - O que é compensação? → ação que desfaz o efeito de um passo
 - Muitos passos: coreografia ou orquestração? → orquestração
+- `FOR UPDATE SKIP LOCKED` na outbox serve para quê? → vários publicadores pegarem linhas diferentes
+- O que é o ponto sem volta de uma saga? → o passo depois do qual só se vai para frente
+- Outbox e inbox garantem o quê? → que sai; que vale uma vez só
+- Cobrança sem resposta no prazo: desfazer já? → não, primeiro perguntar pela chave de idempotência
+- Comparar pagos no banco com cobranças do provedor se chama? → conciliação
 
 **Fontes:** Padrões de microsserviços https://microservices.io/patterns/data/saga.html · Outbox https://microservices.io/patterns/data/transactional-outbox.html · Debezium https://debezium.io/documentation/
 
-**Exercícios:** (1) Pedido criado, estoque reservado, cobrança recusada. O que compensar e em que ordem? [Devolver o estoque e depois cancelar o pedido.] (2) Implementar o outbox com uma tarefa agendada, derrubar o serviço no meio e mostrar que nada se perdeu.
+**Exercícios:** (1) Pedido criado, estoque reservado, cobrança recusada. O que compensar e em que ordem? [Devolver o estoque e depois cancelar o pedido.] (2) Implementar o outbox com uma tarefa agendada, derrubar o serviço no meio e mostrar que nada se perdeu. (3) Ordene e classifique: cobrar, reservar assento, enviar bilhete por e-mail. [Reservar, compensável; cobrar, ponto sem volta; enviar, repetível.] (4) O publicador enviou o evento e caiu antes do COMMIT. O que acontece depois? [A linha continua sem data de envio e é publicada de novo. O leitor precisa ser idempotente.] (5) "Cancelar reserva" chegou antes de "reservar". O que fazer? [Gravar o cancelamento e, quando a reserva chegar, recusá-la.] (6) Dois pedidos fazem UPDATE com saldo = 90, calculado antes, a partir de 100. Qual o erro, e qual a correção? [Um desconto se perde. Usar saldo = saldo - 10, com a condição saldo >= 10.] (7) Pedido e itens do pedido estão em serviços diferentes e sempre mudam juntos. Você faria uma saga? [Não. Junte os dois no mesmo serviço, com transação comum.]
 
 ---
 

@@ -8228,6 +8228,31 @@
          "id": "B9.3:30tc47",
          "f": "Quando separar um serviço?",
          "v": "quando há motivo de equipe, escala ou risco"
+        },
+        {
+         "id": "B9.3:kycddj",
+         "f": "Lei de Little?",
+         "v": "no sistema = chegada × tempo"
+        },
+        {
+         "id": "B9.3:1tjrrpu",
+         "f": "301 ou 302 para contar cliques no encurtador?",
+         "v": "302"
+        },
+        {
+         "id": "B9.3:72oa91",
+         "f": "Como adicionar uma máquina sem mudar quase todas as chaves?",
+         "v": "hash consistente"
+        },
+        {
+         "id": "B9.3:izqpvf",
+         "f": "RPO e RTO?",
+         "v": "quanto dado posso perder; em quanto tempo volto"
+        },
+        {
+         "id": "B9.3:zh9z9v",
+         "f": "Cache venceu e mil pedidos vão ao banco: uma defesa?",
+         "v": "só um recalcula, ou servir o valor velho"
         }
        ],
        "exercicios": [
@@ -8244,6 +8269,31 @@
         {
          "id": "B9.3:bz9sb9",
          "p": "Desenhar um encurtador de links em uma página: rotas, tabela, cache e o primeiro ponto que quebra."
+        },
+        {
+         "id": "B9.3:qli7iw",
+         "p": "Chegam 800 pedidos por segundo, e cada um leva 250 ms. Quantos ficam em andamento?",
+         "r": "200. 800 × 0,25."
+        },
+        {
+         "id": "B9.3:1kp8q5n",
+         "p": "Quantos códigos diferentes cabem em 6 letras de um alfabeto de 62?",
+         "r": "Cerca de 56,8 bilhões. 62⁶."
+        },
+        {
+         "id": "B9.3:i6gjyg",
+         "p": "30 milhões de fotos novas por mês, com 2 MB cada. Quanto espaço por ano, com 3 cópias?",
+         "r": "2.160 TB, ou 2,16 PB. 30 milhões × 2 MB × 12 × 3."
+        },
+        {
+         "id": "B9.3:7y4sle",
+         "p": "Um balde tem capacidade 5 e repõe 2 por segundo. Ficou vazio agora. Quantos pedidos passam daqui a 1,5 s, de uma vez?",
+         "r": "3."
+        },
+        {
+         "id": "B9.3:9o7sa3",
+         "p": "Um sistema de mensagens foi dividido por data de envio. Que problema aparece?",
+         "r": "Toda a escrita do dia cai em uma máquina só. Dividir por conversa espalha melhor."
         }
        ],
        "fontes": "System Design Primer https://github.com/donnemartin/system-design-primer · Google SRE, livro gratuito https://sre.google/books/",
@@ -9363,6 +9413,31 @@
          "id": "I3.4:yqn3jt",
          "f": "O que é burlar a recompensa?",
          "v": "ganhar pontos sem cumprir o objetivo"
+        },
+        {
+         "id": "I3.4:4c56nr",
+         "f": "Equação de Bellman em palavras?",
+         "v": "recompensa mais γ vezes o valor do próximo estado"
+        },
+        {
+         "id": "I3.4:1eegsaf",
+         "f": "Q-learning ou SARSA: qual conta com os tropeços da exploração?",
+         "v": "SARSA"
+        },
+        {
+         "id": "I3.4:1f9yl0m",
+         "f": "Para que serve a memória de repetição do DQN?",
+         "v": "quebrar a semelhança entre passos seguidos"
+        },
+        {
+         "id": "I3.4:16svqim",
+         "f": "O que é vantagem?",
+         "v": "quanto a ação foi melhor que o esperado naquele estado"
+        },
+        {
+         "id": "I3.4:1p8cvm0",
+         "f": "Alvo do Q-learning no estado final?",
+         "v": "só a recompensa"
         }
        ],
        "exercicios": [
@@ -9374,6 +9449,31 @@
         {
          "id": "I3.4:13191zm",
          "p": "Resolver o FrozenLake com Q-learning e desenhar a curva de recompensa com cinco sementes."
+        },
+        {
+         "id": "I3.4:1iwe7gl",
+         "p": "No corredor, com γ = 0,5, quanto valem as casas 2, 1 e 0?",
+         "r": "10, 4 e 1. Casa 1: −1 + 5. Casa 0: −1 + 2."
+        },
+        {
+         "id": "I3.4:1kpd2l9",
+         "p": "Q(s, a) = 2, α = 0,5, recompensa 4, e o próximo estado é final. Qual o novo Q?",
+         "r": "3. 2 + 0,5 × (4 − 2)."
+        },
+        {
+         "id": "I3.4:pbhi1p",
+         "p": "Um robô ganha 1 ponto a cada aspirada de sujeira. O que ele pode aprender de errado?",
+         "r": "Sujar de novo para aspirar de novo. Recompense o chão limpo ao final."
+        },
+        {
+         "id": "I3.4:5orvaj",
+         "p": "A vantagem é 4, e a razão entre a chance nova e a antiga é 1,6. Com corte em 1,2, qual o ganho no PPO?",
+         "r": "4,8. 1,2 × 4."
+        },
+        {
+         "id": "I3.4:mwu6h3",
+         "p": "Para escolher entre 3 títulos de um site, sem efeito no futuro, você usaria DQN?",
+         "r": "Não. É um problema de bandit: UCB ou ε-guloso bastam."
         }
        ],
        "fontes": "Sutton e Barto, livro gratuito http://incompleteideas.net/book/the-book-2nd.html · Spinning Up https://spinningup.openai.com/ · Gymnasium https://gymnasium.farama.org/",
@@ -9604,6 +9704,31 @@
          "id": "I4.3:ugfvsz",
          "f": "Detector de imagem falsa basta como prova?",
          "v": "não, é só um indício"
+        },
+        {
+         "id": "I4.3:j2z5f0",
+         "f": "DDIM com a mesma semente dá o quê?",
+         "v": "a mesma imagem"
+        },
+        {
+         "id": "I4.3:nn4zd5",
+         "f": "Força da orientação alta demais causa?",
+         "v": "imagem saturada e pouca variedade"
+        },
+        {
+         "id": "I4.3:1tazdc0",
+         "f": "Por que gerar em vários passos?",
+         "v": "com muito ruído o palpite é uma média borrada"
+        },
+        {
+         "id": "I4.3:fdqnla",
+         "f": "LoRA treina o quê?",
+         "v": "matrizes pequenas somadas ao modelo pronto"
+        },
+        {
+         "id": "I4.3:6zbqy9",
+         "f": "FID maior é melhor?",
+         "v": "não, menor é melhor"
         }
        ],
        "exercicios": [
@@ -9615,6 +9740,31 @@
         {
          "id": "I4.3:1hvj0l5",
          "p": "Treinar uma difusão pequena em dígitos e salvar as etapas da geração."
+        },
+        {
+         "id": "I4.3:vbr8tc",
+         "p": "Pixel 1, ruído 0,5 e ā = 0,36. Quanto vale o pixel com ruído?",
+         "r": "1,0. 0,6 × 1 + 0,8 × 0,5."
+        },
+        {
+         "id": "I4.3:1h4uiyx",
+         "p": "Previsão sem texto 0,1, com texto 0,3 e força 5. Qual a previsão final?",
+         "r": "1,1. 0,1 + 5 × 0,2."
+        },
+        {
+         "id": "I4.3:3itn32",
+         "p": "Uma imagem de 1024 × 1024 × 3 vira um latente de 128 × 128 × 4. Quantas vezes menor?",
+         "r": "48."
+        },
+        {
+         "id": "I4.3:ajb1xj",
+         "p": "Um detector deu 92% de chance de imagem falsa em uma foto que passou pelo WhatsApp. O que você escreve no laudo?",
+         "r": "Que é um indício fraco, porque a recompressão afeta o detector. Pedir o original e somar outras análises."
+        },
+        {
+         "id": "I4.3:14k3qlo",
+         "p": "Você tem 30 fotos de um produto e quer gerá-lo em cenários novos. Treina do zero?",
+         "r": "Não. LoRA em um modelo pronto."
         }
        ],
        "fontes": "DDPM https://arxiv.org/abs/2006.11239 · Difusão latente https://arxiv.org/abs/2112.10752 · Curso da Hugging Face https://huggingface.co/learn/diffusion-course · C2PA https://c2pa.org/",
@@ -11375,6 +11525,31 @@
          "id": "S5.3:1mnzwwv",
          "f": "Tráfego cifrado não serve para nada?",
          "v": "serve: destino, certificado, volume e ritmo"
+        },
+        {
+         "id": "S5.3:75l4mp",
+         "f": "Muitos S0 e REJ para a porta 445 de vários vizinhos?",
+         "v": "varredura interna"
+        },
+        {
+         "id": "S5.3:1qk1bmv",
+         "f": "`orig_bytes` é o quê?",
+         "v": "o que saiu de quem iniciou a conexão"
+        },
+        {
+         "id": "S5.3:15p60p2",
+         "f": "Estação falando SMB com outra estação sugere?",
+         "v": "movimento lateral"
+        },
+        {
+         "id": "S5.3:16xeq8f",
+         "f": "Sensor depois do NAT tem que problema?",
+         "v": "todas as máquinas parecem uma só"
+        },
+        {
+         "id": "S5.3:vkox4n",
+         "f": "Antes de afirmar que não houve conexão, confira?",
+         "v": "a perda de pacotes do sensor"
         }
        ],
        "exercicios": [
@@ -11386,6 +11561,31 @@
         {
          "id": "S5.3:3fnjlb",
          "p": "Resolver um exercício do malware-traffic-analysis e escrever: vítima, hora, destino e indicadores."
+        },
+        {
+         "id": "S5.3:14z89zf",
+         "p": "Duas máquinas conectam a cada 60 s em média. Uma tem variação 0,01 e a outra, 1,0. Qual olhar primeiro?",
+         "r": "A de 0,01. Regularidade é sinal de máquina, não de gente."
+        },
+        {
+         "id": "S5.3:6n8i81",
+         "p": "O conn.log mostra orig_bytes de 900 MB e resp_bytes de 2 MB, de madrugada, para um IP nunca visto. Qual a hipótese?",
+         "r": "Saída de dados. Confira o processo, o destino e se é cópia de segurança."
+        },
+        {
+         "id": "S5.3:1fjaqgw",
+         "p": "Uma consulta DNS é a3f9c1e07b.x.exemplo, e há 4.000 parecidas em uma hora. O que é, e que outro campo olhar?",
+         "r": "Provável túnel de DNS. Tipo do registro, tamanho da resposta e a máquina de origem."
+        },
+        {
+         "id": "S5.3:12t5c7w",
+         "p": "Escreva um filtro do Wireshark para RDP vindo de 10.0.0.23.",
+         "r": "ip.src == 10.0.0.23 && tcp.dstport == 3389"
+        },
+        {
+         "id": "S5.3:1grhq7a",
+         "p": "O alerta mostra o IP do firewall como origem. Como achar a máquina real?",
+         "r": "Pelo registro de NAT, com IP, porta e hora exata, ou por um sensor antes do NAT."
         }
        ],
        "fontes": "Exercícios com PCAP https://www.malware-traffic-analysis.net/ · Zeek https://docs.zeek.org/ · Suricata https://docs.suricata.io/",
@@ -11431,6 +11631,31 @@
          "id": "S5.4:128qriv",
          "f": "Por onde começar no Ghidra?",
          "v": "por um texto ou função importada e por quem os usa"
+        },
+        {
+         "id": "S5.4:fwg66e",
+         "f": "Salto para trás na montagem costuma ser?",
+         "v": "um laço"
+        },
+        {
+         "id": "S5.4:3qnvxo",
+         "f": "XOR com constante dentro de um laço sugere?",
+         "v": "decifrar texto"
+        },
+        {
+         "id": "S5.4:lmz1y6",
+         "f": "Quantas chaves testar em um XOR de um byte?",
+         "v": "256"
+        },
+        {
+         "id": "S5.4:9tq7m4",
+         "f": "Travou em uma função que decifra: atalho?",
+         "v": "parar o depurador depois dela e ler a memória"
+        },
+        {
+         "id": "S5.4:k7gh72",
+         "f": "Primeiro argumento de uma função no Windows de 64 bits?",
+         "v": "rcx"
         }
        ],
        "exercicios": [
@@ -11446,6 +11671,31 @@
         {
          "id": "S5.4:7xx0p6",
          "p": "Fazer uma regra YARA para ele e medir falso alarme na pasta do sistema."
+        },
+        {
+         "id": "S5.4:17elj8d",
+         "p": "O que faz: xor eax, eax; add eax, [rcx]; add eax, [rcx+4]; ret?",
+         "r": "Devolve a soma de dois inteiros de 32 bits que estão no endereço recebido."
+        },
+        {
+         "id": "S5.4:1lku2i0",
+         "p": "Os bytes 2B 2C 29 foram cifrados com XOR 0x4A. Que texto é?",
+         "r": "afc. 0x2B xor 0x4A = 0x61, 0x2C dá 0x66 e 0x29 dá 0x63."
+        },
+        {
+         "id": "S5.4:vbnvn4",
+         "p": "Uma área que devia ter zeros mostra 13 37 13 37 13 37. O que isso revela sobre a cifra?",
+         "r": "XOR com a chave 13 37, de dois bytes."
+        },
+        {
+         "id": "S5.4:199fs87",
+         "p": "Uma regra usa só o texto \"kernel32.dll\". Por que é ruim, e o que somar?",
+         "r": "Quase todo programa tem. Some texto raro, trecho de código e tamanho."
+        },
+        {
+         "id": "S5.4:v90zwq",
+         "p": "Um executável tem 8 MB, sem importações úteis e com textos da linguagem Go. Está empacotado?",
+         "r": "Não necessariamente. Go traz as bibliotecas junto. Confira a entropia das seções."
         }
        ],
        "fontes": "YARA https://yara.readthedocs.io/ · Ghidra https://github.com/NationalSecurityAgency/ghidra · Desafios para treinar https://crackmes.one/ · OpenSecurityTraining2 https://opensecuritytraining.info/",
@@ -13861,6 +14111,31 @@
          "id": "J7.2:an4y82",
          "f": "Mensagem que sempre falha vai para onde?",
          "v": "tópico de mensagens mortas"
+        },
+        {
+         "id": "J7.2:1k119h9",
+         "f": "Confirmar a leitura antes de tratar arrisca?",
+         "v": "perder a mensagem"
+        },
+        {
+         "id": "J7.2:okn38a",
+         "f": "Um leitor demora mais que max.poll.interval.ms: o que ocorre?",
+         "v": "rebalanceia e outro trata de novo"
+        },
+        {
+         "id": "J7.2:1i65g0w",
+         "f": "Tópico compactado guarda o quê?",
+         "v": "ao menos a última mensagem de cada chave"
+        },
+        {
+         "id": "J7.2:6qan4t",
+         "f": "Mensagem inválida deve ser repetida?",
+         "v": "não, vai direto ao tópico de mortas"
+        },
+        {
+         "id": "J7.2:1e1vyc4",
+         "f": "\"Exatamente uma vez\" do Kafka cobre o envio de e-mail?",
+         "v": "não, só de Kafka para Kafka"
         }
        ],
        "exercicios": [
@@ -13872,6 +14147,31 @@
         {
          "id": "J7.2:1g1vjos",
          "p": "Publicar \"incidente criado\", consumir em outro serviço e provar com teste que a repetição não duplica o aviso."
+        },
+        {
+         "id": "J7.2:14j0xit",
+         "p": "Chegam 800 mensagens por segundo, e o grupo trata 1.000. Há 120.000 atrasadas. Em quanto tempo zera?",
+         "r": "10 minutos. 120.000 / 200 = 600 s."
+        },
+        {
+         "id": "J7.2:1l0kr9i",
+         "p": "O método do leitor tem try e catch que só registra o erro. O que acontece com a mensagem que falhou?",
+         "r": "É confirmada como tratada e se perde. Deixe a exceção subir."
+        },
+        {
+         "id": "J7.2:12vewa9",
+         "p": "Dois eventos do mesmo pedido chegaram fora de ordem. Dê duas causas prováveis.",
+         "r": "Foram publicados sem a mesma chave, ou o número de partições mudou."
+        },
+        {
+         "id": "J7.2:1yd68j1",
+         "p": "Escreva a chave e o tópico para \"status de entrega\", em que a ordem importa por entrega.",
+         "r": "Tópico entregas.status.v1, com o id da entrega como chave."
+        },
+        {
+         "id": "J7.2:fhukep",
+         "p": "Um serviço novo precisa do endereço atual de todos os clientes. Que tipo de tópico ajuda?",
+         "r": "Compactado, com o id do cliente como chave."
         }
        ],
        "fontes": "Kafka https://kafka.apache.org/documentation/ · Spring Kafka https://docs.spring.io/spring-kafka/reference/",
@@ -13917,6 +14217,31 @@
          "id": "J7.3:1f7wlb7",
          "f": "Muitos passos: coreografia ou orquestração?",
          "v": "orquestração"
+        },
+        {
+         "id": "J7.3:ka34dw",
+         "f": "`FOR UPDATE SKIP LOCKED` na outbox serve para quê?",
+         "v": "vários publicadores pegarem linhas diferentes"
+        },
+        {
+         "id": "J7.3:4yakvj",
+         "f": "O que é o ponto sem volta de uma saga?",
+         "v": "o passo depois do qual só se vai para frente"
+        },
+        {
+         "id": "J7.3:1uvuze8",
+         "f": "Outbox e inbox garantem o quê?",
+         "v": "que sai; que vale uma vez só"
+        },
+        {
+         "id": "J7.3:jwketz",
+         "f": "Cobrança sem resposta no prazo: desfazer já?",
+         "v": "não, primeiro perguntar pela chave de idempotência"
+        },
+        {
+         "id": "J7.3:16rt2d6",
+         "f": "Comparar pagos no banco com cobranças do provedor se chama?",
+         "v": "conciliação"
         }
        ],
        "exercicios": [
@@ -13928,6 +14253,31 @@
         {
          "id": "J7.3:8qb4bq",
          "p": "Implementar o outbox com uma tarefa agendada, derrubar o serviço no meio e mostrar que nada se perdeu."
+        },
+        {
+         "id": "J7.3:13euhqq",
+         "p": "Ordene e classifique: cobrar, reservar assento, enviar bilhete por e-mail.",
+         "r": "Reservar, compensável; cobrar, ponto sem volta; enviar, repetível."
+        },
+        {
+         "id": "J7.3:1gx885u",
+         "p": "O publicador enviou o evento e caiu antes do COMMIT. O que acontece depois?",
+         "r": "A linha continua sem data de envio e é publicada de novo. O leitor precisa ser idempotente."
+        },
+        {
+         "id": "J7.3:5yp2eg",
+         "p": "\"Cancelar reserva\" chegou antes de \"reservar\". O que fazer?",
+         "r": "Gravar o cancelamento e, quando a reserva chegar, recusá-la."
+        },
+        {
+         "id": "J7.3:yp9s4g",
+         "p": "Dois pedidos fazem UPDATE com saldo = 90, calculado antes, a partir de 100. Qual o erro, e qual a correção?",
+         "r": "Um desconto se perde. Usar saldo = saldo - 10, com a condição saldo >= 10."
+        },
+        {
+         "id": "J7.3:mpbvbw",
+         "p": "Pedido e itens do pedido estão em serviços diferentes e sempre mudam juntos. Você faria uma saga?",
+         "r": "Não. Junte os dois no mesmo serviço, com transação comum."
         }
        ],
        "fontes": "Padrões de microsserviços https://microservices.io/patterns/data/saga.html · Outbox https://microservices.io/patterns/data/transactional-outbox.html · Debezium https://debezium.io/documentation/",
