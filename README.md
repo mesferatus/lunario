@@ -48,14 +48,14 @@ A Luma, uma muda de lua, cresce e troca de fase com o céu de verdade. Não exis
 |---|---|
 | Início | A semana no topo, blocos do dia com check em um toque, pendências que se repetem e avisam na hora, modo "dia corrido" e o que ficou para trás |
 | Semana | Sete dias montados pelas noites de aula, com troca de bloco só naquela semana, feriados e, se você ligar, os eventos do Google Agenda |
-| ITA | Plano de estudo, provas anteriores, caderno de erros, fórmulas e leituras da pesquisa |
+| ITA | Plano de estudo que se refaz quando sai a data da prova, simulado com relógio e correção, caderno de erros, fórmulas em PDF e leituras da pesquisa |
 | Estudos | Trilhas de base, inteligência artificial, segurança e Java; cada aula em abas: vídeos, anotações, cartões, exercícios e minhas notas |
-| Treino | Fichas A, B e C com pré-ativação, boneco animado por exercício, cargas, descanso e medidas |
-| Faculdade | Matérias, entregas e provas |
-| Cuidados | Tarefas que voltam contando da última vez |
-| Ciclo | Ciclo menstrual ao lado das fases da lua, com senha opcional e só no aparelho |
-| Espiritualidade | Lua, tarô, cristais e diário |
-| Metas | Objetivos em passos e datas do ano |
+| Treino | Fichas A, B e C com pré-ativação, boneco animado por exercício, cargas, cronômetro, fichas editáveis e medidas |
+| Faculdade | Matérias com mais de um dia, provas, entregas, média e quanto falta para passar |
+| Cuidados | Tarefas que voltam contando da última vez, com histórico e horário marcado |
+| Ciclo | Ciclo menstrual ao lado das fases da lua, com senha opcional e fora da sincronização até você ligar |
+| Espiritualidade | Calendário da lua, rituais por fase, tarô com vários tipos de tiragem e diário |
+| Metas | Objetivos em passos, com prazo, que podem ir para o dia de hoje |
 | Meu céu | Cada módulo concluído acende uma constelação |
 
 Os bonecos do treino são desenhados pelo próprio app em SVG: a pose vem de um esqueleto articulado e os músculos trabalhados ficam em destaque.
@@ -79,10 +79,10 @@ O texto de origem fica em `conteudo/ESTUDOS_Lunario.md`. O comando `npm run cont
 
 | Item | Quantidade |
 |---|---|
-| Tópicos | 106 |
-| Vídeos principais | 438 |
-| Cartões de revisão | 496 |
-| Exercícios | 450 |
+| Tópicos | 127 |
+| Vídeos principais | 488 |
+| Cartões de revisão | 774 |
+| Exercícios | 751 |
 
 A revisão dos cartões volta em 1, 3, 7, 16 e 35 dias. O fluxo `Vídeos e links` confere todo mês o que ainda abre.
 
@@ -91,9 +91,11 @@ A revisão dos cartões volta em 1, 3, 7, 16 e 35 dias. O fluxo `Vídeos e links
 ## ✦ Privacidade
 
 - Sem servidor, sem conta e sem rastreio. Os dados moram no IndexedDB do aparelho.
-- O app só usa a internet para vídeos, links e para avisar de versão nova.
+- O app só usa a internet para vídeos, links, a agenda que você ligar e para avisar de versão nova.
 - Peso, medidas e fotos são digitados no app e nunca passam por este repositório.
-- O backup é um arquivo JSON que você exporta e guarda onde quiser.
+- Celular e computador se igualam direto um com o outro, no mesmo Wi‑Fi. A conversa vai cifrada com AES‑GCM e a chave só existe no código que o computador mostra.
+- Corpo, ciclo, sono e humor só entram na sincronização se você ligar nos dois lados.
+- O backup é um arquivo JSON que você exporta e guarda onde quiser. Se você ligar, o app também grava uma cópia por dia em `Documentos/Lunario`.
 
 ---
 
@@ -144,7 +146,7 @@ Só é preciso instalar um APK de novo quando muda a parte nativa do Android, e 
 |---|---|
 | `src/telas/` | Uma tela por arquivo |
 | `src/pecas/` | Peças de interface: Luma, céu, boneco, cartões e gráficos |
-| `src/lib/` | Regras: semana, revisão, treino, lua, backup e avisos |
+| `src/lib/` | Regras: semana, revisão, treino, lua, sincronização, backup e avisos |
 | `src/dados/` | Rotina, temas, treinos e conteúdo gerado |
 | `src/testes/` e `e2e/` | Testes de regra e de tela |
 | `android/` e `pc/` | Partes nativas |
