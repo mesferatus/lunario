@@ -19,13 +19,13 @@ function Horas() {
 export function Estudos() {
   const e = useEstado(), [filtro, setF] = useState('tudo'), [q, setQ] = useState(''), c = continuar(e), p = previsao(e), ps = partesNaOrdem(e).filter(x => filtro === 'tudo' || x.id === filtro), achados = LIVROS.filter(l => !q.trim() || limpo(`${l.nome} ${l.grupo}`).includes(limpo(q.trim())))
   const subir = (id: string) => { mudar(x => { const o = partesNaOrdem(e).map(y => y.id), i = o.indexOf(id); [o[i - 1], o[i]] = [o[i], o[i - 1]]; x.config.ordem = o }); avisar('Ordem trocada.') }
-  return <><Titulo sub={`${ESTUDOS.reduce((s, x) => s + x.modulos.length, 0)} módulos numa lista só`}>Estudos</Titulo><AbasEstudo atual="estudos" />
+  return <><Titulo abas={<AbasEstudo atual="estudos" />} sub={`${ESTUDOS.reduce((s, x) => s + x.modulos.length, 0)} módulos numa lista só`}>Estudos</Titulo>
     {c && <section className="continuar"><div><p>Continuar de onde parei</p><h2>{c.t.nome}</h2><p>{NOMES[c.p.id]} · {c.m.nome}</p></div><button type="button" className="botao" onClick={() => ir(`topico/${c.t.id}`)}>Continuar</button></section>}
-    {p.falta > 0 && <p className="nota-p">Faltam cerca de {p.falta}h. {p.real ? `No seu ritmo das últimas 4 semanas (${p.ritmo.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}h por semana)` : 'Com 1h30 por semana até a prova do ITA e 8h depois'}, isso leva até {mesAno(p.fim)}, mais ou menos.</p>}
     <Abas nome="Filtrar por parte" atual={filtro} aoMudar={setF} itens={[['tudo', 'Tudo'], ...partesNaOrdem(e).map(x => [x.id, NOMES[x.id]] as [string, string])]} />
     {ps.map((x, i) => <Secao key={x.id} titulo={NOMES[x.id]} acao={filtro === 'tudo' && i > 0 ? <button type="button" className="icone" aria-label={`Estudar ${NOMES[x.id]} antes`} onClick={() => subir(x.id)}><ArrowUp size={20} /></button> : undefined}>
       {x.id === 'blue' && <p className="aviso-uso">Pratique só em máquinas suas, laboratórios e ambientes autorizados.</p>}{x.intro && <div className="guias"><Texto md={x.intro} /></div>}{x.modulos.map(m => <CartaoModulo key={m.id} m={m} />)}</Secao>)}
     <Horas />
+    {p.falta > 0 && <p className="nota-p">Faltam cerca de {p.falta}h. {p.real ? `No seu ritmo das últimas 4 semanas (${p.ritmo.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}h por semana)` : 'Com 1h30 por semana até a prova do ITA e 8h depois'}, isso leva até {mesAno(p.fim)}, mais ou menos.</p>}
     <details className="dobra"><summary>Biblioteca, para consulta</summary><input type="search" className="busca" placeholder="Buscar na biblioteca" aria-label="Buscar na biblioteca" value={q} onChange={x => setQ(x.target.value)} />
       <ul className="livros">{achados.map(l => <li key={l.link}><a href={l.link} target="_blank" rel="noopener noreferrer">{l.nome}</a><small>{l.grupo} · {nomeLink(l.link)}</small></li>)}</ul></details>
     <details className="dobra"><summary>Sobre esta seleção</summary><Texto md={AVULSO.estudos} /></details></>

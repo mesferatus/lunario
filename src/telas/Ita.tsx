@@ -72,7 +72,7 @@ function Formulas() {
 
 export function Ita({ aba = 'modulos' }: { aba?: string }) {
   const e = useEstado(), h = hoje(), [ed, setEd] = useState(false), prova = e.config.provaIta, m = moduloDaSemana(h, e.planoIta), mudou = Object.keys(e.planoIta).length > 0, semanaM = semanaDoModulo(m, e.planoIta), falta = prova ? entre(h, prova) : null
-  return <><Titulo sub="Mestrado em Informática, 2º semestre de 2027">Estudos</Titulo><AbasEstudo atual="ita" />
+  return <><Titulo abas={<AbasEstudo atual="ita" />} sub="Mestrado em Informática, 2º semestre de 2027">Estudos</Titulo>
     <section className="contagem"><div>{falta === null ? <><b className="palavra">a confirmar</b><p>A data da prova ainda não saiu. Esperada para abril ou maio.</p></> : falta >= 0 ? <><b>{falta}</b><p>{falta === 1 ? 'dia' : 'dias'} até a prova, em {extenso(prova!)}</p></> : <><b className="palavra">feita</b><p>A prova foi em {extenso(prova!)}.</p></>}</div><button type="button" className="icone" aria-label="Mudar a data da prova" onClick={() => setEd(true)}><Pencil size={20} /></button></section>
     <Abas nome="Partes do ITA" atual={aba} aoMudar={k => trocar(`ita/${k}`)} itens={[['modulos', 'Módulos'], ['provas', 'Provas'], ['erros', 'Erros'], ['formulas', 'Fórmulas'], ['tese', 'Tese']]} />
     {aba === 'provas' ? <Provas /> : aba === 'erros' ? <Erros /> : aba === 'formulas' ? <Formulas /> : aba === 'tese' ? <SecaoTese /> : <>

@@ -6,7 +6,8 @@ import { Abas, Campo, Chave, Folha, Secao } from '../pecas/Ui'
 import { ARES, CENAS, DA_LUA, FONTES, MEU, montar, MOTIVOS, PASTAS, ROUPAS, TEMAS, temaDe, type Fonte, type MeuTema, type Tema } from '../dados/temas'
 import { mudar, useEstado } from '../lib/estado'
 import { fase } from '../lib/lua'
-import { tocar } from '../lib/som'
+import { TELAS, useTelas } from '../pecas/Casca'
+import { mudarDaqui } from '../lib/aparelho'
 import { useTema, variaveis } from '../lib/tema'
 import { LETRAS } from './Topico'
 
@@ -39,25 +40,27 @@ const MODOS: [string, string][] = [['fixo', 'Sempre o mesmo'], ['sistema', 'Com 
 const DIZ: Record<string, string> = { fixo: 'Um tema só, até você trocar.', sistema: 'Um tema para o modo claro do aparelho e outro para o escuro.', horario: 'O claro das 6h às 18h, o escuro no resto.', lua: 'O tema muda sozinho a cada fase da lua de verdade.' }
 
 export function Aparencia() {
-  const c = useEstado().config, atual = useTema(), [parte, setParte] = useState<'escuro' | 'claro'>(atual.escuro ? 'escuro' : 'claro'), [oficina, setO] = useState(false), [guarda, setG] = useState(false)
-  const conf = (f: (x: typeof c) => void) => mudar(x => { f(x.config) }), fixo = c.temaModo === 'fixo', meu = temaDe('meu', c.meuTema)
+  const c = useEstado().config, atual = useTema(), [parte, setParte] = useState<'escuro' | 'claro'>(atual.escuro ? 'escuro' : 'claro'), [oficina, setO] = useState(false)
+  const conf = (f: (x: typeof c) => void) => mudar(x => { f(x.config) }), fixo = c.temaModo === 'fixo', meu = temaDe('meu', c.meuTema), telas = useTelas()
   const chave = fixo ? 'tema' : parte === 'escuro' ? 'temaEscuro' : 'temaClaro', escolhido = c[chave], cabe = (t: Tema) => fixo || t.escuro === (parte === 'escuro')
   const escolher = (id: string) => conf(x => { x[chave] = id })
-  return <><Secao titulo="Tema" id="tema"><Abas nome="Como o tema muda" atual={c.temaModo} aoMudar={k => conf(x => { x.temaModo = k as typeof c.temaModo; if (k === 'fixo') x.tema = atual.id })} itens={MODOS} /><p className="nota-p">{DIZ[c.temaModo]}</p>
+  return <><Secao titulo="Tema"><Abas nome="Como o tema muda" atual={c.temaModo} aoMudar={k => conf(x => { x.temaModo = k as typeof c.temaModo; if (k === 'fixo') x.tema = atual.id })} itens={MODOS} /><p className="nota-p">{DIZ[c.temaModo]}</p>
     {c.temaModo === 'lua' ? <ol className="fases">{DA_LUA.map((id, i) => { const t = temaDe(id), on = Math.round(fase(new Date()).giro * 8) % 8 === i; return <li key={id} aria-current={on || undefined} style={variaveis(t) as CSSProperties}><Luma cheia={1 - Math.abs(i - 4) / 4} roupa={t.roupa} tamanho={50} /><span>{t.nome}<small>{['nova', 'crescente', 'quarto crescente', 'crescente gibosa', 'cheia', 'minguante gibosa', 'quarto minguante', 'minguante'][i]}{on && ', agora'}</small></span></li> })}</ol>
       : <>{!fixo && <Abas nome="Qual deles escolher" atual={parte} aoMudar={k => setParte(k as typeof parte)} itens={[['escuro', `Escuro: ${temaDe(c.temaEscuro, c.meuTema).nome}`], ['claro', `Claro: ${temaDe(c.temaClaro, c.meuTema).nome}`]]} />}
         <div className="pastas" key={chave}>{PASTAS.map(([k, n]) => <PastaDeTemas key={k} nome={n} temas={TEMAS.filter(t => t.pasta === k && cabe(t))} atual={escolhido} aoEscolher={escolher} />)}
           <div className="pasta meu"><h3>Feito por você</h3><div className="temas"><Quadro t={meu} on={escolhido === 'meu'} aoEscolher={() => { escolher('meu'); setO(true) }} /></div><button type="button" className="botao-2" onClick={() => setO(true)}>Montar as cores e a roupa</button></div></div></>}
     <Chave nome="Títulos com a letra do tema" sub="Cada tema tem uma letra própria. Desligado, todos usam a mesma" on={!!c.letraTema} aoMudar={v => conf(x => { x.letraTema = v })} />
     <Campo nome="Letra das anotações"><select value={c.letra} onChange={x => conf(y => { y.letra = +x.target.value })}>{LETRAS.map((n, i) => <option key={n} value={n}>{['Pequena', 'Normal', 'Grande', 'Bem grande'][i]}</option>)}</select></Campo></Secao>
-    <Secao titulo={c.nomeLuma} id="luma"><p className="nota-p">Toque nela para ouvir um recado. Três toques rápidos e ela dança.</p>
+    <Secao titulo="Barra de baixo"><p className="nota-p">As quatro telas que ficam à mão. As outras vão para o botão com a sua inicial.</p><div className="dois">{telas.slice(0, 4).map((k, i) => <Campo key={i} nome={`${i + 1}ª tela`}><select value={k} onChange={x => { const b = telas.slice(0, 4), j = b.indexOf(x.target.value); if (j >= 0) b[j] = k; b[i] = x.target.value; mudarDaqui({ barra: b }) }}>{Object.entries(TELAS).map(([v, t]) => <option key={v} value={v}>{t.n}</option>)}</select></Campo>)}</div></Secao>
+    <Secao titulo="Movimento"><Campo nome="Vaga-lumes, pétalas e estrelas no ar"><select value={c.ar} onChange={x => conf(y => { y.ar = x.target.value as typeof c.ar })}><option value="ceu">Só no céu do Início</option><option value="tudo">Em todas as telas</option><option value="nada">Desligado</option></select></Campo>
+      <Chave nome="Reduzir movimento" sub="O app também respeita a opção do aparelho" on={c.pouco} aoMudar={v => conf(x => { x.pouco = v })} /></Secao>
+    {oficina && <Oficina aoFechar={() => setO(false)} aoUsar={() => { escolher('meu'); setO(false) }} />}</>
+}
+export function DaLuma() {
+  const c = useEstado().config, atual = useTema(), [guarda, setG] = useState(false), conf = (f: (x: typeof c) => void) => mudar(x => { f(x.config) })
+  return <Secao titulo={c.nomeLuma}><p className="nota-p">Toque nela para ouvir um recado. Três toques rápidos e ela dança.</p>
       <Campo nome="Nome"><input defaultValue={c.nomeLuma} maxLength={20} onBlur={x => conf(y => { y.nomeLuma = x.target.value.trim() || 'Luma' })} /></Campo>
       <button type="button" className="pasta-topo" aria-expanded={guarda} onClick={() => setG(v => !v)}><span>Guarda-roupa<small>{c.roupa === 'tema' ? 'Veste a roupa de cada tema' : ROUPAS.find(r => r[0] === c.roupa)?.[1]}</small></span><Luma roupa={(c.roupa === 'tema' ? atual.roupa : c.roupa) as Tema['roupa']} tamanho={54} nome={c.nomeLuma} /><ChevronDown size={20} /></button>
       {guarda && <div className="armario">{[['tema', 'A do tema'] as const, ...ROUPAS].map(([k, n]) => <button type="button" key={k} aria-pressed={c.roupa === k} onClick={() => conf(x => { x.roupa = k })}><Luma roupa={k === 'tema' ? atual.roupa : k} tamanho={64} />{n}</button>)}</div>}
-      <Chave nome="Esconder em Hoje" on={c.esconderLuma} aoMudar={v => conf(x => { x.esconderLuma = v })} /></Secao>
-    <Secao titulo="Movimento, som e toque"><Campo nome="Vaga-lumes, pétalas e estrelas no ar"><select value={c.ar} onChange={x => conf(y => { y.ar = x.target.value as typeof c.ar })}><option value="ceu">Só no céu de Hoje</option><option value="tudo">Em todas as telas</option><option value="nada">Desligado</option></select></Campo>
-      <Chave nome="Sons" sub="Um sininho ao marcar, baixinho" on={c.sons} aoMudar={v => { conf(x => { x.sons = v }); if (v) tocar('feito') }} />
-      <Chave nome="Vibrar de leve" on={c.vibra} aoMudar={v => conf(x => { x.vibra = v })} />
-      <Chave nome="Reduzir movimento" sub="O app também respeita a opção do aparelho" on={c.pouco} aoMudar={v => conf(x => { x.pouco = v })} /></Secao>
-    {oficina && <Oficina aoFechar={() => setO(false)} aoUsar={() => { escolher('meu'); setO(false) }} />}</>
+      <Chave nome="Esconder a mascote" on={c.esconderLuma} aoMudar={v => conf(x => { x.esconderLuma = v })} /></Secao>
 }

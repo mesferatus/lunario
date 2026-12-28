@@ -5,7 +5,8 @@ import type { Repete } from './tipos'
 const SEM = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado']
 const limpo = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
-export function entender(entrada: string, agora = new Date()): { texto: string; data?: string; hora?: string; repete?: Repete } {
+/** `dia` é o dia já escolhido na tela: vale quando a frase só diz a hora ou a repetição */
+export function entender(entrada: string, agora = new Date(), dia = iso(agora)): { texto: string; data?: string; hora?: string; repete?: Repete } {
   let repete: Repete | undefined, s = ` ${entrada.trim()} `, data: string | undefined, h: string | undefined
   const h0 = iso(agora)
   const tira = (re: RegExp, f: (m: RegExpMatchArray) => boolean | void) => { const m = s.match(re); if (m && f(m) !== false) s = s.replace(m[0], ' ') }
@@ -28,6 +29,6 @@ export function entender(entrada: string, agora = new Date()): { texto: string; 
     data = mais(h0, d)
   })
   const texto = s.replace(/\s+/g, ' ').replace(/\s+([,.])/g, '$1').trim().replace(/[,\s]+$/, '')
-  if (repete && !data) data = repete.dias ? [0, 1, 2, 3, 4, 5, 6].map(n => mais(h0, n)).find(d => repete!.dias!.includes(diaSemana(d))) : h0
-  return { texto: texto || entrada.trim(), data: data ?? (h ? h0 : undefined), hora: h, ...(repete ? { repete } : {}) }
+  if (repete && !data) data = repete.dias ? [0, 1, 2, 3, 4, 5, 6].map(n => mais(dia, n)).find(d => repete!.dias!.includes(diaSemana(d))) : dia
+  return { texto: texto || entrada.trim(), data: data ?? (h ? dia : undefined), hora: h, ...(repete ? { repete } : {}) }
 }

@@ -16,6 +16,7 @@ export interface Situacao { par: Pick<Gaveta, 'saude' | 'ultima' | 'ip'> | null;
 let foto: Situacao = { par: null, erro: '', indo: false, codigo: '' }
 const fs = new Set<() => void>(), toca = () => { foto = { par: g && { saude: g.saude, ultima: g.ultima, ip: g.ip }, erro, indo, codigo }; fs.forEach(f => f()) }
 export const temPar = nativo || !!pc?.sinc
+export const errinho = () => foto.erro
 export const usePar = () => useSyncExternalStore(f => { fs.add(f); return () => { fs.delete(f) } }, () => foto)
 const salvar = async () => { if (g) await guardar('par', g); toca() }
 const abrirGaveta = async () => { if (!lido) { g = (await pegar<Gaveta>('par')) ?? null; lido = true; toca() } }

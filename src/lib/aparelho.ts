@@ -1,8 +1,9 @@
 import { useSyncExternalStore } from 'react'
 /** Escolhas que valem só neste aparelho: não entram no backup nem na sincronização. */
-interface Daqui { copia: boolean; avisosPC: boolean }
+interface Daqui { copia: boolean; avisosPC: boolean; /** como o calendário abre */ vista: string; larguraMenu?: number; /** as quatro telas da barra de baixo */ barra?: string[] }
+const PADRAO: Daqui = { copia: false, avisosPC: false, vista: 'mes' }
 const NOME = 'lunario:aparelho', fs = new Set<() => void>()
-const ler = (): Daqui => { try { return { copia: false, avisosPC: false, ...JSON.parse(localStorage.getItem(NOME) ?? '{}') as Partial<Daqui> } } catch { return { copia: false, avisosPC: false } } }
+const ler = (): Daqui => { try { return { ...PADRAO, ...JSON.parse(localStorage.getItem(NOME) ?? '{}') as Partial<Daqui> } } catch { return PADRAO } }
 let v: Daqui | undefined
 export const daqui = () => v ??= ler()
 export function mudarDaqui(p: Partial<Daqui>) { v = { ...daqui(), ...p }; try { localStorage.setItem(NOME, JSON.stringify(v)) } catch { /* vale até fechar */ } fs.forEach(f => f()) }

@@ -18,10 +18,10 @@ test('pendência: escrever, marcar com um toque e continuar marcada depois de fe
   await recarregar(page); await expect(c).toBeChecked(); await expect(page.getByRole('checkbox', { name: 'ITA', exact: true })).toBeChecked()
 })
 test('mudar as noites de aula remonta a semana; mover um bloco vale só nesta semana', async ({ page }) => {
-  await abrir(page, 'semana')
+  await abrir(page, 'semana/semana'); await page.getByRole('button', { name: 'Mais opções' }).click(); await page.getByRole('button', { name: 'Noites de aula' }).click()
   await page.getByRole('button', { name: 'seg', exact: true }).click(); await page.getByRole('button', { name: 'qua', exact: true }).click()
   await expect(page.getByText('Noite de aula', { exact: true })).toHaveCount(2)
-  await page.getByRole('button', { name: 'sex', exact: true }).click(); await expect(page.getByText(/no máximo 2 noites/)).toBeVisible()
+  await page.getByRole('button', { name: 'sex', exact: true }).click(); await expect(page.getByText(/no máximo 2 noites/)).toBeVisible(); await page.getByRole('button', { name: 'Fechar' }).click(); await expect(page.getByRole('dialog')).toHaveCount(0)
   await page.getByRole('button', { name: 'Trabalhos da faculdade' }).first().click()
   await page.getByLabel('Dia').selectOption('6'); await page.getByLabel('Começa às').fill('18:30'); await page.getByRole('button', { name: 'Mover', exact: true }).click()
   await expect(page.getByText('mudou de lugar')).toHaveCount(1); await page.getByRole('button', { name: 'Próxima semana' }).click(); await expect(page.getByText('mudou de lugar')).toHaveCount(0)
@@ -50,14 +50,14 @@ test('treino: preparo, bonecos, carga, próximo da fila', async ({ page }) => {
 })
 test('backup leva tudo e volta em um aparelho novo', async ({ page, browser }) => {
   await abrir(page, 'topico/B1.1/minhas'); await page.getByRole('textbox', { name: 'Minhas anotações' }).fill('nota do backup'); await page.waitForTimeout(700)
-  await page.goto('/#/ajustes'); const d = page.waitForEvent('download'); await page.getByRole('button', { name: 'Exportar' }).click(); const arq = await (await d).path()
-  const outro = await (await browser.newContext({ viewport: { width: 393, height: 851 } })).newPage(); await abrir(outro, 'ajustes')
+  await page.goto('/#/ajustes/dados'); const d = page.waitForEvent('download'); await page.getByRole('button', { name: 'Exportar' }).click(); const arq = await (await d).path()
+  const outro = await (await browser.newContext({ viewport: { width: 393, height: 851 } })).newPage(); await abrir(outro, 'ajustes/dados')
   await outro.locator('input[type=file]').setInputFiles(arq); await expect(outro.getByText('Backup restaurado.')).toBeVisible()
   await outro.goto('/#/topico/B1.1/minhas'); await expect(outro.getByRole('textbox', { name: 'Minhas anotações' })).toHaveText('nota do backup')
 })
 test('temas: abrir a pasta, escolher, montar o meu e continuar depois de fechar', async ({ page }) => {
   const tema = () => page.evaluate(() => document.documentElement.dataset.tema)
-  await abrir(page, 'ajustes'); const pasta = page.locator('.pasta-topo', { hasText: 'Fantasias da Luma' })
+  await abrir(page, 'ajustes/tema'); const pasta = page.locator('.pasta-topo', { hasText: 'Fantasias da Luma' })
   if (await pasta.getAttribute('aria-expanded') === 'false') await pasta.click()
   await page.locator('.tema', { hasText: 'Unicórnio' }).click(); const escolhido = await tema(); expect(escolhido).not.toBe('meu'); await recarregar(page); await expect.poll(tema).toBe(escolhido)
   await page.getByRole('button', { name: 'Montar as cores' }).click(); await page.getByRole('button', { name: 'Me surpreenda' }).click(); await page.getByRole('button', { name: 'Usar este tema' }).click()
@@ -73,28 +73,47 @@ test('deslizar a pendência para a direita conclui e para a esquerda deixa para 
   await page.clock.setFixedTime(new Date('2027-02-03T12:00:00')); await recarregar(page); await expect(page.getByRole('checkbox', { name: 'Lavar roupa' })).toBeVisible()
 })
 test('o + abre o leque, anota e as abas do dia mostram a semana', async ({ page }) => {
-  await abrir(page); await page.getByRole('button', { name: 'Criar', exact: true }).click(); await page.getByRole('button', { name: 'Pendência', exact: true }).last().click()
-  await page.getByLabel('O que precisa fazer').fill('Regar as plantas'); await page.getByRole('button', { name: 'Guardar', exact: true }).click(); await expect(page.getByRole('checkbox', { name: 'Regar as plantas' })).toBeVisible()
+  await abrir(page); await page.getByRole('button', { name: 'Criar', exact: true }).click(); await page.getByRole('menuitem', { name: 'Pendência' }).click()
+  await page.getByLabel('O que precisa fazer').fill('Regar as plantas'); await page.getByRole('dialog').getByRole('button', { name: 'Criar', exact: true }).click(); await expect(page.getByRole('checkbox', { name: 'Regar as plantas' })).toBeVisible()
   await page.getByRole('button', { name: /quarta/i }).click(); await expect(page.getByRole('heading', { name: /quarta/i })).toBeVisible(); await expect(page.getByRole('checkbox', { name: 'Regar as plantas' })).toHaveCount(0)
 })
 test('a busca também anota uma pendência', async ({ page }) => {
   await abrir(page); await page.getByRole('button', { name: 'Mais telas' }).click(); await page.getByRole('button', { name: 'Buscar em tudo' }).click()
-  await page.getByLabel('Buscar em tudo').fill('Levar o casaco'); await page.getByRole('dialog').getByRole('button', { name: /pendência|Anotar|Guardar/ }).first().click()
+  await page.getByRole('combobox', { name: 'Buscar em tudo' }).fill('Levar o casaco'); await page.getByRole('option', { name: /Guardar “Levar o casaco”/ }).click()
   await page.goto('/#/hoje'); await expect(page.getByRole('checkbox', { name: 'Levar o casaco' })).toBeVisible()
 })
 test('a senha tranca o ciclo e o corpo, abre com ela e deixa o resto livre', async ({ page }) => {
-  await abrir(page, 'ajustes'); await page.getByRole('button', { name: 'Criar senha' }).click(); const f = page.getByRole('dialog')
+  await abrir(page, 'ajustes/senha'); await page.getByRole('button', { name: 'Criar senha' }).click(); const f = page.getByRole('dialog')
   await f.getByLabel('Senha, de 4 a 8 números').fill('4821'); await f.getByLabel('De novo').fill('4821'); await f.locator('button.cheio').click(); await expect(page.getByTestId('codigo')).toBeVisible(); await page.getByRole('button', { name: 'Já guardei' }).click()
   await recarregar(page); for (const t of ['ciclo', 'treino/corpo']) { await page.goto(`/#/${t}`); await expect(page.getByText('Esta parte está trancada')).toBeVisible() }
   await page.getByLabel('Senha', { exact: true }).fill('0000'); await page.getByRole('button', { name: 'Abrir', exact: true }).click(); await expect(page.getByText('Não é essa')).toBeVisible()
   await page.getByLabel('Senha', { exact: true }).fill('4821'); await page.getByRole('button', { name: 'Abrir', exact: true }).click(); await expect(page.getByText('Esta parte está trancada')).toHaveCount(0)
 })
-const TELAS = ['hoje', 'semana', 'ita', 'ita/provas', 'ita/erros', 'ita/formulas', 'ita/tese', 'estudos', 'topico/ita-4.1', 'topico/B5.1/anotacoes', 'topico/J1.1/cartoes', 'topico/J1.1/exercicios', 'treino', 'treino/cargas', 'treino/corpo', 'faculdade', 'cuidados', 'ciclo', 'espirito', 'metas', 'ceu', 'ajustes']
+test('calendário: escolher o dia, criar nele, editar, cancelar e abrir as ações da pendência', async ({ page }) => {
+  await abrir(page, 'semana/mes'); await page.getByRole('button', { name: /^18 de fevereiro/ }).click(); await page.getByRole('button', { name: 'Pendência', exact: true }).click()
+  await page.getByLabel('O que precisa fazer').fill('Buscar o livro 9h'); await page.keyboard.press('Enter'); const linha = page.locator('.do-dia').getByRole('button', { name: /^Buscar o livro/ }); await expect(linha).toBeVisible()
+  await linha.click(); await page.getByLabel('O que é').fill('Outra coisa'); await page.getByRole('button', { name: 'Cancelar' }).click(); await expect(linha).toBeVisible()
+  await linha.click({ button: 'right' }); await page.getByRole('menuitem', { name: 'Adiar 1 semana' }).click(); await expect(linha).toHaveCount(0); await page.getByRole('button', { name: /^25 de fevereiro/ }).click(); await expect(linha).toBeVisible()
+  await page.getByRole('button', { name: 'Lista', exact: true }).click(); await expect(page.locator('.lista-dias')).toContainText('Buscar o livro')
+})
+test('atalhos: desfazer, refazer, trocar de tela e buscar com as setas', async ({ page }) => {
+  await abrir(page); await page.keyboard.press('Control+z'); await expect(page.getByText('Nada para desfazer.')).toBeVisible()
+  const c = page.getByRole('checkbox', { name: 'ITA', exact: true }); await c.click(); await expect(c).toBeChecked(); await page.keyboard.press('Control+z'); await expect(c).not.toBeChecked(); await page.keyboard.press('Control+y'); await expect(c).toBeChecked()
+  await page.keyboard.press('Alt+3'); await expect(page.getByRole('heading', { level: 1 })).toHaveText('Estudos'); await page.keyboard.press('['); await expect(page).toHaveURL(/semana/)
+  await page.keyboard.press('Control+k'); await page.keyboard.type('cuidados'); await page.keyboard.press('Enter'); await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cuidados')
+  const u = page.getByRole('checkbox', { name: 'Fiz hoje: Unhas' }); await u.click(); await expect(u).toBeChecked(); await u.click(); await expect(u).not.toBeChecked()
+})
+test('a folha fecha arrastando para baixo e a barra aceita outra tela', async ({ page }) => {
+  await abrir(page); await page.getByRole('button', { name: 'Mais telas' }).click(); const f = page.getByRole('dialog'); await expect(f).toBeVisible()
+  await f.locator('header').evaluate(e => { e.setPointerCapture = () => {}; for (const [t, y] of [['down', 400], ['move', 480], ['move', 560], ['up', 560]] as const) e.dispatchEvent(new PointerEvent(`pointer${t}`, { bubbles: true, pointerType: 'touch', pointerId: 1, clientX: 190, clientY: y })) }); await expect(f).toHaveCount(0)
+  await page.goto('/#/ajustes/tema'); await page.getByLabel('4ª tela').selectOption('cuidados'); await page.locator('.menu').getByRole('button', { name: 'Cuidados' }).click(); await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cuidados')
+})
+const TELAS = ['hoje', 'semana/mes', 'semana/semana', 'semana/lista', 'semana/ano', 'ita', 'ita/provas', 'ita/erros', 'ita/formulas', 'ita/tese', 'estudos', 'topico/ita-4.1', 'topico/B5.1/anotacoes', 'topico/J1.1/cartoes', 'topico/J1.1/exercicios', 'treino', 'treino/cargas', 'treino/corpo', 'faculdade', 'cuidados', 'ciclo', 'espirito', 'metas', 'ceu', 'ajustes', 'ajustes/tema', 'ajustes/luma', 'ajustes/horarios', 'ajustes/lembretes', 'ajustes/dados']
 for (const colorScheme of ['dark', 'light'] as const) test.describe(colorScheme, () => {
   test.use({ colorScheme })
   for (const grupo of [0, 1, 2, 3]) test(`telas ${grupo + 1}: sem erro, sem vazar para o lado e acessíveis`, async ({ page }) => {
     const erros: string[] = []; page.on('pageerror', e => erros.push(e.message))
-    await abrir(page, 'ajustes'); await page.getByRole('button', { name: 'Com o aparelho' }).or(page.getByRole('tab', { name: 'Com o aparelho' })).click(); await page.waitForTimeout(450)
+    await abrir(page, 'ajustes/tema'); await page.getByRole('button', { name: 'Com o aparelho' }).or(page.getByRole('tab', { name: 'Com o aparelho' })).click(); await page.waitForTimeout(450)
     for (const t of TELAS.filter((_, i) => i % 4 === grupo)) {
       await page.goto(`/#/${t}`); await expect(page.locator('h1').first()).toBeVisible(); await page.waitForTimeout(250)
       expect(await page.evaluate(() => document.documentElement.scrollWidth), `${t} vaza`).toBeLessThanOrEqual(393)
