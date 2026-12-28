@@ -14,9 +14,11 @@ if (fase === 'pronta') {
   await js(`location.hash='#/hoje'`); await dorme(800); certo(await js(guardado), 'os dados continuam')
 } else if (fase === 'par') {
   await js(`location.hash='#/ajustes'`); await dorme(1500); certo(await tocar('Ligar ao computador'), 'abrir o pareamento'); await dorme(600)
-  await js(`(()=>{const i=document.querySelector('dialog form input');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,${JSON.stringify(qual)});i.dispatchEvent(new Event('input',{bubbles:true}))})()`); await dorme(300); await tocar('Ligar')
+  await js(`(()=>{const i=document.querySelector('dialog form input');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,${JSON.stringify(qual)});i.dispatchEvent(new Event('input',{bubbles:true}))})()`); await dorme(300)
+  // a Agenda, na mesma tela, também tem um botão Ligar: vale o da folha aberta
+  await js(`document.querySelector('dialog form button').click()`)
   let ok = false; for (let i = 0; i < 25 && !ok; i++) { await dorme(1000); ok = await js(`/Iguais desde/.test(document.querySelector('#sincronizar')?.textContent)`) }
-  certo(ok, 'pareado e sincronizado'); await js(`location.hash='#/hoje'`); await dorme(1200); certo(await js(`document.body.textContent.includes('Veio do computador')`), 'a pendência do computador chegou'); certo(await js(guardado), 'a do celular continua')
+  certo(ok, 'pareado e sincronizado'); if (!ok) console.log('na tela:', await js(`(document.querySelector('.pe')?.textContent ?? '') + ' | ' + (document.querySelector('dialog')?.textContent ?? '')`)); await js(`location.hash='#/hoje'`); await dorme(1200); certo(await js(`document.body.textContent.includes('Veio do computador')`), 'a pendência do computador chegou'); certo(await js(guardado), 'a do celular continua')
 } else if (fase === 'primeira') {
   certo(await tocar('Começar'), 'boas-vindas'); await dorme(600); certo(await tocar('Pular'), 'pular os números'); await dorme(1200)
   certo(await js(`!!document.querySelector('.topo .luma')`), 'Hoje com a Luma')
