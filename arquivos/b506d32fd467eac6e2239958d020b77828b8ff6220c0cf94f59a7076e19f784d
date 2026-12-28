@@ -1,0 +1,1608 @@
+const a={"B1.1":`**Cada peça**
+- **CPU:** busca, interpreta e executa instruções. Núcleos são cozinheiros trabalhando ao mesmo tempo. Threads lógicas deixam um núcleo aproveitar tempo parado, mas não valem por dois. GHz é o ritmo, e só compara bem dentro da mesma geração.
+- **RAM:** guarda o que está em uso. É rápida e volátil: sem energia, apaga. Faltou RAM? O sistema usa o disco como apoio (swap ou arquivo de paginação) e tudo fica lento.
+- **Armazenamento:** HD tem disco girando e braço mecânico. SSD usa memória flash. NVMe conversa por PCI Express e é mais rápido que SATA.
+- **Placa-mãe:** liga tudo. Define soquete da CPU, tipo de RAM (DDR4 não encaixa em DDR5) e quantos slots há.
+- **Fonte:** transforma a energia da tomada. Fonte ruim pode levar outras peças junto. Procure selo 80 Plus e folga na potência.
+- **GPU:** milhares de núcleos simples, boa para imagem e para IA, que repetem a mesma conta em muitos dados.
+
+**Ordem de velocidade:** registradores → cache L1, L2, L3 → RAM → SSD NVMe → SSD SATA → HD. Quanto mais rápido, menor e mais caro por GB.
+
+**Diagnóstico rápido**
+
+| Sintoma | Suspeita |
+| --- | --- |
+| Não dá sinal nenhum | fonte, cabo, botão |
+| Liga, mas sem imagem | RAM mal encaixada, vídeo |
+| Lento com muitas abas | RAM |
+| Desliga em jogo pesado | temperatura ou fonte |
+| Cliques no disco | HD falhando: faça backup agora |
+
+**Na segurança e na forense:** a RAM guarda chaves e processos que somem ao desligar. Já o SSD pode apagar de vez blocos excluídos, por causa do TRIM, e isso dificulta recuperar arquivos.
+
+**Erros comuns:** chamar armazenamento de memória; achar que mais GHz sempre ganha; comprar RAM de tipo errado.
+
+**Exemplo resolvido: onde está o gargalo?** Abra o monitor de recursos durante o travamento.
+- CPU em 100% e disco parado: conta pesada. Mais núcleos só ajudam se o programa usa várias threads.
+- CPU baixa e disco em 100%: espera por disco. Se a RAM também está cheia, a culpa é da falta de RAM.
+- Tudo baixo e ainda lento: rede, ou programa esperando outro serviço.
+
+Trocar peça sem medir é gastar no escuro.
+
+**Quanto cada nível demora, em ordem de grandeza**
+
+| Acesso | Tempo aproximado |
+| --- | --- |
+| Cache L1 | 1 ns |
+| RAM | 100 ns |
+| SSD NVMe | dezenas a cem µs |
+| HD | cerca de 10 ms |
+| Ida e volta a outro continente | mais de 100 ms |
+
+Se um acesso ao L1 fosse 1 segundo, a RAM seria quase 2 minutos, e o HD, quase 4 meses.
+
+**RAID em uma linha cada.** 0: soma velocidade, sem proteção. 1: espelho. 5: aguenta perder 1 disco. 6: aguenta 2. 10: espelho com divisão. RAID mantém o sistema no ar; **não é backup**, porque apagar vale para todos os discos.
+
+**Aprofundamento: latência não é largura de banda.** Latência é quanto demora para começar a chegar; banda é quanto chega por segundo. Um caminhão cheio de discos tem banda enorme e latência péssima. Abrir mil arquivos pequenos sofre com latência; copiar um filme depende de banda.
+
+**Aprofundamento: lei de Amdahl.** Se uma parte p do programa pode ser paralela, com n núcleos o ganho é 1/((1 − p) + p/n). Com p = 90% e infinitos núcleos, o máximo é 10 vezes. A parte que não divide manda.`,"B1.2":`**A sequência**
+1. A fonte estabiliza e a CPU começa pelo **firmware** (UEFI, ou BIOS nos antigos).
+2. **POST:** testa CPU, RAM e vídeo. Bipes e luzes de erro nascem aqui.
+3. O firmware acha o disco e abre o **carregador** (Windows Boot Manager, GRUB).
+4. O carregador põe o **kernel** na memória.
+5. O kernel monta drivers e arquivos e inicia o primeiro processo.
+6. Sobem os serviços e a tela de login.
+
+**Secure Boot** confere assinaturas, para impedir que um carregador adulterado rode.
+
+**Montagem segura:** desligue da tomada, descarregue a eletricidade estática, confira a posição do triângulo da CPU, encaixe a RAM até o clique nos slots que o manual indica, pasta térmica do tamanho de uma ervilha, cabo de 8 pinos da CPU ligado.
+
+**Instalação do sistema:** faça o pendrive a partir da imagem oficial, confira o hash da ISO, escolha GPT com UEFI, atualize e só depois instale programas.
+
+**Disco, partição, volume, sistema de arquivos.** Disco é o aparelho. Partição é uma divisão. Volume é o que o sistema mostra. Sistema de arquivos é a organização: NTFS no Windows, ext4 no Linux, exFAT para pendrive.
+
+**Backup 3-2-1:** 3 cópias, em 2 tipos de mídia, 1 fora de casa. Teste a restauração: backup nunca testado é só esperança. Sincronizar não é backup: apagou aqui, apaga lá.
+
+**Máquina virtual:** um computador dentro do outro. Snapshot tira uma foto do estado e deixa voltar. É onde se pratica segurança sem medo.
+
+**Limpeza:** ar comprimido com as hélices presas, pasta térmica nova a cada poucos anos, SMART para ver a saúde do disco.
+
+**Erros comuns:** ligar o monitor na placa-mãe tendo placa de vídeo; esquecer o cabo da CPU; achar que snapshot substitui backup.
+
+**Roteiro para PC que não liga**
+1. Tomada, botão da fonte e cabos. Teste outra tomada.
+2. Deixe só o mínimo: placa-mãe, CPU, uma memória e o vídeo.
+3. Ouça os bipes ou veja os LEDs de diagnóstico no manual.
+4. Troque **uma coisa por vez** e anote.
+
+Mudar três coisas juntas até funcionar não ensina qual era o defeito.
+
+**GPT e MBR**
+
+| | MBR | GPT |
+| --- | --- | --- |
+| Tamanho máximo, com setor de 512 bytes | cerca de 2 TiB | muito maior |
+| Partições | 4 primárias | 128 no Windows |
+| Cópia da tabela | não | sim, no fim do disco |
+
+**Backup, no concreto.** Defina dois números. **RPO:** quanto de trabalho aceito perder? **RTO:** quanto tempo aceito ficar parado? RPO de 1 dia pede cópia diária. Contra ransomware, uma das cópias precisa ficar desligada ou impossível de alterar.
+
+**Aprofundamento: cadeia de confiança.** Cada etapa confere a próxima antes de passar o bastão: firmware confere o carregador, que confere o kernel. O **TPM** é um chip que guarda medidas (hashes) dessas etapas e chaves. O BitLocker pode soltar a chave do disco só se as medidas forem as esperadas. Por isso ele pede a chave de recuperação depois de certas mudanças no firmware.
+
+**Aprofundamento: tipos de cópia.** Completa copia tudo. Incremental copia o que mudou desde a última cópia: ocupa pouco e precisa de toda a corrente para restaurar. Diferencial copia o que mudou desde a última **completa**: ocupa mais e restaura com duas peças.`,"B1.3":`**Bases.** Decimal usa potências de 10; binário, de 2. 1101₂ = 8 + 4 + 0 + 1 = 13. Para ir de decimal a binário, divida por 2 e leia os restos de baixo para cima. Cada dígito hexadecimal vale 4 bits: 1111 1111₂ = FF₁₆ = 255.
+
+**Tamanhos.** 8 bits = 1 byte = 256 valores. Com n bits, 2ⁿ valores. KB costuma ser 1000 bytes e KiB, 1024. Por isso o "SSD de 1 TB" aparece com cerca de 931 GiB.
+
+**Negativos: complemento de dois.** Inverta os bits e some 1. Em 8 bits, vai de −128 a 127. Somar 1 a 127 dá −128: isso é overflow.
+
+**Decimais: ponto flutuante.** 0,1 não tem forma exata em binário. Por isso 0.1 + 0.2 dá 0.30000000000000004. Nunca guarde dinheiro assim.
+
+**Texto.** ASCII cobre o inglês básico; Unicode dá um número a cada caractere do mundo; UTF-8 grava isso em 1 a 4 bytes. "Ã©" no lugar de "é" é texto lido com a codificação errada.
+
+**Portas lógicas**
+
+| A | B | AND | OR | XOR |
+| --- | --- | --- | --- | --- |
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 1 | 0 | 1 | 1 |
+| 1 | 0 | 0 | 1 | 1 |
+| 1 | 1 | 1 | 1 | 0 |
+
+NOT inverte. Só com NAND dá para construir todas. Meio somador: a soma é XOR e o "vai um" é AND. XOR duas vezes com a mesma chave devolve o original, base de muita criptografia.
+
+**CPU por dentro.** Unidade de controle comanda, ALU calcula, registradores guardam o imediato. Ciclo: **buscar → decodificar → executar → gravar**. Pipeline é linha de montagem: começa a próxima antes de terminar a atual.
+
+**Cache e localidade.** Quem foi usado agora tende a ser usado de novo (temporal), e os vizinhos também (espacial). Percorrer uma matriz por linhas pode ser bem mais rápido que por colunas.
+
+**Erros comuns:** confundir bit com byte (internet de 100 Mbps baixa cerca de 12,5 MB/s); ler hexadecimal como decimal.
+
+**Exemplo resolvido: ler um número em hexadecimal.** 0x2F = 2 · 16 + 15 = 47. Em binário, dígito por dígito: 0010 1111. Para voltar, junte de 4 em 4 a partir da direita: 110 1011 é 0110 1011 = 0x6B = 107.
+
+**Exemplo resolvido: −5 em 8 bits.** 5 é 0000 0101. Inverta: 1111 1010. Some 1: 1111 1011 = 0xFB. Confira: 251 − 256 = −5.
+
+**Operações com bits**
+
+| Quero | Faço |
+| --- | --- |
+| Ligar o bit k | \`x \\| (1 << k)\` |
+| Desligar o bit k | \`x & ~(1 << k)\` |
+| Testar o bit k | \`(x >> k) & 1\` |
+| Multiplicar por 2ᵏ | \`x << k\` |
+
+É assim que se calculam máscara de rede, permissões e campos de protocolos: endereço E máscara dá a rede.
+
+**Ordem dos bytes (endianness).** 0x12345678 em **little-endian** fica 78 56 34 12; em **big-endian**, 12 34 56 78. PCs comuns usam little; a rede usa big. Num editor hexadecimal, trocar isso faz você ler tamanho e data errados.
+
+**Assinaturas de arquivo.** Os primeiros bytes contam o tipo real, mesmo com a extensão trocada: \`FF D8 FF\` JPEG, \`89 50 4E 47\` PNG, \`25 50 44 46\` PDF, \`50 4B 03 04\` ZIP e também docx, \`4D 5A\` executável do Windows.
+
+**Aprofundamento: ponto flutuante por dentro.** 32 bits: 1 de sinal, 8 de expoente, 23 de fração. Valor: ± 1,fração · 2^(expoente − 127). Dá cerca de 7 dígitos decimais; o de 64 bits, cerca de 15. Compare com tolerância: \`abs(a - b) < 1e-9\`, nunca \`a == b\`.
+
+**Aprofundamento: execução especulativa.** A CPU chuta o caminho de um \`if\` e adianta o trabalho. Se errar, desfaz, mas deixa rastro no cache. Foi o que Spectre e Meltdown exploraram em 2018: otimização também é superfície de ataque.`,"B2.1":`**Algoritmo** é uma sequência finita e sem dúvida de passos: **entrada → processamento → saída**.
+
+**Como resolver qualquer exercício**
+1. Leia e escreva o que entra e o que sai.
+2. Faça um exemplo à mão.
+3. Escreva os passos em português.
+4. Só então programe.
+5. Teste o normal, o limite e o absurdo.
+
+**Variáveis.** Caixas com nome. Tipos comuns: inteiro, real, texto, lógico. Use nomes que contam o que guardam: \`total_vendas\`, não \`x\`. \`=\` guarda; \`==\` compara.
+
+**Operadores.** Aritméticos, com \`%\` para o resto. \`n % 2 == 0\` diz se é par. Relacionais: \`<\`, \`>=\`, \`!=\`. Lógicos: E exige os dois; OU aceita um; NÃO inverte.
+
+**Condições**
+\`\`\`
+se nota >= 7 então aprovado
+senão se nota >= 5 então recuperação
+senão reprovado
+\`\`\`
+A ordem importa: a primeira verdadeira ganha.
+
+**Exemplo, ano bissexto.** Divisível por 4 e não por 100, ou divisível por 400.
+\`(a % 4 == 0 e a % 100 != 0) ou a % 400 == 0\`
+2024 sim, 1900 não, 2000 sim.
+
+**De Morgan no código.** NÃO (A E B) é igual a (NÃO A) OU (NÃO B). Ajuda a limpar condições confusas.
+
+**Teste de mesa.** Faça uma tabela com uma coluna por variável e execute linha a linha no papel. É o melhor jeito de achar erro de lógica.
+
+**Tipos de erro:** de sintaxe (nem roda), de execução (quebra no meio) e de lógica (roda e responde errado, o mais traiçoeiro).
+
+**Erros comuns:** trocar \`=\` por \`==\`; escrever \`10 < x < 20\` em linguagem que não aceita; esquecer a divisão por zero; somar texto que parece número.
+
+**Exemplo resolvido: do problema ao código.** "Calcule o preço com desconto: 10% acima de R$ 100 e 20% acima de R$ 500."
+1. Entra: preço. Sai: preço final.
+2. À mão: 50 fica 50; 200 fica 180; 1000 fica 800.
+3. Limites: 100 e 500 exatos. "Acima" exclui o próprio valor.
+
+\`\`\`python
+def com_desconto(preco):
+    if preco < 0:
+        raise ValueError("preço negativo")
+    if preco > 500:
+        return preco * 0.80
+    if preco > 100:
+        return preco * 0.90
+    return preco
+\`\`\`
+O caso mais restrito vem primeiro. Se \`preco > 100\` viesse antes, ninguém chegaria aos 20%.
+
+**Curto-circuito.** Em \`a e b\`, se a é falso, b nem é avaliado. Por isso \`n != 0 and total / n > 5\` é seguro, e na ordem contrária quebra.
+
+**Saída antecipada.** Trate os casos inválidos no começo e saia. O caminho principal fica sem cinco níveis de recuo.
+
+**Aprofundamento: tabela de decisão.** Com 3 condições de sim ou não, há 8 combinações. Liste todas e escreva a resposta de cada uma antes de programar. As linhas em que você hesita são perguntas para quem pediu.
+
+**Aprofundamento: invariante.** Uma frase que é sempre verdade num ponto do programa, como "saldo nunca é negativo". Escreva-a com \`assert\`: se quebrar, você descobre perto da causa.`,"B2.2":`**Qual laço?**
+
+| Situação | Laço |
+| --- | --- |
+| Sei quantas vezes | para (for) |
+| Depende de condição | enquanto (while) |
+| Precisa rodar ao menos uma vez | faça-enquanto |
+
+Todo \`while\` precisa de algo que mude lá dentro. Senão, é infinito.
+
+**Padrões que resolvem 80% dos exercícios**
+- **Contador:** começa em 0 e soma 1 quando a condição vale.
+- **Acumulador:** começa em 0 e soma o valor. Para produto, começa em 1.
+- **Maior e menor:** comece com o **primeiro elemento**, não com 0, que falha se todos forem negativos.
+- **Sinalizador:** \`achou = falso\`; vira verdadeiro quando acontece.
+
+**Funções.** Recebem parâmetros, fazem **uma** coisa e devolvem um resultado. \`return\` devolve; imprimir só mostra. Variável criada dentro não existe fora: isso é escopo. Se você copiou o mesmo código 2 vezes, ele quer virar função.
+
+**Vetor.** Índices de 0 a n − 1. O último é n − 1, e acessar o n é o erro mais famoso da programação.
+\`\`\`
+maior = v[0]
+para cada x em v:
+    se x > maior: maior = x
+\`\`\`
+
+**Inverter:** troque o primeiro com o último e ande para o meio. Só precisa de metade do vetor.
+
+**Matriz.** Linha e coluna, com dois laços. Diagonal principal: i == j. Secundária: i + j == n − 1.
+
+**Recursão.** A função chama a si mesma com um problema menor. Precisa de **caso base**. fatorial(0) = 1; fatorial(n) = n · fatorial(n − 1).
+
+**Erros comuns:** começar em 1 e perder o primeiro item; usar \`<=\` no tamanho; mudar a lista enquanto a percorre; função que faz cinco coisas.
+
+**Exemplo resolvido: segundo maior, em uma passada**
+\`\`\`python
+def segundo_maior(v):
+    maior = segundo = None
+    for x in v:
+        if maior is None or x > maior:
+            maior, segundo = x, maior
+        elif x != maior and (segundo is None or x > segundo):
+            segundo = x
+    return segundo
+\`\`\`
+Teste: \`[5, 5, 3]\` dá 3; \`[7]\` dá None. Ordenar também resolve, mas custa mais e é preciso tratar repetidos.
+
+**Mais padrões de laço**
+- **Janela deslizante:** soma de cada k vizinhos. Some o que entra, tire o que sai: O(n) em vez de O(n · k).
+- **Dois ponteiros:** em lista ordenada, um no começo e outro no fim, para achar dois que somam S.
+- **Soma acumulada:** guarde s[i]; a soma de i até j é s[j + 1] − s[i].
+
+\`\`\`python
+def par_com_soma(v, s):          # v em ordem
+    i, j = 0, len(v) - 1
+    while i < j:
+        t = v[i] + v[j]
+        if t == s: return v[i], v[j]
+        if t < s: i += 1
+        else: j -= 1
+    return None
+\`\`\`
+
+**Função boa de testar** recebe tudo por parâmetro, devolve o resultado e não mexe em nada fora dela. Chama-se função **pura**. Leitura de arquivo e tela ficam separadas da conta.
+
+**Aprofundamento: o que a recursão custa.** Cada chamada ocupa espaço na pilha. Fibonacci ingênuo refaz as mesmas contas e cresce exponencialmente. Guardar os resultados (memorização) derruba para O(n).
+
+**Aprofundamento: provar que um laço está certo.** Ache um invariante: "antes da volta i, \`maior\` é o maior de v[0] até v[i − 1]". Vale no começo, cada volta mantém e, no fim, diz exatamente o que você queria.`,"B3.1":`**A escala**
+
+| Nome | Exemplo | n = 1.000 |
+| --- | --- | --- |
+| O(1) | acessar v[i] | 1 |
+| O(log n) | busca binária | ~10 |
+| O(n) | percorrer | 1.000 |
+| O(n log n) | merge sort | ~10.000 |
+| O(n²) | dois laços aninhados | 1.000.000 |
+| O(2ⁿ) | todos os subconjuntos | impraticável |
+
+**Como calcular.** Conte o que se repete, fique com o termo mais forte e jogue fora as constantes. 3n² + 5n + 9 é O(n²). Laços um depois do outro somam; um dentro do outro multiplicam. Cortar pela metade a cada passo dá log n.
+
+**Busca binária.** Só em lista ordenada. Abra no meio e descarte metade. Em 1.000 itens, no máximo 10 comparações, porque 2¹⁰ = 1.024.
+
+**Ordenações**
+- Bolha, seleção e inserção: O(n²). A de inserção é boa para listas pequenas ou quase prontas.
+- Merge sort: divide, ordena e intercala. Sempre O(n log n), com memória extra.
+- Quick sort: rápido na média, O(n²) no pior caso.
+- Comparando elementos, ninguém passa de O(n log n) no pior caso.
+
+**Memória.** A **pilha** guarda as chamadas de função e se limpa sozinha. O **heap** guarda o que você pede. Em C, quem pede com \`malloc\` devolve com \`free\`; esquecer é vazamento.
+
+**Ponteiro** é uma variável que guarda um endereço. \`&x\` é o endereço de x e \`*p\` é o valor no endereço p.
+
+**Buffer overflow.** Gravar além do espaço reservado invade a memória vizinha. Um invasor pode usar isso para mudar o rumo do programa. Defesas: linguagens com checagem de limites, funções seguras, memória não executável e endereços embaralhados (ASLR).
+
+**Erros comuns:** achar que O(n) sempre ganha de O(n²), quando para n pequeno pode não ganhar; busca binária em lista bagunçada; esquecer do espaço usado.
+
+**Exemplo resolvido: dois jeitos de achar repetido**
+\`\`\`python
+def tem_repetido_lento(v):              # O(n²)
+    return any(v[i] == v[j] for i in range(len(v)) for j in range(i))
+
+def tem_repetido(v):                    # O(n) na média
+    vistos = set()
+    for x in v:
+        if x in vistos: return True
+        vistos.add(x)
+    return False
+\`\`\`
+Com 1 milhão de itens distintos, o primeiro faz cerca de 500 bilhões de comparações; o segundo, 1 milhão de consultas. O preço é memória O(n).
+
+**Busca binária sem erro de limite**
+\`\`\`python
+def busca(v, x):
+    lo, hi = 0, len(v)          # procura em v[lo:hi]
+    while lo < hi:
+        m = (lo + hi) // 2
+        if v[m] < x: lo = m + 1
+        else: hi = m
+    return lo if lo < len(v) and v[lo] == x else -1
+\`\`\`
+Ela acha a **primeira** ocorrência. Fixar o significado de lo e hi evita o laço infinito.
+
+**Que tamanho cabe em 1 segundo?** Supondo umas 10⁸ operações simples: O(n²) até n perto de 10⁴; O(n log n) até uns 10⁶; O(2ⁿ) até n perto de 25. Olhe o tamanho da entrada e você já sabe que algoritmo procurar.
+
+**Estável** é a ordenação que mantém a ordem dos empatados. Permite ordenar por nome e depois por turma.
+
+**Aprofundamento: teorema mestre.** T(n) = a · T(n/b) + O(nᵈ). Compare a com bᵈ:
+- a < bᵈ: O(nᵈ)
+- a = bᵈ: O(nᵈ log n). Merge sort: a = 2, b = 2, d = 1.
+- a > bᵈ: O(n^(log_b a))
+
+**Aprofundamento: custo amortizado.** Uma lista dinâmica dobra de tamanho quando enche. Essa inserção é O(n), mas é rara: a média por inserção é O(1).
+
+**Aprofundamento: limite da ordenação.** Há n! ordens possíveis, e cada comparação responde sim ou não. São precisas ao menos log₂(n!) comparações, da ordem de n log n. Counting sort escapa porque não compara: conta.`,"B3.2":`**Array.** Itens lado a lado. Acessar por índice é O(1). Inserir no meio é O(n), porque empurra os outros.
+
+**Lista ligada.** Cada nó guarda o valor e o endereço do próximo. Inserir no começo é O(1), achar o décimo é O(n). A duplamente ligada anda para os dois lados.
+
+| Operação | Array | Lista ligada |
+| --- | --- | --- |
+| Acessar o i-ésimo | O(1) | O(n) |
+| Inserir no começo | O(n) | O(1) |
+| Buscar valor | O(n) | O(n) |
+
+Na prática, array costuma ganhar até quando empata, por causa do cache.
+
+**Pilha (LIFO).** Último a entrar, primeiro a sair, como pratos. Operações: push, pop e topo. Usos: desfazer, voltar do navegador, chamadas de função.
+
+**Fila (FIFO).** Primeiro a entrar, primeiro a sair. Usos: impressão, mensagens entre sistemas, busca em largura. Numa fila com array, use o esquema **circular**: a posição seguinte é (i + 1) % tamanho.
+
+**Deque:** entra e sai pelas duas pontas.
+
+**Exemplo clássico: parênteses balanceados**
+\`\`\`
+para cada c no texto:
+    se c abre: empilha
+    se c fecha:
+        se a pilha está vazia ou o topo não combina: errado
+        desempilha
+certo só se a pilha terminou vazia
+\`\`\`
+\`{[()]}\` passa; \`{[(])}\` não.
+
+**Exemplo: fila com duas pilhas.** Uma recebe, a outra entrega. Quando a de entrega esvazia, despeje a primeira nela. Cada item é movido poucas vezes, então o custo médio é O(1).
+
+**Dois ponteiros:** um anda 1 casa e o outro 2. Se eles se encontram, a lista tem ciclo.
+
+**Erros comuns:** perder o resto da lista ao trocar o ponteiro antes de salvar o próximo; desempilhar pilha vazia; esquecer de tratar lista vazia ou com um item só.
+
+**Exemplo resolvido: inverter lista ligada**
+\`\`\`python
+class No:
+    def __init__(self, valor, prox=None):
+        self.valor, self.prox = valor, prox
+
+def inverter(no):
+    anterior = None
+    while no:
+        seguinte = no.prox     # 1. salvo o resto
+        no.prox = anterior     # 2. viro a seta
+        anterior = no          # 3. ando
+        no = seguinte
+    return anterior
+\`\`\`
+Desenhe três nós e siga as setas. A ordem das linhas é o exercício inteiro.
+
+**Exemplo resolvido: pilha monotônica.** Para cada dia, daqui a quantos dias faz mais calor? Guarde na pilha os dias que ainda esperam. Quando chega um mais quente, desempilhe e responda. Cada dia entra e sai uma vez: O(n).
+\`\`\`python
+def espera(temp):
+    r, pilha = [0] * len(temp), []
+    for i, t in enumerate(temp):
+        while pilha and temp[pilha[-1]] < t:
+            j = pilha.pop()
+            r[j] = i - j
+        pilha.append(i)
+    return r
+\`\`\`
+\`[23, 24, 21, 25]\` dá \`[1, 2, 1, 0]\`.
+
+**Qual usar em Python?** Pilha: lista, com \`append\` e \`pop\`. Fila: \`collections.deque\`, com \`append\` e \`popleft\`. \`lista.pop(0)\` é O(n).
+
+**Aprofundamento: cache LRU.** Guardar os k itens usados por último, com tudo em O(1): tabela hash para achar e lista duplamente ligada para mudar de lugar. Em Python, \`OrderedDict\` ou \`functools.lru_cache\`.
+
+**Aprofundamento: notação pós-fixa.** 3 4 + 2 * vale 14. Número empilha; operador tira dois, calcula e empilha. É como calculadoras e máquinas virtuais, incluindo a JVM, avaliam expressões.`,"B3.3":`**Tabela hash.** Uma função transforma a chave em posição. Buscar, inserir e apagar são O(1) **em média**. Duas chaves na mesma posição é colisão, resolvida com listas ou procurando a próxima vaga. Quando enche demais, a tabela cresce. É o que está por trás de \`dict\` em Python e \`HashMap\` em Java. Não confunda com hash criptográfico, que precisa ser difícil de inverter.
+
+**Árvore.** Raiz, filhos e folhas. Altura é o maior caminho até uma folha.
+
+**Árvore binária de busca.** Menores à esquerda, maiores à direita. Balanceada, a busca é O(log n). Se você inserir já em ordem, ela vira uma lista: O(n). **AVL** e **rubro-negra** giram os nós para continuar equilibradas.
+
+**Percursos:** em ordem (esquerda, raiz, direita) sai ordenado; pré-ordem serve para copiar; pós-ordem, para apagar.
+
+**Heap.** O maior ou menor fica sempre no topo. Inserir e retirar: O(log n). É a fila de prioridade, como a triagem de um hospital.
+
+**B-árvore.** Nós com muitos filhos e pouca altura. Ideal para disco; é o índice dos bancos de dados.
+
+**Trie:** árvore de letras. Autocompletar.
+
+**Grafos.** Vértices ligados por arestas, com ou sem direção e peso. Lista de adjacência para grafos com poucas ligações, matriz para os densos.
+
+| Problema | Algoritmo |
+| --- | --- |
+| Menor número de passos | busca em largura (fila) |
+| Explorar tudo, achar ciclo | busca em profundidade (pilha) |
+| Menor custo, pesos não negativos | Dijkstra |
+| Pesos negativos | Bellman-Ford |
+| Ligar tudo gastando menos | Kruskal ou Prim |
+| Ordem de tarefas | ordenação topológica |
+
+**Na segurança:** ferramentas analisam o Active Directory como um grafo e mostram o caminho de um usuário comum até o administrador.
+
+**Erros comuns:** usar Dijkstra com peso negativo; esquecer de marcar os visitados e girar para sempre; contar com ordem numa tabela hash.
+
+**Exemplo resolvido: busca em largura com caminho**
+\`\`\`python
+from collections import deque
+
+def caminho(grafo, ini, fim):
+    veio_de = {ini: None}
+    fila = deque([ini])
+    while fila:
+        u = fila.popleft()
+        if u == fim:
+            volta = []
+            while u is not None:
+                volta.append(u); u = veio_de[u]
+            return volta[::-1]
+        for v in grafo[u]:
+            if v not in veio_de:
+                veio_de[v] = u
+                fila.append(v)
+    return None
+\`\`\`
+\`veio_de\` faz dois trabalhos: marca visitados e permite refazer o caminho.
+
+**Exemplo resolvido: Dijkstra**
+\`\`\`python
+import heapq
+
+def dijkstra(grafo, ini):            # grafo[u] = [(v, peso), ...]
+    dist, fila = {ini: 0}, [(0, ini)]
+    while fila:
+        d, u = heapq.heappop(fila)
+        if d > dist[u]: continue     # versão velha
+        for v, p in grafo[u]:
+            if d + p < dist.get(v, float("inf")):
+                dist[v] = d + p
+                heapq.heappush(fila, (d + p, v))
+    return dist
+\`\`\`
+Custo O((V + A) log V). Por que não aceita peso negativo? Porque ele considera pronto o menor da fila, e um peso negativo adiante poderia melhorar algo já fechado.
+
+**Os k maiores de uma lista enorme.** Heap **mínimo** de tamanho k: se o novo for maior que o topo, troca. O(n log k), sem guardar tudo.
+
+**Aprofundamento: conjuntos disjuntos (union-find).** Responde "estão ligados?" quase em tempo constante. Cada grupo tem um chefe; unir é fazer um chefe apontar para o outro. É o coração do Kruskal.
+
+**Aprofundamento: hash bom e hash ruim.** Fator de carga é itens/posições. Perto de 0,7, muitas tabelas crescem e redistribuem tudo. Se alguém escolhe chaves que colidem de propósito, tudo vira O(n) e o servidor trava. Por isso Python sorteia uma semente para o hash de textos a cada execução.
+
+**Aprofundamento: filtro de Bloom.** Vetor de bits e várias funções hash. Responde "com certeza não está" ou "talvez esteja", com pouquíssima memória. Bom para checar listas gigantes antes da consulta cara.`,"B3.4":`**Como escolher**
+
+| Pista no problema | Família |
+| --- | --- |
+| Dá para partir em pedaços independentes | dividir e conquistar |
+| A melhor escolha de agora nunca atrapalha | guloso |
+| Pede todas as combinações, n pequeno | backtracking |
+| Os mesmos subproblemas se repetem | programação dinâmica |
+
+**Guloso.** Escolha o melhor agora e não volte atrás. Só vale com prova. Agenda com mais reuniões possíveis: escolha sempre a que **termina primeiro**. Prova pela troca: se a solução ótima começa com outra, trocar pela que termina antes não piora.
+
+Onde falha: troco de 6 com moedas 1, 3 e 4. O guloso dá 4 + 1 + 1, três moedas; o melhor é 3 + 3.
+
+**Programação dinâmica, em 4 perguntas**
+1. **Estado:** o que preciso saber para resolver um pedaço?
+2. **Transição:** como ele sai dos menores?
+3. **Base:** quais são os casos imediatos?
+4. **Ordem:** quem precisa estar pronto antes?
+
+\`\`\`python
+def moedas(tipos, total):
+    INF = float("inf")
+    f = [0] + [INF] * total          # f[t]: mínimo de moedas para t
+    for t in range(1, total + 1):
+        for m in tipos:
+            if m <= t:
+                f[t] = min(f[t], f[t - m] + 1)
+    return f[total] if f[total] < INF else None
+\`\`\`
+\`moedas([1, 3, 4], 6)\` dá 2.
+
+**Exemplo resolvido: mochila 0-1.** Capacidade 5. Itens (peso, valor): (2, 3), (3, 4), (4, 5), (5, 6). O melhor é levar os dois primeiros: peso 5, valor 7.
+\`\`\`python
+def mochila(itens, cap):
+    f = [0] * (cap + 1)
+    for peso, valor in itens:
+        for c in range(cap, peso - 1, -1):   # de trás para a frente
+            f[c] = max(f[c], f[c - peso] + valor)
+    return f[cap]
+\`\`\`
+De trás para a frente, cada item entra no máximo uma vez. Na ordem normal, o item poderia ser repetido.
+
+**Distância de edição.** Quantas trocas, inserções e remoções levam "gato" a "rato"? Tabela [i][j]: se as letras são iguais, copie a diagonal; senão, 1 + mínimo dos três vizinhos. Serve para corretor ortográfico e para achar domínio falso parecido com o verdadeiro.
+
+**Backtracking.** Escolha, avance, desfaça.
+\`\`\`python
+def subconjuntos(v):
+    saida, atual = [], []
+    def ir(i):
+        if i == len(v):
+            saida.append(atual[:]); return
+        ir(i + 1)                    # sem v[i]
+        atual.append(v[i])
+        ir(i + 1)                    # com v[i]
+        atual.pop()                  # desfaz
+    ir(0)
+    return saida
+\`\`\`
+**Podar** é parar cedo quando já não dá para ganhar. É o que separa 1 segundo de 1 ano.
+
+**Especialista: problemas sem solução rápida conhecida.** **P**: resolve em tempo polinomial. **NP**: conferir uma resposta é rápido. **NP-completo**: tão difícil quanto qualquer outro de NP, como o caixeiro-viajante na versão "há rota menor que k?". Ninguém sabe se P = NP. Na prática: aproxime, use heurística ou resolva só casos pequenos.
+
+**Problema indecidível.** Nenhum programa consegue dizer, para todo programa e entrada, se ele para. Por isso nenhum antivírus perfeito é possível em teoria.
+
+**Erros comuns:** guloso sem prova; escolher estado que não guarda informação suficiente; esquecer o caso impossível.
+
+**Treinar:** 2 problemas por semana, um de família conhecida e um sorteado. Travou por 30 minutos? Leia a ideia, feche e escreva sozinho.`,"B4.1":'**Coleções**\n\n| Tipo | Exemplo | Quando usar |\n| --- | --- | --- |\n| lista | `[1, 2]` | sequência que muda |\n| tupla | `(1, 2)` | sequência fixa |\n| dicionário | `{"ip": 3}` | procurar por chave |\n| conjunto | `{1, 2}` | sem repetir, testar se está |\n\n**Fatias.** `s[0:3]` pega 0, 1 e 2. `s[-1]` é o último. `s[::-1]` inverte.\n\n**Compreensão:** `[x*2 for x in nums if x > 0]`.\n\n**Texto.** `f"{nome}: {total:.2f}"`, `.strip()`, `.split(",")`, `.lower()`, `.replace()`.\n\n**Arquivos.** Sempre com `with`, que fecha sozinho:\n```python\nimport csv\nwith open("vendas.csv", encoding="utf-8") as f:\n    total = sum(float(l["valor"]) for l in csv.DictReader(f))\n```\n\n**Contar IPs num log**\n```python\nimport re\nfrom collections import Counter\npadrao = re.compile(r"\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b")\nwith open("acesso.log", encoding="utf-8") as f:\n    ips = Counter(ip for linha in f for ip in padrao.findall(linha))\nprint(ips.most_common(5))\n```\n\n**Hash de arquivo grande**\n```python\nimport hashlib\nh = hashlib.sha256()\nwith open("imagem.dd", "rb") as f:\n    while bloco := f.read(1024 * 1024):\n        h.update(bloco)\nprint(h.hexdigest())\n```\nLê em pedaços para não encher a RAM. É o que se faz com uma evidência.\n\n**Exceções.** Capture a específica: `except FileNotFoundError:`. Um `except:` vazio esconde o erro que você precisava ver.\n\n**Ambiente virtual.** `python -m venv .venv`, ative e instale ali. Cada projeto com suas bibliotecas.\n\n**Armadilha famosa.** `def f(lista=[])`: a lista padrão é criada uma vez e guarda lixo entre chamadas. Use `None` e crie dentro.\n\n**Erros comuns:** misturar recuos; comparar `"5"` com 5; mudar a lista no `for`; achar que `b = a` copia a lista. Use `a.copy()`.\n\n**Classes, do jeito curto**\n```python\nfrom dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Evidencia:\n    nome: str\n    sha256: str\n    tamanho: int = 0\n\ne = Evidencia("disco.dd", "ab12…", 1024)\n```\n`dataclass` cria o construtor, a comparação e uma impressão legível. `frozen=True` impede mudar depois.\n\n**Dicionário na prática**\n```python\nfrom collections import defaultdict\npor_ip = defaultdict(list)\nfor ip, hora in [("10.0.0.5", "09:01"), ("10.0.0.9", "09:02"), ("10.0.0.5", "09:03")]:\n    por_ip[ip].append(hora)\nsuspeitos = {ip: h for ip, h in por_ip.items() if len(h) > 1}\n```\n`d.get(chave, 0)` evita erro quando a chave não existe.\n\n**Ordenar com critério.** `sorted(itens, key=lambda x: (-x[1], x[0]))`: maior valor primeiro e, no empate, ordem alfabética.\n\n**Arquivos com pathlib**\n```python\nfrom pathlib import Path\nfor p in Path("logs").rglob("*.log"):\n    print(p.name, p.stat().st_size)\n```\n\n**Exemplo resolvido: comando com argumentos**\n```python\nimport argparse\nap = argparse.ArgumentParser(description="Conta linhas com um termo")\nap.add_argument("arquivo")\nap.add_argument("--termo", default="erro")\na = ap.parse_args(["app.log", "--termo", "falha"])\n```\nSem a lista, `parse_args()` lê o que foi digitado no terminal. Um script com `--help` pode ser usado por outra pessoa.\n\n**Aprofundamento: cópia rasa e profunda.** `a.copy()` copia só o primeiro nível: listas de dentro continuam as mesmas. `copy.deepcopy(a)` copia tudo.\n\n**Aprofundamento: `is` e `==`.** `==` compara valor; `is` compara se é o mesmo objeto. Use `is` só com `None`.',"B4.2":`**Três lugares.** Pasta de trabalho → \`git add\` → área de preparação → \`git commit\` → repositório. Commit é uma foto com mensagem.
+
+**O dia a dia**
+\`\`\`
+git clone URL        baixa
+git status           o que mudou?
+git switch -c tela   cria uma branch
+git add arquivo
+git commit -m "Adiciona tela de login"
+git push -u origin tela
+git pull             traz novidades
+\`\`\`
+
+**Mensagem boa** diz o que o commit faz: "Corrige soma do carrinho", não "ajustes".
+
+**Branch** é uma linha paralela. Trabalhe nela e junte por **pull request**, que mostra as mudanças e permite revisão.
+
+**Conflito.** Duas pessoas mudaram a mesma linha. O Git marca:
+\`\`\`
+<<<<<<< HEAD
+sua versão
+=======
+a outra
+>>>>>>> tela
+\`\`\`
+Escolha, apague as marcas, \`git add\` e \`git commit\`. Não é erro, é uma pergunta.
+
+**Desfazer sem pânico**
+
+| Quero | Comando |
+| --- | --- |
+| Descartar mudança não salva | \`git restore arquivo\` |
+| Tirar do add | \`git restore --staged arquivo\` |
+| Desfazer commit já enviado | \`git revert HASH\` |
+| Achar algo "perdido" | \`git reflog\` |
+
+Cuidado com \`reset --hard\` e \`push --force\`: apagam trabalho.
+
+**Merge ou rebase?** Merge junta e guarda a história real. Rebase reescreve em linha reta. Não faça rebase em branch que outros usam.
+
+**Segurança**
+- \`.gitignore\` para \`.env\`, chaves e pastas geradas.
+- Subiu uma senha? **Troque a senha.** Apagar no próximo commit não resolve, porque o histórico guarda.
+- Autenticação em dois fatores ligada e chave SSH ou token com o mínimo de permissão.
+
+**README que ajuda:** o que é, por que existe, como rodar, imagem e o que você aprendeu.
+
+**Erros comuns:** um commit gigante no fim da semana; trabalhar direto na main; adicionar tudo com \`git add .\` sem olhar o status.
+
+**O que é um commit, por dentro.** Cada conteúdo de arquivo vira um objeto guardado pelo seu hash. O commit aponta para a árvore de pastas e para o commit pai. Mudar qualquer coisa antiga muda o hash dela e de tudo o que vem depois. Branch é só uma etiqueta que aponta para um commit; \`HEAD\` diz onde você está.
+
+**Exemplo resolvido: commit na branch errada**
+\`\`\`
+git switch -c certa        # leva o commit para uma branch nova
+git switch main
+git reset --hard HEAD~1    # tira da main
+\`\`\`
+Só faça isso se ainda não enviou, e se \`git status\` estiver limpo.
+
+**Ferramentas que economizam horas**
+
+| Preciso | Comando |
+| --- | --- |
+| Ver o histórico em desenho | \`git log --oneline --graph --all\` |
+| Quem mudou esta linha? | \`git blame arquivo\` |
+| Quando surgiu este texto? | \`git log -S "texto"\` |
+| Guardar para depois | \`git stash\` e \`git stash pop\` |
+| Trazer um commit só | \`git cherry-pick HASH\` |
+| Escolher pedaços | \`git add -p\` |
+
+**Pull request que é revisado rápido:** pequeno, um assunto, com o porquê, como testar e uma imagem se mudou a tela.
+
+**Aprofundamento: achar o commit que quebrou.** \`git bisect start\`, \`git bisect bad\`, \`git bisect good v1.0\`. O Git abre o do meio, você testa e responde. É busca binária: entre 1.000 commits, uns 10 testes.
+
+**Aprofundamento: automação com GitHub Actions**
+\`\`\`yaml
+name: testes
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: pytest
+\`\`\`
+Segurança: permissão mínima, segredos só em *Secrets*, nunca impressos no log, e ações de terceiros fixadas pelo hash do commit.`,"B4.3":`**Geradores.** \`yield\` entrega um item por vez e pausa. Memória constante, mesmo com arquivo gigante.
+\`\`\`python
+def linhas_com(termo, linhas):
+    for n, linha in enumerate(linhas, 1):
+        if termo in linha:
+            yield n, linha.rstrip()
+
+achados = linhas_com("erro", ["ok\\n", "erro 1\\n", "erro 2\\n"])
+print(next(achados))     # (2, 'erro 1')
+\`\`\`
+Um gerador só pode ser percorrido **uma vez**.
+
+**Decoradores.** Uma função que recebe outra e devolve uma versão com algo a mais.
+\`\`\`python
+import functools, time
+
+def cronometrar(f):
+    @functools.wraps(f)              # mantém nome e documentação
+    def dentro(*args, **kwargs):
+        t0 = time.perf_counter()
+        try:
+            return f(*args, **kwargs)
+        finally:
+            print(f"{f.__name__}: {time.perf_counter() - t0:.3f}s")
+    return dentro
+
+@cronometrar
+def somar(n):
+    return sum(range(n))
+\`\`\`
+\`@cronometrar\` é o mesmo que \`somar = cronometrar(somar)\`.
+
+**Gerenciador de contexto.** O que o \`with\` usa. Garante a limpeza, com erro ou sem.
+\`\`\`python
+from contextlib import contextmanager
+@contextmanager
+def etapa(nome):
+    print("início", nome)
+    try:
+        yield
+    finally:
+        print("fim", nome)
+\`\`\`
+
+**Tipos.** \`def media(v: list[float]) -> float:\`. O Python não confere ao rodar; quem confere é o \`mypy\` ou o editor. Ajuda mais quanto maior o projeto.
+
+**Testes com pytest**
+\`\`\`python
+import pytest
+
+def media(v):
+    if not v:
+        raise ValueError("lista vazia")
+    return sum(v) / len(v)
+
+@pytest.mark.parametrize("entrada, esperado", [([2, 4], 3), ([5], 5), ([-1, 1], 0)])
+def test_media(entrada, esperado):
+    assert media(entrada) == pytest.approx(esperado)
+
+def test_media_vazia():
+    with pytest.raises(ValueError):
+        media([])
+\`\`\`
+Bom teste tem três partes: preparar, agir, conferir. **Fixture** prepara dados; \`tmp_path\` dá uma pasta temporária; \`monkeypatch\` troca uma parte por uma falsa.
+
+**Fazer várias coisas ao mesmo tempo**
+
+| Situação | Use | Por quê |
+| --- | --- | --- |
+| Esperar rede ou disco | \`asyncio\` ou threads | enquanto espera, outro trabalha |
+| Conta pesada | processos, NumPy | o GIL deixa uma thread por vez rodar código Python |
+
+Desde o Python 3.13 há uma versão opcional sem GIL. A padrão continua com ele.
+
+\`\`\`python
+import asyncio
+async def buscar(i):
+    await asyncio.sleep(0.1)       # finge uma chamada de rede
+    return i
+async def main():
+    return await asyncio.gather(*(buscar(i) for i in range(10)))
+print(asyncio.run(main()))         # cerca de 0,1 s, não 1 s
+\`\`\`
+
+**Desempenho: meça antes.** \`python -m cProfile -s cumtime app.py\` mostra onde o tempo vai. Quase sempre é um ponto só. Troque a estrutura (lista por conjunto) antes de trocar a linguagem.
+
+**Registro em vez de print.** \`logging\` tem níveis: DEBUG, INFO, WARNING, ERROR. \`log.exception("falhou")\` dentro do \`except\` guarda o rastro completo.
+
+**Projeto organizado**
+\`\`\`
+meu_projeto/
+  pyproject.toml     nome, versão, dependências
+  src/meu_projeto/   código
+  tests/             testes
+  README.md
+\`\`\`
+Ferramentas: \`ruff\` para estilo e erros comuns, \`pytest\` para testes, \`mypy\` para tipos.
+
+**Especialista: segurança em Python**
+- Nunca abra \`pickle\` de fonte desconhecida: ele pode executar código.
+- \`subprocess.run(["ls", pasta])\` com lista, e não \`shell=True\` com texto do usuário.
+- \`secrets.token_urlsafe()\` para tokens, não \`random\`.
+- \`yaml.safe_load\`, não \`yaml.load\` com carregador inseguro.
+- \`pip-audit\` procura bibliotecas com falha conhecida.
+
+**Erros comuns:** percorrer o gerador duas vezes; esquecer \`functools.wraps\`; chamar função lenta e bloqueante dentro de \`async\`; teste que depende da ordem dos outros.`,"B5.1":`**Kernel e usuário.** O kernel roda com todos os poderes. Programas rodam limitados e pedem favores por **chamadas de sistema**: abrir arquivo, criar processo, usar a rede.
+
+**Programa, processo, thread.** Programa é a receita guardada. Processo é o prato sendo feito, com memória e permissões próprias. Threads são as mãos trabalhando no mesmo prato: dividem a memória. Um processo que cai não derruba o outro; uma thread com defeito pode derrubar o processo.
+
+**Estados:** pronto, executando, bloqueado (esperando disco, rede). A troca entre processos é a **troca de contexto**, e tem custo.
+
+**Escalonamento**
+- FCFS: por ordem de chegada.
+- SJF: o mais curto primeiro; ótimo na média, mas precisa adivinhar o tempo.
+- Round-robin: uma fatia para cada um.
+- Prioridade: pode deixar alguém esperando para sempre (inanição). Solução: envelhecer a prioridade.
+
+**Condição de corrida.** Duas threads fazem saldo = saldo + 10 ao mesmo tempo: as duas leem 100, as duas gravam 110. Sumiram 10. O trecho que não pode ser dividido é a **região crítica**, protegida por mutex ou semáforo.
+
+**Deadlock** precisa das quatro coisas juntas: exclusão mútua, segurar e esperar, não poder tomar à força e espera circular. Quebre uma e ele some. A mais fácil: pegar os recursos sempre na mesma ordem.
+
+**Memória virtual.** Cada processo acha que tem a memória toda. Ela é dividida em páginas, e uma tabela liga página a quadro físico. A TLB é o cache dessa tabela. Página que não está na RAM gera **page fault**. Se passa mais tempo trocando páginas que trabalhando, é **thrashing**.
+
+**Arquivos.** Guardam conteúdo e metadados: dono, datas, permissões. **Journaling** anota a intenção antes de gravar, para se recuperar de queda de energia. Apagar costuma só soltar a referência, e por isso a forense às vezes recupera.
+
+**VM e container.** VM tem sistema próprio. Container divide o kernel do hospedeiro: mais leve, com isolamento menor.
+
+**Erros comuns:** achar que mais threads é sempre mais rápido; confundir page fault com erro grave; tratar container como VM.
+
+**Exemplo resolvido: escalonamento na mão.** Três processos chegam juntos, com 6, 2 e 1 ms.
+
+| Política | Ordem | Esperas | Média |
+| --- | --- | --- | --- |
+| FCFS | 6, 2, 1 | 0, 6, 8 | 4,67 ms |
+| SJF | 1, 2, 6 | 0, 1, 3 | 1,33 ms |
+
+Um processo longo na frente faz todo mundo esperar: é o efeito comboio.
+
+**Exemplo resolvido: endereço virtual.** Página de 4 KiB = 2¹² bytes. O endereço 0x3A7F tem os 12 bits finais, 0xA7F, como deslocamento e o resto, 3, como número da página. Se a tabela diz página 3 → quadro 9, o endereço físico é 0x9A7F.
+
+**Corrigir a corrida**
+\`\`\`python
+import threading
+saldo, trava = 0, threading.Lock()
+def depositar():
+    global saldo
+    for _ in range(100_000):
+        with trava:
+            saldo += 1
+\`\`\`
+Sem a trava, duas threads podem ler o mesmo valor, e um depósito some. O erro é traiçoeiro porque nem sempre aparece.
+
+**Mutex, semáforo, variável de condição.** Mutex: um por vez. Semáforo: até n por vez. Condição: esperar até algo ser verdade, sem gastar CPU. Produtor e consumidor com fila limitada usam os três conceitos.
+
+**Substituição de páginas.** FIFO tira a mais antiga; LRU, a que não é usada há mais tempo; ótima, a que vai demorar mais para ser usada, impossível na prática e boa como régua.
+
+**Aprofundamento: inversão de prioridade.** Um processo de baixa prioridade segura a trava de que o de alta precisa, e um médio não deixa o baixo rodar. Aconteceu com a sonda Mars Pathfinder em 1997. Correção: herança de prioridade.
+
+**Aprofundamento: o que é um container.** Não é uma máquina. É um processo comum com **namespaces** (o que ele vê), **cgroups** (quanto pode usar) e uma pasta raiz própria. Se o kernel do hospedeiro tem uma falha, ela vale para todos.
+
+**Aprofundamento: o caminho de uma chamada de sistema.** O programa põe o número da chamada em um registrador e executa uma instrução especial. A CPU muda para o modo kernel, confere permissões, faz e volta. No Linux, \`strace comando\` mostra todas: ótimo para entender um programa que falha calado.`,"B5.2":"**Pastas**\n\n| Pasta | O que tem |\n| --- | --- |\n| /home | seus arquivos |\n| /etc | configurações |\n| /var/log | logs |\n| /tmp | temporários |\n| /usr/bin | programas |\n| /proc | processos, vistos como arquivos |\n\n**Andar e mexer:** `pwd`, `ls -la`, `cd`, `mkdir`, `cp -r`, `mv`, `rm`. O `rm` não tem lixeira. `man comando` explica qualquer um.\n\n**Ler e achar**\n```\nless arquivo.log\ntail -f /var/log/syslog\ngrep -ri \"erro\" .\nfind / -name \"*.conf\" 2>/dev/null\n```\n\n**Juntar comandos.** `|` passa a saída adiante, `>` grava por cima, `>>` acrescenta.\n```\ngrep \"Failed password\" /var/log/auth.log | awk '{print $(NF-3)}' | sort | uniq -c | sort -nr | head\n```\nIsso mostra os IPs que mais erraram senha no SSH, em sistemas que usam esse arquivo.\n\n**Permissões.** `-rwxr-x---`: dono, grupo e outros. r = 4, w = 2, x = 1. 750 = rwx, r-x, ---. 640 = rw-, r--, ---. Em pasta, o x significa poder entrar. `chmod 640 f`, `chown ana:ti f`. **777 libera tudo para todos: quase sempre é erro.**\n\n**SUID:** o programa roda como o dono do arquivo. Útil no `passwd`, perigoso em programa errado. Procure com `find / -perm -4000 2>/dev/null`.\n\n**sudo** dá poder de administrador para um comando, e fica registrado. Não viva como root.\n\n**Processos e serviços:** `ps aux`, `top`, `kill PID` (pede para sair), `kill -9 PID` (força). `systemctl status ssh`, `systemctl enable --now nginx`, `journalctl -u ssh --since today`.\n\n**Pacotes:** `sudo apt update && sudo apt upgrade` no Debian e no Ubuntu.\n\n**Proteger um servidor, começo:** atualizar; SSH com chave e sem login de root; firewall só com o necessário (`ufw`); desligar serviço sem uso; olhar os logs.\n\n**Erros comuns:** `rm -rf` com variável vazia; usar `sudo` para calar um erro sem entender; editar configuração sem copiar antes.\n\n**Exemplo resolvido: investigar um servidor lento**\n1. `uptime` mostra a carga. Compare com `nproc`: carga 8 em 4 núcleos é fila.\n2. `free -h`: olhe a coluna *available*, não a *free*.\n3. `df -h` e `df -i`: disco cheio ou sem inodes?\n4. `ps aux --sort=-%cpu | head`: quem está gastando?\n5. `ss -tulpn`: o que está escutando na rede?\n6. `journalctl -p err --since \"1 hour ago\"`: o que reclamou?\n\n**Mais ferramentas de texto**\n```\ncut -d: -f1,7 /etc/passwd             # usuário e shell\nawk -F: '$3 == 0 {print $1}' /etc/passwd   # quem tem UID 0?\nsed -n '10,20p' arquivo               # linhas 10 a 20\ntr 'A-Z' 'a-z' < nomes.txt            # tudo minúsculo\ncomm -13 <(sort ontem.txt) <(sort hoje.txt)   # só o que é novo hoje\n```\nSó o root deveria ter UID 0. Outro nome ali é alarme.\n\n**Entradas e saídas.** 0 é entrada, 1 é saída, 2 é erro. `comando > saida.txt 2>&1` junta as duas. `2>/dev/null` joga os erros fora.\n\n**Bits especiais de permissão**\n\n| Bit | Onde aparece | Efeito |\n| --- | --- | --- |\n| SUID | `rws` no dono | roda como o dono |\n| SGID | `rws` no grupo | roda como o grupo; em pasta, arquivos novos herdam o grupo |\n| Sticky | `t` no fim, como em /tmp | só o dono apaga o próprio arquivo |\n\n**umask.** Diz o que **tirar** da permissão padrão. Com 022, arquivos nascem 644 e pastas, 755. Com 027, 640 e 750.\n\n**Links.** Simbólico guarda o caminho, e quebra se o original some. Físico é outro nome para o mesmo inode: o conteúdo só some quando o último nome é apagado e ninguém o tem aberto.\n\n**Aprofundamento: arquivo apagado e ainda aberto.** `lsof +L1` lista. O espaço só volta quando o processo fecha. Em uma perícia ao vivo, dá para copiar de `/proc/PID/fd/N`: malware que se apaga do disco ainda pode ser recuperado assim.","B5.3":'**Esqueleto seguro**\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\norigem="${1:?uso: $0 pasta destino}"\ndestino="${2:?uso: $0 pasta destino}"\nnome="copia-$(date +%F).tar.gz"\nmkdir -p "$destino"\ntar -czf "$destino/$nome" -C "$origem" .\n( cd "$destino" && sha256sum "$nome" > "$nome.sha256" )\necho "pronto: $destino/$nome"\n```\n- `-e` para no primeiro erro\n- `-u` reclama de variável que não existe. Evita o desastre `rm -rf "$PASTA/"` com PASTA vazia\n- `pipefail` faz o encadeamento falhar se qualquer parte falhar\n\n**Aspas sempre.** `"$arquivo"` aguenta espaço no nome. Sem aspas, `meu arquivo.txt` vira dois.\n\n**Condições e laços**\n```bash\nif [[ -f "$f" && -r "$f" ]]; then echo "leio"; fi\nfor f in *.log; do\n  [[ -e "$f" ]] || continue\n  printf \'%s %s\\n\' "$(wc -l < "$f")" "$f"\ndone\nwhile IFS= read -r linha; do echo "$linha"; done < lista.txt\n```\nTestes: `-f` arquivo, `-d` pasta, `-z` texto vazio, `-n` não vazio. Números: `-eq`, `-gt`, `-lt`.\n\n**Código de saída.** 0 é sucesso; o resto é erro. `$?` guarda o último. `comando || echo "falhou"`.\n\n**Limpar ao sair**\n```bash\ntmp="$(mktemp -d)"\ntrap \'rm -rf "$tmp"\' EXIT\n```\n\n**Agendar.** Cron: `30 2 * * 1 /opt/backup.sh` roda toda segunda às 2h30. Os campos são minuto, hora, dia, mês e dia da semana. No cron o PATH é curto: use caminhos completos. O timer do systemd é a opção moderna, com log no `journalctl`.\n\n**Conferir antes de rodar:** `bash -n script.sh` acha erro de escrita; `shellcheck script.sh` acha armadilhas; `bash -x` mostra cada passo.\n\n**Proteger um servidor, em ordem de retorno**\n1. **Atualizações** automáticas de segurança.\n2. **SSH:** `PermitRootLogin no`, `PasswordAuthentication no`, só chaves. Teste em **outra janela** antes de fechar a atual.\n3. **Firewall:** negar entrada e abrir o necessário. `ufw default deny incoming`, `ufw allow OpenSSH`, `ufw enable`.\n4. **Menos serviços:** `ss -tulpn` e desligue o que não reconhece uso.\n5. **Contas:** sem usuário compartilhado, `sudo` só para o preciso.\n6. **Registros** enviados para outra máquina. Quem invade apaga os locais.\n7. **Auditoria:** `auditctl -w /etc/passwd -p wa -k contas` avisa quem mexeu.\n8. **Integridade:** AIDE compara hashes dos arquivos do sistema.\n9. **SELinux ou AppArmor** ligados: mesmo tomado, o serviço só acessa o que a política permite.\n\nGuia para comparar: CIS Benchmarks. Não aplique tudo às cegas; entenda e teste.\n\n**Limitar um serviço com systemd**\n```\n[Service]\nUser=meuapp\nNoNewPrivileges=true\nProtectSystem=strict\nProtectHome=true\nPrivateTmp=true\nReadWritePaths=/var/lib/meuapp\n```\n`systemd-analyze security meuapp` dá uma nota de exposição.\n\n**Especialista: persistência, onde o invasor se esconde.** Confira: `~/.ssh/authorized_keys`, crontabs, `/etc/cron.*`, unidades do systemd, `~/.bashrc`, `/etc/ld.so.preload`, SUID novos e usuários com UID 0. Tire uma foto do sistema limpo e compare com `comm`. Sem linha de base, tudo parece normal.\n\n**Erros comuns:** variável sem aspas; `for f in $(ls)`; trancar o SSH e ficar para fora; script como root sem precisar.',"B6.1":`**Camadas TCP/IP**
+
+| Camada | Faz | Exemplos |
+| --- | --- | --- |
+| Aplicação | o que o programa quer dizer | HTTP, DNS, SSH |
+| Transporte | de processo a processo, por portas | TCP, UDP |
+| Internet | de rede a rede | IP, ICMP |
+| Enlace | dentro da mesma rede | Ethernet, Wi-Fi |
+
+O modelo OSI tem 7: física, enlace, rede, transporte, sessão, apresentação e aplicação.
+
+**O que acontece ao abrir um site**
+1. DNS transforma o nome em IP.
+2. ARP descobre o MAC do roteador.
+3. TCP faz o aperto de mão: SYN, SYN-ACK, ACK. No HTTP/3, o QUIC, sobre UDP, assume esse papel.
+4. TLS confere o certificado e combina as chaves.
+5. HTTP pede a página e o servidor responde.
+
+**TCP ou UDP?** TCP confirma, ordena e reenvia: site, e-mail, arquivo. UDP manda e segue: chamada de vídeo, jogo, DNS comum.
+
+**IPv4.** 32 bits. A máscara separa rede e aparelho. Privados: 10.0.0.0/8, 172.16.0.0/12 e 192.168.0.0/16. **NAT** troca o IP privado pelo público na saída.
+
+**Sub-rede, passo a passo.** 192.168.1.0/26
+- Bits de aparelho: 32 − 26 = 6 → 2⁶ = 64 endereços, 62 úteis
+- Redes: .0, .64, .128, .192
+- 192.168.1.70 está em .64: úteis de .65 a .126, broadcast .127
+
+Atalho: 256 menos o último número da máscara dá o tamanho do bloco. /26 é 255.255.255.192, e 256 − 192 = 64.
+
+**IPv6.** 128 bits em hexadecimal. \`::\` encurta zeros, uma vez só.
+
+**DHCP** dá IP, máscara, gateway e DNS em 4 passos: Discover, Offer, Request, Acknowledge.
+
+**Portas:** 20 e 21 FTP, 22 SSH, 25 SMTP, 53 DNS, 80 HTTP, 443 HTTPS, 445 SMB, 3389 RDP.
+
+**Achar defeito, de baixo para cima:** cabo ou Wi-Fi → tenho IP? → ping no gateway → ping em 8.8.8.8 → \`nslookup\` de um nome. Se o 8.8.8.8 responde e o nome não, é DNS.
+
+**Erros comuns:** esquecer de tirar rede e broadcast; achar que NAT é firewall; confundir MAC com IP.
+
+**Exemplo resolvido: dividir uma rede.** Você tem 10.0.0.0/24 e precisa de 100, 50 e 20 aparelhos. Comece pelo maior.
+
+| Precisa | Bloco | Faixa |
+| --- | --- | --- |
+| 100 | /25 (126 úteis) | 10.0.0.0 a .127 |
+| 50 | /26 (62 úteis) | 10.0.0.128 a .191 |
+| 20 | /27 (30 úteis) | 10.0.0.192 a .223 |
+
+Sobra de .224 em diante. Isso é VLSM: máscaras de tamanhos diferentes.
+
+**Regra do prefixo mais longo.** A tabela tem 0.0.0.0/0, 10.0.0.0/8 e 10.1.0.0/16. Para 10.1.2.3, as três servem, e ganha a mais específica: /16.
+
+**TCP por dentro**
+- **Sequência e confirmação:** cada byte é numerado; o ACK diz qual é o próximo esperado.
+- **Janela:** quanto pode mandar sem esperar. Controla o fluxo para não afogar o receptor.
+- **Congestionamento:** começa devagar, cresce, e recua quando há perda.
+- **Fim:** FIN e ACK dos dois lados. RST encerra na hora.
+
+**Limite por latência.** Vazão máxima de uma conexão ≈ janela/tempo de ida e volta. Janela de 64 KiB e 100 ms: cerca de 5 Mbps, mesmo com fibra de 1 Gbps. Por isso existe o ajuste de escala da janela.
+
+**DNS com detalhes.** Quem você pergunta é o **resolvedor**, que percorre raiz → \`.br\` → \`ita.br\` e guarda pelo tempo do TTL. Registros: A (IPv4), AAAA (IPv6), CNAME (apelido), MX (e-mail), TXT (SPF, DKIM, DMARC), NS (quem responde), PTR (IP para nome). \`dig +trace exemplo.com\` mostra o caminho.
+
+**Aprofundamento: MTU.** Ethernet leva 1.500 bytes por quadro. Com 20 de IP e 20 de TCP, sobram 1.460. Túnel ou VPN come mais um pouco; se o aviso de "grande demais" (ICMP) é bloqueado, o site abre pela metade. Sintoma clássico: ping funciona e a página trava.
+
+**Aprofundamento: TLS 1.3.** Uma ida e volta. O cliente já manda sua parte da chave (ECDHE); o servidor responde com a dele, o certificado e uma assinatura. A chave da sessão nunca viaja, e roubar a chave do servidor depois não abre conversas antigas: é o **sigilo futuro**.`,"B6.2":`**Equipamentos**
+- **Switch:** aprende em que porta está cada MAC e entrega só lá.
+- **Roteador:** olha o IP de destino e escolhe o caminho mais específico da tabela.
+- **Ponto de acesso:** liga o Wi-Fi à rede com fio.
+- **Firewall:** libera ou barra por regra. Boa política: negar tudo e abrir o necessário.
+
+**VLAN.** Separa grupos no mesmo switch, como se fossem switches diferentes. Porta de acesso leva uma VLAN; tronco leva várias, com etiqueta 802.1Q. Para conversar entre VLANs, precisa de roteamento. É o jeito de impedir que o Wi-Fi de visitas veja o financeiro.
+
+**STP** evita laços entre switches. Sem ele, um cabo ligado errado pode derrubar a rede com uma tempestade de broadcast.
+
+**Cabos.** Cat5e: 1 Gbps. Cat6: 1 Gbps, e 10 Gbps em distâncias menores. Limite do par trançado: 100 m. Padrões T568A e T568B: use o mesmo nas duas pontas. Fibra: longe e sem interferência elétrica.
+
+**Wi-Fi**
+- 2,4 GHz alcança mais e sofre mais interferência. Canais que não se sobrepõem: 1, 6 e 11.
+- 5 GHz é mais rápido e atravessa menos parede. 6 GHz vem no Wi-Fi 6E em diante.
+- Segurança: WPA3, ou WPA2 com AES e senha longa. WEP está quebrado. Desligue o WPS.
+- Esconder o nome da rede e filtrar MAC não protegem de verdade.
+
+**Wireshark, filtros para começar**
+\`\`\`
+dns
+http
+ip.addr == 192.168.0.10
+tcp.flags.syn == 1 && tcp.flags.ack == 0
+tcp.analysis.retransmission
+tls.handshake.type == 1
+\`\`\`
+Clique com o botão direito em "Seguir fluxo TCP" para ler a conversa. Muitos SYN sem resposta, para várias portas, lembram uma varredura. Muitas consultas DNS longas e estranhas podem ser dados saindo escondidos.
+
+Capture só na sua rede ou com autorização.
+
+**Packet Tracer, primeiro laboratório:** 2 PCs, 1 switch, 1 roteador, 2 redes. Dê IP, máscara e gateway a cada PC e pingue. Não foi? Quase sempre é o gateway.
+
+**Erros comuns:** misturar A e B no cabo; esquecer o gateway; dois aparelhos com o mesmo IP.
+
+**Exemplo resolvido: VLANs em um switch Cisco**
+\`\`\`
+vlan 10
+ name FINANCEIRO
+vlan 20
+ name VISITAS
+interface fa0/1
+ switchport mode access
+ switchport access vlan 10
+interface g0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20
+\`\`\`
+No roteador, uma subinterface por VLAN:
+\`\`\`
+interface g0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+\`\`\`
+Para VISITAS não falar com FINANCEIRO, falta ainda uma regra de bloqueio. Só a VLAN separa enquanto não há rota.
+
+**Roteiro no Wireshark: achar a causa da lentidão**
+1. Estatísticas → Conversas: quem fala mais?
+2. \`tcp.analysis.retransmission\`: há perda?
+3. Tempo entre SYN e SYN-ACK: é a rede.
+4. Tempo entre o pedido e o primeiro byte da resposta: é o servidor.
+
+**Ataques na rede local e a defesa**
+
+| Ataque | O que faz | Defesa |
+| --- | --- | --- |
+| ARP falso | finge ser o roteador | inspeção dinâmica de ARP |
+| DHCP falso | entrega gateway errado | DHCP snooping |
+| Inundar MACs | faz o switch espalhar tudo | limite de MACs por porta |
+| Salto de VLAN | força um tronco | portas em modo access; não usar a VLAN nativa |
+
+**Aprofundamento: planejar Wi-Fi.** Mais potência não resolve: o celular também precisa ser ouvido. Melhor ter mais pontos, com potência menor e canais diferentes. Largura de 20 MHz em 2,4 GHz; 40 ou 80 em 5 GHz. Alvo de sinal: −67 dBm ou melhor para chamadas.
+
+**Aprofundamento: WPA2 e WPA3.** No WPA2 pessoal, quem captura o aperto de mão pode testar senhas em casa. O WPA3 usa SAE, que obriga a testar uma por vez, com a rede presente. Em empresa, 802.1X: cada pessoa com sua credencial.`,"B6.3":`**Rota estática ou dinâmica.** Estática: você escreve. Boa para rede pequena. Dinâmica: os roteadores trocam informação e refazem o caminho quando um link cai.
+
+| Protocolo | Como decide | Onde |
+| --- | --- | --- |
+| RIP | número de saltos, até 15 | quase só em aula |
+| OSPF | mapa completo e Dijkstra, com custo pela banda | dentro da empresa |
+| BGP | política e caminho de redes (AS) | entre empresas e provedores |
+
+**OSPF.** Cada roteador conhece o mapa da **área** e calcula o menor custo. Vizinhos precisam combinar área, máscara e tempos. A área 0 é a espinha. Os estados normais são *Full* com o roteador designado e *2-Way* entre os demais.
+
+**BGP.** Cada rede tem um número (AS). Anuncia "chego a estes endereços por aqui". Prefere, entre outras regras, preferência local maior e caminho de AS mais curto. Vazamento ou sequestro de rota desvia tráfego do mundo todo. Defesa: **RPKI**, que assina quem pode anunciar cada bloco.
+
+**Achar o caminho**
+\`\`\`
+ip route get 8.8.8.8
+traceroute 8.8.8.8
+mtr 8.8.8.8
+\`\`\`
+Traceroute manda pacotes com TTL 1, 2, 3… Cada roteador que zera o TTL se apresenta. Asterisco no meio, com o destino respondendo, só quer dizer que aquele roteador não responde.
+
+**IPv6 sem medo**
+- \`2000::/3\` endereços públicos; \`fe80::/10\` só na rede local; \`fc00::/7\` privados
+- Uma rede comum é /64
+- Não há broadcast nem ARP: vizinhos se descobrem por ICMPv6. Bloquear todo ICMPv6 quebra a rede.
+- O aparelho pode montar o próprio endereço (SLAAC) ou usar DHCPv6
+- \`2001:0db8:0000:0000:0000:0000:0000:0001\` encurta para \`2001:db8::1\`
+
+Risco comum: firewall só com regras de IPv4 e IPv6 ligado por padrão.
+
+**NAT com detalhe.** Muitos aparelhos dividem um IP público, separados pela **porta** de origem. Na perícia, só o IP não identifica a casa quando o provedor usa CGNAT: peça também **porta de origem e horário com fuso**.
+
+**Firewall: de porta a contexto.** Sem estado: olha cada pacote. Com estado: lembra as conexões e deixa a resposta voltar. De nova geração: reconhece aplicação e usuário. Regras são lidas de cima para baixo, e a primeira que combina vale.
+
+**Segmentar.** Internet → DMZ (servidores públicos) → rede interna → servidores críticos. **Zero trust:** estar dentro da rede não dá confiança; cada acesso confere quem é, o aparelho e o contexto.
+
+**VPN**
+
+| Tipo | Uso |
+| --- | --- |
+| IPsec | ligar escritórios |
+| WireGuard | simples, rápido, chaves públicas |
+| TLS (OpenVPN) | passa por quase todo lugar |
+
+VPN esconde do Wi-Fi do café, mas não do dono da VPN.
+
+**Balanceador de carga.** Camada 4: divide por IP e porta. Camada 7: entende HTTP e pode mandar \`/api\` para um lado e \`/fotos\` para outro. Checagens de saúde tiram servidor doente da fila.
+
+**Especialista: medir em vez de achar.** \`iperf3\` mede vazão; \`tcpdump -ni eth0 -w caso.pcap port 53\` grava; NetFlow guarda quem falou com quem, quanto e quando, sem conteúdo. Para investigar meses atrás, NetFlow é o que costuma existir.
+
+**Erros comuns:** esquecer a rota de volta; regra geral acima da específica; ler asterisco do traceroute como queda.`,"B7.1":`**Do mundo para a tabela.** Entidade vira tabela, atributo vira coluna, cada caso vira linha. Os substantivos do problema costumam ser entidades.
+
+**Chaves**
+- **Primária:** identifica a linha. Única e nunca vazia.
+- **Estrangeira:** aponta para a primária de outra tabela. O banco recusa matrícula de aluno que não existe.
+
+**Cardinalidade**
+- 1:1 → chave em uma das duas, com UNIQUE
+- 1:N → a chave estrangeira fica no lado do N
+- N:N → tabela no meio
+
+\`\`\`sql
+CREATE TABLE aluno (
+  id SERIAL PRIMARY KEY,
+  nome VARCHAR(100) NOT NULL,
+  email VARCHAR(150) UNIQUE NOT NULL
+);
+CREATE TABLE curso (
+  id SERIAL PRIMARY KEY,
+  nome VARCHAR(100) NOT NULL
+);
+CREATE TABLE matricula (
+  aluno_id INT REFERENCES aluno(id),
+  curso_id INT REFERENCES curso(id),
+  data DATE NOT NULL DEFAULT CURRENT_DATE,
+  PRIMARY KEY (aluno_id, curso_id)
+);
+\`\`\`
+Esse é o jeito do PostgreSQL. No MySQL, \`SERIAL\` costuma dar lugar a \`INT AUTO_INCREMENT\`.
+
+**Normalização**
+- **1ª forma:** um valor por célula. Nada de "11999, 11888" num campo.
+- **2ª:** com chave composta, cada coluna depende da chave inteira. Nome do curso não fica em matrícula.
+- **3ª:** coluna não depende de outra que não é chave. CEP e cidade juntos no cliente repetem informação.
+
+Frase para lembrar: cada coluna depende da chave, da chave toda e de nada além da chave.
+
+**Por quê?** Evita as três anomalias: não conseguir inserir, ter que atualizar em muitos lugares e perder dado ao apagar. Desnormalizar é escolha consciente, para leitura pesada.
+
+**Tipos certos:** dinheiro em DECIMAL; data em DATE ou TIMESTAMP; telefone e CPF em texto, porque têm zero à esquerda e ninguém soma CPF.
+
+**Restrições:** NOT NULL, UNIQUE, CHECK (preco >= 0), DEFAULT. O banco é a última defesa.
+
+**Erros comuns:** guardar lista separada por vírgula; usar o nome como chave; esquecer a tabela do meio; tudo em VARCHAR.
+
+**Exemplo resolvido: normalizar uma planilha.** Pedido(numero, data, cliente, cidade_cliente, produtos, precos).
+1. 1ª forma: um produto por linha. Chave: (numero, produto).
+2. 2ª forma: data e cliente dependem só do numero → tabela pedido. Preço de tabela depende só do produto → tabela produto.
+3. 3ª forma: cidade depende do cliente, não do pedido → tabela cliente.
+
+Resultado: cliente, pedido, produto e **item_pedido**(pedido_id, produto_id, quantidade, preco_na_venda). O preço vai repetido no item **de propósito**: a nota de ontem não muda quando o preço sobe hoje.
+
+**Herança em tabelas.** Pessoa física e jurídica: uma tabela com colunas que ficam vazias, uma tabela por tipo, ou uma geral com duas filhas. A terceira é a mais limpa; a primeira, a mais simples de consultar.
+
+**Chave natural ou artificial?** CPF parece chave, mas muda de regra, pode faltar e é dado pessoal que se espalharia por todas as tabelas. Use um id sem significado e deixe CPF como UNIQUE.
+
+**O que fazer ao apagar o pai**
+
+| Opção | Efeito |
+| --- | --- |
+| RESTRICT | não deixa apagar |
+| CASCADE | apaga os filhos junto |
+| SET NULL | deixa os filhos sem pai |
+
+CASCADE em tabela de notas ou evidências é perigo.
+
+**Mudar o banco sem parar o sistema.** Migração em passos: crie a coluna nova aceitando vazio, grave nas duas, copie o antigo, passe a ler da nova e só então apague a velha.
+
+**Aprofundamento: BCNF.** Todo atributo que determina outro deve ser chave. Exemplo que passa na 3ª e falha na BCNF: (aluno, disciplina) → professor e professor → disciplina. Separe professor-disciplina.
+
+**Aprofundamento: guardar histórico.** Duas saídas: colunas \`valido_de\` e \`valido_ate\`, ou uma tabela só de eventos, em que nada é alterado, apenas acrescentado. A segunda é ótima para auditoria.`,"B7.2":`**Ordem de escrever e de executar.** Escreve: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT. Executa: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT. Por isso o WHERE não enxerga o apelido criado no SELECT.
+
+**Junções**
+- INNER: só o que combina
+- LEFT: tudo da esquerda, com NULL onde faltar
+- FULL: tudo dos dois lados
+
+\`\`\`sql
+-- alunos sem matrícula
+SELECT a.nome
+FROM aluno a
+LEFT JOIN matricula m ON m.aluno_id = a.id
+WHERE m.aluno_id IS NULL;
+
+-- cursos com mais de 10 alunos
+SELECT c.nome, COUNT(*) AS total
+FROM curso c
+JOIN matricula m ON m.curso_id = c.id
+GROUP BY c.id, c.nome
+HAVING COUNT(*) > 10
+ORDER BY total DESC;
+\`\`\`
+
+**NULL é "não sei".** \`= NULL\` nunca funciona; use \`IS NULL\`. \`COUNT(*)\` conta linhas; \`COUNT(coluna)\` ignora nulos.
+
+**CTE, para ler melhor**
+\`\`\`sql
+WITH vendas_mes AS (
+  SELECT cliente_id, SUM(valor) AS total
+  FROM venda GROUP BY cliente_id
+)
+SELECT * FROM vendas_mes WHERE total > 1000;
+\`\`\`
+
+**Função de janela:** calcula sem juntar as linhas.
+\`RANK() OVER (PARTITION BY loja ORDER BY valor DESC)\`
+
+**Transação.** Tudo ou nada. \`BEGIN; … COMMIT;\` ou \`ROLLBACK;\`. **ACID:** atomicidade, consistência, isolamento e durabilidade. Transferência bancária é o exemplo eterno.
+
+**Índice.** Como o índice de um livro. Acelera busca e junção, ocupa espaço e pesa na gravação. Crie no que aparece em WHERE e JOIN. \`WHERE UPPER(nome) = 'ANA'\` não usa um índice comum em nome. \`EXPLAIN\` mostra o plano.
+
+**Segurança.** Nunca monte SQL colando texto do usuário. Use parâmetros.
+
+**Antes de um UPDATE ou DELETE:** rode um SELECT com o mesmo WHERE e veja quantas linhas vêm. Depois, use transação.
+
+**Erros comuns:** esquecer o WHERE; JOIN sem ON; filtrar a tabela da direita no WHERE e transformar LEFT em INNER; \`SELECT *\` em produção.
+
+**Exemplo resolvido: o LEFT que virou INNER**
+\`\`\`sql
+-- errado: some quem não tem matrícula em 2026
+SELECT a.nome, m.curso_id FROM aluno a
+LEFT JOIN matricula m ON m.aluno_id = a.id
+WHERE m.data >= '2026-01-01';
+
+-- certo: a condição da direita vai no ON
+SELECT a.nome, m.curso_id FROM aluno a
+LEFT JOIN matricula m
+  ON m.aluno_id = a.id AND m.data >= '2026-01-01';
+\`\`\`
+
+**Janelas que resolvem o que o GROUP BY não resolve**
+\`\`\`sql
+-- a maior venda de cada loja, com todos os dados dela
+SELECT * FROM (
+  SELECT v.*, ROW_NUMBER() OVER (PARTITION BY loja ORDER BY valor DESC) AS pos
+  FROM venda v
+) t WHERE pos = 1;
+
+-- total acumulado e diferença para o dia anterior
+SELECT dia, total,
+       SUM(total) OVER (ORDER BY dia) AS acumulado,
+       total - LAG(total) OVER (ORDER BY dia) AS variacao
+FROM vendas_dia;
+\`\`\`
+Empate: \`ROW_NUMBER\` dá 1, 2, 3; \`RANK\` dá 1, 1, 3; \`DENSE_RANK\` dá 1, 1, 2.
+
+**Armadilha do NOT IN.** \`WHERE id NOT IN (SELECT aluno_id FROM x)\` não devolve nada se a lista tiver um NULL. Use \`NOT EXISTS\`.
+
+**Contar com condição**
+\`\`\`sql
+SELECT loja,
+       COUNT(*) AS vendas,
+       SUM(CASE WHEN cancelada THEN 1 ELSE 0 END) AS canceladas
+FROM venda GROUP BY loja;
+\`\`\`
+
+**Aprofundamento: CTE recursiva.** Percorre hierarquias.
+\`\`\`sql
+WITH RECURSIVE equipe AS (
+  SELECT id, nome, chefe_id, 1 AS nivel FROM func WHERE id = 1
+  UNION ALL
+  SELECT f.id, f.nome, f.chefe_id, e.nivel + 1
+  FROM func f JOIN equipe e ON f.chefe_id = e.id
+)
+SELECT * FROM equipe;
+\`\`\`
+
+**Aprofundamento: ordem no índice composto.** Um índice em (loja, data) serve para \`WHERE loja = 3\` e para \`loja = 3 AND data > …\`, mas pouco para \`WHERE data > …\` sozinho. É como lista telefônica: sobrenome, depois nome.`,"B7.3":`**Ler um plano.** \`EXPLAIN (ANALYZE, BUFFERS) SELECT …\` executa e mostra a verdade. Leia de dentro para fora.
+
+| Aparece | Quer dizer |
+| --- | --- |
+| Seq Scan | leu a tabela toda. Certo se vai devolver boa parte dela |
+| Index Scan | usou o índice e foi buscar as linhas |
+| Index Only Scan | o índice já tinha tudo |
+| Nested Loop | para cada linha de um lado, procura no outro. Bom com poucas |
+| Hash Join | monta uma tabela hash. Bom com muitas |
+
+Pista de ouro: linhas estimadas muito diferentes das reais. Rode \`ANALYZE tabela\` para atualizar as estatísticas.
+
+Cuidado: \`EXPLAIN ANALYZE\` de um DELETE **apaga**. Coloque entre BEGIN e ROLLBACK.
+
+**Que índice?**
+- **B-tree:** igualdade, faixa e ordem. O padrão.
+- **GIN:** listas, JSON e busca em texto.
+- **BRIN:** tabela enorme em ordem natural, como logs por data. Minúsculo.
+- **Parcial:** \`CREATE INDEX … WHERE ativo\`. Só o que interessa.
+- **Em expressão:** \`CREATE INDEX ON cliente (UPPER(nome))\`. Agora aquele filtro usa índice.
+
+Índice que ninguém usa só atrasa gravação.
+
+**O problema N + 1.** Buscar 100 pedidos e depois o cliente de cada um dá 101 consultas. Um JOIN faz em uma. É a causa mais comum de sistema lento com ORM.
+
+**Concorrência: o que pode dar errado**
+
+| Fenômeno | O que acontece |
+| --- | --- |
+| Leitura suja | ler o que outro ainda pode desfazer |
+| Leitura não repetível | ler de novo e o valor mudou |
+| Fantasma | repetir a busca e surgirem linhas |
+| Atualização perdida | dois leem 100, os dois gravam 90 |
+| Escrita enviesada | cada um confere uma regra que os dois juntos quebram |
+
+**Níveis no PostgreSQL.** *Read Committed* é o padrão: cada comando vê o que já foi confirmado. *Repeatable Read*: uma foto do começo da transação. *Serializable*: como se fosse uma por vez, e pode pedir para repetir. Leitura suja não acontece em nenhum.
+
+**MVCC.** Alterar cria uma **versão nova** da linha. Quem lê não trava quem grava. As versões velhas são limpas pelo VACUUM. Transação esquecida aberta impede a limpeza e o banco incha.
+
+**Exemplo resolvido: vender o último ingresso**
+\`\`\`sql
+-- frágil: ler no programa, conferir, gravar
+-- seguro: conferir e gravar no mesmo comando
+UPDATE evento SET vagas = vagas - 1
+WHERE id = 7 AND vagas > 0;
+\`\`\`
+Se alterou 0 linhas, esgotou. Outras saídas: \`SELECT … FOR UPDATE\`, que segura a linha, ou uma coluna de versão conferida na gravação (trava otimista).
+
+**Durabilidade.** Antes de mexer nas tabelas, o banco anota no **WAL**. Caiu a energia? Refaz a partir dele. O mesmo registro alimenta réplicas e permite voltar a um instante no tempo.
+
+**Crescer**
+1. Consultas e índices melhores. Resolve quase tudo.
+2. Mais memória.
+3. Réplicas de leitura. Elas atrasam um pouco: quem acabou de gravar pode não se ver.
+4. Particionar por data.
+5. Dividir em vários bancos (sharding). Caro: evite enquanto puder.
+
+**NoSQL, quando faz sentido**
+
+| Tipo | Exemplo | Bom para |
+| --- | --- | --- |
+| Chave-valor | Redis | cache, sessão, contador |
+| Documento | MongoDB | objetos inteiros, formato variável |
+| Colunas largas | Cassandra | muita gravação, consultas conhecidas |
+| Grafo | Neo4j | relações: fraude, caminhos no AD |
+| Vetorial | pgvector, Qdrant | busca por significado, RAG |
+
+Na dúvida, PostgreSQL: ele também guarda JSON e vetores.
+
+**Especialista: segurança do banco.** Usuário do sistema só com o necessário, sem ser dono das tabelas; **segurança por linha** (\`CREATE POLICY\`) para cada cliente ver só o seu; conexão cifrada; backup cifrado e testado; auditoria de quem leu o quê.
+
+**Erros comuns:** índice em tudo; transação aberta esperando o usuário clicar; escolher NoSQL por moda; confiar em conferência feita fora da transação.`,"B8.1":'**Três linguagens.** HTML diz o que é, CSS como parece e JavaScript o que faz. Use etiquetas com sentido: `<header>`, `<nav>`, `<main>`, `<button>`. Ajuda leitor de tela e buscadores.\n\n**CSS essencial.** Caixa: conteúdo, padding, borda, margem. Flexbox organiza em uma direção; Grid, em linhas e colunas. Comece pelo celular e cresça com `@media`.\n\n**JavaScript e DOM**\n```js\nconst lista = document.querySelector("#lista");\nconst r = await fetch("https://api.exemplo.com/itens");\nif (!r.ok) throw new Error(r.status);\nfor (const item of await r.json()) {\n  const li = document.createElement("li");\n  li.textContent = item.nome;   // seguro\n  lista.append(li);\n}\n```\n`textContent` trata como texto. `innerHTML` com dado de fora abre porta para XSS.\n\n**Anatomia do HTTP.** Pedido: método, caminho, cabeçalhos, corpo. Resposta: código, cabeçalhos, corpo.\n\n| Método | Faz | Repetir muda algo? |\n| --- | --- | --- |\n| GET | busca | não |\n| POST | cria | sim |\n| PUT | substitui | não |\n| PATCH | altera parte | depende |\n| DELETE | apaga | não |\n\n"Não" aqui quer dizer idempotente: repetir deixa o mesmo resultado.\n\n| Código | Quer dizer |\n| --- | --- |\n| 200, 201, 204 | certo, criado, certo e sem corpo |\n| 301, 304 | mudou de lugar, não mudou |\n| 400, 401, 403, 404 | pedido ruim, quem é você?, não pode, não existe |\n| 409, 429 | conflito, pedidos demais |\n| 500, 503 | quebrei, estou fora |\n\n**Sem memória.** O HTTP não lembra de você. Quem lembra é o cookie de sessão ou o token. Cookie seguro: `HttpOnly`, `Secure` e `SameSite`.\n\n**HTTPS** cifra e prova que o servidor é dono do domínio. **Não** prova que o site é honesto: golpe também tem cadeado.\n\n**REST.** Recursos no plural e verbo no método: `GET /alunos/5`, `POST /alunos`. Não `/criarAluno`.\n\n**CORS** é regra do navegador sobre que site pode ler respostas de outro. Não protege a API de quem usa outra ferramenta.\n\n**Erros comuns:** responder 200 com mensagem de erro; colocar senha na URL; validar só no navegador.\n\n**Formulário com acessibilidade**\n```html\n<form>\n  <label for="email">E-mail</label>\n  <input id="email" type="email" required autocomplete="email">\n  <button>Entrar</button>\n</form>\n```\nO `label` ligado ao campo aumenta a área de toque e é lido em voz alta. `type="email"` abre o teclado certo no celular.\n\n**Como o CSS decide quem ganha.** Primeiro `!important`, depois especificidade: id vale mais que classe, que vale mais que etiqueta. Empatou? A última regra. Se você precisa de `!important`, em geral há seletor complicado demais.\n\n**JavaScript: três coisas que confundem**\n- `===` compara valor e tipo; `==` converte antes. Use `===`.\n- `const` não deixa trocar a variável, mas o conteúdo do objeto ainda muda.\n- `forEach` com `async` não espera. Use `for…of` com `await`, ou `Promise.all`.\n\n**Exemplo resolvido: pedido completo com erro tratado**\n```js\nasync function criarAluno(nome) {\n  const r = await fetch("/api/alunos", {\n    method: "POST",\n    headers: { "Content-Type": "application/json" },\n    body: JSON.stringify({ nome }),\n    signal: AbortSignal.timeout(5000),\n  });\n  if (r.status === 409) return { erro: "Esse aluno já existe" };\n  if (!r.ok) throw new Error(`Falha ${r.status}`);\n  return r.json();\n}\n```\n`fetch` só rejeita quando a rede falha. Um 404 ou 500 chega como resposta normal: confira `r.ok`.\n\n**Inspecionar no navegador (F12).** Rede: ordem, tamanho e tempo de cada pedido. Aplicação: cookies e armazenamento. Console: erros. Desligue o cache ao testar.\n\n**Aprofundamento: cache do HTTP.** `Cache-Control: max-age=31536000, immutable` para arquivos com hash no nome. `no-cache` guarda, mas pergunta antes de usar; `no-store` não guarda. `ETag` permite responder 304 sem reenviar o corpo.\n\n**Aprofundamento: paginação.** `?pagina=1000` obriga o banco a pular tudo antes. `?depois_de=ID`, por cursor, é rápido e não repete itens quando entram novos.',"B8.2":`**O laço de eventos.** JavaScript roda uma coisa por vez. O que demora vai para uma fila. Ordem: código atual → todas as microtarefas (promessas) → uma tarefa (setTimeout) → de novo.
+\`\`\`js
+console.log("1");
+setTimeout(() => console.log("4"), 0);
+Promise.resolve().then(() => console.log("3"));
+console.log("2");
+// 1, 2, 3, 4
+\`\`\`
+Conta pesada trava a tela. Mande para um **Web Worker**.
+
+**Sessão ou token?**
+
+| | Sessão com cookie | JWT |
+| --- | --- | --- |
+| Quem guarda o estado | servidor | o próprio token |
+| Cancelar na hora | fácil | difícil, até vencer |
+| Vários serviços | precisa de armazenamento comum | cada um confere a assinatura |
+
+Para um site comum, sessão em cookie \`HttpOnly; Secure; SameSite=Lax\` é simples e segura.
+
+**JWT por dentro.** Três partes separadas por ponto: cabeçalho, dados e assinatura. Os dados estão em Base64url, **não cifrados**: qualquer um lê. Confira sempre a assinatura, o algoritmo esperado, \`exp\`, \`iss\` e \`aud\`. Vida curta (minutos) e um token de renovação que pode ser cancelado.
+
+**Os ataques que você precisa saber explicar**
+
+| Ataque | Como acontece | Defesa principal |
+| --- | --- | --- |
+| XSS | texto do usuário vira código na página | escapar na saída, \`textContent\`, CSP |
+| CSRF | outro site usa seu cookie para pedir algo | \`SameSite\` e token anti-CSRF |
+| IDOR | trocar \`/pedido/10\` por \`/pedido/11\` | conferir o dono em cada pedido |
+| Injeção de SQL | texto vira comando | parâmetros |
+| SSRF | servidor busca o endereço que o atacante deu | lista de destinos permitidos |
+
+O IDOR é o mais comum em API, e nenhuma ferramenta conhece sua regra de negócio: é preciso teste.
+
+**CORS sem mito.** O navegador manda \`Origin\`. A resposta diz quem pode ler: \`Access-Control-Allow-Origin: https://meusite.com\`. Alguns pedidos têm antes um \`OPTIONS\` de pergunta. Refletir qualquer origem junto com credenciais entrega os dados do usuário a qualquer site.
+
+**Cabeçalhos que valem a pena**
+\`\`\`
+Content-Security-Policy: default-src 'self'; frame-ancestors 'none'
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+\`\`\`
+
+**Senhas.** Guarde com Argon2id ou bcrypt, nunca SHA-256 puro: hash rápido ajuda quem ataca. Melhor ainda, ofereça **passkeys**, que não caem em phishing porque só funcionam no domínio certo.
+
+**OAuth 2.0 e OpenID Connect.** OAuth dá **autorização**: o app pode ler sua agenda. OpenID Connect acrescenta **identidade**: quem é você. Use o fluxo de código com **PKCE**.
+
+**Desempenho que a pessoa sente**
+- **LCP:** o maior conteúdo aparece em até 2,5 s.
+- **INP:** responde ao toque em até 200 ms.
+- **CLS:** nada pula de lugar; até 0,1. Informe largura e altura das imagens.
+
+O que mais ajuda: imagens menores em AVIF ou WebP, menos JavaScript, cache e CDN.
+
+**Onde montar a página**
+
+| Jeito | Bom para |
+| --- | --- |
+| No servidor (SSR) | conteúdo e buscadores |
+| Pronta no build (SSG) | blog, documentação |
+| No navegador (SPA) | app com muita interação |
+
+**WebSocket e SSE.** WebSocket conversa nos dois sentidos: chat, jogo. SSE só do servidor para a tela: avisos, texto de IA chegando aos poucos. SSE é mais simples.
+
+**Especialista: limite e resiliência.** Limite pedidos por usuário e por IP (429 com \`Retry-After\`). No cliente, tente de novo com espera que dobra e um pouco de sorteio, para não voltarem todos juntos.
+
+**Erros comuns:** guardar token no \`localStorage\`, que qualquer XSS lê; conferir permissão só na tela; achar que JWT é cifrado.`,"B9.1":`**Requisitos**
+- **Funcional:** o que faz. "Marcar tarefa como feita."
+- **Não funcional:** como é. "Abrir em até 2 segundos", "funcionar sem internet".
+- **Regra de negócio:** "Nota mínima 6."
+
+Bom requisito dá para testar. "Ser rápido" não dá; "responder em até 300 ms em 95% dos casos" dá.
+
+**História de usuário.** Como [quem], quero [o quê] para [por quê]. Critério de aceite: **dado** que estou em Hoje, **quando** toco numa pendência, **então** ela fica marcada.
+
+**Processos.** Cascata segue etapas fixas. Ágil entrega aos poucos e aprende. **Scrum:** papéis (dono do produto, scrum master, time), ciclos curtos, planejamento, diária, revisão e retrospectiva. **Kanban:** quadro e limite de trabalho em andamento.
+
+**UML que se usa de verdade:** casos de uso (quem faz o quê), classes (estrutura), sequência (quem chama quem, em que ordem), estados (a vida de um pedido).
+
+**Desenho.** Alta **coesão**: cada parte cuida de um assunto. Baixo **acoplamento**: mexer numa não quebra a outra.
+
+**SOLID**
+- **S:** um motivo para mudar
+- **O:** aberto para estender, fechado para mexer
+- **L:** o filho funciona onde o pai funciona
+- **I:** contratos pequenos
+- **D:** dependa de contrato, não de detalhe
+
+**Padrões comuns:** Strategy (trocar o algoritmo), Observer (avisar interessados), Factory (centralizar criação), Adapter (tomada diferente), Repository (esconder o banco).
+
+**Arquitetura.** Camadas: tela, regra e dados. Monólito bem dividido costuma ser o melhor começo. Microsserviço resolve problema de escala e de times, e cobra caro em complexidade.
+
+**Testes, a pirâmide:** muitos unitários, alguns de integração, poucos de ponta a ponta. TDD: teste que falha, código mínimo, melhoria. Teste limites: 0, 1, máximo, máximo + 1.
+
+**Dívida técnica:** atalho de hoje com juros amanhã. Vale quando é escolha registrada.
+
+**ADR:** meia página com contexto, decisão e consequências. Seu eu do futuro agradece.
+
+**Erros comuns:** programar antes de entender; padrão onde um \`if\` bastava; cobertura alta com testes que não verificam nada.
+
+**Exemplo resolvido: de pedido vago a requisito.** "Quero que o app me lembre de estudar."
+- Funcional: "A pessoa escolhe hora e dias, e recebe um aviso."
+- Regra: "Não avisar depois que a meta do dia foi cumprida."
+- Não funcional: "O aviso chega com até 1 minuto de atraso, sem internet."
+- Perguntas: e se o celular estava desligado? E se mudar o fuso?
+
+As perguntas são a melhor parte do levantamento.
+
+**Coesão e acoplamento no código**
+\`\`\`python
+# antes: calcula, grava e avisa; impossível testar só o cálculo
+def fechar(pedido): ...
+
+# depois
+def total(itens, desconto):            # pura, fácil de testar
+    return round(sum(i.preco * i.qtd for i in itens) * (1 - desconto), 2)
+
+class FecharPedido:
+    def __init__(self, repositorio, avisos):   # recebe contratos
+        self.repo, self.avisos = repositorio, avisos
+    def executar(self, pedido):
+        pedido.total = total(pedido.itens, pedido.desconto)
+        self.repo.salvar(pedido)
+        self.avisos.enviar(pedido.cliente, "Pedido fechado")
+\`\`\`
+No teste, passe um repositório falso. Isso é o D do SOLID na prática.
+
+**Que casos testar?** Divida em **classes** que se comportam igual e teste as **bordas**. Idade permitida de 18 a 65: teste 17, 18, 65 e 66, mais vazio e texto.
+
+**Dublês de teste.** *Stub* devolve uma resposta pronta; *mock* confere se foi chamado; *fake* é uma versão simples que funciona, como banco em memória. Abusar de mock testa o jeito de fazer, e não o resultado.
+
+**Cheiros de código e remédio**
+
+| Cheiro | Remédio |
+| --- | --- |
+| Função longa | extrair função |
+| Muitos parâmetros | agrupar em um objeto |
+| \`if\` por tipo repetido | polimorfismo ou Strategy |
+| Número mágico | constante com nome |
+| Comentário que explica o quê | nome melhor; comente o porquê |
+
+Refatorar é mudar a forma sem mudar o resultado, com testes passando antes e depois.
+
+**Aprofundamento: estimar.** Quebre em partes de até 2 dias, dê otimista, provável e pessimista e use (o + 4p + s)/6. 2, 4 e 12 dias: 5. Diga a faixa, não só o número.
+
+**Aprofundamento: revisão de código.** Olhe nesta ordem: resolve o problema? é seguro? está testado? é legível? Estilo fica para a ferramenta. Comente o código, nunca a pessoa.`,"B9.2":`**As ilusões clássicas.** A rede é confiável, a latência é zero, a banda é infinita, a rede é segura, a topologia não muda. Nenhuma é verdade, e quase todo defeito difícil nasce de acreditar em uma.
+
+**O caso que não dá para distinguir.** Você pediu e não veio resposta. O pedido se perdeu, o serviço caiu ou só a resposta se perdeu? Impossível saber. Por isso:
+- **Tempo limite** em toda chamada.
+- **Tentar de novo** com espera crescente e sorteio.
+- **Idempotência:** repetir não pode cobrar duas vezes. Mande um id único do pedido, e o servidor guarda os já feitos.
+
+**Teorema CAP.** Quando a rede se parte, escolha: recusar pedidos para não mentir (**consistência**) ou responder com o que tem (**disponibilidade**). Saldo bancário tende à primeira; curtidas, à segunda. Sem partição, a troca é entre latência e consistência.
+
+**Consistência eventual.** As cópias se igualam depois. Trate na tela: mostre a própria mudança na hora e avise "sincronizando".
+
+**Cache**
+
+| Estratégia | Como | Cuidado |
+| --- | --- | --- |
+| Ao lado (cache-aside) | procura no cache; se faltar, busca e guarda | dado velho até vencer |
+| Gravar através | grava nos dois | gravação mais lenta |
+| Gravar depois | grava no cache e, mais tarde, no banco | pode perder na queda |
+
+Quando um item popular vence, mil pedidos vão ao banco juntos: é a **debandada**. Solução: um só refaz, os outros esperam, e os vencimentos são sorteados.
+
+**Filas e eventos.** Fila: cada mensagem para **um** trabalhador. Tópico: para **todos** os interessados. Quase sempre a entrega é "pelo menos uma vez": a mensagem pode repetir, e quem consome precisa ser idempotente. Mensagem que sempre falha vai para uma **fila de mortas**, com alarme.
+
+**Exemplo resolvido: gravar e avisar.** Salvar o pedido e publicar o evento são duas coisas; se cair no meio, um fica sem o outro. **Outbox:** grave o pedido e o evento **na mesma transação** do banco; um processo separado publica o que está na caixa de saída.
+
+**Transação entre serviços: saga.** Uma sequência de passos, cada um com sua compensação: reservou, cobrou, falhou o envio → estornar e liberar. Não é desfazer como no banco: é uma ação nova.
+
+**Disjuntor.** Depois de muitas falhas, pare de chamar por um tempo e responda com o plano B. Evita que um serviço doente derrube os outros.
+
+**Quanto é "estar no ar"?**
+
+| Disponibilidade | Fora por ano |
+| --- | --- |
+| 99% | cerca de 3,7 dias |
+| 99,9% | cerca de 8,8 horas |
+| 99,99% | cerca de 53 minutos |
+
+Em série, multiplica: três serviços de 99,9% dão 99,7%. Dois em paralelo, com falhas independentes, dão 1 − 0,01² = 99,99% com peças de 99%.
+
+**Monólito ou microsserviços?** Comece com um **monólito modular**: partes separadas por contrato, um só deploy. Separe quando times diferentes se atrapalham ou quando uma parte precisa crescer sozinha.
+
+**Exemplo resolvido: encurtador de link.** 10 milhões de links novos por mês, 100 leituras para cada.
+1. Gravações: 10⁷/(30 · 86.400) ≈ 4 por segundo. Leituras: cerca de 400 por segundo.
+2. 7 caracteres em base 62: 62⁷ ≈ 3,5 trilhões. Sobra.
+3. Banco chave-valor, cache na frente, redirecionamento 302 se quiser contar cliques.
+4. Riscos: links para golpe. Precisa de denúncia e verificação.
+
+Uma máquina e uma réplica dão conta. Fazer a conta evita construir uma catedral.
+
+**Especialista: consenso.** Como várias máquinas concordam em um líder? **Raft** elege por maioria e replica um registro. Com 3 nós aguenta 1 queda; com 5, 2. Por isso o número é ímpar. Está dentro do etcd, que sustenta o Kubernetes.
+
+**Relógios mentem.** Duas máquinas nunca têm a mesma hora exata. Para ordenar eventos, use números de sequência ou relógios lógicos. Em perícia, anote sempre a diferença do relógio de cada máquina.
+
+**Documentar.** Modelo C4: contexto, contêineres, componentes, código. Quase sempre os dois primeiros bastam. Junte com ADRs.
+
+**Erros comuns:** repetir sem espera e derrubar quem já estava mal; microsserviços que dividem o mesmo banco; ignorar mensagem repetida.`,"B9.3":`**Roteiro de 6 passos**
+1. **O que ele faz?** Três funções principais, nada além.
+2. **Quanto?** Usuários, pedidos por segundo, dados por dia.
+3. **API e dados:** rotas, tabelas, acessos mais comuns.
+4. **Desenho simples** que funciona.
+5. **Onde quebra primeiro?** Aí sim, melhore.
+6. **Falhas, segurança e custo.**
+
+**Conta de padaria.** 1 milhão de usuários × 10 pedidos por dia = 10 milhões. Um dia tem 86.400 s, então cerca de 116 por segundo. No pico, 5 vezes: perto de 600. Muita gente resolve isso com poucas máquinas e um banco bem cuidado.
+
+| Bloco | Resolve | Cobra |
+|---|---|---|
+| Balanceador | várias cópias do serviço | mais uma peça |
+| Cache | leitura repetida | dado velho |
+| Réplica de leitura | muita leitura | atraso entre cópias |
+| Fila | pico e tarefa lenta | resposta depois |
+| Particionar dados | escrita demais | consulta cruzada difícil |
+| CDN | arquivo longe do usuário | invalidação |
+
+**Serviço sem estado.** A sessão fica fora da máquina. Assim, qualquer cópia atende.
+
+**Medir disponibilidade.** 99,9% ao ano são cerca de 8,8 horas fora do ar. Duas peças de 99,9% em sequência: 0,999 × 0,999 = 99,8%.
+
+**Comece pelo monólito.** Bem dividido por dentro, é mais fácil de construir, testar e operar. Separe um serviço quando houver motivo: equipe, escala ou risco diferente.
+
+**Exemplo: gestão de incidentes de segurança.** Os alertas entram por fila, porque chegam em rajada. O PostgreSQL guarda casos e auditoria. O arquivo de evidência vai para armazenamento próprio, com hash no banco. A tela lê uma réplica.
+
+**Erros comuns:** desenhar para milhões tendo cem usuários; pôr fila sem dizer o que acontece se a mensagem repetir; esquecer backup testado.`,"B10.1":`**Tipos.** Qualitativa nominal (cor), ordinal (satisfação); quantitativa discreta (filhos) e contínua (altura). O tipo decide o gráfico e a conta.
+
+**Centro**
+- **Média:** soma sobre quantidade. Sensível a extremos.
+- **Mediana:** o do meio, com os dados em ordem. Com quantidade par, média dos dois centrais.
+- **Moda:** o que mais aparece.
+
+1, 2, 3, 4, 90: média 20, mediana 3. Salário e preço de imóvel pedem mediana.
+
+**Espalhamento**
+- Amplitude: maior menos menor
+- **Variância:** média dos quadrados das distâncias até a média
+- **Desvio padrão:** raiz da variância; volta à unidade original
+- Em amostra, divida por n − 1, para compensar o fato de a média ter saído dos próprios dados
+
+2, 4, 4, 4, 5, 5, 7, 9: média 5. Quadrados das distâncias: 9, 1, 1, 1, 0, 0, 4, 16, total 32. Variância populacional 4, desvio 2.
+
+**Quartis e boxplot.** Q1 deixa 25% abaixo; Q3, 75%. IQR = Q3 − Q1. Regra usual para ponto suspeito: abaixo de Q1 − 1,5·IQR ou acima de Q3 + 1,5·IQR. Suspeito não é errado: em segurança, o estranho pode ser justamente o ataque.
+
+**Coeficiente de variação:** desvio/média. Compara espalhamento de coisas com unidades diferentes.
+
+**Correlação de Pearson.** De −1 a 1. Mede relação em linha reta. Zero não quer dizer sem relação: pode ser uma curva. O **quarteto de Anscombe** tem quatro conjuntos com os mesmos resumos e desenhos totalmente diferentes. Sempre faça o gráfico.
+
+**Correlação não é causa.** Sorvete e afogamento sobem juntos por causa do calor. É a variável escondida.
+
+**Que gráfico?** Comparar: barras. Evolução: linha. Distribuição: histograma ou boxplot. Relação: dispersão. Evite pizza com muitas fatias.
+
+**Erros comuns:** só relatar a média; eixo cortado que exagera a diferença; apagar valor estranho sem investigar.
+
+**Exemplo resolvido: boxplot na mão.** Tempos de resposta, em ms: 10, 12, 13, 14, 15, 16, 18, 60.
+1. Mediana: (14 + 15)/2 = 14,5.
+2. Q1: mediana de 10, 12, 13, 14 = 12,5. Q3: mediana de 15, 16, 18, 60 = 17.
+3. IQR = 4,5. Limites: 12,5 − 6,75 = 5,75 e 17 + 6,75 = 23,75.
+4. 60 é ponto suspeito.
+
+Programas usam regras um pouco diferentes para quartis, então pequenas diferenças são normais.
+
+**Percentis em sistemas.** "Média de 200 ms" esconde quem sofre. p95 = 900 ms quer dizer que 5% dos pedidos passam de 900 ms. Quem abre uma página com 20 pedidos tem chance alta de pegar um lento: 1 − 0,95²⁰ ≈ 64%.
+
+**Transformar**
+- **Padronizar:** z = (x − média)/desvio. Compara notas de provas diferentes.
+- **Logaritmo:** para renda, tamanho de arquivo e contagens, que têm cauda longa à direita.
+
+**Assimetria.** Cauda à direita: média maior que a mediana, em geral. Cauda à esquerda: o contrário.
+
+**Aprofundamento: paradoxo de Simpson.** Um tratamento pode ganhar em cada grupo e perder no total, porque os grupos têm tamanhos ou gravidades diferentes. Exemplo: A cura 81 de 87 casos leves e 192 de 263 graves; B, 234 de 270 e 55 de 80. A ganha nos dois (93% contra 87%, 73% contra 69%), mas no total B parece melhor: 83% contra 78%. A pegou os casos difíceis.
+
+**Aprofundamento: Spearman.** Correlação feita sobre as **posições**. Pega qualquer relação que só cresce, mesmo curva, e resiste a extremos.
+
+**Aprofundamento: Benford.** Em muitos conjuntos que atravessam várias ordens de grandeza, o primeiro dígito é 1 em cerca de 30% dos casos, e 9 em 4,6%: log₁₀(1 + 1/d). Usado para levantar suspeita de número inventado, nunca como prova.`,"B10.2":`**Bayes.** P(A|B) = P(B|A) · P(A)/P(B). Atualiza a crença com a evidência. Teste com 99% de acerto em doentes, 5% de falso positivo e doença em 1%: 0,99 · 0,01/(0,99 · 0,01 + 0,05 · 0,99) ≈ 0,17. É por isso que um alarme de segurança muito bom ainda gera muitos falsos positivos: ataques são raros. Chama-se **falácia da taxa-base**.
+
+**Variáveis aleatórias.** Esperança E(X): média a longo prazo. E(aX + b) = aE(X) + b. Var(aX + b) = a²Var(X).
+
+**Distribuições**
+
+| Distribuição | Conta | Média |
+| --- | --- | --- |
+| Bernoulli | um sim ou não | p |
+| Binomial | sucessos em n tentativas | np |
+| Poisson | eventos num intervalo | λ |
+| Uniforme | tudo igual entre a e b | (a + b)/2 |
+| Exponencial | tempo até o próximo evento | 1/λ |
+| Normal | soma de muitos efeitos | μ |
+
+**Normal.** Cerca de 68% a até 1 desvio da média, 95% a 2 e 99,7% a 3. Padronizar: z = (x − μ)/σ. Nota 80, com média 70 e desvio 5: z = 2.
+
+**Teorema central do limite.** A média de muitas amostras independentes, com variância finita, tende à normal, mesmo que os dados não sejam normais. O erro padrão é σ/√n: para cortar o erro pela metade, quadruplique a amostra.
+
+**Intervalo de confiança 95%.** Média ± 1,96 · erro padrão. Significado: repetindo o método muitas vezes, cerca de 95% dos intervalos conteriam o valor real.
+
+**Intervalo para proporção.** Com poucas observações ou taxa perto de 0 ou 100%, use o de **Wilson**. Vai aparecer na sua tese: 0 ataques bem-sucedidos em 30 testes **não** prova risco zero. Regra dos três: o limite superior fica perto de 3/n, ou 10%.
+
+**Teste de hipótese**
+1. H₀: não há diferença. H₁: há.
+2. Escolha α, em geral 0,05, **antes** de olhar.
+3. Calcule o valor-p.
+4. p < α: rejeita H₀.
+
+**Valor-p** é a chance de ver um resultado tão extremo ou mais, **se H₀ fosse verdade**. Não é a chance de H₀ ser verdade.
+
+**Erros.** Tipo I: alarme falso. Tipo II: deixar passar. Poder = 1 − chance do tipo II.
+
+**Muitos testes, muito acaso.** 20 testes com α = 0,05: em média, 1 falso positivo se nada for real. Corrija com Bonferroni ou Holm.
+
+**Relate também o tamanho do efeito.** Significativo não é o mesmo que importante.
+
+**Erros comuns:** "não rejeitei H₀" lido como "provei H₀"; testar até dar p < 0,05; amostra enviesada, que nem tamanho grande salva.
+
+**Exemplo resolvido: intervalo de confiança.** 100 pessoas, média 72, desvio 10. Erro padrão 10/√100 = 1. IC 95%: 72 ± 1,96 = de 70,04 a 73,96. Com 400 pessoas, o erro cairia para 0,5.
+
+**Exemplo resolvido: teste para moeda.** 100 lançamentos, 60 caras. H₀: p = 0,5. Desvio: √(100 · 0,25) = 5. z = (60 − 50)/5 = 2. p bilateral ≈ 0,046 pela normal. No cálculo exato com a binomial, p ≈ 0,057. Perto do corte, a aproximação importa: use a conta exata quando puder.
+
+**Exemplo resolvido: Poisson.** Um servidor recebe em média 3 alertas por hora. Chance de nenhum: e⁻³ ≈ 5%. De 8 ou mais: cerca de 1,2%. Se acontece todo dia, a média mudou.
+
+**Que teste usar?**
+
+| Pergunta | Teste |
+| --- | --- |
+| Duas médias, grupos diferentes | t de Welch |
+| Antes e depois, mesmas pessoas | t pareado |
+| Dados muito tortos ou ordinais | Mann-Whitney ou Wilcoxon |
+| Duas proporções ou tabela | qui-quadrado, ou Fisher com poucos casos |
+| Mesmos itens, dois sistemas, certo ou errado | McNemar |
+| Três ou mais médias | ANOVA |
+
+**Aprofundamento: McNemar.** Dois modelos respondem às mesmas 200 perguntas. Só importam os casos em que discordam: A certo e B errado em 25; o contrário em 10. Estatística: (25 − 10)²/35 ≈ 6,43, acima de 3,84. A diferença é significativa a 5%.
+
+**Aprofundamento: bootstrap.** Sorteie, com reposição, n itens da sua amostra; calcule a medida; repita 10.000 vezes. Os percentis 2,5 e 97,5 dão um intervalo. Serve para mediana, F1 ou qualquer coisa sem fórmula.
+\`\`\`python
+import numpy as np
+rng = np.random.default_rng(42)
+x = np.array([12, 15, 9, 22, 17, 30, 14, 11])
+b = [np.median(rng.choice(x, x.size)) for _ in range(10_000)]
+print(np.percentile(b, [2.5, 97.5]))
+\`\`\``,"B10.3":`**Planejar um experimento**
+1. Pergunta e hipótese em uma frase.
+2. Unidade: o que é uma observação independente? 30 respostas do mesmo prompt não são 30 casos.
+3. Medida principal, **uma só**.
+4. Comparação: com quê? Tenha um grupo de controle.
+5. Tamanho da amostra, calculado.
+6. Teste, nível e regras de exclusão, escritos com data.
+
+**Tamanho do efeito.** Quanto, e não só se.
+- **d de Cohen:** diferença das médias/desvio. 0,2 pequeno, 0,5 médio, 0,8 grande, como referência geral.
+- **Diferença de proporções:** 40% para 10% são **30 pontos percentuais**, e queda relativa de 75%. Diga os dois.
+- **Razão de chances:** (a/b)/(c/d). Não é o mesmo que risco relativo quando o evento é comum.
+
+**Quantos casos?** Para comparar duas médias com poder de 80% e α de 5%, cada grupo precisa de cerca de 16/d². Com d = 0,5: 64. Com d = 0,2: 400. Metade do efeito, quatro vezes a amostra.
+
+Para estimar uma proporção com margem e: n ≈ 1,96² · p(1 − p)/e². No pior caso, p = 0,5: margem de 5 pontos pede 385; de 10 pontos, 97.
+
+**Intervalo de Wilson.** Bom com poucos casos e taxas extremas:
+\`\`\`python
+from math import sqrt
+def wilson(k, n, z=1.96):
+    p = k / n
+    d = 1 + z*z/n
+    centro = (p + z*z/(2*n)) / d
+    meia = z * sqrt(p*(1-p)/n + z*z/(4*n*n)) / d
+    return centro - meia, centro + meia
+print(wilson(0, 30))     # cerca de 0 a 0,114
+print(wilson(27, 30))    # cerca de 0,744 a 0,965
+\`\`\`
+Zero em 30 ainda permite até 11%. Relate sempre assim.
+
+**Regressão para explicar.** y = b₀ + b₁x₁ + b₂x₂. b₁ é o efeito de x₁ com x₂ fixo. Confira os resíduos: sem padrão, com espalhamento parecido. Na logística, exp(b) é a razão de chances. Atributos muito parecidos entre si inflam a incerteza (VIF alto).
+
+**Variável de confusão, mediadora e colisora**
+- **Confusão:** causa as duas. Controle.
+- **Mediadora:** está no caminho do efeito. Controlar esconde parte dele.
+- **Colisora:** é causada pelas duas. Controlar **cria** uma relação falsa. Exemplo: entre pessoas contratadas por talento ou simpatia, os dois parecem opostos, mesmo sem relação na população.
+
+Desenhe as setas antes de escolher o que entra no modelo.
+
+**Bayes na prática.** Começa com uma crença (a priori), junta os dados e chega à posterior. Para proporções: priori Beta(1, 1), k sucessos em n → Beta(1 + k, 1 + n − k). 3 em 10: média (1 + 3)/(2 + 10) = 1/3. O intervalo de credibilidade diz o que muita gente acha que o de confiança diz: há 95% de chance de o valor estar ali, dados o modelo e a priori.
+
+**Concordância entre avaliadores: kappa.** Duas pessoas concordam em 80%, mas 60% seria por acaso: κ = (0,8 − 0,6)/(1 − 0,6) = 0,5. Moderado. Use ao rotular dados ou ao comparar um modelo juiz com pessoas.
+
+**Muitas comparações.** Holm: ordene os p; compare o menor com α/m, o seguinte com α/(m − 1), e pare no primeiro que falhar. Mais forte que Bonferroni e igualmente seguro. Para muitas hipóteses de exploração, controle a taxa de descobertas falsas (Benjamini-Hochberg).
+
+**Práticas que enganam**
+- Parar de coletar quando p < 0,05
+- Testar dez medidas e relatar uma
+- Escrever a hipótese depois do resultado
+- Excluir dados "estranhos" sem regra anterior
+
+Antídoto: plano registrado antes, tudo relatado e código e dados abertos.
+
+**Modelo de frase para o texto.** "A defesa reduziu a taxa de sucesso de 40% (12/30) para 10% (3/30), diferença de 30 pontos percentuais (IC 95%: …; teste exato de Fisher, p = …)." Números crus, efeito, incerteza e só então o p.
+
+**Erros comuns:** tratar repetições como casos independentes; relatar só o p; dizer "não há diferença" quando faltou amostra.`};export{a as default};

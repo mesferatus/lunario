@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a3222"/><stop offset="1" stop-color="#1f1610"/></linearGradient>
+    <linearGradient id="l" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#c0703f"/><stop offset="1" stop-color="#e6a87c"/></linearGradient>
+    <path id="lua" d="M29 13.500A19.500 19.500 0 1 0 50.500 35 A15.500 15.500 0 0 1 29 13.500Z" stroke-width="3.500" stroke-linejoin="round"/>
+    <path id="est" d="M43.500 13Q44.820 19.680 51.500 21 44.820 22.320 43.500 29 42.180 22.320 35.500 21 42.180 19.680 43.500 13Z" stroke-width="3" stroke-linejoin="round"/>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#b)"/>
+  <g fill="#000" stroke="#000" opacity=".22" transform="translate(2.500 3)"><use href="#lua"/><use href="#est"/></g>
+  <use href="#lua" fill="url(#l)" stroke="url(#l)"/>
+  <use href="#est" fill="#f1dabf" stroke="#f1dabf"/>
+</svg>
