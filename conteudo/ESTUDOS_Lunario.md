@@ -181,6 +181,186 @@ Consequência: ax + by = c tem solução inteira só se o MDC(a, b) divide c. Po
 
 **Exercícios:** (1) MDC e MMC de 84 e 126. [42 e 252] (2) Dois ônibus saem juntos e voltam a cada 12 e 18 min. Quando coincidem? [36 min] (3) Quantos zeros há no fim de 50!? [12. São 50/5 = 10 mais 50/25 = 2.] (4) Quantos divisores positivos tem 360? [24. 360 = 2³ · 3² · 5, e 4 · 3 · 2 = 24.] (5) Qual o algarismo das unidades de 3¹⁰⁰? [1. O ciclo é 3, 9, 7, 1 e 100 é múltiplo de 4.] (6) Um terreno de 84 m por 126 m será dividido em quadrados iguais, os maiores possíveis. Quantos quadrados? [6. O lado é o MDC, 42; ficam 2 por 3 quadrados.] (7) Qual a soma dos divisores positivos de 28? [56. (1 + 2 + 4)(1 + 7) = 7 · 8. Tirando o próprio 28, sobra 28: ele é um número perfeito.] (8) Qual o menor número maior que 3 que deixa resto 3 na divisão por 8, 10 e 12? [123. MMC(8, 10, 12) = 120, mais 3.]
 
+#### 1.3 Razão, porcentagem e taxas
+▶ 8Ff4LWwucEU · k9X62d98bgA · Hzngjhx1eRM · rkdI_7yvlI8
+**Essencial.** Torneiras, trabalho em conjunto, encontros e porcentagem aparecem em várias provas antigas e são os pontos mais rápidos de garantir.
+
+**Anotação completa**
+
+**Em uma frase:** taxa é quanto se faz por unidade de tempo, e taxas se somam; tempos, não.
+
+**Razão e proporção.** Razão é uma divisão que compara: 3 para 5 é 3/5. Se a/b = c/d, então ad = bc e também (a + c)/(b + d) = a/b. Dividir 80 na razão 3 : 5: são 8 partes de 10, então 30 e 50.
+
+**Direta e inversa**
+- Direta: y = kx. Dobrou um, dobrou o outro.
+- Inversa: xy = k. Dobrou um, o outro cai à metade.
+
+**Regra de três composta sem decorar setas.** Descubra o trabalho de **uma pessoa em uma hora**. 4 pessoas montam 60 caixas em 5 h. Cada uma monta 60/(4 · 5) = 3 por hora. Quantas horas para 6 pessoas montarem 90? 90/(6 · 3) = 5 h.
+
+**Trabalho em conjunto.** Se A faz sozinha em a horas, a taxa é 1/a por hora. Juntos: 1/a + 1/b = 1/t, então t = ab/(a + b). A em 6 h e B em 3 h: t = 18/9 = 2 h. O tempo junto é sempre menor que o menor dos dois.
+
+**Tanques: entrada soma, saída subtrai.** Uma torneira enche em 4 h e um ralo esvazia em 6 h: 1/4 − 1/6 = 1/12. Enche em 12 h.
+
+**Exemplo resolvido: a vazão escondida.** Com o ralo aberto e a torneira aberta, um tanque cheio esvazia em 20 h. Com o ralo fechado, a torneira enche em 30 h. Em quanto tempo o ralo esvazia o tanque com a torneira fechada? Ralo − 1/30 = 1/20, ralo = 1/12. Resposta: 12 h. Escreva cada frase do enunciado como uma equação de taxas.
+
+**Porcentagem é multiplicação**
+- Aumentar 20%: vezes 1,2. Diminuir 20%: vezes 0,8.
+- Em sequência, multiplique: 1,2 · 0,8 = 0,96, uma **queda** de 4%.
+- Voltar ao preço antes de um aumento de 25%: divida por 1,25, isto é, uma queda de 20%.
+- "A é 1/3 maior que B": A = (4/3)B, e B é 1/4 **menor** que A. A base mudou.
+
+**Encontros**
+- Sentidos opostos: as velocidades somam. Distância 30 km, 7 e 8 km/h: encontro em 2 h.
+- Mesmo sentido: subtraem.
+- Velocidade média de ida a 40 e volta a 60 km/h pela mesma estrada: 2 · 40 · 60/100 = 48, e não 50, porque se passa mais tempo devagar.
+
+**Misturas.** Conte a substância pura. 10 L a 20% com 5 L a 50%: 2 + 2,5 = 4,5 L em 15 L, 30%.
+
+**Aprofundamento: juros compostos e taxa equivalente.** 2% ao mês dá 1,02¹² ≈ 1,268 no ano: 26,8%, não 24%.
+
+**Erros comuns**
+- Somar tempos em vez de taxas.
+- Somar porcentagens sucessivas.
+- Calcular a porcentagem sobre a base errada. Pergunte sempre: por cento **de quê**?
+
+**Truque:** invente um total fácil. Porcentagem? Suponha 100. Trabalho em 6 h e 4 h? Suponha 12 tarefas: 2 por hora e 3 por hora.
+
+**Cartões**
+- A faz em a horas e B em b horas. Juntas? → ab/(a + b)
+- Subiu 20% e caiu 20%: resultado? → queda de 4%
+- Ida a 40 e volta a 60: média? → 48 km/h
+- A é 1/4 maior que B; B é quanto menor que A? → 1/5
+- Tempos de trabalho se somam? → não, as taxas se somam
+
+**Exercícios:** (1) Ana pinta uma sala em 6 h e, com Bia, leva 4 h. Quanto Bia leva sozinha? [12 h. 1/4 − 1/6 = 1/12.] (2) Um preço sobe 25% e depois cai 10%. Qual a variação total? [Alta de 12,5%. 1,25 · 0,9 = 1,125.] (3) 5 máquinas fazem 200 peças em 4 h. Quantas máquinas fazem 450 peças em 5 h? [9. Cada uma faz 10 por hora; 450/(5 · 10).] (4) Duas pessoas a 27 km uma da outra andam ao encontro, a 4 e 5 km/h. Quanto anda a mais rápida? [15 km. O encontro é em 3 h.] (5) Em uma votação, X teve 20% a mais que Y, e juntos somam 5.500 votos. Quantos teve X? [3.000. Y + 1,2Y = 5.500, Y = 2.500.] (6) Quantos litros de água juntar a 6 L de uma solução a 40% para chegar a 15%? [10 L. Há 2,4 L puros; 2,4/0,15 = 16 L no total.] (7) Um tanque enche em 3 h pela torneira A e em 5 h pela B. Com as duas e um ralo que o esvazia em 15 h, em quanto tempo enche? [15/7 h, cerca de 2 h 9 min. 1/3 + 1/5 − 1/15 = 7/15.]
+
+#### 1.4 Congruências e inteiros
+▶ X-Rv344XtX4 · eYzxLl9pc-8 · 6WdFuJn4ENY · HEnCsd2SoVM
+**Aprofundamento.** Faça depois do 1.2. Questões de inteiros e dígitos aparecem de vez em quando na prova.
+
+**Anotação completa**
+
+**Em uma frase:** para saber o resto de uma conta enorme, faça a conta só com os restos.
+
+**Definição.** a ≡ b (mod m) quando m divide a − b. É um relógio: em um relógio de 12, 15 ≡ 3.
+
+**O que pode fazer**
+- Somar, subtrair e multiplicar dos dois lados.
+- Elevar dos dois lados à mesma potência.
+- Dividir por c **só** se c e m são primos entre si. 6 ≡ 2 (mod 4), mas 3 e 1 não são congruentes mod 4.
+
+**Potências grandes.** Ache uma potência que dê 1 ou −1. Resto de 2¹⁰⁰ por 7: 2³ = 8 ≡ 1, e 100 = 3 · 33 + 1, então 2¹⁰⁰ ≡ 2. Resto de 3⁴⁰ por 10: 3² ≡ −1, então 3⁴⁰ = (3²)²⁰ ≡ 1.
+
+**Pequeno teorema de Fermat.** Se p é primo e não divide a, então aᵖ⁻¹ ≡ 1 (mod p). Para 5¹⁰⁰ mod 11: 5¹⁰ ≡ 1, resto 1.
+
+**De onde vêm os critérios.** 10 ≡ 1 (mod 9), então todo número é congruente à soma dos algarismos. 10 ≡ −1 (mod 11), então vale a soma alternada.
+
+**Números e algarismos.** Um número de dois algarismos ab vale 10a + b. Invertido, 10b + a. A diferença é 9(a − b), sempre múltipla de 9, e a soma é 11(a + b).
+
+Exemplo: quantos números de dois algarismos **não nulos** aumentam 27 quando invertidos? 9(b − a) = 27, b − a = 3: de 14 a 69, seis números.
+
+**Expressão que é sempre inteira.** Três jeitos de provar:
+1. **Consecutivos.** n(n + 1) é par; n(n + 1)(n + 2) é múltiplo de 6. Então (n³ − n)/6 é sempre inteiro.
+2. **Combinação.** C(n, k) é inteiro, logo produto de k consecutivos é múltiplo de k!.
+3. **Restos.** Teste n ≡ 0, 1, …, m − 1. n² só deixa resto 0 ou 1 por 3 e por 4.
+
+Para mostrar que **não** é sempre inteira, basta um contraexemplo. Teste n = 1, 2, 3.
+
+**Equações com inteiros.** Fatore, use restos ou limite o tamanho.
+- 1/x + 1/y = 1/6 em positivos: (x − 6)(y − 6) = 36, e 36 tem 9 divisores: 9 pares.
+- x² + y² = 2027 não tem solução: 2027 deixa resto 3 por 4, e soma de dois quadrados só deixa 0, 1 ou 2.
+
+**Aprofundamento: teorema chinês dos restos.** n deixa resto 2 por 3 e resto 3 por 5. Liste os de resto 3 por 5: 3, 8, 13… O 8 deixa 2 por 3. As soluções são 8, 23, 38…, de 15 em 15.
+
+**Erros comuns:** dividir congruência sem olhar o MDC; usar Fermat com módulo que não é primo; testar poucos casos e chamar de prova.
+
+**Cuidado com contraexemplo:** n² + n + 41 é primo para n de 0 a 39 e falha em 40. Padrão não é demonstração.
+
+**Cartões**
+- a ≡ b (mod m) quer dizer? → m divide a − b
+- Fermat? → aᵖ⁻¹ ≡ 1 (mod p), com p primo que não divide a
+- Restos possíveis de um quadrado por 4? → 0 e 1
+- Número ab menos o invertido? → 9(a − b)
+- Produto de 3 inteiros consecutivos é múltiplo de quê? → 6
+
+**Exercícios:** (1) Resto de 2¹⁰⁰ por 5. [1. 2⁴ ≡ 1 e 100 é múltiplo de 4.] (2) Resto de 3¹⁰⁰ por 13. [3. 3³ = 27 ≡ 1 e 100 = 3 · 33 + 1.] (3) Quantos pares de inteiros positivos resolvem 1/x + 1/y = 1/4? [5. (x − 4)(y − 4) = 16.] (4) A soma de um número de dois algarismos com o invertido é 132. Quanto vale a soma dos algarismos? [12. 11(a + b) = 132.] (5) (n⁵ − n)/5 é inteiro para todo n natural? [Sim, por Fermat com p = 5; se 5 divide n, também.] (6) Menor inteiro positivo com resto 1 por 4 e resto 5 por 7. [5. Confere: 5 = 4 + 1 e 5 < 7.] (7) Se n é ímpar, qual o resto de n² por 8? [1. n = 2k + 1 dá 4k(k + 1) + 1, e k(k + 1) é par.]
+
+#### 1.5 Suficiência de dados e lógica
+▶ omqeqa8sK2I · BqQOo-YWjus
+➕ YiWuhYILRjk
+**Essencial.** Algumas provas antigas trazem questões que perguntam se os dados bastam, e não o resultado. O formato é o mesmo do GMAT.
+
+**Anotação completa**
+
+**Em uma frase:** a pergunta não é "quanto dá?", e sim "dá para saber?".
+
+**O formato.** Uma pergunta e duas informações, I e II. As opções costumam ser:
+- só I basta
+- só II basta
+- as duas juntas bastam, mas nenhuma sozinha
+- cada uma sozinha basta
+- nem as duas juntas bastam
+
+**Roteiro**
+1. Reescreva a pergunta do jeito mais simples. "Quanto vale (x² − y²)/(x − y)?" vira "quanto vale x + y?".
+2. Teste **I sozinha**, esquecendo II.
+3. Teste **II sozinha**, esquecendo I. É aqui que quase todo mundo erra, porque leva I na cabeça.
+4. Só se as duas falharem, junte.
+
+**O que é "bastar"?** A resposta precisa ser **única**. Para perguntas de sim ou não, "com certeza não" também basta. O que não basta é "depende".
+
+**Como mostrar que não basta.** Ache dois exemplos que respeitam a informação e dão respostas diferentes. Teste 0, 1, negativos e frações: o enunciado não disse "inteiro" nem "positivo"?
+
+**Exemplo resolvido 1.** Quanto vale x? I: x² = 9. II: x³ = −27.
+- I dá 3 ou −3: não basta.
+- II dá −3: basta.
+- Resposta: só II.
+
+**Exemplo resolvido 2.** x é positivo? I: x² > x. II: x > −1.
+- I: x < 0 ou x > 1. Não basta.
+- II: não basta.
+- Juntas: −1 < x < 0 ou x > 1. Ainda depende. Nem juntas.
+
+**Exemplo resolvido 3.** Quanto vale x + y? I: 2x + 2y = 10. II: x − y = 1.
+- I: x + y = 5. Basta, mesmo sem saber x e y.
+- II: não basta.
+- Resposta: só I. Contar equações e incógnitas teria enganado.
+
+**Armadilhas clássicas**
+
+| Armadilha | Exemplo |
+| --- | --- |
+| Duas equações que são a mesma | x + y = 3 e 2x + 2y = 6 |
+| Uma equação que basta por serem inteiros | 5x + 7y = 24 em naturais: só (2, 2) |
+| Quadrado esconde o sinal | x² = 16 |
+| Figura fora de escala | não meça, use só o que está escrito |
+| Dado repetido | a informação II já saía da I |
+
+**Geometria.** Pergunte: a figura ainda pode se mexer? Triângulo com dois lados pode abrir e fechar, então não está determinado. Com três lados, com dois lados e o ângulo entre eles, ou com dois ângulos e um lado, está travado. Semelhança dá razões, nunca tamanhos: precisa de ao menos um comprimento.
+
+**Lógica que ajuda**
+- "Se P, então Q" equivale a "se não Q, então não P".
+- A negação de "todos" é "existe um que não". A de "existe" é "nenhum".
+- A negação de "P e Q" é "não P ou não Q".
+- "P só se Q" é P → Q. "P se Q" é Q → P.
+- **Suficiente:** garante. **Necessário:** sem ele não acontece. Ser múltiplo de 6 é suficiente para ser par, mas não necessário.
+
+**Questão "marque a errada".** Comece pela alternativa que se testa com um número. Basta um contraexemplo.
+
+**Problemas de travessia e estratégia.** Descreva o estado (quem está em cada margem), liste os movimentos permitidos e avance sem repetir estado. É uma busca em largura, feita no papel.
+
+**Erros comuns:** resolver até o fim quando bastava saber que a resposta é única; carregar I para a análise de II; supor inteiro ou positivo sem o enunciado dizer.
+
+**Cartões**
+- Primeira coisa a fazer? → simplificar a pergunta
+- "Com certeza não" conta como suficiente? → sim
+- Como provar que não basta? → dois exemplos com respostas diferentes
+- Negação de "todos passaram"? → alguém não passou
+- P suficiente para Q: qual seta? → P → Q
+- Semelhança sozinha dá comprimento? → não, só razões
+
+**Exercícios:** (1) Quanto vale x? I: x² − 5x + 6 = 0. II: x > 2. [As duas juntas. I dá 2 ou 3; II sozinha não fixa; juntas, 3.] (2) Quanto vale x/y? I: x = 2y, com y ≠ 0. II: x + y = 9. [Só I basta. II permite várias razões.] (3) O inteiro n é par? I: n² é par. II: 3n é par. [Cada uma basta. Nos dois casos, se n fosse ímpar, o resultado seria ímpar.] (4) Qual a área do triângulo ABC? I: AB = 5 e BC = 7. II: o ângulo B mede 30°. [As duas juntas: (1/2) · 5 · 7 · (1/2) = 35/4.] (5) a > b? I: a² > b². II: a > 0. [As duas juntas. Com a > 0 e a² > b², a > |b| ≥ b. Sozinhas, não.] (6) Qual o preço de uma caneta? I: 2 canetas e 3 lápis custam R$ 12. II: 4 canetas e 6 lápis custam R$ 24. [Nem juntas: é a mesma equação.] (7) Escreva a negação de "se chove, então levo guarda-chuva". [Chove e não levo guarda-chuva.]
+
 ### Módulo 2. Álgebra (18/01)
 
 #### 2.1 Potências, raízes, produtos notáveis e fatoração
@@ -382,6 +562,60 @@ Exemplo: mínimo de 4x + 9/x, com x > 0. As parcelas têm produto 36, então a s
 
 **Exercícios:** (1) x² − 5x + 6 ≤ 0. [2 ≤ x ≤ 3] (2) (x−1)/(x+2) ≥ 0. [x < −2 ou x ≥ 1] (3) Para que valores de k a expressão x² + kx + 9 é positiva para todo x real? [−6 < k < 6, de k² − 36 < 0.] (4) Mínimo de x + 16/x para x > 0. [8, em x = 4.] (5) Quantos inteiros satisfazem (x − 3)/(x + 4) ≤ 0? [7. São −3, −2, −1, 0, 1, 2 e 3; o −4 fica fora.] (6) Resolva √(x − 1) < 3 − x. [1 ≤ x < 2. Condições x ≥ 1 e x < 3; elevando, x² − 7x + 10 > 0.] (7) Resolva |x − 2| < |x + 4|. [x > −1: mais perto de 2 que de −4.] (8) Resolva (x + 1)(x − 2)² ≤ 0. [x ≤ −1 ou x = 2. O quadrado zera em 2, e isso também satisfaz.]
 
+#### 2.4 Sistemas não lineares e radicais duplos
+▶ nzRxQ5KDhos · 6bnrHTaViwo · f51CDxEAlRg
+➕ paq1ps3QgD0
+**Essencial.** Contar soluções reais de um sistema e simplificar raiz dentro de raiz são pedidos frequentes nas provas antigas.
+
+**Anotação completa**
+
+**Em uma frase:** em sistema simétrico, troque x e y por soma e produto; em raiz dentro de raiz, procure um quadrado perfeito.
+
+**Soma e produto.** Se as equações não mudam ao trocar x por y, faça s = x + y e p = xy.
+- x² + y² = s² − 2p
+- x³ + y³ = s³ − 3ps
+- x² − xy + y² = s² − 3p
+
+Depois, x e y são raízes de t² − st + p = 0, e só são reais se s² ≥ 4p.
+
+**Exemplo resolvido 1.** x² + y² = 13 e xy = 6. s² = 13 + 12 = 25, s = ±5. Com s = 5: 2 e 3. Com s = −5: −2 e −3. São **4** soluções como pares ordenados: (2, 3), (3, 2), (−2, −3), (−3, −2).
+
+**Exemplo resolvido 2.** x³ + y³ = 28 e x + y = 4. 64 − 12p = 28, p = 3: {1, 3}. Duas soluções.
+
+**Exemplo resolvido 3, dividindo.** x² − y² = 15 e x − y = 3. Divida: x + y = 5, x = 4 e y = 1. Só divida depois de conferir que o divisor não é zero.
+
+**Homogêneas.** x² + xy = 6 e y² + xy = 3. Some: (x + y)² = 9. Divida: x/y = 2. Então x = 2, y = 1, ou x = −2, y = −1.
+
+**Contar sem resolver.** Desenhe. Reta e circunferência: 0, 1 ou 2 pontos. Duas parábolas: até 4. O pedido costuma ser só o **número** de soluções reais.
+
+**Frações.** 1/x + 1/y = 5/6 e x + y = 5: (x + y)/xy = 5/6, xy = 6: {2, 3}.
+
+**Raiz dupla.** Procure √(A + 2√B) = √m + √n, com m + n = A e mn = B.
+- √(7 + 2√10): soma 7 e produto 10: √5 + √2.
+- √(11 − 6√2): 6√2 = 2√18; soma 11, produto 18: 9 e 2. Resultado 3 − √2, com o maior na frente, porque raiz não é negativa.
+- √(4 + √7): force o 2: √((8 + 2√7)/2) = (√7 + 1)/√2.
+
+Fórmula geral: √(A ± √B) = √((A + C)/2) ± √((A − C)/2), com C = √(A² − B). Só simplifica se C for racional.
+
+**Somar dois radicais conjugados.** E = √(7 + 2√10) − √(7 − 2√10). Eleve ao quadrado: 14 − 2√(49 − 40) = 8, E = 2√2. Confere: (√5 + √2) − (√5 − √2).
+
+**Raiz infinita.** x = √(2 + √(2 + …)): x² = 2 + x, x = 2. Só a positiva serve.
+
+**Aprofundamento: cúbica dentro de cúbica.** x = ³√(2 + √5) + ³√(2 − √5). Eleve ao cubo: x³ = 4 + 3 · ³√(4 − 5) · x = 4 − 3x. x³ + 3x − 4 = 0, x = 1. Números feios podem somar um inteiro.
+
+**Erros comuns:** contar {2, 3} como uma solução quando pedem pares ordenados; esquecer s = −5; escrever √(3 − 2√2) = 1 − √2, que é negativo. O certo é √2 − 1.
+
+**Truque:** antes de tudo, teste números pequenos. Muitos sistemas de prova têm solução inteira visível, e o trabalho é provar que não há outra.
+
+**Cartões**
+- x² + y² com s e p? → s² − 2p
+- Condição para x e y serem reais? → s² ≥ 4p
+- √(7 + 2√10)? → √5 + √2
+- √(3 − 2√2)? → √2 − 1
+- √(2 + √(2 + …))? → 2
+
+**Exercícios:** (1) Quantas soluções reais (pares ordenados) tem x + y = 7 e xy = 12? [2: (3, 4) e (4, 3).] (2) Quantas soluções reais tem x² + y² = 10 e xy = 3? [4: (1, 3), (3, 1) e as duas com sinais trocados.] (3) Simplifique √(9 + 4√5). [2 + √5. Soma 9 e produto 20: 4 e 5.] (4) Calcule √(8 + 2√15) − √(8 − 2√15). [2√3. São √5 + √3 e √5 − √3.] (5) Quantos pontos em comum têm y = x² e x² + y² = 2? [2: (1, 1) e (−1, 1). y² + y − 2 = 0 e só y = 1 serve.] (6) x³ − y³ = 26 e x − y = 2. Ache xy. [3. 26 = 2(x² + xy + y²) = 2(4 + 3xy).] (7) Calcule √(6 + √(6 + √(6 + …))). [3. x² = 6 + x.]
+
 ### Módulo 3. Exponenciais e logaritmos (25/01)
 
 #### 3.1 Exponencial
@@ -508,6 +742,62 @@ Soluções: −3, 1 e 3.
 - Soluções de log₂ x² = 6? → 8 e −8
 
 **Exercícios:** (1) log₂x + log₂(x−2) = 3. [4] (2) log na base 1/2 de (x−1) > 1. [1 < x < 3/2] (3) Calcule log₃ 4 · log₄ 5 · log₅ 9. [2. A cadeia dá log₃ 9.] (4) Resolva log₃ x + log₉ x = 3. [9. (3/2) log₃ x = 3.] (5) Se log 2 = a e log 3 = b, escreva log 45 em função de a e b. [2b + 1 − a. 45 = 9 · 5 e log 5 = 1 − a.] (6) Resolva (log₂ x)² − 3 log₂ x + 2 = 0. [2 e 4.] (7) Resolva log₂(x + 1) + log₂(x − 1) = 3. [3. x² − 1 = 8, com x > 1.] (8) Quantos algarismos tem 3⁵⁰? Use log 3 = 0,4771. [24. 50 · 0,4771 = 23,855.]
+
+#### 3.3 Funções hiperbólicas
+▶ znVGKikWlJg · 7pEoZRVqTaE · a4qXUOsQd6A
+**Aprofundamento.** Caíram em prova antiga como lista de identidades para julgar. Basta saber as definições e testar.
+
+**Anotação completa**
+
+**Em uma frase:** são o seno e o cosseno feitos com exponenciais, com quase as mesmas fórmulas e alguns sinais trocados.
+
+**Definições**
+- senh x = (eˣ − e^(−x))/2
+- cosh x = (eˣ + e^(−x))/2
+- tgh x = senh x/cosh x
+
+Valores: senh 0 = 0 e cosh 0 = 1. Somando, cosh x + senh x = eˣ; subtraindo, cosh x − senh x = e^(−x).
+
+**A identidade principal.** cosh²x − senh²x = 1. Prova: é (cosh x + senh x)(cosh x − senh x) = eˣ · e^(−x) = 1. Por isso (cosh t, senh t) anda na hipérbole x² − y² = 1, como (cos t, sen t) anda no círculo.
+
+**Comparando**
+
+| Circular | Hiperbólica |
+| --- | --- |
+| cos² + sen² = 1 | cosh² − senh² = 1 |
+| 1 + tg² = sec² | 1 − tgh² = 1/cosh² |
+| sen 2x = 2 sen x cos x | senh 2x = 2 senh x cosh x |
+| cos 2x = cos² − sen² | cosh 2x = cosh² + senh² |
+| (sen x)' = cos x | (senh x)' = cosh x |
+| (cos x)' = −sen x | (cosh x)' = senh x, sem o menos |
+
+**Gráficos.** cosh é par, com mínimo 1: é a curva de um fio pendurado (catenária), não uma parábola. senh é ímpar e crescente. tgh é ímpar, crescente, sempre entre −1 e 1.
+
+**Inversas**
+- arsenh x = ln(x + √(x² + 1)), para todo x
+- arcosh x = ln(x + √(x² − 1)), para x ≥ 1
+- artgh x = (1/2) ln((1 + x)/(1 − x)), para |x| < 1
+
+De onde vem a primeira: y = (eˣ − e^(−x))/2 vira u² − 2yu − 1 = 0 com u = eˣ, e só serve u = y + √(y² + 1).
+
+**Exemplo resolvido 1.** cosh x = 5/4 com x > 0. senh²x = 25/16 − 1 = 9/16, senh x = 3/4. eˣ = cosh x + senh x = 2, x = ln 2.
+
+**Exemplo resolvido 2, julgar.** "senh(a + b) = senh a · cosh b + cosh a · senh b" é verdadeira. "cosh(a + b) = cosh a cosh b − senh a senh b" é falsa: o sinal é +. Teste com a = b: cosh 2a precisa ser maior que cosh²a.
+
+**Ligação com complexos.** cos(ix) = cosh x e sen(ix) = i · senh x. É por isso que as fórmulas são gêmeas e que o sinal troca quando há dois senos multiplicados: i² = −1.
+
+**Integrais.** ∫dx/√(x² + 1) = ln(x + √(x² + 1)) + C. ∫senh x dx = cosh x + C.
+
+**Erros comuns:** pôr menos na derivada do cosh; achar que cosh varia entre −1 e 1; ler senh² + cosh² como 1.
+
+**Cartões**
+- cosh²x − senh²x? → 1
+- cosh x + senh x? → eˣ
+- Derivada de cosh x? → senh x
+- Menor valor de cosh x? → 1
+- tgh x fica entre? → −1 e 1
+
+**Exercícios:** (1) Calcule senh(ln 3). [4/3. (3 − 1/3)/2.] (2) Se senh x = 3/4, quanto vale cosh x? E x? [5/4 e ln 2.] (3) Derive ln(cosh x). [tgh x.] (4) Escreva cosh²x em função de cosh 2x. [(cosh 2x + 1)/2.] (5) Verdadeiro ou falso: 1 + tgh²x = 1/cosh²x. [Falso. O certo é 1 − tgh²x.] (6) Resolva cosh x = 2. [x = ln(2 + √3) ou x = −ln(2 + √3), porque cosh é par.]
 
 ### Módulo 4. Funções (01/02)
 
@@ -1014,6 +1304,65 @@ Todas saem de aplicar a lei dos cossenos nos dois triângulos formados: os ângu
 
 **Exercícios:** (1) Lados 5 e 7 com ângulo de 60° entre eles. Terceiro lado? [√39] (2) Área do triângulo de lados 5, 6 e 7. [6√6. p = 9 e √(9 · 4 · 3 · 2) = √216.] (3) Num triângulo, b = 4, c = 6 e a área é 6√3. Quais os valores possíveis do ângulo A? [60° ou 120°. sen A = √3/2.] (4) Lados 7, 8 e 9. Quanto mede a mediana relativa ao lado 8? [7. (2 · 49 + 2 · 81 − 64)/4 = 49.] (5) Um lado mede 10 e está oposto a 45°. Outro ângulo mede 30°. Quanto mede o lado oposto a ele? [5√2. 10 · (1/2)/(√2/2).] (6) No triângulo de lados 13, 14 e 15, qual a altura relativa ao lado 14? [12. 2 · 84/14.] (7) O triângulo de lados 6, 8 e 11 é acutângulo, retângulo ou obtusângulo? [Obtusângulo: 121 > 100.]
 
+#### 5.5 Funções trigonométricas inversas
+▶ TzNt1UaIOoQ · uOin0zvjrPc · BT3pJZ5auLc
+➕ 0n7mKZhO0Uw
+**Essencial.** Já caíram para julgar qual afirmação é falsa, incluindo derivadas.
+
+**Anotação completa**
+
+**Em uma frase:** arcsen responde "que ângulo tem este seno?", e, como há infinitos, combinou-se uma faixa única de resposta.
+
+**As faixas**
+
+| Função | Entrada | Resposta |
+| --- | --- | --- |
+| arcsen x | −1 ≤ x ≤ 1 | −π/2 a π/2 |
+| arccos x | −1 ≤ x ≤ 1 | 0 a π |
+| arctg x | todo real | entre −π/2 e π/2, sem os extremos |
+
+A faixa existe para a função ser injetora. O cosseno não usa −π/2 a π/2 porque ali ele repete valores.
+
+**Ida e volta**
+- sen(arcsen x) = x, sempre que x está entre −1 e 1.
+- arcsen(sen θ) = θ **só** se θ está entre −π/2 e π/2.
+
+arcsen(sen 2π/3) = π/3. arccos(cos 4π/3) = 2π/3. arctg(tg 3π/4) = −π/4. Regra prática: ache o ângulo **dentro da faixa** com o mesmo valor.
+
+**Relações úteis**
+- arcsen x + arccos x = π/2
+- arcsen(−x) = −arcsen x e arctg(−x) = −arctg x (ímpares)
+- arccos(−x) = π − arccos x (não é par nem ímpar)
+- arctg x + arctg(1/x) = π/2 para x > 0 e −π/2 para x < 0
+
+**Compor com triângulo.** cos(arcsen x): desenhe um triângulo com cateto oposto x e hipotenusa 1. O outro cateto é √(1 − x²). Então cos(arcsen x) = √(1 − x²). Do mesmo jeito, sen(arctg x) = x/√(1 + x²).
+
+**Somar arcos-tangente.** arctg a + arctg b tem tangente (a + b)/(1 − ab). Se ab < 1, a soma é arctg((a + b)/(1 − ab)). Se ab > 1 com a e b positivos, some π.
+- arctg(1/2) + arctg(1/3) = π/4
+- arctg 1 + arctg 2 + arctg 3 = π
+
+**Exemplo resolvido.** sen(2 arctg 3): seja θ = arctg 3. sen 2θ = 2 tg θ/(1 + tg²θ) = 6/10 = 3/5.
+
+**Derivadas**
+- (arcsen x)' = 1/√(1 − x²)
+- (arccos x)' = −1/√(1 − x²)
+- (arctg x)' = 1/(1 + x²)
+
+Por quê: y = arcsen x dá sen y = x, cos y · y' = 1 e y' = 1/cos y = 1/√(1 − x²). A derivada de arcsen x + arccos x é 0, o que confirma que a soma é constante.
+
+**Gráficos.** arcsen é crescente e termina "em pé" nas pontas, com tangente vertical. arccos é decrescente. arctg tem assíntotas horizontais y = ±π/2.
+
+**Erros comuns:** ler sen⁻¹x como 1/sen x; responder 5π/6 para arcsen(1/2); esquecer o π na soma de arcos-tangente.
+
+**Cartões**
+- Faixa do arccos? → de 0 a π
+- arcsen x + arccos x? → π/2
+- arcsen(sen 2π/3)? → π/3
+- cos(arcsen x)? → √(1 − x²)
+- arctg x quando x → ∞? → π/2
+
+**Exercícios:** (1) arccos(−1/2). [2π/3.] (2) arcsen(sen 7π/6). [−π/6.] (3) tg(arccos(3/5)). [4/3. Triângulo 3-4-5.] (4) cos(2 arcsen(1/3)). [7/9. 1 − 2 · (1/9).] (5) arctg 2 + arctg 3. [3π/4. A tangente da soma é −1 e a soma passa de π/2.] (6) Derive arctg(2x). [2/(1 + 4x²).] (7) Domínio de arcsen(2x − 1). [0 ≤ x ≤ 1.]
+
 ### Módulo 6. Geometria plana e espacial (15/02)
 
 #### 6.1 Triângulos e semelhança
@@ -1238,6 +1587,78 @@ Se são tangentes por fora, d = R + r, e a externa vira 2√(Rr). Para provar, t
 
 **Exercícios:** (1) Volume do cone com r = 3 e geratriz 5. [12π] (2) Volume da esfera inscrita num cubo de aresta 6. [36π] (3) Raio da esfera circunscrita a uma caixa 2 × 3 × 6. [7/2. A diagonal é √49 = 7.] (4) Uma esfera de raio 3 é derretida e vira cones de raio 1 e altura 3. Quantos? [36. 36π dividido por π.] (5) Um tronco de cone tem raios 2 e 4 e altura 3. Qual o volume? [28π. π · 3/3 · (16 + 4 + 8).] (6) Um setor de 120° e raio 9 vira um cone. Qual o raio da base e a altura? [3 e 6√2. O arco mede 6π; altura √(81 − 9).] (7) Uma pirâmide quadrada tem todas as arestas iguais a 2. Qual o volume? [4√2/3. A meia diagonal da base é √2, altura √(4 − 2) = √2.] (8) Um plano corta uma esfera de raio 5 a 3 do centro. Qual a área da seção? [16π.]
 
+#### 6.4 Poliedros regulares, planificações e cortes
+▶ 8E_M85hLVdM · urEUESb2dN0 · O8y9VZVBmq0
+➕ 0Ek1SjAe5kI
+**Essencial.** Diagonais de poliedro, sólidos dentro do cubo e figuras para dobrar são assuntos repetidos na prova.
+
+**Anotação completa**
+
+**Em uma frase:** conte faces, arestas e vértices com cuidado, e use o cubo como régua para os outros sólidos.
+
+**Os cinco regulares**
+
+| Poliedro | Face | V | A | F | Faces por vértice |
+| --- | --- | --- | --- | --- | --- |
+| Tetraedro | triângulo | 4 | 6 | 4 | 3 |
+| Cubo | quadrado | 8 | 12 | 6 | 3 |
+| Octaedro | triângulo | 6 | 12 | 8 | 4 |
+| Dodecaedro | pentágono | 20 | 30 | 12 | 3 |
+| Icosaedro | triângulo | 12 | 30 | 20 | 5 |
+
+**Por que só cinco?** Em cada vértice, os ângulos somam menos de 360°, com pelo menos 3 faces. Triângulos (60°): 3, 4 ou 5. Quadrados: 3. Pentágonos (108°): 3. Hexágonos já dão 360° e ficam planos.
+
+**Duais.** Ligue os centros das faces: cubo ↔ octaedro, dodecaedro ↔ icosaedro, tetraedro ↔ ele mesmo. V e F trocam de lugar.
+
+**Diagonais espaciais.** Pares de vértices, menos arestas, menos diagonais das faces:
+D = C(V, 2) − A − (diagonais de todas as faces)
+- Cubo: 28 − 12 − 6 · 2 = 4.
+- Octaedro: 15 − 12 − 0 = 3.
+- Icosaedro: 66 − 30 − 0 = 36.
+- Prisma hexagonal: 66 − 18 − (2 · 9 + 6 · 2) = 18.
+
+**Contagens por incidência.** 2A = soma dos lados das faces = soma dos graus dos vértices. Um poliedro com 8 faces triangulares e 6 quadradas: 2A = 24 + 24, A = 24, F = 14, V = 12 (cuboctaedro). Soma dos ângulos de todas as faces: (V − 2) · 360°.
+
+**O cubo como régua.** Num cubo de aresta 1:
+- 4 vértices alternados formam um **tetraedro regular** de aresta √2 e volume 1/3. (São 4 cantos de volume 1/6 retirados.)
+- Os centros das faces formam um **octaedro** de aresta √2/2 e volume 1/6.
+- O corte pelos pontos médios de 6 arestas é um hexágono regular de lado √2/2 e área 3√3/4.
+- O plano por três vértices vizinhos de um canto está a √3/3 desse canto: um terço da diagonal.
+
+**Volume do tetraedro regular de aresta a, com a régua.** Ele mora num cubo de aresta a/√2. Volume: (1/3)(a/√2)³ = a³√2/12. Do octaedro: a³√2/3, quatro vezes o tetraedro.
+
+**Planificação: como imaginar dobrada**
+1. Escolha uma face para ser a base e deixe-a parada.
+2. Marque pares de arestas que vão se encontrar: elas têm o mesmo tamanho.
+3. Dobre face por face, dizendo em voz alta onde cada vértice vai parar.
+4. Conte V, A e F do sólido e confira Euler.
+
+O cubo tem 11 planificações. Duas faces opostas nunca ficam vizinhas; em linha, há uma face entre elas.
+
+**Prisma triangular de arestas 1.** Base: triângulo equilátero, área √3/4. Volume √3/4. **Pirâmide quadrada de arestas 1:** altura √2/2, volume √2/6.
+
+**Empilhar esferas.** Pirâmide de base quadrada com n por lado: 1² + 2² + … + n² = n(n + 1)(2n + 1)/6. Com base triangular: C(n + 2, 3).
+
+**Cubo pintado e cortado em n³ cubinhos**
+
+| Faces pintadas | Quantos |
+| --- | --- |
+| 3 | 8 |
+| 2 | 12(n − 2) |
+| 1 | 6(n − 2)² |
+| 0 | (n − 2)³ |
+
+**Erros comuns:** contar diagonal de face como diagonal do sólido; esquecer que cada aresta é de duas faces; achar que todo desenho com 6 quadrados fecha um cubo.
+
+**Cartões**
+- Diagonais espaciais? → C(V, 2) − A − diagonais das faces
+- Dual do cubo? → octaedro
+- Tetraedro nos vértices alternados do cubo ocupa que fração? → 1/3
+- V, A e F do dodecaedro? → 20, 30 e 12
+- Cubinhos sem tinta num cubo n × n × n? → (n − 2)³
+
+**Exercícios:** (1) Quantas diagonais espaciais tem um prisma pentagonal? [10. C(10, 2) − 15 − (2 · 5 + 5 · 2) = 45 − 35.] (2) Um poliedro convexo tem 6 faces quadrangulares e 8 triangulares. Quantos vértices tem? [12. A = 24, F = 14.] (3) Área total de um octaedro regular de aresta 2. [8√3. Oito triângulos de área √3.] (4) Volume do octaedro com vértices nos centros das faces de um cubo de aresta 6. [36. 216/6.] (5) Um cubo pintado é cortado em 125 cubinhos. Quantos têm exatamente uma face pintada? [54. 6 · 3².] (6) Quantas esferas há numa pilha de base quadrada com 5 por lado? [55.] (7) Quanto vale a soma dos ângulos de todas as faces de um poliedro convexo de 10 vértices? [2880°. 8 · 360°.]
+
 ### Módulo 7. Geometria analítica (22/02)
 
 #### 7.1 Pontos e retas
@@ -1374,6 +1795,71 @@ Só é circunferência se o lado direito for positivo. Zero dá um ponto; negati
 
 - [ ] Começar a proposta de pesquisa com o orientador (fevereiro)
 
+#### 7.3 Cônicas, vetores e pontos notáveis
+▶ ijz4i6UK6Ww · xaz2au3nILI · ZjnILSAttec
+➕ I3jB1v-41vk
+**Aprofundamento.** Os pontos notáveis do triângulo com coordenadas já caíram; as cônicas completam o assunto.
+
+**Anotação completa**
+
+**Em uma frase:** cada cônica é uma regra sobre distâncias, e completar quadrados mostra qual delas você tem.
+
+**Reconhecer.** Em Ax² + By² + Dx + Ey + F = 0:
+- A = B: circunferência
+- mesmo sinal e diferentes: elipse
+- sinais opostos: hipérbole
+- só um quadrado: parábola
+
+Pode degenerar em ponto, retas ou vazio. Complete os quadrados para ter certeza.
+
+**Elipse.** x²/a² + y²/b² = 1, a > b. Focos (±c, 0), com c² = a² − b². Soma das distâncias aos focos: 2a. Excentricidade e = c/a, entre 0 e 1. Área πab.
+
+**Hipérbole.** x²/a² − y²/b² = 1. Focos (±c, 0), com c² = a² + b². Diferença das distâncias: 2a. Assíntotas y = ±(b/a)x. e > 1.
+
+**Parábola.** y² = 4px: foco (p, 0), diretriz x = −p. Todo ponto está à mesma distância dos dois. y = ax² + bx + c também é: foco a 1/(4a) acima do vértice.
+
+**Exemplo resolvido 1.** 4x² + 9y² − 16x + 18y − 11 = 0.
+1. 4(x² − 4x) + 9(y² + 2y) = 11
+2. 4(x − 2)² + 9(y + 1)² = 11 + 16 + 9 = 36
+3. (x − 2)²/9 + (y + 1)²/4 = 1
+
+Elipse de centro (2, −1), a = 3, b = 2, c = √5.
+
+**Tangentes.** Na elipse, em (x₀, y₀): xx₀/a² + yy₀/b² = 1. A reta y = mx + n é tangente quando n² = a²m² + b².
+
+**Propriedade refletora.** Raio que sai de um foco da elipse volta pelo outro. Na parábola, raios paralelos ao eixo se juntam no foco: antena e farol.
+
+**Parâmetros.** Elipse: (a cos t, b sen t). Serve para achar máximos: em x²/9 + y²/4 = 1, o maior x + y é √(9 + 4) = √13.
+
+**Pontos notáveis com coordenadas**
+- Baricentro G: média das coordenadas.
+- Circuncentro O: interseção de duas mediatrizes.
+- Ortocentro H: interseção de duas alturas. Com O na origem, H = A + B + C.
+- **Reta de Euler:** O, G e H estão alinhados, com GH = 2 · OG.
+
+**Circunferência dos nove pontos.** Passa pelos pontos médios dos lados, pelos pés das alturas e pelos pontos médios entre H e os vértices. Centro: ponto médio de OH. Raio: R/2.
+
+**Exemplo resolvido 2.** A(0, 0), B(4, 0), C(1, 3).
+- G = (5/3, 1).
+- O está em x = 2. OA = OC: 4 + y² = 1 + (3 − y)², 6y = 6, y = 1. O = (2, 1).
+- H = 3G − 2O = (5 − 4, 3 − 2) = (1, 1).
+- Centro dos nove pontos: (3/2, 1).
+
+A relação H = 3G − 2O evita calcular alturas.
+
+**Incentro:** (aA + bB + cC)/(a + b + c), com a, b, c os lados opostos a A, B, C.
+
+**Erros comuns:** usar c² = a² + b² na elipse; ler a no denominador em vez de a²; confundir circuncentro com baricentro.
+
+**Cartões**
+- c² na elipse e na hipérbole? → a² − b² e a² + b²
+- Assíntotas de x²/a² − y²/b² = 1? → y = ±(b/a)x
+- H em função de G e O? → 3G − 2O
+- Centro da circunferência dos nove pontos? → ponto médio de OH
+- Área da elipse? → πab
+
+**Exercícios:** (1) Focos de x²/25 + y²/9 = 1. [(4, 0) e (−4, 0).] (2) Que curva é x² − 4y² + 2x + 8y − 7 = 0? [Hipérbole: (x + 1)²/4 − (y − 1)² = 1.] (3) Foco da parábola y = x²/8. [(0, 2).] (4) Triângulo (0, 0), (6, 0) e (0, 8). Circuncentro, ortocentro e centro dos nove pontos. [(3, 4), (0, 0) e (3/2, 2). O ângulo reto está na origem.] (5) Para que valores de n a reta y = x + n é tangente a x²/16 + y²/9 = 1? [n = 5 ou n = −5. n² = 16 + 9.] (6) Maior valor de 2x + y sobre x²/4 + y²/9 = 1. [5. √(4 · 4 + 9).]
+
 ### Módulo 8. Sequências e séries (01/03)
 
 #### 8.1 Progressão aritmética
@@ -1509,6 +1995,69 @@ qS − S = a₁qⁿ − a₁
 - Produto de n termos de PG, n ímpar? → termo do meio elevado a n
 
 **Exercícios:** (1) 1/2 + 1/4 + 1/8 + … [1] (2) a₁ = 3 e q = 2. Calcule S₆. [189] (3) Numa PG, a₂ = 6 e a₅ = 48. Calcule a₈. [384. q³ = 8.] (4) Calcule 1/3 + 2/9 + 3/27 + 4/81 + … [3/4. x/(1 − x)² com x = 1/3.] (5) Escreva 0,1666… como fração. [1/6. 1/10 + (6/100)/(1 − 1/10).] (6) Soma infinita 12, razão 1/3. Qual o 1º termo? [8.] (7) Um triângulo equilátero tem lado 4; ligam-se os pontos médios sem parar. Soma de todas as áreas? [16√3/3. 4√3/(1 − 1/4).] (8) Uma dívida de R$ 1.000 cresce 10% ao mês. Quanto se deve depois de 3 meses sem pagar? [R$ 1.331.]
+
+#### 8.3 Limites de sequências e séries
+▶ e5Vd3wiM6HI · QnF3nscPtG4 · xQF_sawo5Tc
+➕ SLy9FQxHiOI
+**Aprofundamento.** Combine com o módulo de limites. A prova já pediu convergência de sequências e soma de séries com sinal alternado e com complexos.
+
+**Anotação completa**
+
+**Em uma frase:** sequência converge se os termos se aproximam de um número; série converge se as somas parciais se aproximam.
+
+**Limites que valem ouro**
+- rⁿ → 0 se |r| < 1; → 1 se r = 1; não converge se r = −1 ou |r| > 1
+- n^(1/n) → 1 e a^(1/n) → 1, com a > 0
+- (1 + a/n)ⁿ → eᵃ
+- nᵏ/aⁿ → 0, se a > 1; aⁿ/n! → 0
+
+Ordem de crescimento: ln n, depois nᵏ, depois aⁿ, depois n!, depois nⁿ.
+
+**Com parâmetro.** Para que x a sequência cosⁿ(x) converge? Se |cos x| < 1, vai a 0. Se cos x = 1, vai a 1. Se cos x = −1, alterna e não converge. Sempre separe os casos |r| < 1, r = 1, r = −1 e |r| > 1.
+
+**Recorrência.** a₁ = 1 e aₙ₊₁ = √(2 + aₙ). Mostre que é crescente e limitada por 2; então converge. O limite resolve L = √(2 + L), L = 2. Sem provar que converge, achar L não basta.
+
+**Outra famosa.** aₙ₊₁ = (aₙ + 2/aₙ)/2 → √2. É o método de Newton para x² = 2, e dobra os acertos a cada passo.
+
+**Séries: por onde começar**
+1. O termo vai a 0? Se não, diverge. Fim.
+2. É geométrica? |q| < 1.
+3. É telescópica? Some.
+4. Parece 1/nᵖ? Compare: converge só se p > 1.
+5. Tem n! ou aⁿ? Teste da razão.
+6. Alterna o sinal, e o módulo desce para 0? Converge (Leibniz).
+
+**Teste da razão.** L = lim |aₙ₊₁/aₙ|. L < 1 converge; L > 1 diverge; L = 1 não decide. Em Σ n/2ⁿ: L = 1/2, converge, e a soma é 2.
+
+**Absoluta e condicional.** 1 − 1/2 + 1/3 − … converge (vale ln 2), mas sem os sinais diverge. Convergência condicional.
+
+**Exemplo resolvido: ponta de prova.** S = 1 − √2 + 2 − 2√2 + …: razão −√2, módulo maior que 1. As somas parciais não se aproximam de nada. A fórmula 1/(1 + √2) dá um número, mas ele **não** é a soma. Confira |q| antes.
+
+**Séries de potências para guardar**
+
+| Função | Série | Vale para |
+| --- | --- | --- |
+| 1/(1 − x) | 1 + x + x² + … | \|x\| < 1 |
+| eˣ | Σ xⁿ/n! | todo x |
+| sen x | x − x³/3! + x⁵/5! − … | todo x |
+| cos x | 1 − x²/2! + x⁴/4! − … | todo x |
+| ln(1 + x) | x − x²/2 + x³/3 − … | −1 < x ≤ 1 |
+| arctg x | x − x³/3 + x⁵/5 − … | \|x\| ≤ 1 |
+
+Troque x para achar somas: Σ 1/n! = e; 1 − 1/3 + 1/5 − … = π/4; Σ (−1)ⁿ/n! = 1/e.
+
+**Raio de convergência.** Em Σ xⁿ/(n · 3ⁿ), a razão dá |x|/3 < 1, raio 3. Teste as pontas: x = 3 é a harmônica, diverge; x = −3 alterna, converge.
+
+**Erros comuns:** concluir que converge porque o termo vai a 0; usar a soma da PG com |q| ≥ 1; esquecer r = −1.
+
+**Cartões**
+- Termo vai a 0 garante convergência? → não
+- (1 + a/n)ⁿ? → eᵃ
+- Teste da razão com L = 1? → não decide
+- Σ 1/n! a partir de n = 0? → e
+- 1 − 1/3 + 1/5 − …? → π/4
+
+**Exercícios:** (1) lim (3n² + n)/(5n² − 1). [3/5.] (2) lim (1 − 2/n)ⁿ. [e⁻².] (3) Σ 2ⁿ/n!, de n = 0 a infinito. [e².] (4) Para que valores de p a série Σ 1/n^(2p) converge? [p > 1/2.] (5) a₁ = 3 e aₙ₊₁ = √(6 + aₙ). Qual o limite? [3. É constante, porque √9 = 3.] (6) Σ 1/(n(n + 1)), de n = 1 a infinito. [1. Telescópica.] (7) A sequência (−1)ⁿ · n/(n + 1) converge? [Não. Os pares vão a 1 e os ímpares, a −1.]
 
 ### Módulo 9. Combinatória e probabilidade (08/03)
 
@@ -1734,6 +2283,60 @@ A versão geral é a de Vandermonde: Σ C(m, k) · C(n, p − k) = C(m + n, p).
 
 **Exercícios:** (1) Dois dados: soma 7, sabendo que o primeiro é par. [1/6] (2) Três moedas: exatamente 2 caras. [3/8] (3) Três dados: qual a chance de saírem três valores diferentes? [5/9. (6 · 5 · 4)/216.] (4) Urna com 4 brancas e 6 pretas; retiram-se 3 sem repor. Chance de exatamente 2 brancas? [3/10. C(4, 2) · 6/C(10, 3) = 36/120.] (5) P(A) = 0,5, P(B) = 0,4 e A e B independentes. Quanto vale P(A ∪ B)? [0,7. 0,9 − 0,2.] (6) Máquina 1 faz 60% das peças, com 2% de defeito; a 2 faz 40%, com 5%. Uma peça é defeituosa. Chance de ser da 2? [5/8. 0,020/0,032.] (7) Um jogo paga R$ 10 se saírem duas caras em duas moedas e custa R$ 3. Qual o ganho médio? [−R$ 0,50. 10/4 − 3.] (8) Corta-se um segmento em um ponto ao acaso. Chance de o pedaço maior ter mais que o dobro do menor? [2/3. O corte precisa cair no primeiro ou no último terço.]
 
+#### 9.4 Contagem com simetria, grafos e estratégia
+▶ cbPRXMl11bw · rtaA-_-0bEw
+➕ 6kfbotHL0fs (Burnside, em inglês)
+**Aprofundamento.** Pintar cubos, percorrer arestas e problemas de lógica já apareceram na prova.
+
+**Anotação completa**
+
+**Em uma frase:** quando duas configurações contam como a mesma, divida pelas repetições com cuidado, ou use a média de Burnside.
+
+**Cores todas diferentes.** Se nenhuma rotação deixa a pintura igual, divida pelo número de rotações. Cubo com 6 cores diferentes, uma por face: 6!/24 = **30**. O cubo tem 24 rotações: 6 escolhas para a face de cima vezes 4 giros. Sem fórmula: fixe uma cor embaixo, 5 opções para a de cima, e as 4 restantes em roda, 3! = 6. 5 · 6 = 30.
+
+**Quando há cores repetidas: Burnside.** Número de pinturas = média, sobre todas as rotações, de quantas pinturas cada rotação deixa iguais.
+
+Colar de 4 contas em 2 cores, girando:
+
+| Rotação | Pinturas que não mudam |
+| --- | --- |
+| 0° | 2⁴ = 16 |
+| 90° | 2 |
+| 180° | 2² = 4 |
+| 270° | 2 |
+
+Média: 24/4 = 6 colares. Truque: uma rotação fixa a pintura quando cada **ciclo** de posições tem uma cor só.
+
+**Faces do cubo em 2 cores.** Rotações por tipo: identidade (1, 2⁶ = 64); 90° em torno de faces (6, 2³ = 8); 180° em torno de faces (3, 2⁴ = 16); 180° em torno de arestas (6, 2³ = 8); 120° em torno de vértices (8, 2² = 4). Soma 64 + 48 + 48 + 48 + 32 = 240; 240/24 = 10.
+
+**Percorrer sem repetir (Euler).** Um grafo conexo tem caminho que usa todas as arestas uma vez quando tem 0 ou 2 vértices de grau ímpar. Com 0, volta ao começo. Com 2, começa em um e termina no outro.
+
+O tetraedro tem 4 vértices de grau 3: não dá para percorrer as 6 arestas. Tirando uma aresta, sobram dois de grau 3: dá para percorrer 5, começando em um deles.
+
+**Contar caminhos.** Desenhe a árvore de escolhas, use a simetria para fazer só um ramo e multiplique. Caminhos no quadrado com uma diagonal (5 arestas) que usam todas: começam em uma ponta da diagonal. Pela diagonal primeiro: 2 sentidos no ciclo. Por um lado do quadrado primeiro (2 opções), chega-se à outra ponta, e há 2 formas de seguir. Total 2 + 4 = 6 por ponta de partida.
+
+**Casa dos pombos.** Com n + 1 objetos em n caixas, alguma tem 2. Versão forte: com kn + 1, alguma tem k + 1.
+- Entre 13 pessoas, 2 fazem aniversário no mesmo mês.
+- Entre 5 pontos num quadrado de lado 2, há dois a distância de no máximo √2: divida em 4 quadradinhos.
+- Pior caso: numa gaveta com 10 meias pretas e 10 brancas, 3 meias garantem um par da mesma cor.
+
+**Invariante.** Procure o que não muda. Num tabuleiro 8 × 8 sem dois cantos opostos, 31 dominós não cobrem: cada dominó cobre uma casa de cada cor, e os cantos tirados têm a mesma cor.
+
+**Travessias.** Escreva os estados, como (quem está na margem esquerda, onde está o barco). Um passo leva de um estado a outro. Nunca repita estado. O menor número de travessias é o caminho mais curto no grafo de estados. A quantidade é sempre ímpar, porque o barco termina do outro lado.
+
+**Recorrência em contagem.** Subir n degraus de 1 em 1 ou 2 em 2: f(n) = f(n − 1) + f(n − 2). f(1) = 1, f(2) = 2, f(3) = 3, f(4) = 5… Olhe sempre o último passo.
+
+**Erros comuns:** dividir pelo número de rotações quando há cores repetidas (nem sempre dá inteiro); esquecer se reflexão também vale; contar um caminho e o inverso como iguais sem o enunciado dizer.
+
+**Cartões**
+- Pintar as 6 faces do cubo com 6 cores? → 30
+- Quantas rotações tem o cubo? → 24
+- Condição para percorrer todas as arestas uma vez? → 0 ou 2 vértices de grau ímpar
+- Casa dos pombos com kn + 1 objetos em n caixas? → alguma tem ao menos k + 1
+- Subir 5 degraus de 1 ou 2? → 8 formas
+
+**Exercícios:** (1) De quantas formas se pintam as 4 faces de um tetraedro regular com 4 cores diferentes, uma por face? [2. 4!/12.] (2) Quantas pessoas garantem 3 nascidas no mesmo mês? [25. 2 · 12 + 1.] (3) Quantos colares de 3 contas em 2 cores existem, contando rotações como iguais? [4. (8 + 2 + 2)/3.] (4) O desenho de um quadrado com as duas diagonais, que se cruzam sem formar vértice, pode ser feito sem tirar o lápis nem repetir linha? [Não. Os 4 vértices têm grau 3.] (5) De quantas formas se cobre uma faixa 2 × 6 com dominós 2 × 1? [13. É Fibonacci: 1, 2, 3, 5, 8, 13.] (6) Escolhem-se 6 números de 1 a 10. Prove que dois deles somam 11. [Os pares 1-10, 2-9, 3-8, 4-7 e 5-6 são 5 caixas para 6 números.]
+
 ### Módulo 10. Matrizes, determinantes e sistemas (15/03)
 
 #### 10.1 Matrizes
@@ -1945,6 +2548,68 @@ L2 − 2L1: −3y − z = −9. L3 − L1: y − 2z = −4. Da última, y = 2z �
 
 **Exercícios:** (1) x + y = 2 e 2x + ky = 4. Discuta em k. [k ≠ 2: única, (2, 0); k = 2: infinitas] (2) Resolva x + y = 5, y + z = 7 e x + z = 6. [x = 2, y = 3 e z = 4. A soma das três dá x + y + z = 9.] (3) Para que valor de k o sistema kx + y = 1 e x + ky = 1 é impossível? [k = −1. Com k = 1, há infinitas soluções.] (4) Para que valores de m o sistema x + my = 0 e mx + 4y = 0 tem solução diferente da nula? [m = 2 ou m = −2.] (5) 2x + 3y + 4z = 20 e 4x + 3y + 2z = 16. Quanto vale x + y + z? [6. Some e divida por 6.] (6) Quantas soluções em inteiros positivos tem 2x + 5y = 40? [3: (15, 2), (10, 4) e (5, 6).] (7) Um sistema tem 5 incógnitas e posto 3, e é possível. Quantos parâmetros livres tem a solução? [2.]
 
+#### 10.4 Autovalores e autovetores
+▶ XAwWZ1lqpqo · RB_Q3NBaB5o · ZLsseDaCvvE · JrfULWxOTC8
+➕ DMm6z9hHIGY
+**Essencial.** Já caiu identificar qual vetor não é autovetor de uma matriz, e o assunto volta em aprendizado de máquina.
+
+**Anotação completa**
+
+**Em uma frase:** autovetor é a direção que a matriz só estica, sem girar; o autovalor diz quanto.
+
+**Definição.** Av = λv, com v ≠ 0. O vetor nulo nunca é autovetor, mas o autovalor pode ser 0.
+
+**Atalho de prova.** Para testar se v é autovetor, **não** calcule autovalores: multiplique Av e veja se é múltiplo de v. Leva 15 segundos por alternativa.
+
+A = [2 1; 1 2]. Com v = (1, 1): Av = (3, 3) = 3v, sim. Com (1, −1): (1, −1), sim, λ = 1. Com (1, 2): (4, 5), não.
+
+**Achar os autovalores.** Av = λv vira (A − λI)v = 0, que tem solução não nula só se det(A − λI) = 0.
+1. Resolva o polinômio característico det(A − λI) = 0.
+2. Para cada λ, resolva (A − λI)v = 0.
+
+**Exemplo resolvido, ordem 2.** A = [4 1; 2 3]. λ² − 7λ + 10 = 0: λ = 5 e 2.
+- λ = 5: −x + y = 0, v = (1, 1).
+- λ = 2: 2x + y = 0, v = (1, −2).
+
+**Traço e determinante**
+- Soma dos autovalores = traço.
+- Produto = determinante.
+- Em ordem 2: λ² − (tr A)λ + det A = 0.
+- λ = 0 é autovalor só se det A = 0.
+
+Use para conferir e para eliminar alternativas.
+
+**Exemplo resolvido, ordem 3.** Linhas (2 0 0), (1 3 1), (1 1 3). Desenvolva pela primeira linha: (2 − λ)[(3 − λ)² − 1] = 0. λ = 2, 2 e 4. Traço 8, confere. Para λ = 2: x + y + z = 0, um plano inteiro de autovetores: (1, −1, 0) e (0, −1, 1), por exemplo. Para λ = 4: (0, 1, 1).
+
+**Casos prontos**
+
+| Matriz | Autovalores |
+| --- | --- |
+| Diagonal ou triangular | os da diagonal |
+| Simétrica real | todos reais; autovetores de λ diferentes são perpendiculares |
+| Rotação de θ, com sen θ ≠ 0 | complexos: cos θ ± i sen θ |
+| Projeção (A² = A) | só 0 e 1 |
+| Toda linha soma s | s é autovalor, com v = (1, 1, …, 1) |
+
+**Mexer na matriz.** Se Av = λv, com o mesmo v: Aᵏ tem λᵏ; A⁻¹ tem 1/λ; A + cI tem λ + c; kA tem kλ.
+
+**Diagonalizar.** Se há n autovetores independentes, ponha-os nas colunas de P: A = PDP⁻¹ e Aᵏ = PDᵏP⁻¹. Autovalores todos distintos garantem isso. [1 1; 0 1] não é diagonalizável: tem só uma direção.
+
+**Onde aparece.** PCA usa autovetores da matriz de covariância; o PageRank é o autovetor de λ = 1; Fibonacci cresce com o autovalor (1 + √5)/2 de [1 1; 1 0].
+
+**Aprofundamento: independência e base.** Vetores são independentes quando nenhum é combinação dos outros. Em ℝⁿ, n vetores são base quando o determinante formado por eles não é zero. Posto é o número de linhas independentes; posto + dimensão do núcleo = número de colunas.
+
+**Erros comuns:** aceitar o vetor nulo; achar que (2, 2) e (1, 1) são autovetores "diferentes", quando são a mesma direção; esquecer que autovalor repetido pode ter uma ou mais direções.
+
+**Cartões**
+- Como testar se v é autovetor? → ver se Av é múltiplo de v
+- Soma e produto dos autovalores? → traço e determinante
+- Autovalores de uma triangular? → os da diagonal
+- Autovalor de A⁻¹? → 1/λ
+- O vetor nulo pode ser autovetor? → não
+
+**Exercícios:** (1) Autovalores de [1 2; 2 1]. [3 e −1. Soma 2, produto −3.] (2) (1, 2) é autovetor de [3 1; 2 4]? [Sim, com λ = 5: o produto é (5, 10).] (3) A é 2 × 2 com traço 7 e determinante 12. Quais os autovalores? [3 e 4.] (4) Os autovalores de A são 2 e 3. Quais os de A² − A? [2 e 6. λ² − λ.] (5) Para que k a matriz [2 k; 3 6] tem autovalor 0? [k = 4. O determinante 12 − 3k zera.] (6) Qual destes não é autovetor da matriz de linhas (2 0 0), (0 3 0), (0 0 3): (1, 0, 0), (0, 1, 1) ou (1, 1, 0)? [(1, 1, 0). O produto é (2, 3, 0).] (7) Autovalores da matriz 3 × 3 com todas as entradas iguais a 1. [3, 0 e 0. Toda linha soma 3 e o posto é 1.]
+
 ### Módulo 11. Polinômios e números complexos (22/03)
 
 #### 11.1 Polinômios
@@ -2140,6 +2805,54 @@ Os sinais alternam, começando por menos. Em grau 4: −b/a, c/a, −d/a, e/a.
 - Girar 60° é multiplicar por quê? → cos 60° + i sen 60°
 
 **Exercícios:** (1) (1 + i)⁸. [16] (2) Módulo de 3 − 4i. [5] (3) Calcule (1 − i)¹⁰. [−32i. Módulo 32 e ângulo −450°, que equivale a −90°.] (4) Escreva (3 + 2i)/(1 − i) na forma a + bi. [1/2 + (5/2)i.] (5) Quais as raízes quadradas de −9? E de 2i? [3i e −3i; 1 + i e −1 − i.] (6) Quantas soluções tem z⁶ = 64, e quantas são reais? [6 soluções, 2 reais: 2 e −2.] (7) Menor valor de |z| se |z − 6 − 8i| = 4. [6. O centro está a 10 da origem.] (8) Menor n positivo para que (1 + i)ⁿ seja real positivo. [8. n · 45° precisa ser múltiplo de 360°.]
+
+#### 11.4 Exponencial complexa e cúbicas
+▶ -gwDpmt81iM · 6-DeXDvJxqg · Zf0eG8F1cEA
+**Aprofundamento.** Expressões como i elevado a i e perguntas sobre raízes de cúbicas já caíram.
+
+**Anotação completa**
+
+**Em uma frase:** e^(iθ) é um ponto girando no círculo, e isso dá sentido a potências e logaritmos de números complexos.
+
+**Euler.** e^(iθ) = cos θ + i sen θ. Então e^(iπ) = −1, e^(iπ/2) = i e e^(2πi) = 1. De onde vem: ponha iθ na série de eˣ; os termos pares formam o cosseno e os ímpares, i vezes o seno.
+
+**Exponencial geral.** e^(a + bi) = eᵃ(cos b + i sen b). O módulo é eᵃ e o ângulo é b.
+
+**Logaritmo complexo.** ln z = ln|z| + i(θ + 2kπ). Tem infinitos valores; o **principal** usa θ entre −π e π. Exemplos: ln(−1) = iπ; ln i = iπ/2; ln(1 + i) = (ln 2)/2 + iπ/4.
+
+**Potência com expoente complexo.** zʷ = e^(w ln z). O caso famoso: 2ⁱ = e^(i ln 2) = cos(ln 2) + i sen(ln 2), de módulo 1. E iⁱ = e^(i · iπ/2) = e^(−π/2) ≈ 0,208: um número **real**.
+
+**Sequências com complexos.** aₙ = ((1 + i√3)/2)ⁿ + ((1 − i√3)/2)ⁿ. As bases são e^(±iπ/3), então aₙ = 2cos(nπ/3): sempre real, e repete 1, −1, −2, −1, 1, 2. Soma de um complexo com o conjugado é sempre real.
+
+**Somas trigonométricas.** C = 1 + cos θ + … + cos((n − 1)θ) é a parte real de (e^(inθ) − 1)/(e^(iθ) − 1). Fórmula: sen(nθ/2)/sen(θ/2) · cos((n − 1)θ/2).
+
+**Cúbica: quantas raízes reais?** Para x³ + px + q = 0, calcule Δ = −4p³ − 27q².
+- Δ > 0: três reais distintas
+- Δ = 0: há raiz repetida
+- Δ < 0: uma real e duas complexas conjugadas
+
+Em x³ − 7x + 6: −4(−343) − 27 · 36 = 1372 − 972 = 400 > 0. Três reais: 1, 2, −3.
+
+**Tirar o termo x².** Em x³ + ax² + …, troque x = y − a/3.
+
+**Cardano.** Em x³ + px + q = 0, escreva x = u + v com uv = −p/3. Então u³ e v³ são raízes de t² + qt − p³/27 = 0. Exemplo: x³ − 6x − 9 = 0. t² − 9t + 8 = 0, t = 8 e 1, u = 2 e v = 1: x = 3. Confere: 27 − 18 − 9 = 0. As outras duas são complexas: x² + 3x + 3 = 0 tem Δ = −3.
+
+Trocar q por −q troca o sinal das raízes: x³ − 6x + 9 = 0 tem raiz −3.
+
+**Três reais com cosseno.** x³ − 3x + 1 = 0: x = 2cos θ vira 8cos³θ − 6cos θ = −1, isto é, 2cos 3θ = −1. θ = 40°, 80° e 160°. Raízes 2cos 40°, 2cos 80° e 2cos 160°.
+
+**Polígonos.** As raízes de zⁿ = 1 são os vértices de um polígono regular. O produto das distâncias de um vértice a todos os outros é n: ponha x = 1 em 1 + x + … + xⁿ⁻¹.
+
+**Erros comuns:** usar ln(zw) = ln z + ln w sem lembrar das voltas; esquecer que zʷ pode ter vários valores; achar que "tem i na fórmula" quer dizer resultado não real.
+
+**Cartões**
+- iⁱ, valor principal? → e^(−π/2)
+- ln(−1), valor principal? → iπ
+- z mais o conjugado de z é? → real, 2 vezes a parte real
+- Δ da cúbica x³ + px + q? → −4p³ − 27q²
+- |e^(a + bi)|? → eᵃ
+
+**Exercícios:** (1) Escreva e^(ln 2 + iπ/3) na forma algébrica. [1 + √3 i.] (2) Calcule (−1)ⁱ, valor principal. [e^(−π).] (3) Quantas raízes reais tem x³ − 3x + 5 = 0? [1. Δ = 108 − 675 < 0.] (4) Resolva por Cardano x³ + 6x − 7 = 0 e dê a raiz real. [1. Confere: 1 + 6 − 7 = 0.] (5) Módulo de 3ⁱ. [1. É e^(i ln 3).] (6) Calcule ((1 + i)/√2)¹⁰⁰. [−1. É e^(i · 25π).]
 
 ### Módulo 12. Simulado 2025-2 (29/03)
 - [ ] Fazer com tempo marcado
@@ -2453,6 +3166,70 @@ Em f(x) = x · e^(−x): f' = (1 − x)e^(−x), máximo em (1, 1/e); f'' = (x �
 
 **Exercícios:** (1) Maior área de um retângulo de perímetro 20. [25] (2) lim (x − ln(1 + x))/x² em x → 0. [1/2.] (3) Mínimo de x ln x. [−1/e, em x = 1/e.] (4) Máximo de x²e^(−x) para x ≥ 0. [4/e², em x = 2.] (5) Dois números positivos somam 12. Qual o maior valor do produto de um pelo quadrado do outro? [256: 4 · 8².] (6) O raio de um círculo cresce 2 cm/s. Com que rapidez cresce a área quando r = 5 cm? [20π cm²/s.] (7) Intervalo em que x³ − 6x² + 9x é decrescente. [1 < x < 3.]
 
+#### 14.3 Curvas paramétricas, polares e derivadas parciais
+▶ MeHnThg3poQ · qBVsqlkaWMM · lnCSXfCuVJs
+➕ VO4PqbabCpk
+**Aprofundamento.** Uma prova recente trouxe derivada em coordenadas polares. As parciais também são a base das redes neurais.
+
+**Anotação completa**
+
+**Em uma frase:** quando x e y dependem de uma terceira variável, a inclinação é uma taxa dividida pela outra.
+
+**Paramétricas.** x = x(t), y = y(t). Então dy/dx = y'(t)/x'(t), se x'(t) ≠ 0.
+- Tangente horizontal: y' = 0 com x' ≠ 0.
+- Tangente vertical: x' = 0 com y' ≠ 0.
+- Segunda derivada: derive dy/dx em t e **divida de novo por x'(t)**. Não é y''/x''.
+
+**Exemplo resolvido 1.** x = t², y = t³. dy/dx = 3t²/(2t) = 3t/2. d²y/dx² = (3/2)/(2t) = 3/(4t).
+
+**Exemplo resolvido 2, cicloide.** x = t − sen t, y = 1 − cos t. dy/dx = sen t/(1 − cos t). Em t = π/2: 1.
+
+**Coordenadas polares.** r é a distância à origem e θ, o ângulo. x = r cos θ, y = r sen θ, r² = x² + y².
+
+| Curva | Equação |
+| --- | --- |
+| Circunferência de centro na origem | r = a |
+| Circunferência que passa pela origem | r = 2a cos θ |
+| Reta vertical x = a | r = a/cos θ |
+| Espiral | r = aθ |
+| Cardioide | r = a(1 + cos θ) |
+
+r = 2 cos θ: multiplique por r: x² + y² = 2x, centro (1, 0), raio 1.
+
+**Inclinação em polares.** Com r = f(θ), use x e y como paramétricas em θ:
+dy/dx = (r' sen θ + r cos θ)/(r' cos θ − r sen θ)
+
+Não confunda com dr/dθ, que mede só o afastamento da origem.
+
+**Exemplo resolvido 3.** r = 1 + cos θ em θ = π/2. r = 1 e r' = −sen θ = −1. dy/dx = (−1 · 1 + 0)/(0 − 1 · 1) = 1.
+
+**Área em polares.** A = (1/2)∫r² dθ. Para r = 1 + cos θ, de 0 a 2π: 3π/2.
+
+**Derivadas parciais.** Derive em uma variável fingindo que a outra é número. f = x²y + 3y²: f_x = 2xy; f_y = x² + 6y. As mistas f_xy e f_yx são iguais quando contínuas.
+
+**Gradiente.** ∇f = (f_x, f_y). Aponta para onde f sobe mais rápido e é perpendicular às curvas de nível. Redes neurais andam no sentido **contrário** ao do gradiente da perda.
+
+**Pontos críticos em duas variáveis.** ∇f = 0. Com D = f_xx · f_yy − (f_xy)²:
+- D > 0 e f_xx > 0: mínimo. D > 0 e f_xx < 0: máximo.
+- D < 0: sela. D = 0: não decide.
+
+x² − y² tem sela na origem.
+
+**Cadeia.** Se z = f(x, y), com x(t) e y(t): dz/dt = f_x x' + f_y y'.
+
+**Lagrange.** Para otimizar f com a condição g = c, resolva ∇f = λ∇g. Máximo de xy com x + y = 10: y = λ, x = λ, então x = y = 5 e xy = 25.
+
+**Erros comuns:** fazer y''/x''; esquecer o 1/2 na área polar; derivar as duas variáveis ao mesmo tempo na parcial.
+
+**Cartões**
+- dy/dx em paramétricas? → y'(t)/x'(t)
+- Área em polares? → (1/2)∫r² dθ
+- r = 2 cos θ é que curva? → circunferência de centro (1, 0) e raio 1
+- Para onde aponta o gradiente? → para onde a função mais cresce
+- D < 0 no ponto crítico? → sela
+
+**Exercícios:** (1) x = cos t, y = 2 sen t. Quanto vale dy/dx em t = π/4? [−2. 2cos t/(−sen t).] (2) Escreva x² + y² = 4y em polares. [r = 4 sen θ.] (3) f = x³y² − y. Calcule f_x e f_y em (1, 2). [12 e 3.] (4) Classifique o ponto crítico de x² + xy + y² na origem. [Mínimo: D = 2 · 2 − 1 = 3 > 0 e f_xx = 2.] (5) Área dentro de r = 3. [9π. (1/2) · 9 · 2π.] (6) Distância mínima da origem à reta x + 2y = 5, por Lagrange. [√5, no ponto (1, 2).]
+
 ### Módulo 15. Integrais (19/04)
 
 #### 15.1 Primitivas e técnicas
@@ -2613,6 +3390,68 @@ y = x² de 0 a 1 em torno do eixo y: 2π∫₀¹ x³ dx = π/2.
 
 **Exercícios:** (1) ∫ de 0 a 2 de (3x² + 2x) dx. [12] (2) Área entre y = x e y = x². [1/6] (3) ∫ de 0 a π de sen x dx. [2.] (4) ∫ de 1 a e de (ln x) dx. [1.] (5) Área entre y = x² e y = 2x. [4/3.] (6) Volume da rotação de y = √x, de 0 a 4, em torno do eixo x. [8π.] (7) ∫ de −3 a 3 de (x⁵ + 2) dx. [12. A parte ímpar some.] (8) Valor médio de x² em [0, 3]. [3. (1/3) · 9.]
 
+#### 15.3 Integrais impróprias e casos difíceis
+▶ UqpxSNmyGPI · sQG_rzYCY48 · VWatUD4iCvM
+➕ owjoVXMJTFE
+**Aprofundamento.** Integral com infinito e com raiz dentro de raiz já caíram; quase sempre há uma troca que resolve em duas linhas.
+
+**Anotação completa**
+
+**Em uma frase:** integral imprópria é um limite, e integral assustadora costuma ser uma simples disfarçada.
+
+**Dois tipos de imprópria**
+- **Intervalo infinito:** ∫ de a a ∞ é o limite de ∫ de a a M, com M → ∞.
+- **Função que explode:** em ∫₀¹ dx/√x, o problema é x = 0. Vale o limite de [2√x] = 2.
+
+Se o ponto ruim está no **meio**, parta em duas, e as duas precisam convergir. ∫ de −1 a 1 de dx/x² não é −2: diverge.
+
+**Convergência de potências**
+
+| Integral | Converge se | Valor |
+| --- | --- | --- |
+| de 1 a ∞ de 1/xᵖ | p > 1 | 1/(p − 1) |
+| de 0 a 1 de 1/xᵖ | p < 1 | 1/(1 − p) |
+| de 0 a ∞ de e^(−ax) | a > 0 | 1/a |
+
+**Exemplo resolvido 1.** ∫ de 0 a ∞ de x²e^(−x³) dx. u = x³, du = 3x² dx: (1/3)∫ de 0 a ∞ de e^(−u) du = 1/3. Procure a derivada do expoente do lado.
+
+**Exemplo resolvido 2.** ∫ de 0 a ∞ de dx/(1 + x²) = π/2.
+
+**Exemplo resolvido 3, partes.** ∫ de 0 a ∞ de x e^(−x) dx = 1. Em geral, ∫ de 0 a ∞ de xⁿe^(−x) dx = n!. É a função gama.
+
+**Gaussiana.** ∫ de −∞ a ∞ de e^(−x²) dx = √π. Não há primitiva simples: calcula-se o quadrado em polares. É o que faz a curva normal ter área 1.
+
+**Raiz dentro de raiz infinita.** y = √(x + √(x + …)) satisfaz y² = x + y, então y = (1 + √(1 + 4x))/2 para x > 0. ∫₀² y dx = (1/2)[x + (1 + 4x)^(3/2)/6] de 0 a 2 = (1/2)(2 + 27/6 − 1/6) = 19/6. Resolva a raiz antes de integrar.
+
+**Trocas que salvam**
+
+| Aparece | Troca |
+| --- | --- |
+| √x, ³√x juntas | x = u⁶ |
+| eˣ em todo lugar | u = eˣ |
+| √((1 − x)/(1 + x)) | multiplique por √(1 − x) |
+| 1/(a + b cos x) | t = tg(x/2) |
+| ln x com potências | partes, ou x = eᵘ |
+
+**Truque do parâmetro (Feynman).** I(a) = ∫₀¹ (xᵃ − 1)/ln x dx. Derive em a: I'(a) = ∫₀¹ xᵃ dx = 1/(a + 1). Então I(a) = ln(a + 1), porque I(0) = 0.
+
+**Simetria.** ∫ de −a a a de f(x)/(1 + eˣ) dx, com f par, é ∫₀ᵃ f(x) dx. Some a versão com −x. Exemplo: ∫ de −1 a 1 de x²/(1 + eˣ) dx = 1/3.
+
+**Comparar sem calcular.** Se 0 ≤ f ≤ g e ∫g converge, ∫f converge. ∫ de 1 a ∞ de sen²x/x² dx converge, porque é menor que 1/x².
+
+**Aprofundamento: equação diferencial separável.** y' = ky: dy/y = k dx, y = Ce^(kx). y' = xy com y(0) = 2: ln y = x²/2 + c, y = 2e^(x²/2). Separe, integre, use a condição inicial.
+
+**Erros comuns:** integrar por cima de um ponto onde a função explode; escrever ∞ − ∞ = 0; esquecer de trocar os limites.
+
+**Cartões**
+- ∫ de 1 a ∞ de 1/xᵖ converge quando? → p > 1
+- ∫ de 0 a ∞ de xⁿe^(−x)? → n!
+- ∫ de −∞ a ∞ de e^(−x²)? → √π
+- ∫ de −1 a 1 de 1/x²? → diverge
+- y = √(x + √(x + …)) satisfaz? → y² = x + y
+
+**Exercícios:** (1) ∫ de 2 a ∞ de dx/x³. [1/8.] (2) ∫ de 0 a ∞ de e^(−3x) dx. [1/3.] (3) ∫ de 0 a 1 de ln x dx. [−1. O limite de x ln x em 0 é 0.] (4) ∫ de 0 a ∞ de dx/(x² + 9). [π/6.] (5) ∫ de e a ∞ de dx/(x (ln x)²). [1. Com u = ln x, ∫ de 1 a ∞ de du/u².] (6) ∫ de 0 a ∞ de x³e^(−x) dx. [6. É 3!.] (7) Resolva y' = 2xy, com y(0) = 3. [y = 3e^(x²).]
+
 ### Módulo 16. Reta final
 - [ ] Conferir o edital e fazer a inscrição (abril)
 - [ ] 26/04: simulado 2026-1, matemática e inglês
@@ -2621,6 +3460,178 @@ y = x² de 0 a 1 em torno do eixo y: 2π∫₀¹ x³ dx = π/2.
 - [ ] 17/05: caderno de erros e fórmulas
 
 Se o edital marcar a prova para antes, avisar que os simulados precisam ser adiantados.
+
+#### 16.1 Inglês da prova
+▶ Gugs8yeo_9k · kzMkHxSq_4Q · 1I4QRT52mJM
+**Essencial.** A prova de inglês do 2º semestre de 2023 tinha 10 questões de múltipla escolha, em inglês: quatro de gramática e seis sobre dois textos da revista Nature. O formato pode mudar: confira no edital.
+
+**Anotação completa**
+
+**Em uma frase:** a prova mede leitura precisa: o que o texto diz, o que ele não diz e que palavra muda o sentido.
+
+**Como ler um texto científico em 6 minutos**
+1. Título e subtítulo: qual é a pergunta?
+2. Leia **as perguntas** antes do texto.
+3. Primeira frase de cada parágrafo: monta o mapa.
+4. Volte ao trecho que cada pergunta pede e leia devagar.
+5. Marque a alternativa que o texto **sustenta**, não a que você sabe ser verdade.
+
+**Como as alternativas erradas são feitas**
+
+| Armadilha | Exemplo |
+| --- | --- |
+| Troca de certeza | o texto diz *may reduce*, a opção diz *will reduce* |
+| Exagero | *some* vira *all*, *often* vira *always* |
+| Causa inventada | dois fatos juntos viram causa e efeito |
+| Verdade fora do texto | é verdade, mas ninguém disse ali |
+| Sujeito trocado | quem propôs não foi quem aprovou |
+| Número certo, coisa errada | 40% dos carros vira 40% das emissões |
+
+**Palavras que mudam tudo**
+- **Certeza:** may, might, could (possível); is likely to (provável); must (dedução forte ou obrigação); is expected to (espera-se).
+- **Contraste:** however, although, despite, whereas, nevertheless.
+- **Causa:** due to, owing to, thus, hence, therefore.
+- **Limite:** only, barely, hardly, unless, no longer.
+
+"Hardly any" quer dizer "quase nenhum". "Few" é pouco, quase nada; "a few" é alguns.
+
+**Passiva de notícia.** Muito comum em texto científico e já cobrada.
+- People say that he is rich → He **is said to be** rich.
+- Fato anterior: At least ten people **are reported to have died**.
+- It is estimated that… = Há estimativa de que…
+
+Com *to have* + particípio, o fato é anterior ao relato.
+
+**Neither, either, both**
+- Neither of the methods **is** reliable. (singular na escrita formal)
+- Neither the teacher nor the **students were** there. O verbo concorda com o mais próximo.
+- Neither did I / Nor did I: "nem eu", com inversão.
+- Both A and B **are**…
+
+**Tempos que confundem**
+- **Past perfect:** o mais antigo de dois passados. *She had studied Portuguese before she visited Brazil.*
+- **Present perfect:** passado que chega até agora. *The team has published three papers since 2024.*
+- *Yesterday*, *in 2024*, *ago* pedem passado simples.
+
+**Condicionais**
+- If it rains, we will stay. (real)
+- If it rained, we would stay. (hipótese)
+- If it had rained, we would have stayed. (passado que não houve)
+- Inversão formal: **Had** it rained, we would have stayed.
+
+**Falsos amigos frequentes**
+
+| Palavra | É | Não é |
+| --- | --- | --- |
+| actually | na verdade | atualmente |
+| eventually | por fim | eventualmente |
+| assume | supor | assumir cargo |
+| attend | comparecer | atender |
+| comprehensive | abrangente | compreensivo |
+| ultimately | em última análise | ultimamente |
+| data | dados | data |
+| realize | perceber | realizar |
+
+**Inglês de matemática**
+
+| Inglês | Português |
+| --- | --- |
+| even, odd | par, ímpar |
+| slope | coeficiente angular |
+| root | raiz |
+| evaluate | calcular |
+| at least, at most | no mínimo, no máximo |
+| ratio | razão |
+| is tangent to | é tangente a |
+| onto, one-to-one | sobrejetora, injetora |
+| eigenvalue | autovalor |
+| without replacement | sem reposição |
+| inscribed, circumscribed | inscrito, circunscrito |
+| twice as many as | o dobro de |
+
+**Aprofundamento: ler um resumo de artigo (abstract).** Quase sempre segue: contexto → problema → o que fizemos → resultado → por que importa. Ache o *we* ou *here* que apresenta o que é novo: *Here we show…*
+
+**Treino que rende.** Uma notícia da Nature por semana, 10 minutos. Escreva uma frase com a ideia central e duas alternativas falsas usando as armadilhas da tabela. Fazer a pegadinha ensina a enxergá-la.
+
+**Erros comuns:** traduzir palavra por palavra; escolher a opção que repete palavras do texto; ignorar o *not* ou o *incorrect* no enunciado.
+
+**Cartões**
+- "He is said to have left" indica o quê? → que a saída aconteceu antes do relato
+- actually? → na verdade
+- few e a few? → quase nenhum; alguns
+- Neither of them is ou are, na escrita formal? → is
+- even e odd em matemática? → par e ímpar
+- may troca por will na alternativa: qual o problema? → aumentou a certeza
+
+**Exercícios:** (1) Complete: "The volcano is believed ___ (erupt) in 1650." [to have erupted. O fato é anterior.] (2) Complete: "By the time the police arrived, the thief ___ (leave)." [had left. É o mais antigo dos dois passados.] (3) Complete: "Neither the results nor the method ___ (be) published yet." [has been. O verbo concorda com "method", o mais próximo.] (4) Reescreva começando com "Had": "If they had tested it, they would have found the error." [Had they tested it, they would have found the error.] (5) O texto diz: "The policy could cut emissions by 10% if chargers are built in time." A opção diz: "The policy will cut emissions by 10%." Está certa? [Não. Troca "could" por "will" e apaga a condição.] (6) Traduza: "Hardly any of the samples were comprehensive enough." [Quase nenhuma das amostras era abrangente o bastante.] (7) Traduza: "Find the ratio of the number of odd integers to the number of even integers." [Ache a razão entre a quantidade de inteiros ímpares e a de pares.]
+
+#### 16.2 Estratégia: 16 questões em 90 minutos
+▶ BqQOo-YWjus
+**Essencial.** O formato das provas antigas de matemática é de 16 questões de múltipla escolha em 90 minutos. Confirme no edital da sua prova.
+
+**Anotação completa**
+
+**Em uma frase:** são cerca de 5 minutos e meio por questão, então ganhar tempo nas fáceis vale mais que brigar com uma difícil.
+
+**O que costuma cair.** Temas que aparecem nas provas antigas, sem ordem de frequência. Ao corrigir cada simulado, anote o tema das questões e monte a sua própria contagem.
+
+| Tema | Onde estudar |
+| --- | --- |
+| Álgebra, equações e sistemas | módulos 2, 3 e 11 |
+| Cálculo: limites, derivadas, integrais | módulos 13, 14 e 15 |
+| Geometria plana, analítica e áreas | módulos 6 e 7 |
+| Porcentagem, taxas e proporção | tópico 1.3 |
+| Contagem, probabilidade e lógica | módulo 9 e tópico 1.5 |
+| Matrizes e autovetores | módulo 10 |
+| Complexos, logaritmos e trigonometria | módulos 3, 5 e 11 |
+
+Conclusão prática: **largura vence profundidade**. São muitos temas para 16 questões, então vale mais saber o básico de todos do que tudo de um só.
+
+**Três passadas**
+1. **Primeira, 35 min.** Leia todas. Faça na hora as que você sabe começar em 20 segundos. Marque as outras com ? ou X.
+2. **Segunda, 40 min.** Faça as marcadas com ?. Passou de 7 minutos sem ver o fim? Pule.
+3. **Terceira, 15 min.** Confira as contas das que fez, tente uma X e preencha o gabarito com calma.
+
+**Usar as alternativas a seu favor**
+- **Testar:** em equação, ponha as alternativas no lugar de x.
+- **Caso particular:** se vale para todo n, teste n = 1 e n = 2. Se vale para todo triângulo, use o equilátero ou o 3-4-5.
+- **Estimar:** √2 ≈ 1,41; √3 ≈ 1,73; √5 ≈ 2,24; π ≈ 3,14; e ≈ 2,72; ln 2 ≈ 0,69; log 2 ≈ 0,30. Muitas opções caem pelo tamanho.
+- **Dimensão:** área precisa ter comprimento ao quadrado.
+- **Extremos:** o que acontece se o parâmetro vai a 0 ou a infinito?
+
+**Exemplo resolvido.** Um tapete fica no centro de uma sala a × b, com faixa livre de largura c em toda a volta. Área? Opções: ab − c², ab − 2c(a + b), (a − 2c)(b − 2c). Teste com c = a/2: o tapete some, área 0. Só a última dá 0.
+
+**"Marque a afirmação errada".** Teste primeiro as que se verificam com número. Achou a errada? Pare. Mas releia a pergunta: metade dos erros aqui é marcar uma certa.
+
+**Quando chutar.** Veja no edital se há desconto por erro. Sem desconto, nunca deixe em branco. Eliminando duas de cinco, a chance passa de 20% para 33%.
+
+**Depois de cada simulado**
+1. Nota e tempo no app.
+2. Cada erro no caderno, com um motivo: teoria, conta, leitura ou tempo.
+3. Refaça sem olhar, no mesmo dia e 7 dias depois.
+4. O motivo que mais aparece decide a semana seguinte.
+
+| Motivo | Remédio |
+| --- | --- |
+| Teoria | anotação do tópico e 5 exercícios |
+| Conta | refazer devagar e achar o passo que falha |
+| Leitura | sublinhar o que se pede antes de começar |
+| Tempo | treinar pular; fazer 4 questões em 20 min |
+
+**Véspera e dia.** Fórmulas e caderno de erros por 1 hora, nada novo. Dormir vale mais que a última lista. Separe documento, caneta e o trajeto na noite anterior.
+
+**Aprofundamento: treinar no tempo.** Monte minissimulados de 4 questões de temas diferentes, 22 minutos. Misturar temas é mais difícil que fazer 10 iguais, e é exatamente o que a prova faz: ela não avisa de que módulo a questão veio.
+
+**Erros comuns:** gastar 15 minutos por orgulho; não ler todas antes; passar o gabarito com pressa; fazer simulado sem corrigir.
+
+**Cartões**
+- Tempo médio por questão, com 16 em 90 min? → cerca de 5 min 30 s
+- Quando pular? → depois de uns 7 min sem ver o fim
+- Fórmula nas alternativas: o que testar? → valores fáceis e casos extremos
+- O que fazer com cada erro do simulado? → anotar o motivo e refazer em 7 dias
+- Sem desconto por erro, deixo em branco? → não
+
+**Exercícios:** (1) Qual fórmula pode ser a soma 1 + 3 + … + (2n − 1): n(n + 1)/2, n² ou 2n − 1? Decida testando. [n². Com n = 2, a soma é 4; as outras dão 3 e 3.] (2) Sem calculadora: √50 − √18 está mais perto de 1, 2, 3 ou 4? [3. É 5√2 − 3√2 = 2√2 ≈ 2,83.] (3) Um cilindro tem o raio aumentado 10% e a altura diminuída 10%. O volume sobe ou desce? [Sobe 8,9%. 1,21 · 0,9 = 1,089.] (4) Uma alternativa diz que a área de um triângulo de lados a, b, c é (a + b + c)/2. Por que ela cai sem conta? [Dá comprimento, e não área.] (5) Você está há 8 min em uma questão, faltam 6 questões e 30 min. O que faz? [Pula. São 5 min para cada uma das que faltam, e a parada já gastou mais que isso.]
 
 ### Provas antigas
 
