@@ -62,6 +62,8 @@ const parado = () => matchMedia('(prefers-reduced-motion: reduce)').matches || d
 /** ida, pausa, volta mais lenta, pausa */
 export const ritmo = (x: number) => { const s = (k: number) => k * k * (3 - 2 * k); return x < .34 ? s(x / .34) : x < .46 ? 1 : x < .9 ? 1 - s((x - .46) / .44) : 0 }
 
+/** o número não se separa da unidade no fim da linha */
+const junto = (s: string) => s.replace(/(\d) (s|cm|min)\b/g, '$1\u00a0$2')
 /** O boneco repete o movimento enquanto está na tela. Um toque pausa. */
 export function Boneco({ qual, nome }: { qual: string; nome: string }) {
   const m = MOVIMENTOS[qual], r = useRef<HTMLButtonElement>(null), [toca, setT] = useState(() => !parado()), [k, setK] = useState(() => parado() ? .4 : 0), rel = useRef(0)
@@ -75,5 +77,5 @@ export function Boneco({ qual, nome }: { qual: string; nome: string }) {
   const indo = k < .46
   return <figure className="boneco"><button ref={r} type="button" aria-label={`${toca ? 'Pausar' : 'Mostrar'} o movimento: ${nome}`} aria-pressed={toca} onClick={() => { rel.current = k; setT(x => !x) }}>
     <svg viewBox="0 0 240 180" aria-hidden="true"><Desenho qual={qual} t={ritmo(k)} /></svg>{!toca && <span>toque para ver o movimento</span>}</button>
-    <figcaption><p className={toca && !indo ? 'apagado' : undefined}><b>1</b>{m.ida}</p><p className={toca && indo ? 'apagado' : undefined}><b>2</b>{m.volta}</p><ul>{m.forte.map(x => <li key={x} className="l-forte">{NOME_MUSCULO[x]}</li>)}{m.junto?.map(x => <li key={x} className="l-medio">{NOME_MUSCULO[x]}</li>)}</ul></figcaption></figure>
+    <figcaption><p className={toca && !indo ? 'apagado' : undefined}><b>1</b>{junto(m.ida)}</p><p className={toca && indo ? 'apagado' : undefined}><b>2</b>{junto(m.volta)}</p><ul>{m.forte.map(x => <li key={x} className="l-forte">{NOME_MUSCULO[x]}</li>)}{m.junto?.map(x => <li key={x} className="l-medio">{NOME_MUSCULO[x]}</li>)}</ul></figcaption></figure>
 }

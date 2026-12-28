@@ -71,7 +71,8 @@ São 59 temas prontos em oito pastas: Bosque e ervas, Lua e astros, Bruxaria, So
 
 - **Quando trocar:** junto com o aparelho, pelo horário, pela fase da lua ou sempre o mesmo.
 - **Meu tema:** escolha as cores, a paisagem, o desenho e a roupa. O app ajusta o tom se algo ficar difícil de ler.
-- **Guarda-roupa:** 41 roupinhas para a Luma, que pula com um toque e dança com três.
+- **Guarda-roupa:** 41 roupinhas para a Luma, todas à escolha em Ajustes.
+- **Luma na mão:** arraste para onde quiser e ela volta voando como um cometa; toque para conversar, segure para dar carinho, dois toques para dançar. Sozinha, ela faz gestos, segue o dedo com os olhos e cochila. Com menos movimento ligado, fica quietinha.
 - **Toques:** deslizar uma pendência para a direita conclui e para a esquerda passa para amanhã. Sons, vibração e movimento podem ser desligados.
 
 ---

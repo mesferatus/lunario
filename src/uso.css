@@ -95,3 +95,47 @@ html { overflow-x: clip }
 .tabela th, .tabela td { min-width: 0; padding-inline: 10px } .tabela code { overflow-wrap: normal; word-break: normal; padding-inline: 4px } .tabela td:last-child { min-width: 104px } .matriz th, .matriz td { min-width: 150px }
 /* brilho na borda enquanto ainda há coluna escondida: some ao chegar no fim */
 .tabela { --brilho: color-mix(in srgb, var(--acento) 38%, transparent); background: linear-gradient(to right, var(--papel) 50%, transparent) 0 0 / 40px 100% local no-repeat, linear-gradient(to left, var(--papel) 50%, transparent) 100% 0 / 40px 100% local no-repeat, linear-gradient(to right, var(--brilho), transparent) 0 0 / 16px 100% scroll no-repeat, linear-gradient(to left, var(--brilho), transparent) 100% 0 / 16px 100% scroll no-repeat, var(--papel) } .tabela td:last-child code { overflow-wrap: anywhere }
+
+/* ---------- a Luma que se controla com a mão ---------- */
+.luma-viva { position: relative; flex: none; display: grid; place-items: center; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none } .luma-viva:active { cursor: grabbing }
+.luma-corpo { display: block; transform-origin: 50% 60% } .luma-fora { flex: none; width: 46px; height: 43px }
+.luma-olha { transform: translate(var(--ox, 0), var(--oy, 0)); transition: transform .12s ease-out }
+.luma-ceu { position: fixed; inset: 0; z-index: 999; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: var(--tinta); overflow: hidden; pointer-events: none }
+.luma-solta > .luma { position: relative } .luma-solta { position: absolute; transform-origin: 50% 50%; will-change: transform; filter: drop-shadow(0 0 12px rgba(255, 226, 150, .65)) }
+.luma-cauda { position: absolute; left: 50%; top: 52%; width: 230%; height: 46%; margin-top: -23%; transform-origin: 0 50%; border-radius: 0 99px 99px 0; background: linear-gradient(to right, rgba(255, 233, 168, .75), rgba(203, 176, 255, .35) 45%, transparent); clip-path: polygon(0 0, 100% 48%, 100% 52%, 0 100%) }
+.po { position: absolute; width: 14px; height: 14px; fill: #ffe08a; filter: drop-shadow(0 0 3px rgba(255, 214, 120, .8)) } .po-coracao { fill: #ec5f83; filter: none } .po-nota { fill: var(--acento); filter: none } .po-poeira { fill: #cfc4e6; filter: none }
+.pedidos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px } .pedidos button { display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 64px; padding: 11px 4px 9px; border-radius: 16px; background: var(--fundo); border: 1px solid var(--linha); font-size: .84rem; line-height: 1.2 } .pedidos svg { color: var(--acento) }
+.luma-dica { text-align: center }
+
+/* ---------- mais ar entre as coisas, e menos coisa de uma vez ---------- */
+:is(.modulo, .secao-abre, .previa > details, .parte, .preparo li > details)[open] > summary > .lucide-chevron-down, .exe-topo[aria-expanded=true] > .lucide-chevron-down, .ver-mais[aria-expanded=true] > .lucide-chevron-down { transform: rotate(180deg) }
+summary > .lucide-chevron-down, .exe-topo > .lucide-chevron-down, .ver-mais > .lucide-chevron-down { flex: none; color: var(--tinta2); transition: transform .2s }
+.secao-abre { display: block; padding: 0 18px } .secao-abre > summary { display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 14px 0; cursor: pointer; list-style: none } .secao-abre > summary > span { flex: 1; min-width: 0 } .secao-abre > summary small { display: block; margin-top: 4px; font-size: .86rem; color: var(--tinta2) } .secao-dentro { display: flex; flex-direction: column; gap: 12px; padding: 4px 0 20px }
+.ver-mais { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 46px; margin-top: 4px; border-radius: 14px; background: color-mix(in srgb, var(--acento) 9%, transparent); color: var(--acento); font-weight: 600; font-size: .92rem }
+.pilha { display: flex; flex-direction: column; gap: 12px } .so-cel { display: none }
+
+/* treino: um cartão por exercício, com o boneco pequeno na lista e grande quando abre */
+.mini-boneco { flex: none; width: 68px; height: 51px; border-radius: 12px; background: radial-gradient(ellipse at 50% 60%, var(--papel2), color-mix(in srgb, var(--papel2) 45%, var(--fundo))) }
+.previa { display: flex; flex-direction: column; gap: 12px } .previa > details { border: 1px solid var(--linha); border-radius: 18px; background: var(--papel); padding: 0 14px } .secao .previa > details { background: var(--papel) } .previa > details > summary { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 12px 0; cursor: pointer; list-style: none } .previa > details > summary > span { flex: 1; min-width: 0 } .previa b { font-weight: 600 } .previa summary small { display: block; margin-top: 3px; color: var(--tinta2); font-size: .86rem } .previa > details > .dica { padding: 16px 2px 6px; line-height: 1.5 } .previa > details[open] { padding-bottom: 10px } .previa .dobra > .boneco { margin: 4px 0 8px } .previa .dobra > summary { min-height: 60px; line-height: 1.4 }
+.previa > details > .boneco, .exe > .boneco { background: var(--fundo) } .boneco svg { padding: 6px 0 } .boneco figcaption { padding: 18px 18px 20px; gap: 12px; border-top: 1px solid color-mix(in srgb, var(--linha) 55%, transparent) } .boneco figcaption p { gap: 12px; line-height: 1.5 } .boneco figcaption ul { gap: 8px 16px; margin-top: 4px }
+.preparo li { align-items: flex-start !important; padding: 6px 0 } .preparo li > details { flex: 1; min-width: 0 } .preparo li .marca { margin-top: 7px } .preparo li summary { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 8px 0; cursor: pointer; list-style: none } .preparo li summary > span { flex: 1; min-width: 0; font-weight: 600 } .preparo li summary small { display: block; margin-top: 3px; font-weight: 400; color: var(--tinta2) } .preparo li > details > .boneco { margin: 6px 0 14px } .preparo li > details[open] { padding-bottom: 12px }
+.exe { gap: 16px; padding: 14px 16px 18px; scroll-margin-top: 14px } .exe:not(:has(> .boneco)) { padding-block: 12px } .exe > header { align-items: center; gap: 8px } .exe > header h2 { flex: 1; min-width: 0; font-size: 1.05rem } .exe-topo { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 52px; text-align: left; font: inherit; color: inherit } .exe-topo > span { flex: 1; min-width: 0 } .exe-topo small { display: block; margin-top: 4px; font-family: 'Figtree Variable', 'Segoe UI', system-ui, sans-serif; font-weight: 400; font-size: .86rem; line-height: 1.35; color: var(--tinta2) } .exe.pronto { border-color: color-mix(in srgb, var(--acento) 45%, var(--linha)) } .exe.pronto .exe-topo small { color: var(--acento) }
+.exe .dica { line-height: 1.5 } .series { display: grid; gap: 8px } .treino-topo { display: grid; gap: 10px }
+
+/* anotações por partes */
+.nota-partes { gap: 12px } .nota-cab { display: flex; align-items: center; justify-content: space-between; min-height: 40px } .nota-cab small { color: var(--tinta2) }
+.parte { border: 1px solid var(--linha); border-radius: 16px; background: var(--fundo); padding: 0 15px } .parte > summary { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 0; cursor: pointer; list-style: none } .parte h3 { flex: 1; min-width: 0; font-size: 1.04em; line-height: 1.3 } .parte[open] h3 { color: var(--acento) } .parte > .bloco { padding: 2px 0 18px } .parte > .bloco > * + * { margin-top: 12px } .parte-erro { border-style: dashed; border-color: var(--tinta2) } .parte-truque, .parte-exemplo { background: var(--papel2) }
+
+/* provas: cada uma no seu cartão */
+.provas { gap: 12px } .provas .modulo > .linha-botoes { margin-top: 4px } .provas .modulo > .tres { margin-top: 18px }
+
+@media (max-width: 899px) {
+  .tela, .topico, .painel, .grade { gap: 18px } .secao { gap: 14px; padding: 18px 18px 20px } .secao-abre { padding: 0 18px } .cartaz { padding: 18px } .secao > .modulo + .modulo, .secao-dentro > .modulo + .modulo { margin-top: 0 }
+  .modulo > summary { padding: 16px 0; min-height: 68px } .modulo > * + * + * { margin-top: 12px } .modulo > summary > span { gap: 7px }
+  .itens > li { min-height: 58px; gap: 10px } .item-texto small { margin-top: 4px; line-height: 1.4 } .itens > .atras { padding: 14px 0 } .linha-botoes { gap: 12px }
+  .agenda-dia .dia-cab { gap: 16px; margin-top: 4px } .agora-faixa { padding: 14px 16px; margin-block: 4px } .agora-faixa small + b, .agora-faixa b + small { margin-top: 4px } .dia-acoes { gap: 10px } .atalhos { gap: 12px } .atalhos button { min-height: 92px }
+  .habitos { gap: 12px } .habitos li { grid-template-columns: 46px 1fr; gap: 4px 14px; padding: 13px 14px 13px 12px } .habitos select { display: none } .habitos .so-cel { display: block; margin-top: 2px }
+  .chips { gap: 10px } .chips + .chips { margin-top: 8px; padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--linha) 55%, transparent) } .campo { gap: 8px } .par { gap: 12px } .continuar h2 { margin-block: 5px }
+  .dobra ul:not([class]), .dobra ol:not([class]) { gap: 10px } .exercicios { gap: 28px }
+}
+@media (max-width: 899px) { .video-agora { flex-direction: column; align-items: flex-start; gap: 4px; padding: 6px 0 } .video-agora p { line-height: 1.4 } }
