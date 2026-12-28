@@ -9,6 +9,7 @@ public class MainActivity extends BridgeActivity {
         VersaoPlugin.conferir(this); // antes de o Capacitor escolher de onde abrir
         registerPlugin(VersaoPlugin.class);
         registerPlugin(AparelhoPlugin.class);
+        registerPlugin(RedePlugin.class);
         super.onCreate(saved);
     }
 }

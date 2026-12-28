@@ -2,7 +2,9 @@ import type { Estado } from './tipos'
 import { diaDe } from './rotina'
 import { resumir } from './ciclo'
 import { falaHora, hoje, ler, mais, minutos } from './datas'
+import { daqui } from './aparelho'
 import { nativo } from './nativo'
+import { pc } from './versao'
 
 export interface Aviso { id: number; quando: Date; titulo: string; texto: string; ir: string }
 const DIAS_A_FRENTE = 10
@@ -47,8 +49,14 @@ export async function avisarDescanso(fim: number) {
   await L.schedule({ notifications: [{ id: DESCANSO, title: 'Descanso terminado', body: 'Próxima série!', channelId: 'descanso', extra: { ir: 'treino' }, schedule: { at: new Date(fim), allowWhileIdle: true } }] })
 }
 let ultimo = ''
+/** no Windows quem conta o tempo é o próprio programa, que fica perto do relógio */
+async function agendarPC(e: Estado) {
+  if (!pc?.avisos) return
+  const { avisosPC } = daqui(), xs = avisosPC ? planejar({ ...e, config: { ...e.config, lembretes: { ...e.config.lembretes, ligado: true } } }).map(({ quando, titulo, texto, ir }) => ({ quando: +quando, titulo, texto, ir })) : [], marca = JSON.stringify([avisosPC, xs]); if (marca === ultimo) return
+  ultimo = marca; await pc.avisos(xs, avisosPC)
+}
 export async function agendar(e: Estado) {
-  if (!nativo) return
+  if (!nativo) return agendarPC(e)
   const xs = planejar(e), marca = JSON.stringify(xs); if (marca === ultimo) return
   ultimo = marca
   const { LocalNotifications: L } = await import('@capacitor/local-notifications'), { notifications: v } = await L.getPending()

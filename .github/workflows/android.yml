@@ -39,6 +39,7 @@ jobs:
           VITE_ATUALIZA_URL=http://10.0.2.2:8123/ bash .github/pacotes-teste.sh teste
           VITE_ATUALIZA_URL=http://10.0.2.2:8123/ VITE_ATUALIZA_CHAVE=$(node -p "require('./teste/teste.json').chave") npm run android
           (cd android && ./gradlew assembleDebug --no-daemon) && cp android/app/build/outputs/apk/debug/app-debug.apk teste/
+          npx esbuild .github/android/par.ts --bundle --platform=node --outfile=teste/par.cjs
       - uses: actions/upload-artifact@v4
         with: { name: teste, path: teste, retention-days: 3 }
   abrir:

@@ -2,7 +2,9 @@ import type { Estado, Tese } from './tipos'
 import { chaves, guardar, pegar } from './idb'
 import { estado, mudar, normalizar, trocarTudo } from './estado'
 import { hoje } from './datas'
-import { entregarArquivo } from './nativo'
+import { daqui } from './aparelho'
+import { entregarArquivo, nativo } from './nativo'
+import { pc } from './versao'
 
 const GUARDA = 7
 export interface Copia { data: string; estado: Estado }
@@ -20,6 +22,21 @@ export async function montarBackup(): Promise<string> {
   const fotos: Record<string, string> = {}
   for (const k of await chaves('foto:')) fotos[k] = (await pegar<string>(k))!
   return JSON.stringify({ tipo: 'lunario', v: 1, quando: new Date().toISOString(), estado: estado(), fotos } satisfies Arquivo)
+}
+const NOME = /^lunario-\d{4}-\d{2}-\d{2}\.json$/
+/** uma por dia, das últimas 3, na pasta Documentos/Lunario: sobrevive mesmo se o app for desinstalado */
+export async function copiaNaPasta(forcar = false): Promise<void> {
+  if (!daqui().copia && !forcar) return
+  const nome = `lunario-${hoje()}.json`; if (!forcar && localStorage.getItem('lunario:copiado') === nome) return
+  if (pc?.copiar) await pc.copiar(nome, await montarBackup())
+  else if (nativo) {
+    const { Filesystem: F, Directory: D, Encoding } = await import('@capacitor/filesystem'), directory = D.Documents
+    await F.writeFile({ path: `Lunario/${nome}`, data: await montarBackup(), directory, encoding: Encoding.UTF8, recursive: true })
+    const { files } = await F.readdir({ path: 'Lunario', directory })
+    // cópias de antes de reinstalar não são mais deste app, e o Android não deixa apagar: ficam lá
+    for (const v of files.map(f => f.name).filter(n => NOME.test(n)).sort().slice(0, -3)) await F.deleteFile({ path: `Lunario/${v}`, directory }).catch(() => { /* idem */ })
+  } else return
+  localStorage.setItem('lunario:copiado', nome)
 }
 export const exportar = async () => entregarArquivo(`lunario-backup-${hoje()}.json`, await montarBackup())
 

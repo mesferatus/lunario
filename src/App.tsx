@@ -7,14 +7,15 @@ import { FaixaFoco } from './pecas/Foco'
 import { FaixaVersao } from './pecas/Atualizacao'
 import { Luma } from './pecas/Luma'
 import { agendar } from './lib/avisos'
-import { copiaDoDia, exportar } from './lib/backup'
+import { copiaDoDia, copiaNaPasta, exportar } from './lib/backup'
 import { hoje } from './lib/datas'
 import { assinar, estado, mudar, useEstado } from './lib/estado'
 import { atualizarWidget, nativo } from './lib/nativo'
 import { diasDoWidget } from './lib/widget'
 import { ir, useRota } from './lib/rota'
 import { useTema, vestir } from './lib/tema'
-import { abriuBem, atualizarSozinho } from './lib/versao'
+import { manterJunto } from './lib/par'
+import { abriuBem, atualizarSozinho, pc } from './lib/versao'
 import { Hoje } from './telas/Hoje'
 import { Semana } from './telas/Semana'
 import { Ita } from './telas/Ita'
@@ -49,10 +50,12 @@ export function App() {
   const lugar = tela === 'topico' ? `topico/${resto[0]}` : tela
   useEffect(() => { setMais(false); scrollTo(0, 0) }, [lugar])
   useEffect(() => { const f = (x: KeyboardEvent) => { if ((x.ctrlKey || x.metaKey) && x.key.toLowerCase() === 'k') { x.preventDefault(); setBusca(true) } else if (x.key.toLowerCase() === 'n' && !x.ctrlKey && !x.metaKey && !x.altKey && !document.querySelector('dialog[open]') && !/^(INPUT|TEXTAREA|SELECT)$/.test((x.target as HTMLElement).tagName) && !(x.target as HTMLElement).isContentEditable && estado().boasVindas) { x.preventDefault(); setCriacao('pendencia') } else if (x.altKey && +x.key >= 1 && +x.key <= NAV.length) { x.preventDefault(); ir(NAV[+x.key - 1][0]) } }; addEventListener('keydown', f); return () => removeEventListener('keydown', f) }, [])
+  useEffect(() => pronto ? manterJunto() : undefined, [pronto])
+  useEffect(() => { pc?.aoIr?.(ir) }, [])
   useEffect(() => { void abriuBem(); return atualizarSozinho() }, [])
   useEffect(() => {
     if (!pronto) return
-    void copiaDoDia()
+    const copia = () => { void copiaDoDia(); void copiaNaPasta().catch(() => { /* tenta na próxima vez que abrir */ }) }; copia()
     let t: ReturnType<typeof setTimeout>
     const sincroniza = () => { clearTimeout(t); t = setTimeout(() => {
       const x = estado()
@@ -60,7 +63,7 @@ export function App() {
       atualizarWidget(() => diasDoWidget(x, hoje()))
     }, 900) }
     sincroniza()
-    const solta = assinar(sincroniza), volta = () => { if (!document.hidden) { sincroniza(); void copiaDoDia() } }
+    const solta = assinar(sincroniza), volta = () => { if (!document.hidden) { sincroniza(); copia() } }
     addEventListener('visibilitychange', volta)
     return () => { solta(); clearTimeout(t); removeEventListener('visibilitychange', volta) }
   }, [pronto])

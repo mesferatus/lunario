@@ -35,6 +35,10 @@ timeout 40 adb exec-out screencap -p > saida/android-hoje.png
 sleep 2; abrir; conferir segunda
 timeout 40 adb exec-out screencap -p > saida/android-treino.png
 adb shell dumpsys appwidget | grep -q WidgetHoje || { echo "FALHOU: widget não registrado"; R=1; }
+echo "== celular e computador iguais, pela rede"
+node teste/par.cjs & PC=$!; sleep 2; abrir; conferir par "$(cat teste/codigo.txt)"; kill "$PC"
+grep -q '"feita"' teste/recebido.json || { echo "FALHOU: o computador não recebeu a pendência marcada"; R=1; }
+timeout 40 adb exec-out screencap -p > saida/android-par.png
 echo "== atualização sozinha: baixa com o app aberto e troca quando ele sai da tela"
 servir boa; abrir; conferir pronta 9000001
 timeout 40 adb exec-out screencap -p > saida/android-versao-pronta.png
