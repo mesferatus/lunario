@@ -2,11 +2,12 @@ import { ChevronLeft, ChevronRight, Plus } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Anotar } from '../pecas/Anotar'
 import { Luma } from '../pecas/Luma'
-import { avisar, Campo, Folha, Marca, Secao, Titulo } from '../pecas/Ui'
+import { Abas, avisar, Campo, Folha, Marca, Poucos, Secao, Titulo } from '../pecas/Ui'
 import { CARTAS, sortear, TIRAGENS } from '../dados/taro'
 import { LuaReal } from './Hoje'
 import { fase } from '../lib/lua'
 import { curta, extenso, hoje, ler, mais, mesAno, segunda } from '../lib/datas'
+import { trocar } from '../lib/rota'
 import { mudar, novoId, useEstado } from '../lib/estado'
 import type { Tiragem } from '../lib/tipos'
 
@@ -39,17 +40,20 @@ function Repetidas() {
   const xs = [...n].filter(x => x[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 5); if (!xs.length) return null
   return <><h3>Cartas que mais aparecem</h3><ul className="datas">{xs.map(([c, k]) => <li key={c}><time>{k}×</time><span>{c}<small>{CARTAS.find(x => x.nome === c)?.ideia}</small></span></li>)}</ul></>
 }
-export function Espirito() {
+const ABAS: [string, string][] = [['hoje', 'Hoje'], ['lua', 'Lua e rituais'], ['diario', 'Diário']]
+export function Espirito({ aba = 'hoje' }: { aba?: string }) {
   const e = useEstado(), h = hoje(), dia = e.cartaDoDia[h], [ed, setEd] = useState<string | null>(null), [resp, setR] = useState(false), t = e.tiragens.find(x => x.id === ed), muda = (f: (x: Tiragem) => void) => mudar(x => { const y = x.tiragens.find(z => z.id === ed); if (y) f(y) })
   const nova = () => { const id = novoId(); mudar(x => { x.tiragens.push({ id, data: h, pergunta: '', cartas: [], leitura: '' }) }); setEd(id) }
   const fechar = () => { if (t && !t.pergunta && !t.cartas.length && !t.leitura) mudar(x => { x.tiragens = x.tiragens.filter(y => y.id !== t.id) }); setEd(null) }
   return <><Titulo sub="Um lugar sem prazo.">Espiritualidade</Titulo>
-    <Secao titulo="Carta do dia">{dia ? <CartaTaro nome={dia.carta} virada={dia.virada} /> : <><p>Respire, pense no dia e puxe uma carta. Ou use o seu baralho e anote no diário.</p><button type="button" className="botao" onClick={() => mudar(x => { x.cartaDoDia[h] = sortear()[0] })}>Tirar a carta</button></>}<button type="button" className="texto-botao" onClick={() => setR(true)}>Respirar um minuto com a {e.config.nomeLuma}</button></Secao>
-    <Secao titulo="Diário de tarô" acao={<button type="button" className="texto-botao" onClick={nova}><Plus size={18} />Nova tiragem</button>}>{e.tiragens.length ? <ul className="itens">{[...e.tiragens].reverse().map(x => <li key={x.id}><time>{curta(x.data)}</time><button type="button" className="item-texto" onClick={() => setEd(x.id)}>{x.pergunta || 'Sem pergunta'}<small>{x.cartas.map(c => c.replace('*', ' invertida')).join(', ')}</small></button></li>)}</ul> : <p className="nota-p">Nenhuma tiragem ainda.</p>}<Repetidas /></Secao>
-    <Calendario />
+    <Abas nome="Partes da espiritualidade" atual={aba} aoMudar={k => trocar(k === 'hoje' ? 'espirito' : `espirito/${k}`)} itens={ABAS} />
+    {aba === 'hoje' && <><Secao titulo="Carta do dia">{dia ? <CartaTaro nome={dia.carta} virada={dia.virada} /> : <><p>Respire, pense no dia e puxe uma carta. Ou use o seu baralho e anote no diário.</p><button type="button" className="botao" onClick={() => mudar(x => { x.cartaDoDia[h] = sortear()[0] })}>Tirar a carta</button></>}</Secao>
+    <Secao titulo="Uma pausa"><p>Seis voltas de respiração, no ritmo da {e.config.nomeLuma}.</p><button type="button" className="botao-2" onClick={() => setR(true)}>Respirar um minuto com a {e.config.nomeLuma}</button></Secao></>}
+    {aba === 'diario' && <><Secao titulo="Diário de tarô" acao={<button type="button" className="texto-botao" onClick={nova}><Plus size={18} />Nova tiragem</button>}>{e.tiragens.length ? <Poucos nome="tiragens" classe="itens" n={6} itens={[...e.tiragens].reverse().map(x => <li key={x.id}><time>{curta(x.data)}</time><button type="button" className="item-texto" onClick={() => setEd(x.id)}>{x.pergunta || 'Sem pergunta'}<small>{x.cartas.map(c => c.replace('*', ' invertida')).join(', ')}</small></button></li>)} /> : <p className="nota-p">Nenhuma tiragem ainda.</p>}<Repetidas /></Secao>
+    <Secao titulo="Estudos sobre Kali"><Anotar id="kali" /></Secao></>}
+    {aba === 'lua' && <><Calendario />
     <Secao titulo="Rituais"><ul className="itens">{e.rituais.map(r => ({ ...r, ok: !!r.feito && (r.fase === undefined || r.feito > mais(h, -14)) })).map(r => <li key={r.id} className={r.ok ? 'feito' : undefined}><Marca nome={r.nome} feito={r.ok} aoMudar={() => mudar(x => { const y = x.rituais.find(z => z.id === r.id)!; if (r.ok) delete y.feito; else y.feito = h })} /><span className="item-texto">{r.nome}{(r.quando || r.fase !== undefined) && <small>{[r.fase !== undefined && `volta em toda ${FASES[r.fase].toLowerCase()}`, r.quando].filter(Boolean).join(' · ')}</small>}</span><button type="button" className="texto-botao" onClick={() => { mudar(x => { x.rituais = x.rituais.filter(y => y.id !== r.id) }); avisar('Ritual apagado.', () => mudar(x => { x.rituais.push(r) })) }}>Tirar</button></li>)}</ul>
-      <form className="rapida" onSubmit={x => { x.preventDefault(); const f = x.currentTarget, d = new FormData(f), v = String(d.get('r')).trim(), q = String(d.get('fase')); if (v) mudar(y => { y.rituais.push({ id: novoId(), nome: v, ...(q ? { fase: +q } : {}) }) }); f.reset() }}><input name="r" aria-label="Novo ritual" placeholder="Banho de ervas, vela, oferenda…" /><select name="fase" aria-label="Em qual fase da lua" defaultValue=""><option value="">Uma vez</option>{FASES.map((n, i) => <option key={n} value={i}>{n}</option>)}</select><button className="botao" aria-label="Adicionar ritual"><Plus size={22} /></button></form></Secao>
-    <Secao titulo="Estudos sobre Kali"><Anotar id="kali" /></Secao>
+      <form className="rapida" onSubmit={x => { x.preventDefault(); const f = x.currentTarget, d = new FormData(f), v = String(d.get('r')).trim(), q = String(d.get('fase')); if (v) mudar(y => { y.rituais.push({ id: novoId(), nome: v, ...(q ? { fase: +q } : {}) }) }); f.reset() }}><input name="r" aria-label="Novo ritual" placeholder="Banho de ervas, vela, oferenda…" /><select name="fase" aria-label="Em qual fase da lua" defaultValue=""><option value="">Uma vez</option>{FASES.map((n, i) => <option key={n} value={i}>{n}</option>)}</select><button className="botao" aria-label="Adicionar ritual"><Plus size={22} /></button></form></Secao></>}
     {resp && <Respirar aoFechar={() => setR(false)} />}
     {t && <Folha titulo={`Tiragem de ${extenso(t.data)}`} aoFechar={fechar} larga><Campo nome="Dia"><input type="date" value={t.data} onChange={x => { if (x.target.value) muda(y => { y.data = x.target.value }) }} /></Campo><Campo nome="Pergunta"><textarea rows={2} defaultValue={t.pergunta} onBlur={x => muda(y => { y.pergunta = x.target.value.trim() })} /></Campo>
       {t.cartas.length > 0 && <div className="taros">{t.cartas.map((c, i) => <div key={i}>{TIRAGENS.find(x => x.id === t.tipo)?.casas[i] && <small className="casa-taro">{TIRAGENS.find(x => x.id === t.tipo)!.casas[i]}</small>}<CartaTaro nome={c.replace('*', '')} virada={c.endsWith('*')} /><button type="button" className="texto-botao" onClick={() => muda(y => { y.cartas.splice(i, 1) })}>Tirar</button></div>)}</div>}

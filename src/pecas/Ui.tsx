@@ -1,4 +1,4 @@
-import { Check as Visto, ChevronLeft, Ellipsis, Trash2, X } from 'lucide-react'
+import { Check as Visto, ChevronDown, ChevronLeft, Ellipsis, Trash2, X } from 'lucide-react'
 import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { ir, voltar } from '../lib/rota'
@@ -59,6 +59,14 @@ export function Abas({ itens, atual, aoMudar, nome }: { itens: [string, string][
 export const AbasEstudo = ({ atual }: { atual: string }) => <Abas nome="Partes dos estudos" atual={atual} aoMudar={ir} itens={[['estudos', 'Cursos'], ['ita', 'ITA'], ['faculdade', 'Faculdade']]} />
 export const Chave = ({ nome, sub, on, aoMudar }: { nome: string; sub?: string; on: boolean; aoMudar: (v: boolean) => void }) => <label className="chave"><span>{nome}{sub && <small>{sub}</small>}</span><input type="checkbox" role="switch" checked={on} onChange={x => aoMudar(x.target.checked)} /></label>
 export const Campo = ({ nome, children, sub }: { nome: string; children: ReactNode; sub?: string }) => <label className="campo"><span>{nome}</span>{children}{sub && <small>{sub}</small>}</label>
+/** Uma seção que abre com um toque: fechada, mostra só o título e o resumo. */
+export const SecaoQueAbre = ({ titulo, resumo, aberta, children }: { titulo: string; resumo?: ReactNode; aberta?: boolean; children: ReactNode }) => <details className="secao secao-abre" open={aberta || undefined}><summary><span><h2>{titulo}</h2>{resumo && <small>{resumo}</small>}</span><ChevronDown size={20} aria-hidden="true" /></summary><div className="secao-dentro">{children}</div></details>
+/** Os primeiros itens de uma lista comprida; o resto vem com um toque. */
+export function Poucos({ itens, n, classe, nome, lista = true }: { itens: ReactNode[]; n: number; classe?: string; /** o que são, para o leitor de tela */ nome: string; lista?: boolean }) {
+  const [tudo, setT] = useState(false), T = lista ? 'ul' : 'div', resto = itens.length - n
+  // esconder um item só não vale um botão
+  return <><T className={classe}>{tudo || resto < 2 ? itens : itens.slice(0, n)}</T>{resto > 1 && <button type="button" className="ver-mais" aria-expanded={tudo} aria-label={tudo ? `Mostrar menos: ${nome}` : `Ver mais ${resto}: ${nome}`} onClick={() => setT(v => !v)}>{tudo ? 'Mostrar menos' : `Ver mais ${resto}`}<ChevronDown size={18} aria-hidden="true" /></button>}</>
+}
 export const Barra = ({ v, total, nome }: { v: number; total: number; nome: string }) => <div className="barra" role="progressbar" aria-label={nome} aria-valuemin={0} aria-valuemax={total} aria-valuenow={v}><span style={{ width: `${total ? v / total * 100 : 0}%` }} /></div>
 export const Vazio = ({ children, acao }: { children: ReactNode; acao?: ReactNode }) => <div className="vazio"><p>{children}</p>{acao}</div>
 export const Atalho = ({ para, children }: { para: string; children: ReactNode }) => <button type="button" className="texto-botao" onClick={() => ir(para)}>{children}</button>

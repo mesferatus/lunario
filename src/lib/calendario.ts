@@ -16,11 +16,11 @@ export function marcados(e: Estado, de: string, ate: string, eventos: Evento[] =
   for (let a = +de.slice(0, 4); a <= +ate.slice(0, 4); a++) for (const f of feriadosDe(e, a)) if (cabe(f.data)) xs.push({ id: `f${f.data}`, data: f.data, tipo: 'feriado', nome: f.nome, sub: f.facultativo ? 'ponto facultativo' : 'feriado' })
   for (const v of eventos) if (cabe(v.data)) xs.push({ id: v.id, data: v.data, tipo: 'agenda', nome: v.nome, hora: v.ini, sub: v.onde || 'da sua agenda' })
   for (const c of e.cuidados) {
-    if (cabe(c.marcado?.data)) xs.push({ id: `m${c.id}`, data: c.marcado!.data, tipo: 'cuidado', nome: c.nome, hora: c.marcado!.hora, sub: c.marcado!.onde || 'horário marcado', para: 'cuidados' })
+    if (cabe(c.marcado?.data)) xs.push({ id: `m${c.id}`, data: c.marcado!.data, tipo: 'cuidado', nome: c.nome, hora: c.marcado!.hora, sub: c.marcado!.onde || 'horário marcado', para: c.grupo === 'casa' ? 'cuidados/casa' : 'cuidados' })
     else { const p = c.grupo === 'corpo' ? proximaVez(c) : undefined; if (cabe(p)) xs.push({ id: `c${c.id}`, data: p, tipo: 'cuidado', nome: c.nome, sub: 'já pode de novo', para: 'cuidados' }) }
   }
   for (const m of e.metas) if (cabe(m.prazo)) xs.push({ id: m.id, data: m.prazo, tipo: 'meta', nome: m.nome, sub: 'prazo da meta', para: 'metas' })
-  for (const d of e.datas) if (cabe(d.data)) xs.push({ id: d.id, data: d.data, tipo: 'data', nome: d.nome, sub: d.quando, para: 'metas' })
+  for (const d of e.datas) if (cabe(d.data)) xs.push({ id: d.id, data: d.data, tipo: 'data', nome: d.nome, sub: d.quando, para: 'metas/datas' })
   for (const m of e.materias) for (const p of m.prazos) if (cabe(p.data)) xs.push({ id: p.id, data: p.data, tipo: 'prazo', nome: p.nome, sub: m.nome, feito: !!p.feito, para: 'faculdade' })
   if (cabe(e.config.provaIta)) xs.push({ id: 'ita', data: e.config.provaIta, tipo: 'prazo', nome: 'Prova do ITA', sub: 'Mestrado', para: 'ita' })
   for (const p of e.pendencias) {

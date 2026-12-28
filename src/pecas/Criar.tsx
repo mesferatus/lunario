@@ -35,7 +35,7 @@ function Rapida({ tipo, dia, fechar }: { tipo: Tipo; dia?: string; fechar: () =>
     const id = novoId()
     if (k === 'pendencia') { const r = l.repete ?? REPETE[rep][1], dd = data ?? (r || hr ? h : undefined); mudar(x => { x.pendencias.push({ id, texto: l.texto, ...(dd ? { data: dd } : {}), ...(hr ? { hora: hr } : {}), ...(r ? { repete: r.unidade === 'semana' && !r.dias ? { ...r, dias: [diaSemana(dd!)] } : { ...r } } : {}) }) }); if (abrir) return setDet(id); avisar(dd ? `Guardei para ${relativa(dd)}${hr ? `, ${falaHora(hr)}` : ''}.` : 'Guardei nas pendências.') }
     else if (k === 'prazo') { mudar(x => { x.materias.find(m => m.id === mat)!.prazos.push({ id, nome: l.texto, data: data!, tipo: trab ? 'trabalho' : 'prova' }) }); avisar('Prazo guardado.'); if (abrir) ir('faculdade') }
-    else { mudar(x => { x.datas.push({ id, nome: l.texto, data }) }); avisar('Data guardada.'); if (abrir) ir('metas') }
+    else { mudar(x => { x.datas.push({ id, nome: l.texto, data }) }); avisar('Data guardada.'); if (abrir) ir('metas/datas') }
     fechar()
   }
   if (det) return <EditarPendencia id={det} aoFechar={fechar} />

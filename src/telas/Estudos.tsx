@@ -1,7 +1,7 @@
 import { ArrowUp } from 'lucide-react'
 import { useState } from 'react'
-import { Abas, AbasEstudo, avisar, Secao, Titulo } from '../pecas/Ui'
-import { AVULSO, continuar, ESTUDOS, NOMES, partesNaOrdem, previsao } from '../lib/conteudo'
+import { Abas, AbasEstudo, avisar, Secao, SecaoQueAbre, Titulo } from '../pecas/Ui'
+import { AVULSO, continuar, ESTUDOS, NOMES, partesNaOrdem, previsao, progresso } from '../lib/conteudo'
 import { Semanas } from '../pecas/Grafico'
 import { hoje, mais, mesAno, segunda } from '../lib/datas'
 import { mudar, useEstado } from '../lib/estado'
@@ -22,8 +22,8 @@ export function Estudos() {
   return <><Titulo abas={<AbasEstudo atual="estudos" />} sub={`${ESTUDOS.reduce((s, x) => s + x.modulos.length, 0)} módulos numa lista só`}>Estudos</Titulo>
     {c && <section className="continuar"><div><p>Continuar de onde parei</p><h2>{c.t.nome}</h2><p>{NOMES[c.p.id]} · {c.m.nome}</p></div><button type="button" className="botao" onClick={() => ir(`topico/${c.t.id}`)}>Continuar</button></section>}
     <Abas nome="Filtrar por parte" atual={filtro} aoMudar={setF} itens={[['tudo', 'Tudo'], ...partesNaOrdem(e).map(x => [x.id, NOMES[x.id]] as [string, string])]} />
-    {ps.map((x, i) => <Secao key={x.id} titulo={NOMES[x.id]} acao={filtro === 'tudo' && i > 0 ? <button type="button" className="icone" aria-label={`Estudar ${NOMES[x.id]} antes`} onClick={() => subir(x.id)}><ArrowUp size={20} /></button> : undefined}>
-      {x.id === 'blue' && <p className="aviso-uso">Pratique só em máquinas suas, laboratórios e ambientes autorizados.</p>}{x.intro && <div className="guias"><Texto md={x.intro} /></div>}{x.modulos.map(m => <CartaoModulo key={m.id} m={m} />)}</Secao>)}
+    {ps.map((x, i) => { const dentro = <>{x.id === 'blue' && <p className="aviso-uso">Pratique só em máquinas suas, laboratórios e ambientes autorizados.</p>}{x.modulos.map(m => <CartaoModulo key={m.id} m={m} />)}{x.intro && <details className="dobra"><summary>Cursos que reforçam esta parte</summary><div className="guias"><Texto md={x.intro} /></div></details>}</>, f = x.modulos.reduce((s, m) => { const p = progresso(e, m); return [s[0] + p.feitos, s[1] + p.total] }, [0, 0])
+      return filtro === 'tudo' ? <SecaoQueAbre key={x.id} titulo={NOMES[x.id]} resumo={`${x.modulos.length} módulos · ${f[0]} de ${f[1]} tópicos`}>{dentro}{i > 0 && <button type="button" className="texto-botao" onClick={() => subir(x.id)}><ArrowUp size={18} />Estudar {NOMES[x.id]} antes</button>}</SecaoQueAbre> : <Secao key={x.id} titulo={NOMES[x.id]}>{dentro}</Secao> })}
     <Horas />
     {p.falta > 0 && <p className="nota-p">Faltam cerca de {p.falta}h. {p.real ? `No seu ritmo das últimas 4 semanas (${p.ritmo.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}h por semana)` : 'Com 1h30 por semana até a prova do ITA e 8h depois'}, isso leva até {mesAno(p.fim)}, mais ou menos.</p>}
     <details className="dobra"><summary>Biblioteca, para consulta</summary><input type="search" className="busca" placeholder="Buscar na biblioteca" aria-label="Buscar na biblioteca" value={q} onChange={x => setQ(x.target.value)} />

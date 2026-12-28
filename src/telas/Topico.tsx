@@ -1,4 +1,4 @@
-import { ALargeSmall, BookOpen, Timer } from 'lucide-react'
+import { ALargeSmall, BookOpen, Timer, ChevronDown } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { Luma } from '../pecas/Luma'
 import { Anotar, limpar } from '../pecas/Anotar'
@@ -11,6 +11,7 @@ import { Abas, avisar, Folha, Marca, Secao, Titulo, Vazio } from '../pecas/Ui'
 import { feito, ITA, NOMES, partesNaOrdem, seguinte, TOPICOS, useNotas, type Onde } from '../lib/conteudo'
 import { blocos, linha, Pedacos, Texto } from '../lib/texto'
 import { hoje } from '../lib/datas'
+import { mudarDaqui, useDaqui } from '../lib/aparelho'
 import { mudar, marcar, useEstado } from '../lib/estado'
 import { imprimir } from '../lib/nativo'
 import { ir, trocar } from '../lib/rota'
@@ -21,9 +22,14 @@ export const LETRAS = [.9, 1, 1.15, 1.32]
 const FUNDO = /^\W*aprofundamento/i
 const NOTION = 'https://app.notion.com/p/'
 
-export function Nota({ md, parte }: { md: string; parte?: 'essencial' | 'fundo' }) {
+export function Nota({ md, parte, corrida }: { md: string; parte?: 'essencial' | 'fundo'; corrida?: boolean }) {
   const bs = useMemo(() => { const xs = blocos(md), i = xs.findIndex(b => FUNDO.test(b.titulo ?? '')); return !parte || i < 1 ? xs : parte === 'fundo' ? xs.slice(i).map(b => ({ ...b, titulo: b.titulo?.replace(/^aprofundamento:\s*(.)/i, (_, c: string) => c.toUpperCase()) })) : xs.slice(0, i) }, [md, parte])
-  return <div className="nota">{bs.map((b, i) => <div key={i} className={`bloco bloco-${b.tipo}`} id={`nota-${i}`}>{b.titulo && <h3>{linha(b.titulo)}</h3>}<Pedacos ps={b.ps} /></div>)}</div>
+  const inteira = !!useDaqui().notaInteira, partes = useMemo(() => bs.reduce<(typeof bs)[]>((s, b) => { if (b.titulo || !s.length) s.push([b]); else s.at(-1)!.push(b); return s }, []), [bs])
+  const bloco = (b: (typeof bs)[number], i: number) => <div key={i} className={`bloco bloco-${b.tipo}`}>{b.titulo && <h3>{linha(b.titulo)}</h3>}<Pedacos ps={b.ps} /></div>
+  // texto curto ou modo de leitura: tudo aberto. Texto longo: uma parte por vez, e a escolha fica guardada
+  if (corrida || partes.length < 5) return <div className="nota">{bs.map(bloco)}</div>
+  return <div className="nota nota-partes" key={`${parte}${inteira}`}><div className="nota-cab"><small>{partes.length} partes</small><button type="button" className="texto-botao" onClick={() => mudarDaqui({ notaInteira: !inteira })}>{inteira ? 'Ver por partes' : 'Abrir tudo'}</button></div>
+    {inteira ? bs.map(bloco) : partes.map((g, i) => <details key={i} className={`parte parte-${g[0].tipo}`} open={!i || undefined}><summary><h3>{g[0].titulo ? linha(g[0].titulo) : 'Para começar'}</h3><ChevronDown size={18} aria-hidden="true" /></summary><div className="bloco">{g.map((b, k) => <Pedacos key={k} ps={b.ps} />)}</div></details>)}</div>
 }
 
 export function Topico({ id, aba }: { id: string; aba?: string }) {
@@ -38,7 +44,7 @@ function Tela({ o, aba: pedida }: { o: Onde; aba?: string }) {
   const seguinteAba = PARTES[PARTES.findIndex(p => p[0] === aba) + 1] as [string, string] | undefined
   const letra = () => mudar(x => { x.config.letra = LETRAS[(LETRAS.indexOf(x.config.letra) + 1) % LETRAS.length] ?? 1 })
   const concluir = () => { if (pronto) { marcar(`topico:${t.id}`, hoje()); avisar('Tópico reaberto.'); return } marcar(`topico:${t.id}`, hoje()); setF(true) }
-  const nota = md !== undefined ? <Nota md={md} parte={!leitura && temFundo ? parte : undefined} /> : <p className="nota-p">Abrindo a anotação…</p>
+  const nota = md !== undefined ? <Nota md={md} corrida={leitura} parte={!leitura && temFundo ? parte : undefined} /> : <p className="nota-p">Abrindo a anotação…</p>
   if (leitura) return <div className="leitura" style={{ ['--letra' as string]: e.config.letra }}><div className="leitura-topo"><button type="button" className="botao-2" onClick={() => setL(false)}>Sair da leitura</button><button type="button" className="icone" onClick={letra} aria-label="Mudar o tamanho da letra"><ALargeSmall size={24} /></button><button type="button" className="botao-2" onClick={() => imprimir(t.nome)}>PDF</button></div><h1>{t.nome}</h1><p className="frase">{linha(t.frase)}</p>{nota}{e.notas[t.id]?.html && <section className="nota"><h2>Minhas anotações</h2><div className="anotar-texto" dangerouslySetInnerHTML={{ __html: limpar(e.notas[t.id].html) }} /></section>}</div>
   return <article className="topico" style={{ ['--letra' as string]: e.config.letra }}>
     <Titulo volta={p.id === 'ita' ? 'ita' : 'estudos'} sub={`${NOMES[p.id]} · ${m.cod}. ${m.nome}`} acao={<button type="button" className="icone" aria-label="Começar 25 min de foco" onClick={() => comecarFoco(p.id === 'ita' ? 'ita' : 'estudos', t.nome, 25)}><Timer size={22} /></button>}>{t.nome}</Titulo>

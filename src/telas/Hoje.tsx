@@ -2,7 +2,7 @@ import { CircleCheck, CloudMoon, MoonStar, Plus, Sparkles, Timer } from 'lucide-
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Ar, Festa, Paisagem } from '../pecas/Ceu'
 import { Desliza } from '../pecas/Desliza'
-import { avisar, Campo, Folha, Marca, MenuMais, Secao, segurar } from '../pecas/Ui'
+import { avisar, Campo, Folha, Marca, MenuMais, Poucos, Secao, segurar } from '../pecas/Ui'
 import { fala } from '../dados/falas'
 import { marcados, rotinaDo } from '../lib/calendario'
 import { acoesDe, Detalhe, EditarPendencia, levarPara } from '../pecas/Pendencia'
@@ -38,7 +38,7 @@ export function LuaReal({ data, tamanho = 34 }: { data: Date; tamanho?: number }
 export function destino(e: Estado, b: Pick<Bloco, 'tipo' | 'id' | 'dia'>, data: string): string | null {
   if (b.tipo === 'ita') { if (b.dia === 6 && b.id.endsWith(':ita')) return 'ita/provas'; if (b.dia === 0 && b.id.endsWith(':ita')) return 'ita/erros'; const o = topicoDoIta(e, data); return o ? `topico/${o.t.id}` : 'ita' }
   if (b.tipo === 'estudos') { const o = continuar(e); return o ? `topico/${o.t.id}` : 'estudos' }
-  return ({ treino: 'treino', aula: 'faculdade', facul: 'faculdade', espirito: 'espirito', casa: 'cuidados' } as Record<string, string>)[b.tipo] ?? (b.id.endsWith(':planejar') ? 'semana' : null)
+  return ({ treino: 'treino', aula: 'faculdade', facul: 'faculdade', espirito: 'espirito', casa: 'cuidados/casa' } as Record<string, string>)[b.tipo] ?? (b.id.endsWith(':planejar') ? 'semana' : null)
 }
 
 interface Atrasado { id: string; texto: string; data: string; pend?: string; bloco?: Bloco; erro?: string }
@@ -112,17 +112,17 @@ export function Hoje({ criar }: { criar: (c: Criacao) => void }) {
     <div className="grade">
       <Secao titulo="Pendências" acao={<span className="nota-p">{soltas.length > 0 && `${soltas.length} sem data`}</span>}>
         <form className="rapida" onSubmit={x => { x.preventDefault(); anotar() }}><input value={entrada} onChange={x => setEntrada(x.target.value)} aria-label="Nova pendência" placeholder="Ligar para a clínica sexta 14h" enterKeyHint="done" /><button className="botao" aria-label="Adicionar"><Plus size={22} /></button></form>
-        <Lido texto={entrada} />{soltas.length > 0 ? <ul className="itens">{soltas.map(linhaPend)}</ul> : <p className="nota-p">Nada solto por aqui.</p>}
+        <Lido texto={entrada} />{soltas.length > 0 ? <Poucos nome="pendências" classe="itens" n={4} itens={[...soltas].reverse().map(linhaPend)} /> : <p className="nota-p">Nada solto por aqui.</p>}
       </Secao>
-    {atras.length > 0 && <Secao titulo="Ficou para trás"><ul className="itens">{atras.map(a => <li key={a.id} className="atras"><p>{a.texto}<small>{relativa(a.data)}</small></p><div className="linha-botoes"><button type="button" className="botao-2" onClick={() => tiraAtrasado(a, h)}>Fazer hoje</button><button type="button" className="botao-2" onClick={() => setMover(a)}>Reagendar</button><button type="button" className="texto-botao" onClick={() => tiraAtrasado(a)}>Deixar pra lá</button></div></li>)}</ul></Secao>}
+    {atras.length > 0 && <Secao titulo="Ficou para trás"><Poucos nome="o que ficou para trás" classe="itens" n={2} itens={atras.map(a => <li key={a.id} className="atras"><p>{a.texto}<small>{relativa(a.data)}</small></p><div className="linha-botoes"><button type="button" className="botao-2" onClick={() => tiraAtrasado(a, h)}>Fazer hoje</button><button type="button" className="botao-2" onClick={() => setMover(a)}>Reagendar</button><button type="button" className="texto-botao" onClick={() => tiraAtrasado(a)}>Deixar pra lá</button></div></li>)} /></Secao>}
       <FaixaCiclo />
       <Secao titulo="Como você está?"><Um qual="sono" titulo="Como dormi" /><Um qual="humor" titulo="Como estou" /></Secao>
     {(aulas.length > 0 || cuidados.length > 0 || prazos.length > 0 || erros.length > 0 || rituais.length > 0) && <Secao titulo="Também hoje"><ul className="itens">
       {aulas.map((a, i) => <li key={`${a.m.id}${i}`}><button type="button" className="item-texto" onClick={() => ir('faculdade')}>Aula de {a.m.nome}<small>{[a.hora && falaHora(a.hora), a.local && !/^https?:/.test(a.local) && a.local].filter(Boolean).join(', ')}</small></button></li>)}
-      {rituais.map(r => <li key={r.id} className={r.feito === h ? 'feito' : undefined}><Marca nome={r.nome} feito={r.feito === h} aoMudar={() => mudar(x => { const y = x.rituais.find(z => z.id === r.id)!; if (y.feito === h) delete y.feito; else y.feito = h })} /><button type="button" className="item-texto" onClick={() => ir('espirito')}>{r.nome}<small>{real.nome}</small></button></li>)}
+      {rituais.map(r => <li key={r.id} className={r.feito === h ? 'feito' : undefined}><Marca nome={r.nome} feito={r.feito === h} aoMudar={() => mudar(x => { const y = x.rituais.find(z => z.id === r.id)!; if (y.feito === h) delete y.feito; else y.feito = h })} /><button type="button" className="item-texto" onClick={() => ir('espirito/lua')}>{r.nome}<small>{real.nome}</small></button></li>)}
       {prazos.map(p => <li key={p.id}><Marca nome={p.nome} feito={false} aoMudar={() => mudar(x => { for (const m of x.materias) for (const y of m.prazos) if (y.id === p.id) y.feito = h })} /><button type="button" className="item-texto" onClick={() => ir('faculdade')}>{p.nome}<small>{p.m.nome}, {relativa(p.data)}</small></button></li>)}
       {erros.map(x => <li key={x.id}><Marca nome={`Refazer: ${x.questao}`} feito={false} aoMudar={() => mudar(y => { y.erros.find(z => z.id === x.id)!.refeito = h })} /><button type="button" className="item-texto" onClick={() => ir('ita/erros')}>Refazer: {linha(x.questao)}<small>{x.tema}</small></button></li>)}
-      {cuidados.map(c => <li key={c.id}><Marca nome={c.nome} feito={false} aoMudar={() => { mudar(x => { fazer(x.cuidados.find(z => z.id === c.id)!, h) }); avisar('Feito! Já marquei a próxima vez.', () => mudar(x => { x.cuidados[x.cuidados.findIndex(z => z.id === c.id)] = c })) }} /><button type="button" className="item-texto" onClick={() => ir('cuidados')}>{c.nome}</button></li>)}
+      {cuidados.map(c => <li key={c.id}><Marca nome={c.nome} feito={false} aoMudar={() => { mudar(x => { fazer(x.cuidados.find(z => z.id === c.id)!, h) }); avisar('Feito! Já marquei a próxima vez.', () => mudar(x => { x.cuidados[x.cuidados.findIndex(z => z.id === c.id)] = c })) }} /><button type="button" className="item-texto" onClick={() => ir(c.grupo === 'casa' ? 'cuidados/casa' : 'cuidados')}>{c.nome}</button></li>)}
     </ul></Secao>}
 
     {diaSemana(h) === 0 && h >= e.config.inicio && <section className="revisao-chamada"><CloudMoon size={24} /><div><h2>Fechar a semana</h2><p>O que andou e o que ajustar, em 2 minutos.</p></div><button type="button" className="botao" onClick={() => setFecho(true)}>{e.fechos[seg] ? 'Rever' : 'Fechar'}</button></section>}

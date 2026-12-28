@@ -58,7 +58,7 @@ export function Aparencia() {
 }
 export function DaLuma() {
   const c = useEstado().config, atual = useTema(), [guarda, setG] = useState(false), conf = (f: (x: typeof c) => void) => mudar(x => { f(x.config) })
-  return <Secao titulo={c.nomeLuma}><p className="nota-p">Toque nela para ouvir um recado. Três toques rápidos e ela dança.</p>
+  return <Secao titulo={c.nomeLuma}><p className="nota-p">Toque nela para conversar, arraste para onde quiser que ela volta voando, segure para dar carinho e dê dois toques para dançar.</p>
       <Campo nome="Nome"><input defaultValue={c.nomeLuma} maxLength={20} onBlur={x => conf(y => { y.nomeLuma = x.target.value.trim() || 'Luma' })} /></Campo>
       <button type="button" className="pasta-topo" aria-expanded={guarda} onClick={() => setG(v => !v)}><span>Guarda-roupa<small>{c.roupa === 'tema' ? 'Veste a roupa de cada tema' : ROUPAS.find(r => r[0] === c.roupa)?.[1]}</small></span><Luma roupa={(c.roupa === 'tema' ? atual.roupa : c.roupa) as Tema['roupa']} tamanho={54} nome={c.nomeLuma} /><ChevronDown size={20} /></button>
       {guarda && <div className="armario">{[['tema', 'A do tema'] as const, ...ROUPAS].map(([k, n]) => <button type="button" key={k} aria-pressed={c.roupa === k} onClick={() => conf(x => { x.roupa = k })}><Luma roupa={k === 'tema' ? atual.roupa : k} tamanho={64} />{n}</button>)}</div>}

@@ -1,7 +1,7 @@
-import { Plus, Search } from 'lucide-react'
-import { Fragment, useState, type PointerEvent } from 'react'
+import { Heart, Music, Plus, Rocket, Search, Sparkles } from 'lucide-react'
+import { Fragment, useEffect, useRef, useState, type PointerEvent } from 'react'
 import { Logo } from './Logo'
-import { Luma } from './Luma'
+import { LumaViva, lumaFaz, type Gesto } from './LumaViva'
 import { Folha } from './Ui'
 import { fala, FALAS } from '../dados/falas'
 import { useEstado } from '../lib/estado'
@@ -9,6 +9,7 @@ import { contaDoDia, useHumor } from '../lib/humor'
 import { hoje } from '../lib/datas'
 import { ir } from '../lib/rota'
 import { daqui, mudarDaqui, useDaqui } from '../lib/aparelho'
+import { tocar } from '../lib/som'
 import { useTema } from '../lib/tema'
 
 // ícones da casa, no mesmo traço dos desenhos do almanaque
@@ -36,22 +37,36 @@ export const useTelas = () => telasNaOrdem(useDaqui().barra)
 
 export const saudacao = (nome?: string, h = new Date().getHours()) => `${h < 5 ? 'Boa madrugada' : h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'}${nome ? `, ${nome}` : ''}`
 
-/** a Luma do canto: mostra o humor do dia e abre a janelinha dela */
-function MiniLuma({ tamanho, aoAbrir }: { tamanho: number; aoAbrir: () => void }) {
+/** a Luma vestida e com o humor do dia, pronta para brincar */
+function LumaDoDia({ tamanho, rotulo, aoTocar }: { tamanho: number; rotulo: string; aoTocar: () => void }) {
   const e = useEstado(), t = useTema(), { humor, cheia } = useHumor()
-  return <Luma cheia={cheia} humor={humor} roupa={e.config.roupa === 'tema' ? t.roupa : e.config.roupa as never} tamanho={tamanho} nome={e.config.nomeLuma} rotulo={`Falar com a ${e.config.nomeLuma}`} aoTocar={aoAbrir} />
+  return <LumaViva chega cheia={cheia} humor={humor} roupa={e.config.roupa === 'tema' ? t.roupa : e.config.roupa as never} tamanho={tamanho} nome={e.config.nomeLuma} rotulo={rotulo} aoTocar={aoTocar} />
 }
+/** a Luma do canto: abre a janelinha e vai voando para dentro dela, por isso o lugar fica vago enquanto isso */
+function MiniLuma({ aberta, aoAbrir }: { aberta: boolean; aoAbrir: () => void }) {
+  const nome = useEstado().config.nomeLuma
+  return aberta ? <span className="luma-fora" /> : <LumaDoDia tamanho={46} rotulo={`Falar com a ${nome}`} aoTocar={aoAbrir} />
+}
+const PEDIDOS: [Gesto | 'surpresa', string, typeof Heart][] = [['danca', 'Dançar', Music], ['voo', 'Voar', Rocket], ['carinho', 'Carinho', Heart], ['surpresa', 'Surpresa', Sparkles]]
 function JanelaLuma({ fechar }: { fechar: () => void }) {
-  const e = useEstado(), t = useTema(), { humor, cheia, falando } = useHumor(), { prontos, total } = contaDoDia(e, hoje()), [frase, setF] = useState(() => fala(falando, new Date().getDate()))
-  const leva = (r: string) => { fechar(); ir(r) }
-  return <Folha titulo={e.config.nomeLuma} classe="folha-canto" aoFechar={fechar}><div className="janela-luma"><Luma cheia={cheia} humor={humor} roupa={e.config.roupa === 'tema' ? t.roupa : e.config.roupa as never} tamanho={150} nome={e.config.nomeLuma} aoTocar={() => setF(fala('toque', Math.floor(Math.random() * FALAS.toque.length)))} /><p className="balao">{frase}</p>{total > 0 && <p className="nota-p">{prontos === total ? 'Dia completo, lua cheia.' : `${prontos} de ${total} de hoje. Cada item feito me deixa mais cheia.`}</p>}</div>
+  const e = useEstado(), { falando } = useHumor(), { prontos, total } = contaDoDia(e, hoje()), [frase, setF] = useState(() => fala(falando, new Date().getDate())), nome = e.config.nomeLuma
+  const leva = (r: string) => { fechar(); ir(r) }, brinca = () => { tocar('luma'); lumaFaz('surpresa'); setF(fala('toque', Math.floor(Math.random() * FALAS.toque.length))) }
+  return <Folha titulo={nome} classe="folha-canto" aoFechar={fechar}><div className="janela-luma"><LumaDoDia tamanho={150} rotulo={`Brincar com a ${nome}`} aoTocar={brinca} /><p className="balao">{frase}</p>{total > 0 && <p className="nota-p">{prontos === total ? 'Dia completo, lua cheia.' : `${prontos} de ${total} de hoje. Cada item feito me deixa mais cheia.`}</p>}</div>
+    <div className="pedidos" role="group" aria-label={`Pedir para a ${nome}`}>{PEDIDOS.map(([g, n, I]) => <button type="button" key={g} onClick={() => { tocar('luma'); lumaFaz(g) }}><I size={20} aria-hidden="true" />{n}</button>)}</div>
+    <p className="nota-p luma-dica">Arraste para passear com ela, segure para dar carinho e dê dois toques para dançar.</p>
     <div className="par"><button type="button" className="botao-2" onClick={() => leva('ceu')}>Ver meu céu</button><button type="button" className="botao-2" onClick={() => leva('ajustes/luma')}>Trocar roupinha</button></div></Folha>
+}
+/** cada item concluído ganha uma comemoração; o dia completo ganha a dança */
+function useTorcida() {
+  const e = useEstado(), h = hoje(), { prontos, total } = contaDoDia(e, h), antes = useRef({ h, prontos })
+  useEffect(() => { const a = antes.current; antes.current = { h, prontos }; if (a.h === h && prontos > a.prontos) lumaFaz(prontos === total ? 'danca' : 'viva') }, [h, prontos, total])
 }
 
 /** Barra de cima do celular. */
 export function Topo({ aoMais, mais }: { aoMais: () => void; mais: boolean }) {
   const e = useEstado(), [luma, setL] = useState(false), nome = e.config.nome
-  return <><header className="topo"><Logo tamanho={40} /><div className="topo-nome"><b>lunário<i>.</i></b><span>{saudacao(nome)}</span></div>{!e.config.esconderLuma && <MiniLuma tamanho={46} aoAbrir={() => setL(true)} />}<button type="button" className="topo-eu" aria-label="Mais telas" aria-expanded={mais} onClick={aoMais}>{nome ? nome[0].toUpperCase() : <Traco k="hoje" />}</button></header>{luma && <JanelaLuma fechar={() => setL(false)} />}</>
+  useTorcida()
+  return <><header className="topo"><Logo tamanho={40} /><div className="topo-nome"><b>lunário<i>.</i></b><span>{saudacao(nome)}</span></div>{!e.config.esconderLuma && <MiniLuma aberta={luma} aoAbrir={() => setL(true)} />}<button type="button" className="topo-eu" aria-label="Mais telas" aria-expanded={mais} onClick={aoMais}>{nome ? nome[0].toUpperCase() : <Traco k="hoje" />}</button></header>{luma && <JanelaLuma fechar={() => setL(false)} />}</>
 }
 /** Barra de baixo no celular e menu do lado no computador. */
 export function Menu({ parte, tela, aoCriar, aoBuscar, curto, aoEncurtar }: { parte: string; tela: string; aoCriar: (leque: boolean) => void; aoBuscar: () => void; curto: boolean; aoEncurtar: () => void }) {
@@ -62,7 +77,7 @@ export function Menu({ parte, tela, aoCriar, aoBuscar, curto, aoEncurtar }: { pa
     {telas.map((k, i) => <Fragment key={k}>{i === 2 && <button type="button" className="menu-centro" aria-label="Criar" aria-haspopup="dialog" onClick={() => aoCriar(true)}><Plus size={25} /></button>}{i === NA_BARRA && <p className="menu-sec">Ferramentas</p>}
       <button type="button" className={`item${i < NA_BARRA ? '' : ' item-pc'}`} title={curto ? TELAS[k].n : undefined} aria-label={TELAS[k].n} aria-current={parte === k ? 'page' : undefined} onClick={() => toque(k)}><span className="item-ic"><Traco k={k} /></span><span className="item-n">{TELAS[k].n}</span><kbd>Alt {(i + 1) % 10}</kbd></button></Fragment>)}
     <button type="button" className="item item-pc menu-curto" title={`${curto ? 'Abrir' : 'Recolher'} o menu (Ctrl B)`} aria-label={curto ? 'Abrir o menu' : 'Recolher o menu'} onClick={aoEncurtar}><span className="item-ic">{curto ? '»' : '«'}</span><span className="item-n">Recolher menu</span></button>
-    {!e.config.esconderLuma && <div className="menu-luma"><MiniLuma tamanho={46} aoAbrir={() => setL(true)} /><p className="item-n"><b>{e.config.nomeLuma}</b> · {fala(falando, new Date().getDate())}<small><i />Salvo neste aparelho</small></p></div>}
+    {!e.config.esconderLuma && <div className="menu-luma"><MiniLuma aberta={luma} aoAbrir={() => setL(true)} /><p className="item-n"><b>{e.config.nomeLuma}</b> · {fala(falando, new Date().getDate())}<small><i />Salvo neste aparelho</small></p></div>}
   </nav>{!curto && <div className="menu-puxa" role="separator" aria-orientation="vertical" aria-label="Largura do menu" aria-valuenow={larguraMenu} title="Arraste para mudar a largura. Dois cliques voltam ao normal" onDoubleClick={() => { document.querySelector<HTMLElement>('.app')!.style.setProperty('--menu', '248px'); mudarDaqui({ larguraMenu: undefined }) }} onPointerDown={puxar} />}{luma && <JanelaLuma fechar={() => setL(false)} />}</>
 }
 export function GavetaMais({ fechar, buscar }: { fechar: () => void; buscar: () => void }) {

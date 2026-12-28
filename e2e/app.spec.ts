@@ -42,10 +42,12 @@ test('treino: preparo, bonecos, carga, próximo da fila', async ({ page }) => {
   await abrir(page, 'treino'); await expect(page.getByText('Movimento leve ou descanso')).toBeVisible()
   await page.getByRole('checkbox', { name: 'Comprei top e short' }).click(); await page.getByRole('checkbox', { name: 'Escolhi a academia' }).click()
   await page.getByRole('button', { name: 'Começar', exact: true }).click()
-  await expect(page.locator('.exe')).toHaveCount(6); await expect(page.locator('.exe .boneco')).toHaveCount(6)
+  await expect(page.locator('.exe')).toHaveCount(6); await expect(page.locator('.exe .boneco')).toHaveCount(1)
   await page.getByLabel('Carga da série 1 de Elevação pélvica').fill('20'); await page.getByRole('checkbox', { name: 'Série 1 de Elevação pélvica' }).click(); await expect(page.getByText('de descanso')).toBeVisible()
-  await page.getByRole('button', { name: 'Trocar Stiff com halteres' }).click(); await expect(page.getByRole('heading', { name: 'Mesa flexora' })).toBeVisible()
-  await recarregar(page); await expect(page.getByLabel('Carga da série 1 de Elevação pélvica')).toHaveValue('20')
+  await page.getByRole('checkbox', { name: 'Série 2 de Elevação pélvica' }).click(); await page.getByRole('button', { name: 'Próximo exercício' }).click(); await expect(page.getByRole('button', { name: /^Leg press/ })).toHaveAttribute('aria-expanded', 'true'); await expect(page.locator('.exe .boneco')).toHaveCount(1)
+  await page.getByRole('button', { name: /^Stiff com halteres/ }).click(); await page.getByRole('button', { name: 'Trocar Stiff com halteres' }).click(); await expect(page.getByRole('heading', { name: 'Mesa flexora' })).toBeVisible()
+  await page.getByRole('button', { name: /^Elevação pélvica/ }).click()
+  await recarregar(page); await page.getByRole('button', { name: /^Elevação pélvica/ }).click(); await expect(page.getByLabel('Carga da série 1 de Elevação pélvica')).toHaveValue('20')
   await page.getByRole('button', { name: 'Terminar treino' }).click(); await expect(page.getByText(/O próximo da fila é o B/)).toBeVisible()
 })
 test('backup leva tudo e volta em um aparelho novo', async ({ page, browser }) => {
@@ -108,7 +110,31 @@ test('a folha fecha arrastando para baixo e a barra aceita outra tela', async ({
   await f.locator('header').evaluate(e => { e.setPointerCapture = () => {}; for (const [t, y] of [['down', 400], ['move', 480], ['move', 560], ['up', 560]] as const) e.dispatchEvent(new PointerEvent(`pointer${t}`, { bubbles: true, pointerType: 'touch', pointerId: 1, clientX: 190, clientY: y })) }); await expect(f).toHaveCount(0)
   await page.goto('/#/ajustes/tema'); await page.getByLabel('4ª tela').selectOption('cuidados'); await page.locator('.menu').getByRole('button', { name: 'Cuidados' }).click(); await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cuidados')
 })
-const TELAS = ['hoje', 'semana/mes', 'semana/semana', 'semana/lista', 'semana/ano', 'ita', 'ita/provas', 'ita/erros', 'ita/formulas', 'ita/tese', 'estudos', 'topico/ita-4.1', 'topico/B5.1/anotacoes', 'topico/J1.1/cartoes', 'topico/J1.1/exercicios', 'treino', 'treino/cargas', 'treino/corpo', 'faculdade', 'cuidados', 'ciclo', 'espirito', 'metas', 'ceu', 'ajustes', 'ajustes/tema', 'ajustes/luma', 'ajustes/horarios', 'ajustes/lembretes', 'ajustes/dados']
+test('Luma: arrastar solta ela da casa e ela volta voando; toque conversa, segurar é carinho, dois toques é dança', async ({ page }) => {
+  await page.goto('/'); await page.getByLabel('Como te chamo').fill('Duda'); await page.getByRole('button', { name: 'Começar' }).click(); await page.getByRole('button', { name: 'Pular', exact: true }).click()
+  const l = page.getByRole('button', { name: 'Falar com a Luma' }), janela = page.getByRole('dialog', { name: 'Luma' }), solta = page.locator('.luma-solta'), b = (await l.boundingBox())!, x = b.x + b.width / 2, y = b.y + b.height / 2
+  await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(140, 420, { steps: 5 }); await expect(solta).toHaveCount(1)
+  const s = (await solta.boundingBox())!; expect(Math.abs(s.x + s.width / 2 - 140)).toBeLessThan(25); expect(Math.abs(s.y + s.height / 2 - 420)).toBeLessThan(25)
+  await page.mouse.up(); await expect(solta).toHaveCount(0); await expect(janela).toHaveCount(0); await expect(l.locator('.luma-corpo')).toHaveCSS('opacity', '1')
+  await page.mouse.move(x, y); await page.mouse.down(); await expect(l.locator('.luma-amor')).toHaveCount(1); await page.mouse.up(); await expect(l.locator('.luma-amor')).toHaveCount(0); await expect(janela).toHaveCount(0)
+  await l.dblclick(); await expect(l.locator('.luma-festa')).toHaveCount(1); await page.waitForTimeout(400); await expect(janela).toHaveCount(0)
+  await l.click(); await expect(janela).toBeVisible(); await janela.getByRole('button', { name: 'Voar', exact: true }).click(); await expect(solta).toHaveCount(1); await expect(solta).toHaveCount(0)
+  await page.keyboard.press('Escape'); await expect(janela).toHaveCount(0); await expect(l).toBeFocused(); await page.keyboard.press('Enter'); await expect(janela).toBeVisible()
+})
+test('Luma com menos movimento: dá para arrastar e ela volta sem voar', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' }); await abrir(page)
+  const l = page.getByRole('button', { name: 'Falar com a Luma' }), b = (await l.boundingBox())!
+  await page.mouse.move(b.x + 20, b.y + 20); await page.mouse.down(); await page.mouse.move(140, 420, { steps: 4 }); await expect(page.locator('.luma-solta')).toHaveCount(1); await page.mouse.up(); await expect(page.locator('.luma-solta, .po')).toHaveCount(0)
+  await page.keyboard.press('Tab'); await l.focus(); await page.keyboard.press('Enter'); await expect(page.getByRole('dialog', { name: 'Luma' })).toBeVisible()
+})
+test('telas mais leves: listas compridas e anotações abrem aos poucos, sem perder nada', async ({ page }) => {
+  await abrir(page); const p = page.getByRole('checkbox', { name: 'Tiragem de tarô para 2027' }); await expect(p).toHaveCount(0); await page.getByRole('button', { name: /^Ver mais .*pendências/ }).click(); await expect(p).toBeVisible()
+  await page.goto('/#/estudos'); await expect(page.getByText('Lógica e algoritmos')).toBeHidden(); await page.getByRole('heading', { name: 'Base' }).click(); await expect(page.getByText('Lógica e algoritmos')).toBeVisible()
+  await page.goto('/#/ita'); await page.getByRole('button', { name: 'Ver os 17 módulos' }).click(); await expect(page.locator('.modulo')).toHaveCount(17)
+  await page.goto('/#/topico/B5.1/anotacoes'); const fim = page.getByText('FIFO tira a mais antiga'); await expect(fim).toBeHidden(); await page.getByRole('button', { name: 'Abrir tudo' }).click(); await expect(fim).toBeVisible(); await recarregar(page); await expect(fim).toBeVisible()
+  await page.goto('/#/metas/datas'); await page.getByText(/^Já passaram/).click(); await expect(page.getByText('Rituais de Ano Novo')).toBeVisible()
+})
+const TELAS = ['hoje', 'semana/mes', 'semana/semana', 'semana/lista', 'semana/ano', 'ita', 'ita/provas', 'ita/erros', 'ita/formulas', 'ita/tese', 'estudos', 'topico/ita-4.1', 'topico/B5.1/anotacoes', 'topico/J1.1/cartoes', 'topico/J1.1/exercicios', 'treino', 'treino/cargas', 'treino/corpo', 'faculdade', 'cuidados', 'cuidados/casa', 'ciclo', 'espirito', 'espirito/lua', 'espirito/diario', 'metas', 'metas/datas', 'metas/quadro', 'ceu', 'ajustes', 'ajustes/tema', 'ajustes/luma', 'ajustes/horarios', 'ajustes/lembretes', 'ajustes/dados']
 for (const colorScheme of ['dark', 'light'] as const) test.describe(colorScheme, () => {
   test.use({ colorScheme })
   for (const grupo of [0, 1, 2, 3]) test(`telas ${grupo + 1}: sem erro, sem vazar para o lado e acessíveis`, async ({ page }) => {

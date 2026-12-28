@@ -1,9 +1,9 @@
-import { useId, useRef, useState } from 'react'
+import { useId } from 'react'
 import type { Roupa } from '../dados/temas'
 import { desenhoLuz } from '../lib/lua'
-import { tocar } from '../lib/som'
 
-export type Humor = 'animada' | 'foco' | 'treino' | 'sono' | 'festa'
+export type Humor = 'animada' | 'foco' | 'treino' | 'sono' | 'festa' | 'susto' | 'amor'
+export interface DaLuma { cheia?: number; humor?: Humor; roupa?: Roupa; tamanho?: number; nome?: string }
 const OLHO = '#2b2440', BOCHECHA = '#f59aa5'
 
 function Rosto({ humor }: { humor: Humor }) {
@@ -11,13 +11,16 @@ function Rosto({ humor }: { humor: Humor }) {
   return <g strokeLinecap="round" fill="none">
     <ellipse cx="37" cy="72" rx="6.5" ry="4.2" fill={BOCHECHA} opacity=".75" /><ellipse cx="83" cy="72" rx="6.5" ry="4.2" fill={BOCHECHA} opacity=".75" />
     {fechado ? <path d="M40 63q5 4 10 0M70 63q5 4 10 0" stroke={OLHO} strokeWidth="2.6" />
+      : humor === 'amor' ? <path d="M45 68c-9-6-6-12-2.500-11q2 .5 2.500 2.500 .5-2 2.500-2.500c3.500-1 6.500 5-2.500 11ZM75 68c-9-6-6-12-2.500-11q2 .5 2.500 2.500 .5-2 2.500-2.500c3.500-1 6.500 5-2.500 11Z" fill="#d6486a" />
+      : humor === 'susto' ? <g><g fill="#fff" stroke={OLHO} strokeWidth="1.8"><circle cx="46" cy="61" r="6.8" /><circle cx="74" cy="61" r="6.8" /></g><g fill={OLHO}><circle cx="46" cy="61" r="3" /><circle cx="74" cy="61" r="3" /></g></g>
       : rindo ? <path d="M40 64q5-7 10 0M70 64q5-7 10 0" stroke={OLHO} strokeWidth="2.8" />
-        : <g className="luma-olhos" fill={OLHO}>
+        : <g className="luma-olha"><g className="luma-olhos" fill={OLHO}>
           {[46, 74].map(x => <g key={x} transform={humor === 'foco' ? 'translate(0 1.5)' : undefined}><ellipse cx={x} cy="62" rx="4.6" ry="5.8" /><circle cx={x + 1.6} cy="59.6" r="1.7" fill="#fff" /><circle cx={x - 1.6} cy="64.2" r=".9" fill="#fff" /></g>)}
-        </g>}
+        </g></g>}
     {humor === 'treino' && <path d="M40 53l9 2M80 53l-9 2" stroke={OLHO} strokeWidth="2.2" />}
     {rindo ? <path d="M53 71q7 11 14 0Z" fill="#b3435c" stroke={OLHO} strokeWidth="1.6" strokeLinejoin="round" />
       : fechado ? <ellipse cx="60" cy="74" rx="2.4" ry="3" fill="#b3435c" />
+        : humor === 'susto' ? <ellipse cx="60" cy="75" rx="3.4" ry="4.2" fill="#b3435c" stroke={OLHO} strokeWidth="1.4" />
         : humor === 'foco' ? <path d="M56.5 74q3.500 2.600 7 0" stroke={OLHO} strokeWidth="2.2" />
           : <path d="M54.5 72q5.5 6 11 0" stroke={OLHO} strokeWidth="2.4" />}
   </g>
@@ -92,10 +95,9 @@ function Costas({ roupa }: { roupa: Roupa }) {
 }
 
 /** A Luma. "cheia" vai de 0 (lua nova) a 1 (lua cheia). */
-export function Luma({ cheia = 1, humor = 'animada', roupa = 'broto', tamanho = 120, aoTocar, nome = 'Luma', rotulo }: { rotulo?: string; cheia?: number; humor?: Humor; roupa?: Roupa; tamanho?: number; aoTocar?: () => void; nome?: string }) {
-  const id = useId().replace(/:/g, ''), [pulo, setPulo] = useState(0)
-  const toques = useRef<number[]>([]), jeito = pulo ? ['luma-pula', 'luma-gira', 'luma-danca'][pulo % 10 === 9 ? 2 : pulo % 4 === 3 ? 1 : 0] : ''
-  const desenho = <svg key={pulo} className={`luma luma-${humor}${jeito && ` ${jeito}`}`} viewBox="0 0 120 112" width={tamanho} height={tamanho * 112 / 120} role="img" aria-label={`${nome}, a lua mascote`}>
+export function Luma({ cheia = 1, humor = 'animada', roupa = 'broto', tamanho = 120, nome = 'Luma' }: DaLuma) {
+  const id = useId().replace(/:/g, '')
+  return <svg className={`luma luma-${humor}`} viewBox="0 0 120 112" width={tamanho} height={tamanho * 112 / 120} role="img" aria-label={`${nome}, a lua mascote`}>
     <defs><radialGradient id={`${id}a`} cx=".38" cy=".32" r=".8"><stop offset="0" stopColor="#fffbe8" /><stop offset=".7" stopColor="#ffeeb8" /><stop offset="1" stopColor="#f3d68c" /></radialGradient>
       <radialGradient id={`${id}h`}><stop offset=".55" stopColor="#ffe9a8" stopOpacity={.12 + cheia * .4} /><stop offset="1" stopColor="#ffe9a8" stopOpacity="0" /></radialGradient>
       <radialGradient id={`${id}s`} cx=".4" cy=".34" r=".8"><stop offset="0" stopColor="#dcd3ea" /><stop offset=".7" stopColor="#c6bcdc" /><stop offset="1" stopColor="#a99fc6" /></radialGradient>
@@ -109,5 +111,4 @@ export function Luma({ cheia = 1, humor = 'animada', roupa = 'broto', tamanho = 
     {humor === 'sono' && <g className="luma-z" fill="currentColor" fontFamily="Georgia, serif" fontStyle="italic"><text x="101" y="34" fontSize="13">z</text><text x="109" y="20" fontSize="10">z</text></g>}
     {humor === 'festa' && <g className="luma-brilho" fill="#ffe48a"><path d="M12 28l2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM108 24l2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM104 92l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.500Z" /></g>}
   </svg>
-  return aoTocar ? <button type="button" className="luma-botao" onClick={() => { const n = Date.now(); toques.current = [...toques.current.filter(x => n - x < 900), n]; setPulo(p => toques.current.length > 2 ? p - p % 10 + 19 : p % 10 === 8 ? p + 2 : p + 1); tocar('luma'); aoTocar() }} aria-label={rotulo ?? `Tocar na ${nome}`}>{desenho}</button> : desenho
 }
