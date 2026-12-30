@@ -42,6 +42,11 @@ export interface Cardio { id: string; tipo: string; data: string; /** segundos e
 export interface PlanoCardio { id: string; obj: 'folego' | 'intervalos' | 'correr'; semanas: number; vezes: number; tipo: string; desde: string }
 export interface CardioAberto { id: string; tipo: string; data: string; corrido: number; /** quando voltou a correr; sem isto está em pausa */ desde?: number; /** minutos combinados */ meta?: number; /** segundos forte e leve, repetidos até o fim */ ritmo?: [number, number]; /** pulso medido no meio do caminho */ bpms?: number[]; plano?: string; /** distância pelo GPS; o caminho não é guardado */ km?: number }
 
+export interface Remedio { id: string; nome: string; dose?: string; horas: string[]; /** 0 = domingo; vazio é todo dia */ dias?: number[]; desde: string; ate?: string; avisar?: boolean }
+export interface Refeicao { id: string; data: string; qual: 'cafe' | 'almoco' | 'lanche' | 'jantar' | 'ceia'; texto: string; /** gramas, aproximado */ prot?: number }
+/** água, remédios e refeições: dado de saúde, só sai do aparelho se a pessoa ligar */
+export interface Bem { /** ml por dia */ agua: Record<string, number>; metaAgua: number; copo: number; lembraAgua?: { ini: string; fim: string; cada: number }; remedios: Remedio[]; /** dia → "remédio hora" → hora em que tomou */ tomados: Record<string, Record<string, string>>; refeicoes: Refeicao[]; metaProt?: number }
+
 export interface Estado {
   v: number
   boasVindas?: string
@@ -118,4 +123,7 @@ export interface Estado {
   fechos: Record<string, { bom?: string; mudar?: string }>
   ciclo: { periodos: Periodo[]; dias: Record<string, DiaCiclo> }
   diario: Record<string, { sono?: number; humor?: number }>
+  bem: Bem
+  /** as páginas do diário, por dia; segue a mesma regra da saúde */
+  paginas: Record<string, { texto: string; fotos: string[] }>
 }

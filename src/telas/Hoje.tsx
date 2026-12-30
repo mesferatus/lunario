@@ -18,6 +18,7 @@ import { FaixaCiclo } from './Ciclo'
 import { Fechamento } from './Fechamento'
 import { continuar, topicoDoIta } from '../lib/conteudo'
 import { aulasDe } from '../lib/faculdade'
+import { FaixaBem } from './Bem'
 import { cuidadosDe, fazer } from '../lib/cuidados'
 import { curta, DIAS, DIAS_CURTOS, diaSemana, duracao, entre, extenso, falaHora, hoje, iso, mais, minutos, relativa, segunda } from '../lib/datas'
 import { mudar, novoId, useEstado } from '../lib/estado'
@@ -131,7 +132,7 @@ export function Hoje({ criar }: { criar: (c: Criacao) => void }) {
         <Lido texto={entrada} />{soltas.length > 0 ? <Poucos nome="pendências" classe="itens" n={4} itens={[...soltas].reverse().map(linhaPend)} /> : <p className="nota-p">Nada solto por aqui.</p>}
       </Secao>
     {atras.length > 0 && <Secao titulo="Ficou para trás"><Poucos nome="o que ficou para trás" classe="itens" n={2} itens={atras.map(a => <li key={a.id} className="atras"><p>{a.texto}<small>{relativa(a.data)}</small></p><div className="linha-botoes"><button type="button" className="botao-2" onClick={() => tiraAtrasado(a, h)}>Fazer hoje</button><button type="button" className="botao-2" onClick={() => setMover(a)}>Reagendar</button><button type="button" className="texto-botao" onClick={() => { const antes = a.pend && e.pendencias.find(p => p.id === a.pend), dia = e.dias[a.data]; tiraAtrasado(a); avisar(antes && antes.repete ? 'Pulei esta vez. A próxima continua marcada.' : 'Saiu da lista.', () => mudar(x => { if (antes) { const i = x.pendencias.findIndex(p => p.id === antes.id); if (i >= 0) x.pendencias[i] = antes } else if (dia) x.dias[a.data] = dia; else delete x.dias[a.data] })) }}>{a.pend && e.pendencias.find(p => p.id === a.pend)?.repete ? 'Pular esta' : 'Deixar pra lá'}</button></div></li>)} /></Secao>}
-      <FaixaCiclo />
+      <FaixaCiclo /><FaixaBem />
       <Secao titulo="Como você está?"><Um qual="sono" titulo="Como dormi" /><Um qual="humor" titulo="Como estou" /></Secao>
     {(aulas.length > 0 || cuidados.length > 0 || prazos.length > 0 || erros.length > 0 || rituais.length > 0) && <Secao titulo="Também hoje"><ul className="itens">
       {aulas.map((a, i) => <li key={`${a.m.id}${i}`}><button type="button" className="item-texto" onClick={() => ir('faculdade')}>Aula de {a.m.nome}<small>{[a.hora && falaHora(a.hora), a.local && !/^https?:/.test(a.local) && a.local].filter(Boolean).join(', ')}</small></button></li>)}

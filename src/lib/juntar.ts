@@ -34,10 +34,10 @@ export function juntar(base: unknown, meu: unknown, outro: unknown): unknown {
   // os dois mudaram a mesma coisa: apagar perde para editar, e entre duas edições fica a deste aparelho
   return meu === undefined ? outro : meu
 }
-/** o que só sai do aparelho se a pessoa ligar: corpo, ciclo, sono, humor, cardio e como ficou depois do treino */
+/** o que só sai do aparelho se a pessoa ligar: corpo, ciclo, sono, humor, água, remédios, refeições, diário, cardio e como ficou depois do treino */
 export function semSaude(e: Estado): Estado {
   const r = structuredClone(e) as Partial<Estado> & O
-  delete r.corpo; delete r.ciclo; delete r.diario; delete r.cardio; delete r.cardioAberto; delete r.metaCardio; delete r.planoCardio
+  delete r.corpo; delete r.ciclo; delete r.diario; delete r.cardio; delete r.cardioAberto; delete r.metaCardio; delete r.planoCardio; delete r.bem; delete r.paginas
   if (r.notas) delete r.notas.plano
   for (const t of [...(r.treinos ?? []), ...(r.treinoAberto ? [r.treinoAberto] : [])]) delete t.sentiu
   return r as Estado
@@ -45,7 +45,7 @@ export function semSaude(e: Estado): Estado {
 /** devolve aos dados juntados a parte de saúde deste aparelho */
 export function comMinhaSaude(junto: Estado, meu: Estado): Estado {
   const r = structuredClone(junto)
-  r.corpo = meu.corpo; r.ciclo = meu.ciclo; r.diario = meu.diario; r.cardio = meu.cardio; r.metaCardio = meu.metaCardio; if (meu.planoCardio) r.planoCardio = meu.planoCardio; else delete r.planoCardio; if (meu.cardioAberto) r.cardioAberto = meu.cardioAberto; else delete r.cardioAberto
+  r.corpo = meu.corpo; r.ciclo = meu.ciclo; r.diario = meu.diario; r.bem = meu.bem; r.paginas = meu.paginas; r.cardio = meu.cardio; r.metaCardio = meu.metaCardio; if (meu.planoCardio) r.planoCardio = meu.planoCardio; else delete r.planoCardio; if (meu.cardioAberto) r.cardioAberto = meu.cardioAberto; else delete r.cardioAberto
   if (meu.notas.plano) r.notas.plano = meu.notas.plano; else delete r.notas.plano
   const s = new Map(meu.treinos.map(t => [t.id, t.sentiu])); for (const t of r.treinos) { const x = s.get(t.id); if (x) t.sentiu = x; else delete t.sentiu }
   return r
@@ -54,7 +54,7 @@ export function comMinhaSaude(junto: Estado, meu: Estado): Estado {
 export function emOrdem(junto: Estado): Estado {
   const e = structuredClone(junto)
   const por = <T extends { data: string }>(xs: T[], k: (x: T) => string = x => x.data) => xs.sort((a, b) => k(a).localeCompare(k(b)))
-  por(e.treinos, t => `${t.data} ${t.fim ?? ''}`); por(e.corpo.pesos); por(e.corpo.medidas); por(e.cardio); por(e.tempo); por(e.tiragens); por(e.simulados, s => s.comecou); por(e.praticas)
+  por(e.treinos, t => `${t.data} ${t.fim ?? ''}`); por(e.corpo.pesos); por(e.corpo.medidas); por(e.cardio); por(e.tempo); por(e.tiragens); por(e.simulados, s => s.comecou); por(e.praticas); por(e.bem.refeicoes)
   e.ciclo.periodos = arrumar(e.ciclo.periodos)
   return e
 }

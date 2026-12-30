@@ -98,7 +98,7 @@ A revisão dos cartões volta em 1, 3, 7, 16 e 35 dias. O fluxo `Vídeos e links
 - O app só usa a internet para vídeos, links, a agenda que você ligar e para avisar de versão nova.
 - Peso, medidas e fotos são digitados no app e nunca passam por este repositório.
 - Celular e computador se igualam direto um com o outro, no mesmo Wi‑Fi. A conversa vai cifrada com AES‑GCM e a chave só existe no código que o computador mostra.
-- Corpo, ciclo, sono e humor só entram na sincronização se você ligar nos dois lados.
+- Corpo, ciclo, sono, humor, cardio, água, remédios, refeições e diário só entram na sincronização se você ligar nos dois lados.
 - O backup é um arquivo JSON que você exporta e guarda onde quiser. Se você ligar, o app também grava uma cópia por dia em `Documentos/Lunario`.
 
 ---
