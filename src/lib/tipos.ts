@@ -46,7 +46,6 @@ export interface Remedio { id: string; nome: string; dose?: string; horas: strin
 export interface Refeicao { id: string; data: string; qual: 'cafe' | 'almoco' | 'lanche' | 'jantar' | 'ceia'; texto: string; /** gramas, aproximado */ prot?: number }
 /** água, remédios e refeições: dado de saúde, só sai do aparelho se a pessoa ligar */
 export interface Bem { /** ml por dia */ agua: Record<string, number>; metaAgua: number; copo: number; lembraAgua?: { ini: string; fim: string; cada: number }; remedios: Remedio[]; /** dia → "remédio hora" → hora em que tomou */ tomados: Record<string, Record<string, string>>; refeicoes: Refeicao[]; metaProt?: number }
-export interface Gasto { id: string; data: string; nome: string; valor: number; cat: string; /** repete todo mês */ fixo?: boolean; /** último mês do fixo, "2027-05" */ ate?: string }
 
 export interface Estado {
   v: number
@@ -127,6 +126,4 @@ export interface Estado {
   bem: Bem
   /** as páginas do diário, por dia; segue a mesma regra da saúde */
   paginas: Record<string, { texto: string; fotos: string[] }>
-  gastos: Gasto[]
-  tetoGastos?: number
 }

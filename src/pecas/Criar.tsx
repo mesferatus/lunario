@@ -1,4 +1,4 @@
-import { BookOpenCheck, CalendarDays, Check, CircleCheck, Clock, Droplet, GraduationCap, ListChecks, MoonStar, NotebookPen, PenLine, Repeat, Sparkles, Timer, Wallet } from 'lucide-react'
+import { BookOpenCheck, CalendarDays, Check, CircleCheck, Clock, Droplet, GraduationCap, ListChecks, MoonStar, NotebookPen, PenLine, Repeat, Sparkles, Timer } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Revisao } from './Cartoes'
 import { comecarFoco } from './Foco'
@@ -72,6 +72,6 @@ export function Leque({ fechar, criar }: { fechar: () => void; criar: (c: Criaca
   const ops: [ReactNode, string, () => void][] = [
     [<CircleCheck key="" />, 'Pendência', () => criar({ o: 'pendencia' })], [<ListChecks key="" />, 'Lista', () => ir('listas')], [<GraduationCap key="" />, 'Prazo', () => criar({ o: 'prazo' })], [<CalendarDays key="" />, 'Data', () => criar({ o: 'data' })], [<PenLine key="" />, 'Erro', () => ir('ita/erros')],
     [<Timer key="" />, 'Foco', () => criar({ o: 'foco' })], [<Sparkles key="" />, 'Revisar', () => criar({ o: 'revisar' })], [<MoonStar key="" />, 'Meu dia', () => criar({ o: 'dia' })], [<BookOpenCheck key="" />, 'Aula', () => { const id = estado().ultimoTopico; ir(id ? `topico/${id}` : 'estudos') }],
-    [<Wallet key="" />, 'Gasto', () => ir('gastos')], [<NotebookPen key="" />, 'Diário', () => ir('diario')], [<Droplet key="" />, 'Água', () => maisAgua(estado().bem.copo)]]
+    [<NotebookPen key="" />, 'Diário', () => ir('diario')], [<Droplet key="" />, 'Água', () => maisAgua(estado().bem.copo)]]
   return <dialog ref={r} className="leque-fundo" aria-label="Criar" onCancel={x => { x.preventDefault(); fechar() }} onClick={fechar}><div className="leque" role="menu">{ops.map(([ic, n, f], i) => <button type="button" role="menuitem" key={n} style={{ animationDelay: `${i * 30}ms` }} onClick={x => { x.stopPropagation(); fechar(); f() }}>{ic}{n}</button>)}</div></dialog>
 }

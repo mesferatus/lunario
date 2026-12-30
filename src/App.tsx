@@ -9,6 +9,7 @@ import { diaAberto } from './lib/calendario'
 import { useDaqui } from './lib/aparelho'
 import { Ar } from './pecas/Ceu'
 import { FaixaFoco, TelaFoco } from './pecas/Foco'
+import { Novidades } from './pecas/Novidades'
 import { FaixaVersao } from './pecas/Atualizacao'
 import { Luma } from './pecas/Luma'
 import { agendar } from './lib/avisos'
@@ -31,9 +32,10 @@ import { atualizarAgenda } from './lib/fonteAgenda'
 import { esconder } from './lib/nativo'
 import { Tranca, useTrancado } from './pecas/Tranca'
 import { useTrava } from './lib/trava'
+import { Busca } from './telas/Busca'
 import { BoasVindas } from './telas/BoasVindas'
 
-// só o Início vem junto com o app; as outras telas chegam logo depois, enquanto a pessoa olha a primeira
+// só o Início e a busca vêm junto com o app; as outras telas chegam logo depois, enquanto a pessoa olha a primeira
 const Semana = tarde(() => import('./telas/Semana').then(m => m.Semana))
 const Ita = tarde(() => import('./telas/Ita').then(m => m.Ita))
 const Estudos = tarde(() => import('./telas/Estudos').then(m => m.Estudos))
@@ -49,13 +51,11 @@ const Cuidados = tarde(() => import('./telas/Cuidados').then(m => m.Cuidados))
 const Espirito = tarde(() => import('./telas/Espirito').then(m => m.Espirito))
 const Metas = tarde(() => import('./telas/Metas').then(m => m.Metas))
 const Diario = tarde(() => import('./telas/Diario').then(m => m.Diario))
-const Gastos = tarde(() => import('./telas/Gastos').then(m => m.Gastos))
 const Relatorio = tarde(() => import('./telas/Relatorio').then(m => m.Relatorio))
 const Listas = tarde(() => import('./telas/Listas').then(m => m.Listas))
 const MeuCeu = tarde(() => import('./telas/MeuCeu').then(m => m.MeuCeu))
 const Ajustes = tarde(() => import('./telas/Ajustes').then(m => m.Ajustes))
 const Ciclo = tarde(() => import('./telas/Ciclo').then(m => m.Ciclo))
-const Busca = tarde(() => import('./telas/Busca').then(m => m.Busca))
 
 /** o + e a tecla N criam o que faz sentido na tela aberta */
 const criarAqui = (tela: string): Criacao => tela === 'faculdade' ? { o: 'prazo' } : tela === 'metas' ? { o: 'data' } : tela === 'semana' ? { o: 'pendencia', data: diaAberto.v } : { o: 'pendencia' }
@@ -130,7 +130,7 @@ export function App() {
   useEffect(() => { antes.current = ordem }, [ordem])
   if (!pronto) return <BoasVindas />
   if (fechado) return <Tranca inteira />
-  const conteudo = { semana: <Semana vista={resto[0]} criar={setCriacao} />, ita: <Ita aba={resto[0]} />, estudos: <Estudos />, topico: <Topico id={resto[0]} aba={resto[1]} />, prova: <Prova id={resto[0]} n={resto[1]} />, caderno: <Caderno aba={resto[0]} />, resumo: <TelaResumo id={resto[0]} />, pratica: <Pratica key={resto[0]} id={resto[0]} />, apostila: <Apostila id={resto[0]} cap={resto[1]} />, treino: <Treino aba={resto[0]} />, faculdade: <Faculdade />, cuidados: <Cuidados aba={resto[0]} />, ciclo: <Ciclo />, espirito: <Espirito aba={resto[0]} />, metas: <Metas aba={resto[0]} />, listas: <Listas id={resto[0]} />, diario: <Diario dia={resto[0]} />, gastos: <Gastos mes={resto[0]} />, relatorio: <Relatorio mes={resto[0]} />, ceu: <MeuCeu />, ajustes: <Ajustes aba={resto[0]} /> }[tela] ?? <Hoje criar={setCriacao} />
+  const conteudo = { semana: <Semana vista={resto[0]} criar={setCriacao} />, ita: <Ita aba={resto[0]} />, estudos: <Estudos />, topico: <Topico id={resto[0]} aba={resto[1]} />, prova: <Prova id={resto[0]} n={resto[1]} />, caderno: <Caderno aba={resto[0]} />, resumo: <TelaResumo id={resto[0]} />, pratica: <Pratica key={resto[0]} id={resto[0]} />, apostila: <Apostila id={resto[0]} cap={resto[1]} />, treino: <Treino aba={resto[0]} />, faculdade: <Faculdade />, cuidados: <Cuidados aba={resto[0]} />, ciclo: <Ciclo />, espirito: <Espirito aba={resto[0]} />, metas: <Metas aba={resto[0]} />, listas: <Listas id={resto[0]} />, diario: <Diario dia={resto[0]} />, relatorio: <Relatorio mes={resto[0]} />, ceu: <MeuCeu />, ajustes: <Ajustes aba={resto[0]} /> }[tela] ?? <Hoje criar={setCriacao} />
   // no celular, deslizar para os lados troca entre as telas da barra
   const pousa = (x: TouchEvent) => { const p = x.touches[0]; dedo.current = x.touches.length === 1 && !(x.target as HTMLElement).closest('input, select, textarea, dialog, iframe, .abas, .desliza, .tabela, .codigo, .conta, .sem-deslize, [contenteditable]') && p.clientX > 24 && p.clientX < innerWidth - 24 ? { x: p.clientX, y: p.clientY, t: Date.now() } : null }
   const solta = (x: TouchEvent) => { const a = dedo.current, i = telas.indexOf(tela); dedo.current = null; if (!a || i < 0 || i >= NA_BARRA) return; const p = x.changedTouches[0], dx = p.clientX - a.x, dy = p.clientY - a.y, j = i + (dx < 0 ? 1 : -1), v = j < NA_BARRA ? telas[j] : undefined; if (v && Math.abs(dx) > 70 && Math.abs(dy) < Math.abs(dx) * .6 && Date.now() - a.t < 600) { vibrar(8); ir(v) } }
@@ -138,12 +138,12 @@ export function App() {
     <a className="pular" href="#conteudo" onClick={x => { x.preventDefault(); document.getElementById('conteudo')?.focus() }}>Pular para o conteúdo</a>
     <Topo mais={mais} aoMais={() => setMais(true)} />
     <main id="conteudo" tabIndex={-1} className={`tela tela-${tela}`} onTouchStart={pousa} onTouchEnd={solta}><div key={tela} className="passa" data-lado={lado}><Segura><Suspense fallback={<p className="so-leitor">Abrindo…</p>}>{conteudo}</Suspense></Segura></div></main>
-    <div className="pe"><Avisos /><FaixaVersao /><FaixaDescanso /><FaixaCardio aqui={tela === 'treino' && resto[0] === 'cardio'} /><FaixaFoco /><FaixaVoz /></div>
+    <div className="pe"><Avisos /><FaixaVersao /><Novidades /><FaixaDescanso /><FaixaCardio aqui={tela === 'treino' && resto[0] === 'cardio'} /><FaixaFoco /><FaixaVoz /></div>
     <Menu parte={parte} tela={tela} curto={!!e.config.menuCurto} aoEncurtar={() => mudar(x => { x.config.menuCurto = !x.config.menuCurto })} aoBuscar={() => setBusca(true)} aoCriar={x => x ? setLeque(true) : setCriacao(criarAqui(tela))} />
     {mais && <GavetaMais fechar={() => setMais(false)} buscar={() => setBusca(true)} />}
     {leque && <Leque fechar={() => setLeque(false)} criar={setCriacao} />}
     {criacao && <Criando c={criacao} fechar={() => setCriacao(null)} />}
-    {busca && <Suspense fallback={null}><Busca aoFechar={() => setBusca(false)} criar={setCriacao} /></Suspense>}
+    {busca && <Busca aoFechar={() => setBusca(false)} criar={setCriacao} />}
     {teclas && <Folha titulo="Atalhos do teclado" aoFechar={() => setTeclas(false)}><dl className="teclas">{ATALHOS.map(([k, n]) => <div key={k}><dt><kbd>{k}</kbd></dt><dd>{n}</dd></div>)}</dl></Folha>}
     {chegou && <Chegou x={chegou} fechar={() => setChegou(null)} />}
     <Visita /><TelaFoco /><MenuContexto /><Puxar />
