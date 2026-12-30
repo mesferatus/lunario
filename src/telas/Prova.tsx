@@ -13,12 +13,12 @@ import { Corrigir, Fazendo, Preparar } from './Simulado'
 import { acertos } from '../lib/simulado'
 
 const Pdf = ({ p, ingles, nome }: { p: TProva; ingles?: boolean; nome?: string }) => ingles && !p.urlIngles ? null : <a className="botao-2" href={ingles ? p.urlIngles : p.url} target="_blank" rel="noopener noreferrer"><ExternalLink size={16} />{nome ?? (ingles ? 'Inglês' : 'Matemática')}</a>
-export const deOnde = (p: TProva) => p.oficial ? 'Letras conferidas com o gabarito oficial.' : 'O ITA não publicou o gabarito desta prova. As respostas foram resolvidas pelo Claude e conferidas por conta.'
+export const deOnde = (p: TProva, ingles = false) => (ingles ? p.inglesOficial : p.oficial) ? 'Letras conferidas com o gabarito oficial.' : `O ITA não publicou o gabarito ${ingles ? 'de inglês ' : ''}desta prova. As respostas foram resolvidas pelo Claude e conferidas ${ingles ? 'com o texto' : 'por conta'}.`
 
 /** Uma questão numa lista: mostra em que passo ela está. */
 export function LinhaQuestao({ x, comProva }: { x: Achada; comProva?: boolean }) {
   const e = useEstado(), ok = dominada(e, x.id), m = e.metodo[x.id], onde = ok ? 'respondida sem olhar' : m?.copias ? 'falta responder sem olhar' : m?.leu ? 'falta copiar' : ''
-  return <li><button type="button" className="questao-linha" onClick={() => ir(`prova/${x.id}`)}><span className={`questao-n${ok ? ' ok' : m?.leu ? ' meio' : ''}`}>{ok ? <Check size={17} aria-hidden="true" /> : x.q.n}</span><span><b>{comProva ? `${x.prova}, questão ${x.q.n}` : x.q.tema}</b><small>{[comProva ? x.q.tema : ok ? `questão ${x.q.n}` : '', onde, x.q.figura && 'usa a figura do PDF'].filter(Boolean).join(' · ')}</small></span><ChevronRight size={18} aria-hidden="true" /></button></li>
+  return <li><button type="button" className="questao-linha" onClick={() => ir(`prova/${x.id}`)}><span className={`questao-n${ok ? ' ok' : m?.leu ? ' meio' : ''}`}>{ok ? <Check size={17} aria-hidden="true" /> : x.q.n}</span><span><b>{comProva ? nomeDaQuestao(x) : x.q.tema}</b><small>{[comProva ? x.q.tema : ok ? `questão ${x.q.n}` : '', onde, x.q.figura && 'usa a figura do PDF'].filter(Boolean).join(' · ')}</small></span><ChevronRight size={18} aria-hidden="true" /></button></li>
 }
 /** A porta das provas que são simulado: abre depois de feito, ou com um aviso. */
 function Porta({ id, p }: { id: string; p: TProva }) {
@@ -41,7 +41,7 @@ function Inteira({ id, p }: { id: string; p: TProva }) {
   const grava = (k: 'nota' | 'tempo' | 'data', v: string) => mudar(x => { (x.provas[id] ??= {})[k] = v })
   return <><Titulo volta="ita/provas" sub={fechada ? 'Simulado do plano' : `${feitas} de ${qs.length} respondidas sem olhar`}>Prova {id}</Titulo>
     <div className="linha-botoes"><Pdf p={p} /><Pdf p={p} ingles />{!fechada && <button type="button" className="botao-2" onClick={() => setP(true)}>Simulado</button>}</div>
-    {fechada ? <Porta id={id} p={p} /> : <>{partes.map(([nome, xs]) => xs.length > 0 && <Secao key={nome} titulo={nome}><Barra v={xs.filter(q => dominada(e, q.id)).length} total={xs.length} nome={`${nome}: respondidas sem olhar`} /><ul className="questoes">{xs.map(x => <LinhaQuestao key={x.id} x={x} />)}</ul></Secao>)}<p className="nota-p">{deOnde(p)} O enunciado fica no PDF oficial. Se faltar um número na lista, é uma questão que ainda não tem resolução aqui.</p></>}
+    {fechada ? <Porta id={id} p={p} /> : <>{partes.map(([nome, xs]) => xs.length > 0 && <Secao key={nome} titulo={nome}><Barra v={xs.filter(q => dominada(e, q.id)).length} total={xs.length} nome={`${nome}: respondidas sem olhar`} /><p className="nota-p">{deOnde(p, nome === 'Inglês')}</p><ul className="questoes">{xs.map(x => <LinhaQuestao key={x.id} x={x} />)}</ul></Secao>)}<p className="nota-p">O enunciado fica no PDF oficial. Se faltar um número na lista, é uma questão que ainda não tem resolução aqui.</p></>}
     {sims.length > 0 && <Secao titulo="Simulados feitos"><ul className="itens">{sims.map(s => { const a = acertos(s); return <li key={s.id}><button type="button" className="item-texto" onClick={() => setC(s.id)}>{a.corrigidas ? `${a.certas} de ${a.corrigidas} certas` : 'Falta corrigir'}<small>{s.data.split('-').reverse().join('/')}</small></button></li> })}</ul></Secao>}
     <Secao titulo="Minha nota"><div className="tres"><Campo nome="Nota"><input key={r.nota} defaultValue={r.nota} onBlur={x => grava('nota', x.target.value)} /></Campo><Campo nome="Tempo"><input key={r.tempo} defaultValue={r.tempo} placeholder="1h30" onBlur={x => grava('tempo', x.target.value)} /></Campo><Campo nome="Dia"><input key={r.data} type="date" defaultValue={r.data} onBlur={x => grava('data', x.target.value)} /></Campo></div></Secao>
     {prep && <Preparar prova={id} aoFechar={() => setP(false)} questoes={Math.max(16, ...p.matematica.map(q => q.n))} />}{corr && <Corrigir id={corr} aoFechar={() => setC('')} />}</>
@@ -55,7 +55,7 @@ function Uma({ x, p, ps }: { x: Achada; p: TProva; ps: Provas }) {
   return <article className="questao"><Titulo volta={`prova/${x.prova}`} sub={x.q.tema}>{x.prova}, {x.ingles ? 'inglês ' : 'questão '}{x.q.n}</Titulo>
     <section className="questao-pede"><p>{linha(x.q.pede)}</p>{x.q.figura && <p className="nota-p">Esta depende da figura: deixe o PDF aberto na questão {x.q.n}.</p>}<Pdf p={p} ingles={x.ingles} nome={`Enunciado no PDF, questão ${x.q.n}`} /></section>
     <Abas nome="Passos" atual={passo} aoMudar={k => setP(k as Passo)} itens={PASSOS} />
-    {passo === 'ler' ? <Secao titulo="Entender"><div className="resposta"><small>Resposta</small><b>{x.q.letra.toUpperCase()}</b></div><div className="nota"><div className="bloco"><Texto md={x.q.md} /></div></div><p className="nota-p">{deOnde(p)}</p>
+    {passo === 'ler' ? <Secao titulo="Entender"><div className="resposta"><small>Resposta</small><b>{x.q.letra.toUpperCase()}</b></div><div className="nota"><div className="bloco"><Texto md={x.q.md} /></div></div><p className="nota-p">{deOnde(p, x.ingles)}</p>
         {x.q.topicos.length > 0 && <div className="linha-botoes">{x.q.topicos.filter(t => TOPICOS.has(t)).map(t => <button type="button" className="texto-botao" key={t} onClick={() => ir(`topico/${t}/anotacoes`)}>Teoria: {TOPICOS.get(t)!.t.nome}</button>)}</div>}
         <button type="button" className="botao cheio" onClick={() => { muda(y => { y.leu = hoje() }); vai('copiar') }}>Entendi, agora copiar</button></Secao>
       : passo === 'copiar' ? <Copiar x={x} vezes={m.copias ?? 0} aoCopiar={() => { muda(y => { y.leu ??= hoje(); y.copias = (y.copias ?? 0) + 1 }); tocar('feito') }} seguir={() => vai('sozinho')} />
@@ -74,7 +74,7 @@ function Copiar({ x, vezes, aoCopiar, seguir }: { x: Achada; vezes: number; aoCo
 function Sozinho({ x, volta, aoDizer, copiar, prox, proxNome }: { x: Achada; volta?: number; aoDizer: (ok: boolean) => void; copiar: () => void; prox?: () => void; proxNome?: string }) {
   const [letra, setL] = useState(''), [ver, setV] = useState(false), [disse, setD] = useState<boolean>(), certa = letra === x.q.letra.toUpperCase()
   return <Secao titulo="Responder sem olhar"><p>Refaça no papel, com o PDF só para o enunciado, e marque a letra.</p>
-    <div className="letras" role="group" aria-label="Minha resposta">{['A', 'B', 'C', 'D', 'E'].map(l => <button type="button" key={l} aria-pressed={letra === l} disabled={ver} onClick={() => setL(l)}>{l}</button>)}</div>
+    <div className="letras" role="group" aria-label="Minha resposta">{(x.ingles ? ['A', 'B', 'C', 'D'] : ['A', 'B', 'C', 'D', 'E']).map(l => <button type="button" key={l} aria-pressed={letra === l} disabled={ver} onClick={() => setL(l)}>{l}</button>)}</div>
     <textarea rows={4} aria-label="Minha resolução" placeholder="Minha conta, se quiser escrever aqui" />
     {!ver ? <button type="button" className="botao cheio" disabled={!letra} onClick={() => setV(true)}>Conferir</button> : <>
       <div className="resposta" role="status"><small>{certa ? 'Letra certa' : `Você marcou ${letra}`}</small><b>{x.q.letra.toUpperCase()}</b><ol className="copia">{x.q.copiar.split('\n').map((l, i) => <li key={i}>{linha(l)}</li>)}</ol></div>

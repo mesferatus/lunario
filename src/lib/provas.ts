@@ -5,7 +5,7 @@ import { responder } from './revisao'
 import type { Estado } from './tipos'
 
 export interface Questao { n: number; tema: string; topicos: string[]; letra: string; /** lembrete curto do que a questão pede */ pede: string; md: string; /** a versão curta, para copiar até gravar */ copiar: string; /** só faz sentido com a figura do PDF */ figura?: boolean }
-export interface Prova { url: string; urlIngles?: string; oficial?: boolean; /** é simulado do plano: a resolução fica fechada até ele ser feito */ trava?: boolean; matematica: Questao[]; ingles: Questao[] }
+export interface Prova { url: string; urlIngles?: string; oficial?: boolean; /** o gabarito do inglês sai à parte */ inglesOficial?: boolean; /** é simulado do plano: a resolução fica fechada até ele ser feito */ trava?: boolean; matematica: Questao[]; ingles: Questao[] }
 export type Provas = Record<string, Prova>
 export interface Capitulo { id: string; nome: string; topicos: string[]; /** depois do texto vêm a anotação e os exercícios destes tópicos */ junta?: boolean }
 export interface Apostila { id: string; nome: string; parte: string; resumo: string; min: number; modulo?: string; provas?: string[]; capitulos: Capitulo[] }

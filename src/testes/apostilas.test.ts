@@ -5,7 +5,7 @@ import { blocos } from '../lib/texto'
 
 const ler = <T>(f: string) => JSON.parse(readFileSync(`src/dados/estudos/${f}`, 'utf8')) as T
 interface Questao { n: number; tema: string; topicos: string[]; letra: string; pede: string; md: string; copiar: string }
-interface Prova { url: string; oficial?: boolean; trava?: boolean; matematica: Questao[] }
+interface Prova { url: string; oficial?: boolean; trava?: boolean; urlIngles?: string; matematica: Questao[]; ingles: Questao[] }
 interface Apostila { id: string; nome: string; parte: string; resumo: string; min: number; provas?: string[]; capitulos: { id: string; nome: string; topicos: string[] }[] }
 const provas = ler<Record<string, Prova>>('provas.json'), apostilas = ler<Apostila[]>('apostilas.json')
 
@@ -13,8 +13,10 @@ test('cada questão de prova tem letra, resolução e versão curta para copiar'
   for (const [id, p] of Object.entries(provas)) {
     expect(p.url, id).toContain(id)
     expect(new Set(p.matematica.map(q => q.n)).size, id).toBe(p.matematica.length)
-    for (const q of p.matematica) {
-      const onde = `${id}/${q.n}`, linhas = q.copiar.split('\n').length
+    expect(p.ingles.length, `inglês ${id}`).toBe(p.urlIngles ? 10 : 0)
+    expect(new Set(p.ingles.map(q => q.n)).size, `inglês ${id}`).toBe(p.ingles.length)
+    for (const q of [...p.matematica, ...p.ingles]) {
+      const onde = `${id}/${q.n} ${q.tema}`, linhas = q.copiar.split('\n').length
       expect('abcde', onde).toContain(q.letra); expect(q.tema && q.pede && q.md, onde).toBeTruthy()
       expect(linhas, onde).toBeGreaterThan(0); expect(linhas, onde).toBeLessThan(7)
       for (const t of q.topicos) expect(TOPICOS.has(t), `${onde} ${t}`).toBe(true)

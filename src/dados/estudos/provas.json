@@ -3200,7 +3200,118 @@
     "figura": true
    }
   ],
-  "ingles": []
+  "ingles": [
+   {
+    "n": 1,
+    "tema": "Texto: detalhe",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Texto sobre a SpaceX: o que ele diz do plano de voltar à Lua até o fim de 2024?",
+    "md": "- O texto conta que a meta está \"looking less feasible\", cada vez menos viável, e que o responsável pelo pouso saiu do cargo.\n- \"Less feasible\" é o mesmo que \"less likely\": menos provável. É a (b).\n- A (a) troca meta por certeza. A (c) inverte: a NASA contratou empresas para fazer os módulos de pouso, não cancelou.\n**Vocabulário:** feasible = viável; aim, goal = meta; lander = módulo de pouso.",
+    "copiar": "less feasible = less likely\nmeta (aim) não é certeza (will)"
+   },
+   {
+    "n": 2,
+    "tema": "Texto: detalhe",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "O que o texto afirma sobre os dois astronautas?",
+    "md": "- Se chegarem bem, vão viver e trabalhar na estação de um a quatro meses. \"At least 1 month\" combina com isso: (c).\n- O administrador da NASA só os recebeu na pista, a mais de dois metros. Não houve jantar nem recomendação.\n**Dica:** nomes e datas certas em volta de uma ação errada são a pegadinha mais comum.",
+    "copiar": "one to four months → at least 1 month"
+   },
+   {
+    "n": 3,
+    "tema": "Texto: conta",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Qual frase está de acordo com o texto, sobre empresas, a Soyuz e preços?",
+    "md": "- Um lugar na Crew Dragon custa cerca de 60 milhões; na Soyuz, 90 milhões. 60/90 = 2/3. É a (c).\n- A (a) erra no \"only\": a Boeing também faz uma nave. A (b) diz que a Soyuz não é confiável, e o texto só diz que o projeto é dos anos 1960.\n**Atenção com:** only, always, never e all. Palavras absolutas costumam ser falsas.",
+    "copiar": "60/90 = 2/3\nonly é suspeito"
+   },
+   {
+    "n": 4,
+    "tema": "Texto: detalhe",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "O que se pode dizer da nave Starliner?",
+    "md": "- Ela passou dois dias em órbita, sem tripulação, em dezembro. Então já esteve no espaço: (b).\n- A (d) troca dois dias por vinte. A (c) erra o prazo: astronautas, só no ano seguinte. O texto não dá o preço dela, então a (a) não se sustenta.",
+    "copiar": "two days in Earth orbit → has been in space"
+   },
+   {
+    "n": 5,
+    "tema": "Texto: detalhe",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "O que é verdade sobre a Crew Dragon?",
+    "md": "- Em caso de problema depois da decolagem, oito motores afastam a cápsula do foguete. É a (d).\n- Ela é \"roughly similar\" às cápsulas Apollo: parecida, não uma cópia. Não pousa na Lua, e Bowersox é dirigente, não passageiro.\n**Vocabulário:** detach = soltar; to abort the mission = interromper a missão.",
+    "copiar": "manoeuvre the capsule away = detach"
+   },
+   {
+    "n": 6,
+    "tema": "Texto: conta com datas",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "a",
+    "pede": "O que o texto diz sobre a empresa SpaceX?",
+    "md": "- Ela leva carga à estação desde 2012. O texto é de 2020: oito anos, mais de seis. É a (a).\n- A (b) troca carga por astronautas. A (c) troca primeira por segunda.",
+    "copiar": "since 2012 → 8 anos em 2020 → more than 6\ncargo ≠ astronauts"
+   },
+   {
+    "n": 7,
+    "tema": "Texto: data",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Em que dia a nave foi mesmo lançada com os dois astronautas?",
+    "md": "- O corpo do texto previa quarta, 27 de maio. As atualizações contam que o tempo ruim adiou e que ela subiu em 30 de maio. É a (b).\n- 31 de maio foi a chegada à estação.\n**Dica:** leia também as notas de atualização. O corpo do texto pode estar vencido.",
+    "copiar": "previsto 27; lift off 30; docked 31"
+   },
+   {
+    "n": 8,
+    "tema": "Texto: a frase falsa",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "a",
+    "pede": "Texto do blog de viagem: qual afirmação NÃO é verdadeira?",
+    "md": "- O autor chama os prédios de Gaudí de \"stunning\", deslumbrantes. Dizer que não se impressionou é falso: (a).\n- As outras estão no texto: artistas de todo o mundo e nada de negativo a dizer.\n**Vocabulário:** stunning = deslumbrante; I can't think of anything = não me ocorre nada.",
+    "copiar": "stunning = muito impressionante → (a) é a falsa"
+   },
+   {
+    "n": 9,
+    "tema": "Texto: opinião",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Com qual afirmação a pessoa que comentou o blog concordaria?",
+    "md": "- Ela concorda com o autor no geral, então a (a) cai. Aponta um único ponto negativo, \"one negative\": o desemprego alto, que aumentou um pouco o crime. Fora isso, elogia. É a (b).\n- A (c) fala em muitos problemas sérios: exagero.\n**Atenção:** quem ler que o problema é o crime, e não o desemprego, pode ficar com a (d). O texto trata o desemprego como a causa, por isso a (b) me parece a melhor.",
+    "copiar": "there is one negative: high unemployment"
+   },
+   {
+    "n": 10,
+    "tema": "Vocabulário pelo contexto",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Pelo contexto, o que são \"pickpockets\"?",
+    "md": "- O texto fala em aumento do crime e pede cuidado ao turista. Só pode ser um tipo de ladrão: (b).\n- A palavra ajuda: pick = pegar, pocket = bolso. É o batedor de carteira.",
+    "copiar": "pick + pocket = batedor de carteira = a kind of thief"
+   }
+  ]
  },
  "2020-2": {
   "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2020-2oSem.pdf",
@@ -3774,7 +3885,118 @@
     "figura": true
    }
   ],
-  "ingles": []
+  "ingles": [
+   {
+    "n": 1,
+    "tema": "Texto: ideia geral",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "Texto sobre Lady Ranelagh: o que é certo sobre as mulheres na ciência daquela época?",
+    "md": "- O texto diz que ela seguiu a convenção de que mulheres não deviam publicar o que pensavam. É a (d).\n- A (a) é a impressão que o texto quer desfazer. A (b) confunde ficar fora da Royal Society com não fazer ciência. Ninguém se vestiu de homem.\n**Cuidado:** o texto apresenta uma ideia comum e logo a nega com \"Fortunately\" ou \"However\". A resposta costuma estar depois da virada.",
+    "copiar": "convention: women should not put their thoughts into print"
+   },
+   {
+    "n": 2,
+    "tema": "Texto: detalhe",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "O que se pode dizer da relação entre ela e o irmão, Robert Boyle?",
+    "md": "- \"Unlike her brothers, she had no formal schooling\": ela não teve estudo formal, e os irmãos tiveram. É a (d).\n- A (b) erra em \"co-authors\": ela não publicou nada. A (c) erra: só ele foi fundador da Royal Society. Na (a), \"footnote\" é figura de linguagem da autora da resenha.",
+    "copiar": "unlike her brothers = ao contrário dos irmãos"
+   },
+   {
+    "n": 3,
+    "tema": "Texto: biografia",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "O que é correto sobre a vida pessoal dela?",
+    "md": "- Em 1642 ela fugiu de uma revolta e foi morar em Londres com os filhos. É a (c).\n- A (a) mistura a idade do irmão, três anos, com tempo de trabalho. A (b) erra: ficaram separados boa parte da infância dele. A (d) erra: ela viveu longe do marido.\n**Vocabulário:** fled (de flee) = fugiu; uprising = revolta; lifelong bond = laço para a vida toda.",
+    "copiar": "fled an uprising = escaped from a rebellion"
+   },
+   {
+    "n": 4,
+    "tema": "Texto: detalhe",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "a",
+    "pede": "Qual afirmação sobre os experimentos e as curas está certa?",
+    "md": "- \"She equipped a laboratory at his Dorset home\": ela montou o laboratório na casa dele. É a (a).\n- A (b) erra: os dois testavam produtos. A (c) erra a fonte: quem conta das curas é ele, e ela não deixou arquivo. A (d) erra: ela influenciou os textos morais dele.",
+    "copiar": "she equipped a laboratory at his home"
+   },
+   {
+    "n": 5,
+    "tema": "Texto: fontes",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "a",
+    "pede": "Que documentos serviram de fonte para o livro?",
+    "md": "- Ela não deixou arquivo nem publicou. A história vem dos papéis de parentes e colegas homens. É a (a).",
+    "copiar": "left no archive and published nothing → fontes: papéis de outras pessoas"
+   },
+   {
+    "n": 6,
+    "tema": "Texto: detalhe",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Que relação ela tinha com a Royal Society?",
+    "md": "- A sociedade só admitiu mulheres em 1945: ela não podia entrar. É a (b).\n- A (c) exagera: ela tinha laços com muitos membros.",
+    "copiar": "could not be admitted ≠ had no connection"
+   },
+   {
+    "n": 7,
+    "tema": "Texto: a frase errada",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Qual frase é a incorreta?",
+    "md": "- As reuniões na casa dela eram do círculo de Hartlib, anterior à Royal Society. A (c) troca um pelo outro.\n- As outras batem: criou o irmão, ganhou o título pelo casamento e influenciou colegas.\n**Dica:** quando pedem a incorreta, marque V ou F ao lado de cada letra antes de escolher.",
+    "copiar": "Hartlib circle ≠ Royal Society"
+   },
+   {
+    "n": 8,
+    "tema": "Gramática: happen to",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "a",
+    "pede": "Complete com a ideia de achar um lugar vazio por acaso.",
+    "md": "- \"Happen to\" + verbo = fazer algo por acaso: She happened to find.\n- \"Meet\" é encontrar pessoas, não assentos. \"It happened her that\" não existe; seria \"it happened that she\".\n**Exemplo:** I happened to see him yesterday. = Eu o vi por acaso ontem.",
+    "copiar": "happen to + infinitivo = por acaso\nfind (coisa) × meet (pessoa)"
+   },
+   {
+    "n": 9,
+    "tema": "Gramática: passiva contínua",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "Complete: na época em que os planos estavam sendo feitos, cinco anos atrás.",
+    "md": "- Os planos não fazem nada, são feitos: voz passiva. A ação estava em andamento: contínua. Was ou were + being + particípio.\n- \"Lay down plans\" = elaborar planos. O particípio é laid.\n**Exemplo:** The house was being painted when we arrived.",
+    "copiar": "passado contínuo na passiva: was/were being + particípio\nwere being laid down"
+   },
+   {
+    "n": 10,
+    "tema": "Gramática: dedução no passado",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Complete: estão muito atrasados; com certeza se perderam.",
+    "md": "- Dedução forte sobre o passado: must have + particípio. \"Get lost\" vira must have got lost.\n- \"Must to\" não existe. \"Must get lost\" seria obrigação. Em \"must have be\" falta o particípio, been.\n**Família:** must have = com certeza; might have = talvez; can't have = impossível que.",
+    "copiar": "must have + particípio = dedução sobre o passado\nmust have got lost"
+   }
+  ]
  },
  "2022-1": {
   "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2022-1oSem.pdf",
@@ -3964,7 +4186,118 @@
     "copiar": "E = 3(3V − E) → 4E = 9V → E = 9k, V = 4k\nE + (2E − V) = 23k = 69 → k = 3\nE = 27"
    }
   ],
-  "ingles": []
+  "ingles": [
+   {
+    "n": 1,
+    "tema": "Texto: sentido de expressão",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "a",
+    "pede": "Texto sobre plantas raras: o que quer dizer \"spill over\" ali?",
+    "md": "- Uma flor com muito néctar atrai insetos, e eles depois visitam também as vizinhas. É a (a).\n- Ao pé da letra, spill over = transbordar: as visitas transbordam para o lado.\n**Dica:** volte à linha e leia a frase inteira. O sentido é o do texto, não o do dicionário.",
+    "copiar": "spill over = transbordar → visitas que passam às vizinhas"
+   },
+   {
+    "n": 2,
+    "tema": "Texto: definição",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Como se entende \"pollinator-mediated facilitation\"?",
+    "md": "- O próprio texto define: uma planta ajuda a polinização de outra. É a (b).\n- \"Termed\" quer dizer chamado de. Quando aparece, a definição está logo antes.",
+    "copiar": "X, termed Y → X é a definição de Y"
+   },
+   {
+    "n": 3,
+    "tema": "Texto: a frase errada",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Qual frase não está de acordo com o texto?",
+    "md": "- O texto diz que a ajuda entre plantas é mais comum do que se pensava. Isso não é dizer que se achava que uma espécie não podia afetar a outra. A (b) é a errada.\n- As outras estão lá: pólen entre plantas distantes, mais diversidade e, às vezes, competição.",
+    "copiar": "more common than was previously thought ≠ thought impossible"
+   },
+   {
+    "n": 4,
+    "tema": "Texto: detalhe",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Qual afirmação está correta?",
+    "md": "- O texto cita a \"ongoing global decline in pollinators\", com um relatório como fonte. É a (c).\n- A (a) erra no \"always\". A (b) erra no \"only\": há até formigas na lista.\n**Vocabulário:** ongoing = em andamento; decline, decay = queda; dwindling = que está diminuindo.",
+    "copiar": "ongoing global decline = ongoing worldwide decay"
+   },
+   {
+    "n": 5,
+    "tema": "Texto: a única certa",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Sobre a disputa pelos mesmos polinizadores, qual é a única verdadeira?",
+    "md": "- Várias espécies floridas juntas podem atrair mais visitas para todas. É a (b).\n- A (a) tem \"always\". A (d) tem \"no situations\". A (c) inverte: flor com muito néctar atrai, não afasta.",
+    "copiar": "clustered plants attract more pollinators → mais visitas"
+   },
+   {
+    "n": 6,
+    "tema": "Texto: autoria",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "Quem escreveu o estudo descrito?",
+    "md": "- O estudo é de \"Wei et al.\": Wei e outros. Então Wei é um dos autores: (d).\n- Aizen escreveu o comentário sobre o estudo, não o estudo. Essa é a armadilha.",
+    "copiar": "et al. = e outros\nautor do comentário ≠ autor do estudo"
+   },
+   {
+    "n": 7,
+    "tema": "Texto: conclusão",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Qual é uma conclusão importante do texto?",
+    "md": "- Polinizadores especializados correm mais risco, e isso prejudica as plantas raras. É a (c).\n- A (a) troca \"provides\" por \"prevents\": o oposto. A (b) diz que custaria a diversidade de polinizadores, e o texto diz que ela aumentaria.\n**Cuidado:** muita opção errada copia a frase certa e troca um verbo só.",
+    "copiar": "provides ≠ prevents\nspecialized pollinators: more susceptible to extinction"
+   },
+   {
+    "n": 8,
+    "tema": "Gramática: do e make",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Qual frase usa do ou make do jeito errado?",
+    "md": "- Zombar de alguém é \"make fun of\". A (c) usa \"do\": errada.\n**Decore em grupos:** make money, make an effort, make a mistake, make a decision. Do your best, do homework, do the ironing, do business.",
+    "copiar": "make fun of = zombar de\nmake: criar, produzir. do: tarefa, atividade"
+   },
+   {
+    "n": 9,
+    "tema": "Gramática: in the end e at the end",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Qual frase usa certo \"in the end\" ou \"at the end\"?",
+    "md": "- \"At the end of\" + coisa = no fim de algo: do contrato, da rua, do mês. É a (b).\n- \"In the end\" = no fim das contas, finalmente. As (a) e (c) pediam esse, e a (d) pedia \"at\".",
+    "copiar": "at the end of + coisa\nin the end = no fim das contas"
+   },
+   {
+    "n": 10,
+    "tema": "Gramática: mind + -ing",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Complete a pergunta \"você se importaria de chegar mais cedo\".",
+    "md": "- Depois de \"mind\", o verbo vai com -ing: Would they mind arriving?\n**Mesma regra:** enjoy, avoid, finish, suggest, keep.",
+    "copiar": "mind + verbo com -ing"
+   }
+  ]
  },
  "2022-2": {
   "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2022-2oSem.pdf",
@@ -4152,7 +4485,119 @@
     "copiar": "(a − 2c)(b − 2c) = ab − 2c(a + b) + 4c²"
    }
   ],
-  "ingles": []
+  "inglesOficial": true,
+  "ingles": [
+   {
+    "n": 1,
+    "tema": "Texto: detalhe",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "Texto sobre estudantes que são os primeiros da família na universidade: o que combina com a fala de Jisub Hwang?",
+    "md": "- Quem queria que ele ganhasse dinheiro numa empresa era a família, não ele. A (a) troca o sujeito.\n- A pós não é para emprego na indústria: na Coreia, isso se consegue já com a graduação. E ninguém pediu que ele estudasse. Sobra a (d).",
+    "copiar": "they want me to earn money: they, não I"
+   },
+   {
+    "n": 2,
+    "tema": "Texto: detalhe",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Segundo Díaz Vázquez, o que o orientador deve fazer?",
+    "md": "- \"Check in with students and ask what hurdles they're facing\": procurar o aluno e perguntar dos obstáculos. É a (b).\n- A (d) inverte: ele pede para NÃO supor que o aluno quieto está desinteressado. Na (c), ele diz que não sabe usar o sistema de saúde.\n**Vocabulário:** hurdle = obstacle = obstáculo.",
+    "copiar": "hurdles = obstacles"
+   },
+   {
+    "n": 3,
+    "tema": "Texto: a frase errada",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "O que não é correto sobre esses estudantes?",
+    "md": "- O texto mostra dificuldades, mas não diz que eles têm de desistir. A (d) exagera.\n- As outras estão no texto: serviços de saúde e apoio espiritual, insegurança e renda mais baixa.\n**Repare:** na prova, a letra D vem impressa antes da C.",
+    "copiar": "dificuldade ≠ have to give up"
+   },
+   {
+    "n": 4,
+    "tema": "Texto: números",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "O que as referências citadas mostram em números?",
+    "md": "- Na Inglaterra, dois terços dos formados são os primeiros da família. É a (c).\n- A (b) troca os níveis: 56% são da graduação; no doutorado são cerca de 30%. A (a) diz minoria, e o texto diz \"large portion\". A (d) inventa um pico.\n**Cuidado:** undergraduate = da graduação; graduate student = da pós.",
+    "copiar": "56%: undergraduate; 30%: PhD; 2/3: England"
+   },
+   {
+    "n": 5,
+    "tema": "Texto: tudo certo",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "O que é correto sobre Silindile Maphosa?",
+    "md": "- É do Zimbábue, deixou lá o filho de três anos e disse que não estava preparada. As três valem: (d).\n**Dica:** se duas são certas com segurança e existe \"all of the above\", a resposta é ela.",
+    "copiar": "duas certas + all of the above → todas"
+   },
+   {
+    "n": 6,
+    "tema": "Texto: a frase errada",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "a",
+    "pede": "O que não é correto sobre Qaphelani Ngulube?",
+    "md": "- Em 2005 ele terminou a graduação. A bolsa para o mestrado só veio em 2020. A (a) troca as datas.\n- As outras batem: é do Zimbábue, ajuda outros a achar bolsas e tem o apoio da família.",
+    "copiar": "2005: university; 2020: master's scholarship"
+   },
+   {
+    "n": 7,
+    "tema": "Gramática: for e since",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "a",
+    "pede": "Qual frase usa for ou since do jeito errado?",
+    "md": "- \"Five years\" é duração: pede \"for\". A (a) usa \"since\": errada.",
+    "copiar": "for + duração (for two weeks)\nsince + ponto de partida (since three o'clock)"
+   },
+   {
+    "n": 8,
+    "tema": "Gramática: past simple ou present perfect",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Qual frase escolheu o tempo verbal certo?",
+    "md": "- Com data ou momento terminado, past simple: I met Sandra when I was in college. É a (c).\n- As (a) e (d) têm \"two years ago\" e \"yesterday\": pediam left e had. A (b) tem \"since\": pedia has changed.",
+    "copiar": "ago, yesterday, when I was → past simple\nsince, já, até agora → present perfect"
+   },
+   {
+    "n": 9,
+    "tema": "Gramática: have something done",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Complete o pedido de mandar entregar os ingressos no trabalho.",
+    "md": "- \"Have + coisa + particípio\" = mandar fazer: have them sent.\n- Depois de \"can you\" o verbo fica na forma base: have, não had nem sent. Em \"send\" sozinho falta dizer o quê.\n**Exemplo:** I had my hair cut. = Cortei o cabelo com alguém.",
+    "copiar": "have + objeto + particípio = mandar fazer"
+   },
+   {
+    "n": 10,
+    "tema": "Gramática: lugar do yet",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Onde fica \"yet\" na frase \"ainda não vi o filme\"?",
+    "md": "- No fim da frase negativa: I haven't seen the film version yet.\n**Compare:** already fica no meio: I have already seen it.",
+    "copiar": "negativa + ... + yet (no fim)"
+   }
+  ]
  },
  "2023-1": {
   "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2023-1oSem.pdf",
@@ -4340,7 +4785,119 @@
     "copiar": "x = 5/12\n1/(x + 1) = 12/17\n(12/17)² = 144/289"
    }
   ],
-  "ingles": []
+  "inglesOficial": true,
+  "ingles": [
+   {
+    "n": 1,
+    "tema": "Gramática: present perfect continuous",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "Qual frase diz certo que a pessoa trabalha desde as seis e por isso está cansada?",
+    "md": "- Ação que começou antes, vem até agora e deixou efeito: have been working. Ponto de partida: since. É a (d).\n- \"For\" com horário está errado nas (b) e (c). A (a) usa a forma simples, que não destaca a atividade em andamento.",
+    "copiar": "have been + -ing + since + ponto de partida"
+   },
+   {
+    "n": 2,
+    "tema": "Gramática: be involved in",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Complete: vários países estavam envolvidos na disputa.",
+    "md": "- \"Be involved in\" = estar envolvido em. Só a (b) tem o verbo be: were involved.\n- \"Involve\" sem be pede objeto: The plan involves risk.",
+    "copiar": "be involved in = estar envolvido em"
+   },
+   {
+    "n": 3,
+    "tema": "Gramática: past perfect",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Complete: até 1967 a banda já tinha chegado ao topo.",
+    "md": "- \"By\" + data no passado pede o que já estava pronto antes dela: had reached. É a (b).\n- \"Has\" não combina com data passada.",
+    "copiar": "by + passado → had + particípio\nby + futuro → will have + particípio"
+   },
+   {
+    "n": 4,
+    "tema": "Gramática: discurso indireto",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "Complete: explicaram que tinham achado o homem desaparecido.",
+    "md": "- Verbo principal no passado, \"explained\", e o achado veio antes: had found. É a (d).\n- Achar é um ato pontual: a forma contínua não cabe.",
+    "copiar": "explained (passado) + ação anterior → had found"
+   },
+   {
+    "n": 5,
+    "tema": "Texto: a frase errada",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Texto sobre os coelhos na Austrália: qual frase é a incorreta?",
+    "md": "- O texto diz que os selvagens escapam melhor de predadores que os domésticos. A (b) inverte.\n- As outras batem com o texto: a propriedade na Inglaterra, a carga de 1859 e os coelhos de vários países.",
+    "copiar": "wild rabbits better than domestic, não o contrário"
+   },
+   {
+    "n": 6,
+    "tema": "Texto: comparar pessoas",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "O que Alves e Jiggins têm em comum?",
+    "md": "- Os dois são apresentados como geneticistas evolutivos. É a (b).\n- Um é de Oxford, o outro de Cambridge. Houston é de outra pessoa citada.\n**Dica:** ao ler, sublinhe cada nome com o cargo e o lugar.",
+    "copiar": "evolutionary geneticist: os dois"
+   },
+   {
+    "n": 7,
+    "tema": "Texto: causa",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "O que mais ajudou os coelhos a se espalharem naquela época?",
+    "md": "- O texto fala em aumento dos pastos e redução dos predadores. É a (d).\n- Cavar tocas e fugir são traços dos próprios coelhos, não do que mudou \"around that time\". O clima não é citado.",
+    "copiar": "pastoral lands + suppression of predators"
+   },
+   {
+    "n": 8,
+    "tema": "Texto: consequência",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "a",
+    "pede": "Texto sobre Mary Sears: qual foi o resultado da batalha de Tarawa?",
+    "md": "- O desastre levou os militares a ampliar muito o serviço de inteligência oceanográfica. É a (a).\n- A (b) usa 300, que são só os mortos no recife. A (c) troca indignação por festa. A (d) nega o encalhe dos barcos.",
+    "copiar": "led to drastically increase = aumentou muito\noutrage = indignação"
+   },
+   {
+    "n": 9,
+    "tema": "Texto: a frase errada",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Qual frase sobre Mary Sears e a equipe é a incorreta?",
+    "md": "- Os relatórios foram feitos em escritório. O navio com o nome dela veio depois, em homenagem póstuma. A (c) mistura as duas coisas.\n**Vocabulário:** albeit posthumously = ainda que depois da morte.",
+    "copiar": "navio com o nome dela: posthumously"
+   },
+   {
+    "n": 10,
+    "tema": "Texto: detalhe",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "O que se pode dizer da carreira dela?",
+    "md": "- Na Marinha, saiu do ritmo lento da academia para a urgência militar. É a (c).\n- A (a) nega o machismo que o texto mostra. A (b) erra: não a deixavam embarcar. A (d) erra: o livro é de outra autora.",
+    "copiar": "snail-like speed → fast-paced needs"
+   }
+  ]
  },
  "2023-2": {
   "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2023-2oSem.pdf",
@@ -4526,7 +5083,118 @@
     "figura": true
    }
   ],
-  "ingles": []
+  "ingles": [
+   {
+    "n": 1,
+    "tema": "Gramática: neither",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Qual frase usa \"neither\" direito?",
+    "md": "- \"Neither of\" + plural + verbo no singular: Neither of these wallets is mine. É a (c).\n- \"Neither\" já é negativo: com \"aren't\" vira negação dupla. Sem \"of\", o verbo também fica no singular: Neither wallet is mine.",
+    "copiar": "neither of + plural + verbo no singular\nneither já nega"
+   },
+   {
+    "n": 2,
+    "tema": "Gramática: past perfect continuous",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Começou a estudar em 1982 e viajou em 1984. Qual frase junta os dois fatos?",
+    "md": "- A primeira ação durou até outra, também no passado: had been studying for two years before I visited. É a (c).\n- \"Have been\" traria a ação até hoje, e a viagem já é passado.",
+    "copiar": "had been + -ing: durou até outro momento do passado"
+   },
+   {
+    "n": 3,
+    "tema": "Gramática: be expected to",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "Complete: espera-se que o primeiro-ministro anuncie a saída amanhã.",
+    "md": "- Sujeito + is expected to + verbo na forma base: is expected to announce.\n- \"To have announced\" aponta para o passado e briga com \"tomorrow\". \"To will\" não existe.",
+    "copiar": "is expected to + verbo → futuro"
+   },
+   {
+    "n": 4,
+    "tema": "Gramática: be reported to have been",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Complete: relata-se que centenas de pessoas foram mortas.",
+    "md": "- O fato já aconteceu: are reported to have been killed. É a (b).\n- \"To be killed\" não marca o passado. \"Are reported that\" não existe; seria \"It is reported that\".",
+    "copiar": "is/are reported to + have been + particípio → fato anterior"
+   },
+   {
+    "n": 5,
+    "tema": "Texto: detalhe",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "Texto sobre carros elétricos nos EUA: qual frase é a correta?",
+    "md": "- O texto lista a instalação de carregadores entre os desafios. É a (d).\n- A (a) usa o número errado: 67% é a parte dos carros vendidos em 2032, não o corte de emissões. A (c) nega a preocupação com a dependência da China.\n**Dica:** ao ver um número, confira do que ele é.",
+    "copiar": "67% = vendas de elétricos, não emissões\nroll out charging infrastructure"
+   },
+   {
+    "n": 6,
+    "tema": "Texto: detalhe",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "a",
+    "pede": "O que o texto diz sobre os veículos elétricos?",
+    "md": "- As baterias usam lítio e cobalto, e o governo incentiva comprar de países com acordo de livre comércio. É a (a).\n- A (b) exagera em \"only allow\": a regra limita a poluição, não proíbe os outros carros. Reciclagem não aparece.",
+    "copiar": "free-trade agreements = specific agreements"
+   },
+   {
+    "n": 7,
+    "tema": "Texto: a frase errada",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Qual frase é a incorreta?",
+    "md": "- A agência fixa limites de poluição \"rather than dictating technological change\", e a regra favorece os elétricos. A (c) erra nas duas coisas.\n**Vocabulário:** rather than = em vez de.",
+    "copiar": "rather than = em vez de"
+   },
+   {
+    "n": 8,
+    "tema": "Texto: interpretar resultado",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Texto sobre 5G em trens: qual frase é a correta?",
+    "md": "- Os dois testes pediam pouca perda de pacotes, e foi ela que atrapalhou no teste em campo. É a (c).\n- A (a) trata como uso atual o que é teste. A (d) erra em \"promptly\": o teste em campo não foi tão bem quanto o de laboratório.\n**Atenção:** a (b) é a mais perto de confundir. O texto vê potencial também fora de ambientes controlados, e por isso fico com a (c).",
+    "copiar": "low packet loss: requisito dos dois testes"
+   },
+   {
+    "n": 9,
+    "tema": "Texto: detalhe",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Qual frase sobre os trens e a rede está de acordo com o texto?",
+    "md": "- Nas passagens de nível automáticas de hoje, os sensores são ligados por cabo. É a (c).\n- A (a) nega a ajuda a aviões e navios, que o texto afirma. A (b) nega o problema de cobertura.\n**Atenção:** a (d) chega perto. O texto diz que a Comissão criou os laboratórios em várias cidades, Aveiro entre elas, mas não fala em investir nas cidades. Por isso prefiro a (c).",
+    "copiar": "sensors connected by cable = sensores com fio"
+   },
+   {
+    "n": 10,
+    "tema": "Texto: conclusão",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "a",
+    "pede": "Em que situação o texto conclui que a operação já pode ser automatizada?",
+    "md": "- \"In a controlled environment\": em ambiente controlado. É a (a).\n- A (c) diz só no laboratório, e o teste em campo também mostrou potencial. A (b) exagera.",
+    "copiar": "can be automated in a controlled environment"
+   }
+  ]
  },
  "2024-1": {
   "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2024-1oSem.pdf",
@@ -4715,7 +5383,118 @@
     "copiar": "regiões = 1 + n + C(n, 2)\n1 + 5 + 10 = 16"
    }
   ],
-  "ingles": []
+  "ingles": [
+   {
+    "n": 1,
+    "tema": "Texto: a frase errada",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "Texto sobre treinar o cérebro: qual frase é a incorreta?",
+    "md": "- O texto diz que a atenção plena melhora a atenção, alivia a dor e reduz o estresse. Força física não aparece. A (d) é a errada.\n- As outras batem: a mente que divaga ajuda a criar mas pode virar preocupação, e meditação, exercício e coisas novas ajudam o cérebro.",
+    "copiar": "attention, pain, stress: não há physical strength"
+   },
+   {
+    "n": 2,
+    "tema": "Texto: o que não se pode dizer",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "O que NÃO se pode dizer da autora?",
+    "md": "- O estresse dela era baixo, mas \"I still felt a benefit\": ela sentiu benefício. A (c) nega isso.\n**Dica:** depois de \"while\" e \"although\" vem um contraste. Leia até o fim.",
+    "copiar": "while ... low, I still felt a benefit"
+   },
+   {
+    "n": 3,
+    "tema": "Texto: quem é quem",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Quem trabalha com reabilitação do cérebro ou com o desenvolvimento de bebês?",
+    "md": "- Quartarone dirige um centro de lesões cerebrais. Forrester estuda bebês no Baby Lab. É a (b).\n- Barnhofer é da atenção plena. Ossmy fala de exercício.",
+    "copiar": "Quartarone: rehabilitation; Forrester: babies"
+   },
+   {
+    "n": 4,
+    "tema": "Texto: detalhe",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "a",
+    "pede": "Qual frase é a correta?",
+    "md": "- A amígdala cresce com o estresse e diminui quando ele alivia. É a (a).\n- A (b) não está no texto: as sessões guiadas foram por vídeo e deram resultado. A (c) erra: situações novas ajudam. A (d) erra: a mudança foi pequena, mas mensurável.\n**Vocabulário:** buffer stress = amortecer o estresse; measurable = que se pode medir.",
+    "copiar": "stress ↑ → amygdala grows; stress ↓ → shrinks"
+   },
+   {
+    "n": 5,
+    "tema": "Texto: relação",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Como o exercício se liga à plasticidade do cérebro?",
+    "md": "- Ele facilita a plasticidade, mais ainda junto com tarefas mentais. É a (c).\n- \"Hinder\" é atrapalhar: o contrário.",
+    "copiar": "facilitates = enhances\nhinder = atrapalhar"
+   },
+   {
+    "n": 6,
+    "tema": "Texto: definição",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "O que é neuroplasticidade, segundo o texto?",
+    "md": "- É a capacidade do cérebro de se adaptar e mudar com o tempo. É a (b).\n- \"Which simply means\" anuncia a definição.",
+    "copiar": "the brain's ability to adapt and evolve over time"
+   },
+   {
+    "n": 7,
+    "tema": "Gramática: get something done",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "Complete: precisamos mandar limpar as janelas.",
+    "md": "- Get ou have + coisa + particípio: get the windows cleaned. É a (d).\n- Na (a) falta o -ed: seria have the windows cleaned.",
+    "copiar": "get/have + objeto + particípio = mandar fazer"
+   },
+   {
+    "n": 8,
+    "tema": "Gramática: used to na passiva",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Complete: esse trabalho costumava ser feito só por profissionais.",
+    "md": "- O trabalho não faz, é feito: passiva. Used to + be + particípio: used to be done.\n- \"By professionals\" confirma a passiva.\n**Não confunda:** used to + verbo = costumava; be used to + -ing = estar acostumado a.",
+    "copiar": "used to be + particípio"
+   },
+   {
+    "n": 9,
+    "tema": "Gramática: future continuous",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Complete: não ligue às dez, porque estaremos jantando.",
+    "md": "- Ação em andamento numa hora do futuro: will be having. É a (c).\n- A (a), will have had, diz que já teremos acabado, e aí não haveria motivo para não ligar. A (b) repete \"dinner\".",
+    "copiar": "will be + -ing: em andamento no futuro"
+   },
+   {
+    "n": 10,
+    "tema": "Gramática: lugar do never",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Onde fica \"never\" na frase?",
+    "md": "- Entre o auxiliar e o verbo: We have never managed. É a (b).\n- No começo, ele exige inversão: Never have we managed. Na (a) faltou inverter.",
+    "copiar": "have + never + particípio\nNever + have + sujeito"
+   }
+  ]
  },
  "2024-2": {
   "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2024-2oSem.pdf",
@@ -4900,7 +5679,119 @@
     "figura": true
    }
   ],
-  "ingles": []
+  "inglesOficial": true,
+  "ingles": [
+   {
+    "n": 1,
+    "tema": "Texto: detalhe",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "Texto sobre Adrian Newey, projetista da Fórmula 1: o que despertou cedo o gosto por projetar?",
+    "md": "- O gabarito marca a (d): férias longas passadas desenhando carros.\n- Repare no verbo da pergunta: \"spark\" é dar a faísca. As outras opções falam de parentes, não de algo que ele fazia.\n**Atenção:** a matéria não vem no PDF, só o endereço no fim dele, e não consegui abri-la. A letra é do gabarito do ITA. Abra a matéria e sublinhe a frase que prova.",
+    "copiar": "spark = despertar, dar a faísca\nsketching = desenhar à mão"
+   },
+   {
+    "n": 2,
+    "tema": "Texto: cargos",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Que funções ele teve na Fórmula 1?",
+    "md": "- O gabarito marca a (b): especialista em aerodinâmica e diretor técnico.\n- As outras misturam uma função possível com uma que não é de projetista: conselheiro de piloto, marketing ou estratégia. Basta metade errada para a opção cair.\n**Atenção:** não consegui abrir a matéria. A letra é do gabarito do ITA.",
+    "copiar": "opção com duas partes: as duas têm de estar certas\nchief technical officer = diretor técnico"
+   },
+   {
+    "n": 3,
+    "tema": "Texto: questão anulada",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "O que na infância o ajudou a visualizar os projetos?",
+    "md": "- O gabarito dava a (c), tendência de família para criar e para engenharia. A questão foi excluída depois de recurso: não vale ponto.\n- O motivo não foi publicado. Pela leitura, mais de uma opção fala da influência da família.",
+    "copiar": "questão excluída após recurso"
+   },
+   {
+    "n": 4,
+    "tema": "Texto: termo técnico",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "a",
+    "pede": "Que problema comum nos carros de 2022 a Red Bull evitou quase todo?",
+    "md": "- O gabarito marca a (a): \"porpoising\", o sobe e desce do carro em alta velocidade.\n- O nome vem de \"porpoise\", a toninha, que salta na água. A própria opção explica: \"or bouncing\", quicar.\n**Dica:** o \"or\" entre dois termos costuma trazer um sinônimo. Use isso para palavras que não conhece.",
+    "copiar": "porpoising = bouncing = quicar"
+   },
+   {
+    "n": 5,
+    "tema": "Texto: detalhe",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Com quem ele lamenta não ter tido mais tempo de convivência?",
+    "md": "- O gabarito marca a (b), Ayrton Senna. Senna morreu em 1994, no começo da temporada em que corria pela equipe de Newey, a Williams.\n**Vocabulário:** regret = lamentar, arrepender-se. Regret + -ing fala do passado.",
+    "copiar": "regret not having = lamentar não ter tido"
+   },
+   {
+    "n": 6,
+    "tema": "Texto: nenhuma das anteriores",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "O que ele pensa sobre parar de trabalhar?",
+    "md": "- O gabarito marca a (d): nenhuma das frases está de acordo com o texto.\n- Para marcar \"none of the above\" é preciso derrubar as três. Procure no texto idade, fratura e submarinos e confira cada uma.\n**Atenção:** não consegui abrir a matéria para mostrar a frase exata. A letra é do gabarito do ITA.",
+    "copiar": "none of the above: derrubar as três, uma por uma"
+   },
+   {
+    "n": 7,
+    "tema": "Gramática: resposta curta",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Como responder a \"Have you done...?\"",
+    "md": "- A resposta repete o auxiliar da pergunta: Yes, I have ou No, I haven't. É a (c).\n- \"Yes, I do\" responde a \"Do you...?\".",
+    "copiar": "Have you...? → Yes, I have / No, I haven't"
+   },
+   {
+    "n": 8,
+    "tema": "Gramática: however",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Que palavra liga duas frases separadas por ponto e cabe antes da vírgula?",
+    "md": "- However começa frase e leva vírgula depois. É a (b).\n- \"But\" liga sem vírgula depois. \"Although\" pede as duas ideias na mesma frase.\n**Exemplo:** It rained. However, we went out. Although it rained, we went out.",
+    "copiar": "However, + frase\nalthough + frase, frase"
+   },
+   {
+    "n": 9,
+    "tema": "Gramática: didn't need to",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Complete: não foi preciso pegar táxi, porque houve carona.",
+    "md": "- Não era preciso e não pegaram: didn't need to take. É a (c).\n- \"Needn't have taken\" diz que pegaram à toa. A carona mostra que não pegaram.\n- \"Don't need\" é presente, e \"gave\" é passado.",
+    "copiar": "didn't need to: não era preciso (e em geral não fez)\nneedn't have + particípio: fez à toa"
+   },
+   {
+    "n": 10,
+    "tema": "Gramática: voz ativa",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Qual frase está na voz ativa, com a explicação certa?",
+    "md": "- Na ativa, quem age é o sujeito e vem antes do verbo: John wrote the song. É a (b).\n- A (a) tem a frase certa e a explicação errada: chama de objeto quem faz a ação. As outras são passivas.",
+    "copiar": "ativa: sujeito age, vem antes do verbo\npassiva: be + particípio (+ by)"
+   }
+  ]
  },
  "2025-1": {
   "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2025-1oSem.pdf",
@@ -5089,7 +5980,119 @@
     "copiar": "reta 2 toca em x = π/6: valor √3/2 e inclinação −1/2\nem π está acima do cosseno, em 2π está abaixo → cruza de novo"
    }
   ],
-  "ingles": []
+  "inglesOficial": true,
+  "ingles": [
+   {
+    "n": 1,
+    "tema": "Texto: exemplo de um conceito",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Texto sobre energia de madeira: como ele mostra o racismo ambiental?",
+    "md": "- As fábricas ficam perto de comunidades negras e pobres, que respiram mais poluição. É a (c).\n- O conceito junta duas coisas: quem mora ali e quem sofre o dano. Só a (c) tem as duas.",
+    "copiar": "onde fica + quem sofre = environmental racism"
+   },
+   {
+    "n": 2,
+    "tema": "Texto: detalhe",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "O que a empresa anunciou em 2014?",
+    "md": "- Uma fábrica grande na cidade de Hamlet, com promessa de empregos. É a (d).",
+    "copiar": "planned to open a facility = pretendia abrir uma fábrica"
+   },
+   {
+    "n": 3,
+    "tema": "Texto: causa",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "a",
+    "pede": "Por que queimar madeira pode piorar o clima até 2100?",
+    "md": "- A queima solta o carbono na hora, e a árvore nova leva décadas para recolher. O estudo calcula de 44 a 104 anos. É a (a).\n- A (d) diz que tudo é absorvido em poucos anos: o oposto.",
+    "copiar": "burning: na hora; regrowth: décadas"
+   },
+   {
+    "n": 4,
+    "tema": "Texto: detalhe",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Que problemas de saúde a vizinhança relata?",
+    "md": "- Dificuldade de respirar e asma: (b).\n- As outras misturam um item certo com um que o texto não traz, como pele, olhos ou alergia.",
+    "copiar": "breathing problems + asthma"
+   },
+   {
+    "n": 5,
+    "tema": "Texto: decisão e motivo",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "O que os ativistas de Adel fizeram diante da nova fábrica?",
+    "md": "- Negociaram um acordo, que trouxe proteção contra ruído e poluição. É a (b).\n- A (a) erra: houve oposição. A (c) erra: a licença saiu. A (d) erra: o governo aprovou a fábrica.\n**Vocabulário:** settlement = acordo.",
+    "copiar": "settlement = acordo, não vitória na justiça"
+   },
+   {
+    "n": 6,
+    "tema": "Texto: consequência",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "No que deram as ações na justiça contra a empresa na Carolina do Norte?",
+    "md": "- A empresa teve de instalar controle melhor de poluição. É a (d).\n- Não fechou por causa disso, e \"no changes\" contraria o texto.",
+    "copiar": "better pollution controls = pollution-capture devices"
+   },
+   {
+    "n": 7,
+    "tema": "Gramática: inversão",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Qual frase tem a inversão negativa?",
+    "md": "- Palavra negativa no começo pede auxiliar antes do sujeito: Never have I seen. É a (b).\n- As (a) e (d) começam com a palavra negativa e não invertem: erradas. A (c) está certa, mas não tem inversão.\n**Outras:** rarely, seldom, no sooner, not only, no longer.",
+    "copiar": "Never/Rarely + auxiliar + sujeito + verbo"
+   },
+   {
+    "n": 8,
+    "tema": "Gramática: incontáveis",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Complete com a palavra para equipamento.",
+    "md": "- \"Equipment\" não tem plural e não aceita \"a\": the equipment. É a (c).\n**Mesma família:** information, advice, furniture, research, luggage, news.",
+    "copiar": "equipment: sem -s e sem a/an\na piece of equipment = um equipamento"
+   },
+   {
+    "n": 9,
+    "tema": "Gramática: future perfect",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "a",
+    "pede": "Qual frase usa o future perfect?",
+    "md": "- Will have + particípio: will have left. É a (a): já terão saído quando a outra pessoa chegar.\n- As outras são futuro simples, going to e futuro contínuo.",
+    "copiar": "by the time + presente → will have + particípio"
+   },
+   {
+    "n": 10,
+    "tema": "Gramática: past perfect continuous",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "Complete: eu vinha participando havia anos quando finalmente ganhei.",
+    "md": "- Atividade que durou até outro momento do passado: had been entering. É a (d).\n- \"For years\" mais \"before I won\" pedem as duas marcas: duração e passado anterior.",
+    "copiar": "for years + before + passado → had been + -ing"
+   }
+  ]
  },
  "2025-2": {
   "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2025-2oSem.pdf",
@@ -5279,7 +6282,120 @@
     "copiar": "D₄ = 24(1/2 − 1/6 + 1/24) = 9\n9/24 = 3/8"
    }
   ],
-  "ingles": []
+  "inglesOficial": true,
+  "ingles": [
+   {
+    "n": 1,
+    "tema": "Texto: vantagem",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Texto sobre baterias de carros elétricos: qual é a vantagem do sódio?",
+    "md": "- É cerca de mil vezes mais abundante que o lítio e mais barato. É a (b).\n- A densidade de energia é menor, então a (a) inverte. E os carros a sódio estavam só chegando: a (c) exagera.",
+    "copiar": "sodium: abundant and cheap; energy density lower"
+   },
+   {
+    "n": 2,
+    "tema": "Texto: ler o gráfico",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Que resultado fica entre a meta de 500 e a célula de lítio metálico com eletrólito líquido?",
+    "md": "- A célula chega a 711. Entre 500 e 711 só cabe 680, a de lítio e ar: (c).\n- 390 e 120 ficam abaixo de 500; 1200 passa.\n**Dica:** transforme a pergunta em conta antes de olhar as opções.",
+    "copiar": "500 < 680 < 711",
+    "figura": true
+   },
+   {
+    "n": 3,
+    "tema": "Texto: o que não aparece",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Que exigência das baterias NÃO é citada?",
+    "md": "- O texto pede muita energia, recarga rápida, vida longa, preço e uso no frio e no calor. Carga solar não aparece: (c).",
+    "copiar": "NOT mentioned: risque as que achar no texto"
+   },
+   {
+    "n": 4,
+    "tema": "Texto: detalhe",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "De que parte veio a maior parte das melhorias até agora?",
+    "md": "- Do material do catodo, que deu tipos como LFP e NCM. É a (c).\n- Anodo de silício e eletrólito sólido são ideias para depois.",
+    "copiar": "so far (até agora): cathode"
+   },
+   {
+    "n": 5,
+    "tema": "Texto: vantagem",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Qual a grande vantagem das baterias de estado sólido?",
+    "md": "- Sai o líquido que pega fogo, e dá para usar anodo todo de lítio. É a (b).\n- O texto diz que serão mais caras, contra a (a), e que ainda faltam carros nas ruas, contra a (d).\n**Vocabulário:** flammable = inflamável; hazard = perigo.",
+    "copiar": "no flammable liquid + all-lithium anode"
+   },
+   {
+    "n": 6,
+    "tema": "Texto: opinião de alguém",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Para Ceder, qual o maior desafio com a demanda de 2050?",
+    "md": "- \"Resource-related\": conseguir metal bastante. A conta dele é de 14 milhões de toneladas. É a (c).\n**Dica:** quando a pergunta traz um nome, procure o nome e leia só as falas dele.",
+    "copiar": "the biggest challenges are resource-related"
+   },
+   {
+    "n": 7,
+    "tema": "Texto: opinião de alguém",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "a",
+    "pede": "Que dificuldade Linda Nazar aponta?",
+    "md": "- É difícil melhorar tudo ao mesmo tempo: energia, preço, segurança. É a (a).",
+    "copiar": "optimize all at once = simultaneously"
+   },
+   {
+    "n": 8,
+    "tema": "Gramática: terceira condicional",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Qual frase monta certo a condição sobre o passado?",
+    "md": "- If + had + particípio, would have + particípio. Sem o \"if\", inverte: Had I known. É a (b).\n- A (a) põe \"would\" depois do if. A (c) mistura \"knew\" com \"would have\". A (d) mistura tempos.\n**Exemplo:** Had I studied, I would have passed.",
+    "copiar": "If I had known = Had I known\nsem would na parte do if"
+   },
+   {
+    "n": 9,
+    "tema": "Gramática: manage to",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "a",
+    "pede": "Complete: apesar do começo difícil, a equipe conseguiu terminar antes.",
+    "md": "- \"Manage to\" = conseguir. Fato único e já feito: managed to complete. É a (a).\n- \"Could\" não serve para um feito único no passado: use was able to ou managed to. E \"could manage\" não diz que aconteceu.",
+    "copiar": "managed to + verbo = conseguiu"
+   },
+   {
+    "n": 10,
+    "tema": "Gramática: what",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "a",
+    "pede": "Qual frase usa \"what\" direito?",
+    "md": "- \"What\" = aquilo que, sem nome antes: know what was needed. É a (a).\n- Depois de pessoa, who: the boy who lives. Para posse, whose: shirts whose buttons.",
+    "copiar": "what = the thing that (sem substantivo antes)\nwho: pessoa; whose: posse"
+   }
+  ]
  },
  "2026-1": {
   "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2026-1oSem.pdf",
@@ -5469,7 +6585,119 @@
     "figura": true
    }
   ],
-  "ingles": []
+  "inglesOficial": true,
+  "ingles": [
+   {
+    "n": 1,
+    "tema": "Texto: ideia geral",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Texto sobre reciclagem de plástico: que problema maior ele apresenta primeiro?",
+    "md": "- Só de 10% a 15% do plástico é reciclado. O problema é o mundo reciclar tão pouco: (c).\n**Dica:** o contexto mora no primeiro parágrafo. \"Foreground\" é pôr em destaque.",
+    "copiar": "just 10–15% is recycled = failure to recycle"
+   },
+   {
+    "n": 2,
+    "tema": "Texto: vantagem",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Qual a principal vantagem do processo da Mura sobre a pirólise?",
+    "md": "- A água supercrítica espalha melhor o calor e evita que se forme carvão, o \"char\". É a (c).\n- A (d) cai: o plástico ainda precisa ser separado e picado.",
+    "copiar": "supercritical water: better heat transfer, less char"
+   },
+   {
+    "n": 3,
+    "tema": "Texto: causa",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Por que o reator aceita plástico mais sujo?",
+    "md": "- Quase toda a sujeira fica na água e não passa para o produto. É a (b).\n- A (a) tem \"all\" e culpa a destilação.",
+    "copiar": "most contaminants remain in the water"
+   },
+   {
+    "n": 4,
+    "tema": "Texto: números",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "a",
+    "pede": "O que se prevê para 2060?",
+    "md": "- Mais de um bilhão de toneladas por ano, com 17% reciclados. É a (a).\n- Os 17% estão no gráfico: confira também as figuras.",
+    "copiar": "more than one billion tonnes; 17% recycled"
+   },
+   {
+    "n": 5,
+    "tema": "Texto: inferência",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "O que mais reduziria a emissão de carbono do processo?",
+    "md": "- Boa parte da emissão vem da eletricidade usada para separar e aquecer. Eletricidade limpa resolve: (b).\n**Inferência:** o texto dá a causa, e a pergunta quer a consequência.",
+    "copiar": "causa: electricity → solução: decarbonize it"
+   },
+   {
+    "n": 6,
+    "tema": "Texto: argumento",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "Por que os críticos preferem o nome \"recuperação\"?",
+    "md": "- Porque parte do que sai vira combustível ou outro produto, e não plástico novo. É a (d).",
+    "copiar": "recycling = volta a ser plástico; recovery = nem tudo volta"
+   },
+   {
+    "n": 7,
+    "tema": "Texto: conclusão",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Que papel o texto dá à reciclagem mecânica?",
+    "md": "- Primeiro a mecânica, sempre que der, e a química para o que sobrar. É a (b).\n- A (c) e a (d) são extremas: abolir uma ou dispensar a outra.",
+    "copiar": "if you can mechanically recycle it, do that"
+   },
+   {
+    "n": 8,
+    "tema": "Gramática: subjuntivo",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Qual frase usa o subjuntivo direito?",
+    "md": "- Situação imaginária: If I were, para todas as pessoas. É a (b).\n- \"If I was\" é da fala do dia a dia. A (c) começa bem, mas mistura com \"would have\". A (d) põe \"would\" no if.",
+    "copiar": "If I were..., I would + verbo"
+   },
+   {
+    "n": 9,
+    "tema": "Gramática: passiva",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Passe para a passiva uma frase no presente simples.",
+    "md": "- O objeto vira sujeito; is ou are + particípio; quem age vai depois de \"by\": is broken down by. É a (b).\n- Mantenha o \"down\": o verbo é break down, decompor.",
+    "copiar": "presente: is/are + particípio + by"
+   },
+   {
+    "n": 10,
+    "tema": "Gramática: everyone",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Que pronome combina com \"everyone\"?",
+    "md": "- O gabarito aceita duas: a (a), com \"their\", e a (b), com \"his or her\". Aqui fica marcada a (b), a forma da gramática mais tradicional.\n- \"Their\" para uma pessoa só é aceito hoje, inclusive em texto formal. \"Its\" é de coisa, e \"there\" é lugar.",
+    "copiar": "everyone + verbo no singular\nhis or her ou their"
+   }
+  ]
  },
  "2026-2": {
   "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2026-2oSem.pdf",
@@ -5657,7 +6885,120 @@
     "copiar": "33 + 20 + 14 − (6 + 4 + 2) + 0 = 55\n100 − 55 = 45"
    }
   ],
-  "ingles": []
+  "inglesOficial": true,
+  "ingles": [
+   {
+    "n": 1,
+    "tema": "Texto: sentido de uma frase",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Texto sobre terapia com luz vermelha: o que quer dizer que ela saiu da margem e chega perto do comum?",
+    "md": "- Ganhou atenção, mas ainda se discute. \"Edging towards\" é ir chegando aos poucos: (c).\n- As (a) e (b) tratam como já aceita. A (d) põe a prova científica nas redes sociais.\n**Vocabulário:** at the margins = à margem; mainstream = o que é comum e aceito.",
+    "copiar": "edging towards = aproximando-se, ainda não chegou"
+   },
+   {
+    "n": 2,
+    "tema": "Texto: ler o gráfico",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "O que o gráfico mostra da luz de dentro de casa comparada com a do Sol?",
+    "md": "- LED e fluorescente têm espectro estreito e pouca luz de onda longa. É a (d).\n- A (a) cai na legenda: nem o LED \"quente\" dá muito infravermelho. A (c) inverte.",
+    "copiar": "LED: narrow spectrum, little red/infrared",
+    "figura": true
+   },
+   {
+    "n": 3,
+    "tema": "Texto: intenção",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Para que a autora abre com a história do filho do médico?",
+    "md": "- Para mostrar a esperança e a dúvida juntas: ele acha que ajudou, mas não consegue provar. É a (b).\n**Dica:** pergunta de intenção pede a função do trecho, não o fato.",
+    "copiar": "cannot prove, but thinks that it helped"
+   },
+   {
+    "n": 4,
+    "tema": "Texto: causa provável",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Por que as mitocôndrias importam nessa explicação?",
+    "md": "- Uma enzima delas absorve justo essas cores de luz. É a (b), com \"may be involved\".\n- A (c) tem \"every\" e a (d) tem \"all tissues equally\": absolutas demais. O texto diz que elas não contam a história toda.",
+    "copiar": "may (pode) vence every e all"
+   },
+   {
+    "n": 5,
+    "tema": "Texto: detalhe",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "Para qual doença a agência dos EUA aprovou um aparelho?",
+    "md": "- Para a degeneração macular seca, da idade: (d).\n- As outras aparecem no texto só como pesquisa ou promessa.",
+    "copiar": "approved ≠ being studied"
+   },
+   {
+    "n": 6,
+    "tema": "Texto: motivo",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "a",
+    "pede": "Por que os pesquisadores têm cautela com os aparelhos vendidos?",
+    "md": "- Prometem muito, e a dose e os testes independentes são incertos. É a (a).\n- A (c) e a (d) não estão no texto.",
+    "copiar": "bold claims, weak data, uncertain dose"
+   },
+   {
+    "n": 7,
+    "tema": "Gramática: future perfect",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "Complete: quando a conferência começar, já terão terminado o relatório.",
+    "md": "- By the time + presente pede will have + particípio: will have finished. É a (d).",
+    "copiar": "by the time + presente → will have + particípio"
+   },
+   {
+    "n": 8,
+    "tema": "Gramática: paralelismo",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "a",
+    "pede": "Qual frase tem as partes no mesmo formato?",
+    "md": "- Not only + verbo no passado, but also + verbo no passado: reviewed, made, implemented. É a (a).\n- A (b) mistura três formas. As (c) e (d) mudam da ativa para a passiva no meio.\n**Exemplo:** She not only wrote the paper but also presented it.",
+    "copiar": "not only X but also Y: X e Y no mesmo formato"
+   },
+   {
+    "n": 9,
+    "tema": "Gramática: subjuntivo formal",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Complete depois de \"it is essential that every department\".",
+    "md": "- Depois de essential, important, recommend ou suggest + that, use o verbo na forma base, sem -s: revise e conduct. É a (c).\n**Bônus:** \"Should the regulations be approved\" = If they are approved.",
+    "copiar": "it is essential that + sujeito + forma base"
+   },
+   {
+    "n": 10,
+    "tema": "Gramática: particípio solto",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "Qual frase liga certo \"Having finished\" a quem terminou?",
+    "md": "- Quem terminou tem de ser o sujeito que vem logo depois da vírgula: the manager. É a (d).\n- Na (a), o sujeito é \"it\": ninguém terminou. Na (b), parece que a dedicação terminou o relatório.\n**Exemplo:** Having read the text, I answered. E não: Having read the text, the answer was easy.",
+    "copiar": "Having + particípio, + quem fez a ação"
+   }
+  ]
  },
  "2027-1": {
   "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2027-1oSem.pdf",
@@ -5845,6 +7186,119 @@
     "copiar": "10h − 5(20 − h) = 50\n15h = 150 → h = 10"
    }
   ],
-  "ingles": []
+  "inglesOficial": true,
+  "ingles": [
+   {
+    "n": 1,
+    "tema": "Texto: resultado",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Texto sobre descobertas que mudam a ciência: que padrão o estudo achou de 1945 a 2010?",
+    "md": "- O número de trabalhos que rompem ficou igual por ano, e o total cresceu muito. A média caiu: (c).\n- A (b) erra nas duas partes: troca o que ficou estável pelo que mudou.\n**Pense em fração:** em cima igual, embaixo maior, resultado menor.",
+    "copiar": "constante/total crescente → média cai"
+   },
+   {
+    "n": 2,
+    "tema": "Texto: definição",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "Que padrão de citações dá nota alta no índice CD?",
+    "md": "- Os trabalhos seguintes citam o novo e deixam de citar os antigos em que ele se baseou. É a (d).\n- A (c) é o caso oposto: quem cita os dois só consolida.",
+    "copiar": "cita o novo, omite as referências dele → disruptive"
+   },
+   {
+    "n": 3,
+    "tema": "Texto: comparar conceitos",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "a",
+    "pede": "Qual a diferença entre novidade e ruptura?",
+    "md": "- Novidade olha para trás: de onde vêm as influências. Ruptura olha para a frente: como os outros citam depois. É a (a).\n- A (c) troca os dois conceitos de lugar.",
+    "copiar": "novelty: influences; disruption: later citations"
+   },
+   {
+    "n": 4,
+    "tema": "Texto: ler o gráfico",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "O que o gráfico mostra dos quatro campos?",
+    "md": "- Todos caem, e as ciências físicas e as da vida chegam perto de zero antes. É a (b).\n- A (a) cai porque as linhas têm subidas. A (d) confunde média com número absoluto.",
+    "copiar": "average ≠ absolute number",
+    "figura": true
+   },
+   {
+    "n": 5,
+    "tema": "Texto: argumento contrário",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "a",
+    "pede": "Por que Funk duvida que o fácil já tenha sido descoberto?",
+    "md": "- Se fosse isso, os campos antigos cairiam mais que os novos. Mas caem parecido: (a).\n**Vocabulário:** low-hanging fruit = fruta baixa, o que é fácil de alcançar.",
+    "copiar": "old and new fields: similar decline"
+   },
+   {
+    "n": 6,
+    "tema": "Texto: causa",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "c",
+    "pede": "Por que o trabalho do AlphaFold teve nota baixa?",
+    "md": "- Foi um grande avanço, mas não derrubou o que se sabia de biologia. É a (c).\n- Importante e disruptivo não são a mesma coisa no índice.",
+    "copiar": "profound advance, but no displacement of prior knowledge"
+   },
+   {
+    "n": 7,
+    "tema": "Texto: debate",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Qual era a discussão sobre trabalhos registrados sem referências?",
+    "md": "- Os críticos: dados faltando em trabalhos antigos aumentam a nota deles. Funk: a base dos críticos tem ainda mais casos assim. É a (b).\n- A (a) troca antigos por recentes.\n**Dica:** em pergunta de debate, confira os dois lados. Muitas opções acertam só um.",
+    "copiar": "critics: old papers inflated; Funk: your data has more"
+   },
+   {
+    "n": 8,
+    "tema": "Gramática: no sooner",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "d",
+    "pede": "Qual frase usa certo \"mal tinha acontecido, e logo...\"?",
+    "md": "- No sooner + had + sujeito + particípio + than. É a (d).\n- A (a) não inverte. A (b) usa \"when\", que é o par de \"hardly\". A (c) usa \"was\".\n**Exemplo:** No sooner had I sat down than the phone rang. Hardly had I sat down when the phone rang.",
+    "copiar": "No sooner had + sujeito + particípio ... than\nHardly had ... when"
+   },
+   {
+    "n": 9,
+    "tema": "Gramática: condicional sem if",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "a",
+    "pede": "Complete a condição sem \"if\", com \"would\" na outra parte.",
+    "md": "- If the results were replicated vira Were the results replicated. É a (a).\n- Na (b) falta o particípio certo, replicated. A (d) põe o verbo antes do sujeito.",
+    "copiar": "Were + sujeito + particípio = If ... were"
+   },
+   {
+    "n": 10,
+    "tema": "Gramática: subjuntivo na passiva",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "letra": "b",
+    "pede": "Complete depois de \"recommends that each of the manuscripts\".",
+    "md": "- Recommend that + sujeito + forma base. Na passiva, be + particípio: be assessed. É a (b).\n- \"Each\" não muda nada: no subjuntivo a forma é sempre a mesma.",
+    "copiar": "recommend that + sujeito + be + particípio"
+   }
+  ]
  }
 }
