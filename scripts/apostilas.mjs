@@ -72,6 +72,28 @@ export function lerVocabulario(texto, provas = {}, marca = x => x) {
   })
 }
 
+/** "# grupo" e, dentro, "- titulo: …" seguido de "  campo: valor" */
+export function lerLeituras(texto, marca = x => x) {
+  return partesDe(texto).flatMap(p => {
+    const [grupo, ...linhas] = p.split('\n'), lista = []
+    for (const l of linhas.filter(x => x.trim())) {
+      const m = l.match(/^(- | {2})([a-z]+): (.+)$/)
+      if (!m || !['titulo', 'autores', 'ano', 'link', 'idioma', 'resumo', 'porque'].includes(m[2])) throw new Error(`leitura fora do formato: ${l}`)
+      if (m[1] === '- ') lista.push({ grupo: grupo.trim() })
+      lista.at(-1)[m[2]] = m[2] === 'ano' ? +m[3] : m[3].trim()
+    }
+    for (const x of lista) for (const c of ['titulo', 'link', 'idioma', 'resumo', 'porque']) if (!x[c]) throw new Error(`leitura ${x.titulo}: falta ${c}`)
+    return lista.map(x => ({ id: `lei:${marca(x.link)}`, ...x }))
+  })
+}
+
+/** a primeira linha é "# nome | módulo"; o resto é a página */
+export function lerResumo(texto, parte) {
+  const fim = texto.indexOf('\n'), [nome, modulo] = texto.slice(2, fim).split(' | ').map(x => x.trim()), md = texto.slice(fim + 1).trim()
+  if (!texto.startsWith('# ') || !modulo || !parte?.modulos.some(m => m.id === modulo)) throw new Error(`resumo sem módulo: ${nome}`)
+  return { id: `res-${modulo}`, nome, parte: parte.id, modulo, md }
+}
+
 export function gerar(raiz, partes, notas = {}, marca) {
   const saida = join(raiz, 'src/dados/estudos'), grava = (f, d) => writeFileSync(join(saida, f), JSON.stringify(d, null, 1) + '\n')
   mkdirSync(saida, { recursive: true })
@@ -95,6 +117,10 @@ export function gerar(raiz, partes, notas = {}, marca) {
   grava('temas.json', temas)
   const vocabulario = ler(raiz, 'vocabulario').flatMap(([, texto]) => lerVocabulario(texto, provas, marca))
   grava('vocabulario.json', vocabulario)
+  const leituras = ler(raiz, 'leituras').flatMap(([, texto]) => lerLeituras(texto, marca))
+  grava('leituras.json', leituras)
+  const resumos = partes.flatMap(p => ler(raiz, `resumos/${p.id}`).map(([, texto]) => lerResumo(texto, p)))
+  grava('resumos.json', resumos)
   let passos = 0
   for (const [parte, texto] of ler(raiz, 'passos')) { const d = lerPassos(texto, topicos, parte === 'ita' ? 'ita-' : ''); passos += Object.keys(d).length; grava(`passos-${parte}.json`, d) }
   const lista = []
@@ -123,5 +149,5 @@ export function gerar(raiz, partes, notas = {}, marca) {
   }
   if (lista.length) grava('apostilas.json', lista)
   const q = Object.values(provas).reduce((s, p) => s + p.matematica.length + p.ingles.length, 0)
-  console.log(`provas ${Object.keys(provas).length} com ${q} questões · passo a passo ${passos} · apostilas ${lista.length} com ${lista.reduce((s, a) => s + a.capitulos.length, 0)} capítulos · temas ${temas.length} · vocabulário ${vocabulario.length}`)
+  console.log(`provas ${Object.keys(provas).length} com ${q} questões · passo a passo ${passos} · apostilas ${lista.length} com ${lista.reduce((s, a) => s + a.capitulos.length, 0)} capítulos · temas ${temas.length} · vocabulário ${vocabulario.length} · leituras ${leituras.length} · resumos ${resumos.length}`)
 }
