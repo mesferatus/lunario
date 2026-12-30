@@ -24,6 +24,7 @@ import { Semana } from './telas/Semana'
 import { Ita } from './telas/Ita'
 import { Estudos } from './telas/Estudos'
 import { FaixaDescanso, Treino } from './telas/Treino'
+import { FaixaCardio } from './telas/Cardio'
 import { Topico } from './telas/Topico'
 import { Faculdade } from './telas/Faculdade'
 import { Cuidados } from './telas/Cuidados'
@@ -119,7 +120,7 @@ export function App() {
     <a className="pular" href="#conteudo" onClick={x => { x.preventDefault(); document.getElementById('conteudo')?.focus() }}>Pular para o conteúdo</a>
     <Topo mais={mais} aoMais={() => setMais(true)} />
     <main id="conteudo" tabIndex={-1} className={`tela tela-${tela}`} onTouchStart={pousa} onTouchEnd={solta}><div key={tela} className="passa" data-lado={lado}><Segura>{conteudo}</Segura></div></main>
-    <div className="pe"><Avisos /><FaixaVersao /><FaixaDescanso /><FaixaFoco /></div>
+    <div className="pe"><Avisos /><FaixaVersao /><FaixaDescanso /><FaixaCardio aqui={tela === 'treino' && resto[0] === 'cardio'} /><FaixaFoco /></div>
     <Menu parte={parte} tela={tela} curto={!!e.config.menuCurto} aoEncurtar={() => mudar(x => { x.config.menuCurto = !x.config.menuCurto })} aoBuscar={() => setBusca(true)} aoCriar={x => x ? setLeque(true) : setCriacao(criarAqui(tela))} />
     {mais && <GavetaMais fechar={() => setMais(false)} buscar={() => setBusca(true)} />}
     {leque && <Leque fechar={() => setLeque(false)} criar={setCriacao} />}

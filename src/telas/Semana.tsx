@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, Plus } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Abas, avisar, Campo, Chave, Folha, Marca, MenuMais, Secao, segurar, Titulo, Vazio } from '../pecas/Ui'
 import { curta, DIAS, DIAS_CURTOS, diaSemana, duracao, extenso, falaHora, hoje, hora, iso, ler, mais, maisMeses, MESES, minutos, segunda, SEMANA } from '../lib/datas'
 import { acoesDe, EditarPendencia } from '../pecas/Pendencia'
@@ -9,7 +9,7 @@ import { casas, diaAberto, marcados, rotinaDo, type Marcado } from '../lib/calen
 import { useEventos } from '../lib/fonteAgenda'
 import { alternar } from '../lib/pendencias'
 import { mudar, novoId, useEstado } from '../lib/estado'
-import { colide, dataDoDia, NOME_NOITE, noitesDe, semanaDe, tiposDeNoite } from '../lib/rotina'
+import { colide, dataDoDia, NOME_NOITE, noitesDe, semanaDe, tiposDeNoite, vezesEm } from '../lib/rotina'
 import { ir, trocar } from '../lib/rota'
 import type { Bloco, Troca } from '../lib/tipos'
 
@@ -48,6 +48,7 @@ function Item({ m, abrir, mover }: { m: Marcado; abrir: (id: string) => void; mo
 export function Semana({ vista, criar }: { vista?: string; criar: (c: Criacao) => void }) {
   const e = useEstado(), h = hoje(), daqui = useDaqui(), v = VISTAS.some(x => x[0] === vista) ? vista! : daqui.vista, eventos = useEventos()
   const [dia, setDia] = useState(h), [aberto, setA] = useState<Bloco | null>(null), [ed, setEd] = useState<string | null>(null), [noitesAbre, setNA] = useState(false)
+  const ontem = useRef(h); useEffect(() => { if (ontem.current !== h) { setDia(d => d === ontem.current ? h : d); ontem.current = h } }, [h])
   useEffect(() => { diaAberto.v = v === 'mes' ? dia : undefined; return () => { diaAberto.v = undefined } }, [dia, v])
   const d0 = ler(dia), ano = d0.getFullYear(), mes = d0.getMonth(), seg = segunda(dia)
   const anda = (n: number) => setDia(v === 'mes' ? maisMeses(`${dia.slice(0, 7)}-01`, n) : v === 'ano' ? `${ano + n}-01-01` : mais(dia, n * (v === 'lista' ? 30 : 7)))
@@ -79,7 +80,7 @@ function Mes({ ano, mes, dia, setDia, criar, itens }: { ano: number; mes: number
     <section className="cartaz do-dia"><header><h2>{DIAS[diaSemana(dia)]}, {extenso(dia)}</h2></header>{doDia.length ? <ul className="itens">{doDia.map(m => <Item key={m.id} m={m} {...itens} />)}</ul> : <p className="nota-p">Nada marcado neste dia.</p>}<button type="button" className="botao-2 b-novo" onClick={() => criar({ o: 'pendencia', data: dia })}><Plus size={17} />Pendência</button></section></div>
 }
 function Sete({ seg, abrir, mover }: { seg: string } & Abre) {
-  const e = useEstado(), h = hoje(), bs = semanaDe(e, seg), tipos = tiposDeNoite(noitesDe(e, seg)), xs = marcados(e, seg, mais(seg, 6), useEventos())
+  const e = useEstado(), h = hoje(), bs = semanaDe(e, seg), tipos = Object.fromEntries([1, 2, 3, 4, 5].map(d => [d, tiposDeNoite(noitesDe(e, seg), vezesEm(e, dataDoDia(seg, d)))[d]])), xs = marcados(e, seg, mais(seg, 6), useEventos())
   return <div className="sete">{SEMANA.map(d => { const data = dataDoDia(seg, d), fer = xs.find(x => x.data === data && x.tipo === 'feriado'); return <section key={d} className={`cartaz${data === h ? ' e-hoje' : ''}`}><header><h3>{DIAS[d]}</h3><span>{curta(data)}</span><em>{fer ? fer.nome : tipos[d] && NOME_NOITE[tipos[d]]}</em></header>
     <ul>{[...bs.filter(b => b.dia === d && !['fixo', 'pausa'].includes(b.tipo)).map(b => ({ h: b.ini, k: b.id, t: b.tipo, n: b.nome, s: b.mudou ? 'mudou de lugar' : '', f: b.solto ? () => mover(b) : undefined })), ...xs.filter(x => x.data === data && x.tipo !== 'feriado').map(x => ({ h: x.hora ?? '', k: x.id, t: `marcado k-${x.tipo}`, n: x.nome, s: x.sub ?? '', f: x.pend ? () => abrir(x.pend!.id) : x.para ? () => ir(x.para!) : undefined }))].sort((a, b) => a.h.localeCompare(b.h)).map(x => <li key={x.k} className={`tipo-${x.t}`}><time>{x.h && falaHora(x.h)}</time>{x.f ? <button type="button" onClick={x.f}>{x.n}{x.s && <small>{x.s}</small>}</button> : <span>{x.n}</span>}</li>)}</ul></section> })}</div>
 }

@@ -61,7 +61,7 @@ A Luma, uma muda de lua, cresce e troca de fase com o céu de verdade. Não exis
 
 O `+` cria de qualquer tela, segurar uma pendência (ou o botão direito) abre as ações dela e, no computador, `Ctrl K` busca, `Ctrl Z` desfaz e `?` mostra todos os atalhos.
 
-Os bonecos do treino são desenhados pelo próprio app em SVG: a pose vem de um esqueleto articulado e os músculos trabalhados ficam em destaque.
+Os bonecos do treino são desenhados pelo próprio app em SVG: a pose vem de um esqueleto articulado e os músculos trabalhados ficam em destaque. Cada exercício tem opções para trocar, só no dia ou de vez, em fichas de 3 ou 4 treinos por semana, e a aba Cardio cronometra a sessão e guarda a evolução.
 
 ---
 

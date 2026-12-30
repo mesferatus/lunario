@@ -2,6 +2,7 @@ import { Pause, Play, Square } from 'lucide-react'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { mudar } from '../lib/estado'
 import { hoje } from '../lib/datas'
+import { avisarFim } from '../lib/avisos'
 import { telaAcesa, vibrar } from '../lib/nativo'
 import { avisar } from './Ui'
 
@@ -10,8 +11,10 @@ interface Relogio { area: Area; nome: string; meta: number; corrido: number; des
 const K = 'lunario:foco'
 const ler = (): Relogio | null => { try { return JSON.parse(localStorage.getItem(K) ?? 'null') } catch { return null } }
 let atual = ler(); const fs = new Set<() => void>()
-const por = (r: Relogio | null) => { atual = r; try { if (r) localStorage.setItem(K, JSON.stringify(r)); else localStorage.removeItem(K) } catch { /* sem espaço */ } fs.forEach(f => f()) }
+const por = (r: Relogio | null) => { atual = r; try { if (r) localStorage.setItem(K, JSON.stringify(r)); else localStorage.removeItem(K) } catch { /* sem espaço */ } toque(r); fs.forEach(f => f()) }
 export const useFoco = () => useSyncExternalStore(f => { fs.add(f); return () => { fs.delete(f) } }, () => atual)
+/** o fim toca mesmo com a tela apagada; em pausa, não */
+const toque = (r: Relogio | null) => void avisarFim('foco', r?.desde ? r.desde + (r.meta - r.corrido) * 1000 : 0, r?.nome).catch(() => { /* sem permissão: fica só a faixa */ })
 const passou = (r: Relogio) => r.corrido + (r.desde ? (Date.now() - r.desde) / 1000 : 0)
 
 export function comecarFoco(area: Area, nome: string, min: number) { if (atual) pararFoco(); por({ area, nome, meta: min * 60, corrido: 0, desde: Date.now() }); telaAcesa(true) }

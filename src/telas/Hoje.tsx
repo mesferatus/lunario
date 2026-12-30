@@ -38,17 +38,18 @@ export function LuaReal({ data, tamanho = 34 }: { data: Date; tamanho?: number }
 export function destino(e: Estado, b: Pick<Bloco, 'tipo' | 'id' | 'dia'>, data: string): string | null {
   if (b.tipo === 'ita') { if (b.dia === 6 && b.id.endsWith(':ita')) return 'ita/provas'; if (b.dia === 0 && b.id.endsWith(':ita')) return 'ita/erros'; const o = topicoDoIta(e, data); return o ? `topico/${o.t.id}` : 'ita' }
   if (b.tipo === 'estudos') { const o = continuar(e); return o ? `topico/${o.t.id}` : 'estudos' }
-  return ({ treino: 'treino', aula: 'faculdade', facul: 'faculdade', espirito: 'espirito', casa: 'cuidados/casa' } as Record<string, string>)[b.tipo] ?? (b.id.endsWith(':planejar') ? 'semana' : null)
+  return ({ treino: 'treino', leve: 'treino/cardio', aula: 'faculdade', facul: 'faculdade', espirito: 'espirito', casa: 'cuidados/casa' } as Record<string, string>)[b.tipo] ?? (b.id.endsWith(':planejar') ? 'semana' : null)
 }
 
 interface Atrasado { id: string; texto: string; data: string; pend?: string; bloco?: Bloco; erro?: string }
 export function atrasados(e: Estado, h: string): Atrasado[] {
-  const xs: Atrasado[] = e.pendencias.filter(p => !p.feita && !p.largada && p.data && p.data < h).map(p => ({ id: p.id, texto: p.texto, data: p.data!, pend: p.id }))
+  const pend: Atrasado[] = e.pendencias.filter(p => !p.feita && !p.largada && p.data && p.data < h).map(p => ({ id: p.id, texto: p.texto, data: p.data!, pend: p.id })).sort((a, b) => b.data.localeCompare(a.data)), xs: Atrasado[] = []
   for (let i = 1; i <= 3; i++) {
     const d = mais(h, -i), x = e.dias[d]; if (!e.boasVindas || d < e.boasVindas || x?.corrido) continue
     for (const b of diaDe(e, d)) if (['ita', 'estudos', 'treino'].includes(b.tipo) && b.marca && !x?.feitos.includes(b.id) && !x?.largados?.includes(b.id)) xs.push({ id: `${d}:${b.id}`, texto: b.nome, data: d, bloco: b })
   }
-  return xs.sort((a, b) => b.data.localeCompare(a.data)).slice(0, 3)
+  // os blocos perdidos ficam em 3, para não assustar; pendência com data nunca some da lista
+  return [...pend, ...xs.sort((a, b) => b.data.localeCompare(a.data)).slice(0, 3)]
 }
 
 function OutroDia({ d, abrir }: { d: string; abrir: (id: string) => void }) {
@@ -59,6 +60,8 @@ function OutroDia({ d, abrir }: { d: string; abrir: (id: string) => void }) {
 export function Hoje({ criar }: { criar: (c: Criacao) => void }) {
   const e = useEstado(), agora = useAgora(), h = hoje(), t = useTema(), dia = e.dias[h], feitos = dia?.feitos ?? [], blocos = useMemo(() => diaDe(e, h), [e, h]), min = agora.getHours() * 60 + agora.getMinutes()
   const { falando } = useHumor()
+  // o app costuma dormir aberto: virou o dia, a agenda volta para hoje
+  useEffect(() => { setSel(h) }, [h])
   const [entrada, setEntrada] = useState(''), [sel, setSel] = useState(h), [editar, setEd] = useState<string | null>(null), [fecho, setFecho] = useState(false), [mover, setMover] = useState<Atrasado | null>(null), [inteiro, setInteiro] = useState(false)
   const pend = e.pendencias.filter(p => !p.largada && (p.feita ? p.feita === h : !p.data || p.data === h)).sort((a, b) => (a.hora ?? (a.data ? '98' : '99')).localeCompare(b.hora ?? (b.data ? '98' : '99')))
   const doDia = pend.filter(p => p.data === h || p.feita === h), soltas = pend.filter(p => !p.data && !p.feita)

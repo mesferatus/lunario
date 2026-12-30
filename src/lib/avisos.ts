@@ -39,14 +39,16 @@ export async function permitir(): Promise<boolean> {
   return typeof Notification !== 'undefined' && await Notification.requestPermission() === 'granted'
 }
 const DESCANSO = 9001
-/** toca no fim do descanso mesmo com a tela apagada; zero cancela */
-export async function avisarDescanso(fim: number) {
+const RELOGIOS = { descanso: [9001, 'Descanso terminado', 'Próxima série!', 'treino'], foco: [9002, 'Foco terminado', 'Hora de uma pausa.', 'hoje'], simulado: [9003, 'O tempo do simulado acabou', 'Toque para corrigir.', 'ita/provas'], cardio: [9004, 'Meta de cardio alcançada', 'Pode desacelerar.', 'treino/cardio'] } as const
+/** toca no fim de um relógio mesmo com a tela apagada; zero cancela */
+export async function avisarFim(qual: keyof typeof RELOGIOS, fim: number, corpo?: string) {
+  const [id, titulo, texto, ir] = RELOGIOS[qual], canal = qual === 'descanso' ? 'descanso' : 'relogios'
   if (!nativo) return
   const { LocalNotifications: L } = await import('@capacitor/local-notifications')
-  await L.cancel({ notifications: [{ id: DESCANSO }] })
+  await L.cancel({ notifications: [{ id }] })
   if (!fim || fim < Date.now() + 1500 || (await L.checkPermissions()).display !== 'granted') return
-  await L.createChannel({ id: 'descanso', name: 'Fim do descanso', description: 'Entre as séries do treino', importance: 4, vibration: true })
-  await L.schedule({ notifications: [{ id: DESCANSO, title: 'Descanso terminado', body: 'Próxima série!', channelId: 'descanso', extra: { ir: 'treino' }, schedule: { at: new Date(fim), allowWhileIdle: true } }] })
+  await L.createChannel(qual === 'descanso' ? { id: canal, name: 'Fim do descanso', description: 'Entre as séries do treino', importance: 4, vibration: true } : { id: canal, name: 'Fim do tempo', description: 'Foco, simulado e cardio', importance: 4, vibration: true })
+  await L.schedule({ notifications: [{ id, title: titulo, body: corpo || texto, channelId: canal, extra: { ir }, schedule: { at: new Date(fim), allowWhileIdle: true } }] })
 }
 let ultimo = ''
 /** no Windows quem conta o tempo é o próprio programa, que fica perto do relógio */

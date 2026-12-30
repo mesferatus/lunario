@@ -45,10 +45,31 @@ test('treino: preparo, bonecos, carga, próximo da fila', async ({ page }) => {
   await expect(page.locator('.exe')).toHaveCount(6); await expect(page.locator('.exe .boneco')).toHaveCount(1)
   await page.getByLabel('Carga da série 1 de Elevação pélvica').fill('20'); await page.getByRole('checkbox', { name: 'Série 1 de Elevação pélvica' }).click(); await expect(page.getByText('de descanso')).toBeVisible()
   await page.getByRole('checkbox', { name: 'Série 2 de Elevação pélvica' }).click(); await page.getByRole('button', { name: 'Próximo exercício' }).click(); await expect(page.getByRole('button', { name: /^Leg press/ })).toHaveAttribute('aria-expanded', 'true'); await expect(page.locator('.exe .boneco')).toHaveCount(1)
-  await page.getByRole('button', { name: /^Stiff com halteres/ }).click(); await page.getByRole('button', { name: 'Trocar Stiff com halteres' }).click(); await expect(page.getByRole('heading', { name: 'Mesa flexora' })).toBeVisible()
+  await page.getByRole('button', { name: /^Stiff com halteres/ }).click(); await page.getByRole('button', { name: 'Trocar Stiff com halteres' }).click(); const trocas = page.getByRole('dialog'); await trocas.locator('summary').first().click(); await trocas.getByRole('button', { name: 'Só hoje' }).click(); await expect(page.getByRole('heading', { name: 'Stiff com halteres' })).toHaveCount(0)
   await page.getByRole('button', { name: /^Elevação pélvica/ }).click()
   await recarregar(page); await page.getByRole('button', { name: /^Elevação pélvica/ }).click(); await expect(page.getByLabel('Carga da série 1 de Elevação pélvica')).toHaveValue('20')
   await page.getByRole('button', { name: 'Terminar treino' }).click(); await expect(page.getByText(/O próximo da fila é o B/)).toBeVisible()
+})
+test('treino 4x: mudar a escala, deixar outra opção na ficha e continuar depois de fechar', async ({ page }) => {
+  await abrir(page, 'treino'); await page.getByRole('checkbox', { name: 'Comprei top e short' }).click(); await page.getByRole('checkbox', { name: 'Escolhi a academia' }).click(); await page.getByRole('button', { name: /3 treinos por semana/ }).click(); await page.getByRole('button', { name: 'Usar a de 4 vezes' }).click(); await expect(page.getByRole('button', { name: /4 treinos por semana/ })).toBeVisible()
+  const lista = page.locator('.previa', { has: page.getByRole('button', { name: 'Escolher outro', includeHidden: true }) }).first(), antes = (await lista.locator('summary b').first().textContent())!; await lista.locator('summary').first().click(); await lista.getByRole('button', { name: 'Escolher outro' }).first().click()
+  const d = page.getByRole('dialog'); await d.getByRole('button', { name: 'Dá em casa' }).click(); const nome = (await d.locator('summary b').first().textContent())!; await d.locator('summary').first().click(); await d.getByRole('button', { name: 'Usar este' }).first().click()
+  await expect(lista.locator('summary b').first()).toHaveText(nome); expect(nome).not.toBe(antes)
+  await recarregar(page); await expect(page.locator('.previa', { has: page.getByRole('button', { name: 'Escolher outro', includeHidden: true }) }).first().locator('summary b').first()).toHaveText(nome); await expect(page.getByText('Treino 1', { exact: true })).toBeVisible()
+})
+test('cardio: começar, sair da tela, fechar o app, terminar e corrigir', async ({ page }) => {
+  await abrir(page, 'treino/cardio'); await page.getByRole('button', { name: 'Esteira' }).click(); await page.getByRole('button', { name: 'Começar', exact: true }).click(); await expect(page.getByRole('timer')).toHaveText('0:00')
+  await page.clock.setFixedTime(new Date(TERCA.getTime() + 600_000)); await page.goto('/#/hoje'); await expect(page.locator('.faixa-tempo')).toContainText('10:00'); await recarregar(page)
+  await page.locator('.faixa-abre').click(); await expect(page.getByRole('timer')).toHaveText('10:00'); await page.getByRole('button', { name: 'Terminar' }).click()
+  await page.getByLabel('Distância').fill('1'); await page.getByRole('button', { name: 'Moderado' }).click(); await page.getByRole('button', { name: 'Guardar', exact: true }).click()
+  await expect(page.getByText('10 de 90 min')).toBeVisible(); const s = page.getByRole('button', { name: /^Esteira, 10 min/ }); await expect(s).toContainText('10:00 por km')
+  await s.click(); await page.getByRole('textbox', { name: 'Minutos' }).fill('20'); await page.getByRole('button', { name: 'Guardar', exact: true }).click(); await expect(page.getByText('20 de 90 min')).toBeVisible()
+  await page.getByRole('button', { name: /^Esteira, 20 min/ }).click(); await page.getByRole('button', { name: 'Apagar' }).click(); await expect(page.getByText('0 de 90 min')).toBeVisible(); await page.getByRole('button', { name: 'Desfazer' }).click(); await expect(page.getByText('20 de 90 min')).toBeVisible()
+})
+test('fechar com Esc não perde o que estava sendo digitado', async ({ page }) => {
+  await abrir(page, 'treino/cardio'); await page.getByRole('button', { name: 'Medir' }).or(page.getByRole('button', { name: 'Anotar um que já fiz' })).first().click(); await page.getByRole('button', { name: 'Medir o pulso agora' }).click()
+  await page.getByLabel('Ano em que nasci').fill('1990'); await page.keyboard.press('Escape'); await expect(page.getByRole('dialog', { name: 'Medir o pulso' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Medir o pulso agora' }).click(); await expect(page.getByLabel('Ano em que nasci')).toHaveValue('1990')
 })
 test('backup leva tudo e volta em um aparelho novo', async ({ page, browser }) => {
   await abrir(page, 'topico/B1.1/minhas'); await page.getByRole('textbox', { name: 'Minhas anotações' }).fill('nota do backup'); await page.waitForTimeout(700)
@@ -134,7 +155,7 @@ test('telas mais leves: listas compridas e anotações abrem aos poucos, sem per
   await page.goto('/#/topico/B5.1/anotacoes'); const fim = page.getByText('FIFO tira a mais antiga'); await expect(fim).toBeHidden(); await page.getByRole('button', { name: 'Abrir tudo' }).click(); await expect(fim).toBeVisible(); await recarregar(page); await expect(fim).toBeVisible()
   await page.goto('/#/metas/datas'); await page.getByText(/^Já passaram/).click(); await expect(page.getByText('Rituais de Ano Novo')).toBeVisible()
 })
-const TELAS = ['hoje', 'semana/mes', 'semana/semana', 'semana/lista', 'semana/ano', 'ita', 'ita/provas', 'ita/erros', 'ita/formulas', 'ita/tese', 'estudos', 'topico/ita-4.1', 'topico/B5.1/anotacoes', 'topico/J1.1/cartoes', 'topico/J1.1/exercicios', 'treino', 'treino/cargas', 'treino/corpo', 'faculdade', 'cuidados', 'cuidados/casa', 'ciclo', 'espirito', 'espirito/lua', 'espirito/diario', 'metas', 'metas/datas', 'metas/quadro', 'ceu', 'ajustes', 'ajustes/tema', 'ajustes/luma', 'ajustes/horarios', 'ajustes/lembretes', 'ajustes/dados']
+const TELAS = ['hoje', 'semana/mes', 'semana/semana', 'semana/lista', 'semana/ano', 'ita', 'ita/provas', 'ita/erros', 'ita/formulas', 'ita/tese', 'estudos', 'topico/ita-4.1', 'topico/B5.1/anotacoes', 'topico/J1.1/cartoes', 'topico/J1.1/exercicios', 'treino', 'treino/cardio', 'treino/cargas', 'treino/corpo', 'faculdade', 'cuidados', 'cuidados/casa', 'ciclo', 'espirito', 'espirito/lua', 'espirito/diario', 'metas', 'metas/datas', 'metas/quadro', 'ceu', 'ajustes', 'ajustes/tema', 'ajustes/luma', 'ajustes/horarios', 'ajustes/lembretes', 'ajustes/dados']
 for (const colorScheme of ['dark', 'light'] as const) test.describe(colorScheme, () => {
   test.use({ colorScheme })
   for (const grupo of [0, 1, 2, 3]) test(`telas ${grupo + 1}: sem erro, sem vazar para o lado e acessíveis`, async ({ page }) => {

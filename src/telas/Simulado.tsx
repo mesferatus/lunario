@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { avisar, Campo, CampoNumero, Folha } from '../pecas/Ui'
 import { hoje, mais } from '../lib/datas'
 import { mudar, novoId, useEstado } from '../lib/estado'
+import { avisarFim } from '../lib/avisos'
 import { acertos } from '../lib/simulado'
 import { telaAcesa, vibrar } from '../lib/nativo'
 import type { Simulado } from '../lib/tipos'
@@ -19,13 +20,16 @@ export function Preparar({ prova, aoFechar }: { prova: string; aoFechar: () => v
 }
 export function Fazendo({ s, url }: { s: Simulado; url: string }) {
   const [, bate] = useState(0), resta = Math.round(s.min * 60 - (Date.now() - Date.parse(s.comecou)) / 1000), acabou = resta <= 0, respondidas = s.marcou.filter(Boolean).length
-  useEffect(() => { telaAcesa(true); const t = setInterval(() => bate(n => n + 1), 1000); return () => { clearInterval(t); telaAcesa(false) } }, [])
+  useEffect(() => { telaAcesa(true, 'simulado'); const t = setInterval(() => bate(n => n + 1), 1000); return () => { clearInterval(t); telaAcesa(false, 'simulado') } }, [])
   useEffect(() => { if (acabou) vibrar([300, 120, 300]) }, [acabou])
-  const terminar = () => { mudar(x => { const y = x.simuladoAberto!; y.fim = new Date().toISOString(); x.simulados.push(y); delete x.simuladoAberto; const min = Math.min(480, Math.round((Date.parse(y.fim) - Date.parse(y.comecou)) / 60000)); if (min > 0) x.tempo.push({ data: y.data, min, area: 'ita' }); const p = (x.provas[y.prova] ??= {}); p.tempo = `${Math.floor(min / 60)}h${String(min % 60).padStart(2, '0')}`; p.data = y.data }); scrollTo(0, 0) }
+  // a prova abre em outro app: o aviso do fim precisa tocar mesmo com o Lunário atrás
+  useEffect(() => { void avisarFim('simulado', Date.parse(s.comecou) + s.min * 60_000).catch(() => { /* sem permissão */ }) }, [s.comecou, s.min])
+  const semAviso = () => void avisarFim('simulado', 0).catch(() => { /* idem */ })
+  const terminar = () => { semAviso(); mudar(x => { const y = x.simuladoAberto!; y.fim = new Date().toISOString(); x.simulados.push(y); delete x.simuladoAberto; const min = Math.min(480, Math.round((Date.parse(y.fim) - Date.parse(y.comecou)) / 60000)); if (min > 0) x.tempo.push({ data: y.data, min, area: 'ita' }); const p = (x.provas[y.prova] ??= {}); p.tempo = `${Math.floor(min / 60)}h${String(min % 60).padStart(2, '0')}`; p.data = y.data }); scrollTo(0, 0) }
   return <><section className={`simulado-topo${acabou ? ' passou' : ''}`}><div><small>Simulado {s.prova}</small><b role="timer">{relogio(resta)}</b><p>{acabou ? 'O tempo acabou. O que passar conta como extra.' : `${respondidas} de ${s.marcou.length} respondidas`}</p></div><a className="botao-2" href={url} target="_blank" rel="noopener noreferrer"><ExternalLink size={16} />Prova</a></section>
     <Linhas n={s.marcou.length} valor={s.marcou} nome="Questão" aoMudar={(i, l) => mudar(x => { poe(x.simuladoAberto!.marcou, i, l) })} />
     <button type="button" className="botao cheio" onClick={terminar}>Terminar e corrigir</button>
-    <button type="button" className="texto-botao" onClick={() => { const antes = s; mudar(x => { delete x.simuladoAberto }); avisar('Simulado descartado.', () => mudar(x => { x.simuladoAberto = antes })) }}>Sair sem guardar</button></>
+    <button type="button" className="texto-botao" onClick={() => { const antes = s; semAviso(); mudar(x => { delete x.simuladoAberto }); avisar('Simulado descartado.', () => mudar(x => { x.simuladoAberto = antes })) }}>Sair sem guardar</button></>
 }
 export function Corrigir({ id, aoFechar }: { id: string; aoFechar: () => void }) {
   const s = useEstado().simulados.find(x => x.id === id); if (!s) return null
