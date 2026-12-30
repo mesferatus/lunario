@@ -23,6 +23,29 @@ test('cada questão de prova tem letra, resolução e versão curta para copiar'
     }
   }
 })
+test('cada questão está em um tema só, e o maior peso é 100', () => {
+  const temas = ler<{ id: string; ingles?: boolean; questoes: string[]; tambem: string[]; topicos: string[]; peso: number }[]>('temas.json')
+  const todas = Object.entries(provas).flatMap(([id, p]) => [...p.matematica.map(q => `${id}/${q.n}`), ...p.ingles.map(q => `${id}/i${q.n}`)])
+  expect(temas.flatMap(t => t.questoes).sort()).toEqual(todas.sort())
+  for (const t of temas) { expect(t.questoes.length, t.id).toBeGreaterThan(4); for (const x of t.topicos) expect(TOPICOS.has(x), x).toBe(true); for (const q of t.tambem) expect(t.questoes, t.id).not.toContain(q) }
+  for (const lado of [true, false]) expect(Math.max(...temas.filter(t => !!t.ingles === lado).map(t => t.peso))).toBe(100)
+})
+test('o vocabulário não repete palavra e não usa prova de simulado', () => {
+  const vs = ler<{ id: string; termo: string; pt: string; frase: string; frasePt: string; baralho: string; provas?: string[] }[]>('vocabulario.json')
+  expect(new Set(vs.map(v => v.id)).size).toBe(vs.length); expect(new Set(vs.map(v => v.termo)).size).toBe(vs.length)
+  for (const v of vs) { expect(v.id).toMatch(/^ing:/); expect(v.pt && v.frase && v.frasePt && v.baralho, v.termo).toBeTruthy(); for (const q of v.provas ?? []) { const [p, n] = q.split('/i'); expect(provas[p].trava, q).toBeFalsy(); expect(provas[p].ingles.some(x => x.n === +n), q).toBe(true) } }
+})
+test('as leituras têm link próprio, resumo e motivo', () => {
+  const ls = ler<{ id: string; titulo: string; link: string; idioma: string; grupo: string; resumo: string; porque: string }[]>('leituras.json')
+  expect(ls.length).toBeGreaterThan(24); expect(new Set(ls.map(l => l.id)).size).toBe(ls.length); expect(new Set(ls.map(l => l.link)).size).toBe(ls.length)
+  for (const l of ls) { expect(l.link, l.titulo).toMatch(/^https:\/\/\S+$/); expect(['pt', 'en'], l.titulo).toContain(l.idioma); expect(l.titulo && l.grupo && l.resumo && l.porque, l.id).toBeTruthy() }
+})
+test('cada módulo do ITA com tópicos tem um resumo que cabe em uma página', () => {
+  const rs = ler<{ id: string; nome: string; parte: string; modulo: string; md: string }[]>('resumos.json')
+  const mods = new Set([...TOPICOS.values()].filter(o => o.p.id === 'ita').map(o => o.m.id))
+  expect(rs.filter(r => r.parte === 'ita').map(r => r.modulo).sort()).toEqual([...mods].sort())
+  for (const r of rs) { expect(blocos(r.md).length, r.nome).toBeGreaterThan(2); expect(r.md.length, r.nome).toBeLessThan(2400); expect(r.md.split('\n').filter(l => l.trim()).length, r.nome).toBeLessThan(48) }
+})
 test('as provas dos simulados ficam trancadas', () => expect(Object.keys(provas).filter(p => provas[p].trava).sort()).toEqual(['2025-1', '2025-2', '2026-1', '2026-2', '2027-1']))
 test('todo passo a passo é de um exercício que existe, e o ITA tem todos', () => {
   const todos = readdirSync('src/dados/estudos').filter(f => f.startsWith('passos-')).map(f => ler<Record<string, string>>(f))

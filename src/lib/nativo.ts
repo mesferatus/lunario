@@ -2,11 +2,28 @@ import { Capacitor, registerPlugin } from '@capacitor/core'
 import { estado } from './estado'
 
 export const nativo = Capacitor.isNativePlatform()
-interface Aparelho { widget(o: { dias: string }): Promise<void>; telaAcesa(o: { ligado: boolean }): Promise<void>; temDigital(): Promise<{ tem: boolean }>; digital(): Promise<{ ok: boolean }>; esconder(o: { ligado: boolean }): Promise<void>; imprimir(o: { nome: string }): Promise<void> }
+interface Aparelho { widget(o: { dias: string }): Promise<void>; telaAcesa(o: { ligado: boolean }): Promise<void>; temDigital(): Promise<{ tem: boolean }>; digital(): Promise<{ ok: boolean }>; esconder(o: { ligado: boolean }): Promise<void>; imprimir(o: { nome: string }): Promise<void>
+  falar(o: { trechos: string[]; de: number; ritmo: number; titulo: string }): Promise<void>; calar(): Promise<void>; ouvir(o: { dica: string }): Promise<{ texto: string }>; entrada(): Promise<Entrada>; atalho(o: { png: string; so?: boolean }): Promise<{ ok: boolean; tem?: boolean }>
+  addListener(e: 'voz', f: (x: { que: string; trecho: number }) => void): Promise<{ remove(): Promise<void> }>; addListener(e: 'entrada', f: () => void): Promise<{ remove(): Promise<void> }> }
+/** o que veio de fora: um widget tocado, ou algo que outro app mandou */
+export interface Entrada { ir?: string; texto?: string; titulo?: string; foto?: string }
 const plugin = registerPlugin<Aparelho>('Aparelho')
 const quieto = (p: Promise<unknown>) => void p.catch(() => { /* recurso que este aparelho não tem */ })
-export const atualizarWidget = (dias: () => Record<string, { titulo: string; linhas: string }>) => { if (nativo) quieto(plugin.widget({ dias: JSON.stringify(dias()) })) }
+export const atualizarWidget = (dias: () => object) => { if (nativo) quieto(plugin.widget({ dias: JSON.stringify(dias()) })) }
 
+let deVoz: ((que: string, n: number) => void) | undefined, escutaVoz: Promise<unknown> | undefined
+/** a leitura mora num serviço do Android, para continuar com a tela apagada */
+export const vozNativa = {
+  async falar(trechos: string[], de: number, ritmo: number, titulo: string, f: (que: string, n: number) => void) { deVoz = f; await (escutaVoz ??= plugin.addListener('voz', x => deVoz?.(x.que, x.trecho))); await plugin.falar({ trechos, de, ritmo, titulo }) },
+  calar: () => quieto(plugin.calar()),
+}
+/** avisa quando chega algo de fora, e também o que chegou antes de o app abrir */
+export function aoEntrar(f: (x: Entrada) => void) {
+  if (!nativo) return () => { /* só no celular */ }
+  const pega = () => void plugin.entrada().then(x => { if (Object.keys(x).length) f(x) }, () => { /* app instalado ainda sem esta parte */ })
+  const h = plugin.addListener('entrada', pega); h.catch(() => { /* idem */ }); pega()
+  return () => void h.then(x => x.remove(), () => { /* idem */ })
+}
 export const temDigital = async () => { if (!nativo) return false; try { return (await plugin.temDigital()).tem } catch { return false } }
 export const digital = async () => { try { return (await plugin.digital()).ok } catch { return false } }
 /** tira o conteúdo da lista de apps recentes e bloqueia prints enquanto há algo protegido na tela */

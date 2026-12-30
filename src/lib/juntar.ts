@@ -54,7 +54,7 @@ export function comMinhaSaude(junto: Estado, meu: Estado): Estado {
 export function emOrdem(junto: Estado): Estado {
   const e = structuredClone(junto)
   const por = <T extends { data: string }>(xs: T[], k: (x: T) => string = x => x.data) => xs.sort((a, b) => k(a).localeCompare(k(b)))
-  por(e.treinos, t => `${t.data} ${t.fim ?? ''}`); por(e.corpo.pesos); por(e.corpo.medidas); por(e.cardio); por(e.tempo); por(e.tiragens); por(e.simulados, s => s.comecou)
+  por(e.treinos, t => `${t.data} ${t.fim ?? ''}`); por(e.corpo.pesos); por(e.corpo.medidas); por(e.cardio); por(e.tempo); por(e.tiragens); por(e.simulados, s => s.comecou); por(e.praticas)
   e.ciclo.periodos = arrumar(e.ciclo.periodos)
   return e
 }

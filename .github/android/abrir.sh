@@ -36,6 +36,10 @@ timeout 40 adb exec-out screencap -p > saida/android-hoje.png
 sleep 2; abrir; conferir segunda
 timeout 40 adb exec-out screencap -p > saida/android-treino.png
 adb shell dumpsys appwidget | grep -q WidgetHoje || { echo "FALHOU: widget não registrado"; R=1; }
+for w in WidgetTreino WidgetQuestao WidgetLua; do adb shell dumpsys appwidget | grep -q $w || { echo "FALHOU: $w não registrado"; R=1; }; done
+echo "== texto de outro app, toque no widget e leitura em voz alta"
+adb shell am start -W -n $P/.MainActivity -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT Pilha; conferir entrada
+adb shell am start -W -n $P/.MainActivity --es lunario_ir treino/cardio; conferir widget
 echo "== celular e computador iguais, pela rede"
 node teste/par.cjs & PC=$!; sleep 2; abrir; conferir par "$(cat teste/codigo.txt)"; kill "$PC"
 grep -q '"feita"' teste/recebido.json || { echo "FALHOU: o computador não recebeu a pendência marcada"; R=1; }

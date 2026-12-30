@@ -1,4 +1,4 @@
-import { ALargeSmall, Check, ChevronRight, FileDown, Lock } from 'lucide-react'
+import { ALargeSmall, Check, ChevronRight, FileDown, Headphones, Lock } from 'lucide-react'
 import { useState } from 'react'
 import { LETRAS, Nota } from './Topico'
 import { LinhaQuestao } from './Prova'
@@ -9,6 +9,7 @@ import { imprimir } from '../lib/nativo'
 import { acharQuestao, APOSTILA, APOSTILAS, capituloLido, trancada, usePassos, useProvas, useTextos, type Apostila as TApostila, type Capitulo } from '../lib/provas'
 import { ir, trocar } from '../lib/rota'
 import { linha, Texto } from '../lib/texto'
+import { ouvir, temVoz, trechosDe } from '../lib/voz'
 import { Exercicios } from '../pecas/Exercicios'
 import { Barra, Poucos, Secao, Titulo, Vazio } from '../pecas/Ui'
 
@@ -41,7 +42,10 @@ const Topicos = ({ c, cada }: { c: Capitulo; cada: (t: string) => React.ReactNod
 function Lendo({ a, i }: { a: TApostila; i: number }) {
   const e = useEstado(), c = a.capitulos[i], textos = useTextos(a.parte), notas = useNotas(a.parte), letra = useLetra(), md = textos?.[`${a.id}/${c.id}`], prox = a.capitulos[i + 1] as Capitulo | undefined, ok = capituloLido(e, a, c)
   const seguir = () => { if (!ok) marcar(`apostila:${a.id}/${c.id}`, hoje()); if (prox) trocar(`apostila/${a.id}/${prox.id}`); else trocar(`apostila/${a.id}`); scrollTo(0, 0) }
+  // vai até o fim da apostila: no ônibus, com a tela apagada, não dá para tocar em "próximo". Os exercícios ficam para ler
+  const falar = () => ouvir(a.nome, a.capitulos.map(x => ({ nome: x.nome, ir: `apostila/${a.id}/${x.id}`, trechos: [`${x.nome}.`, ...trechosDe(textos?.[`${a.id}/${x.id}`] ?? ''), ...(x.junta ? x.topicos.flatMap(t => trechosDe(notas?.[t] ?? '')) : [])] })), i, f => { const k = f.ir.replace(/^apostila\//, 'apostila:'); mudar(y => { y.checks[k] ??= hoje() }) })
   return <article className="topico" style={{ ['--letra' as string]: e.config.letra }}><Titulo volta={`apostila/${a.id}`} sub={`${a.nome} · capítulo ${i + 1} de ${a.capitulos.length}`} acao={<button type="button" className="icone" onClick={letra} aria-label="Mudar o tamanho da letra"><ALargeSmall size={24} /></button>}>{c.nome}</Titulo>
+    {textos && temVoz() && <button type="button" className="botao-2" onClick={falar}><Headphones size={18} />Ouvir a partir daqui</button>}
     {md === undefined ? <p className="nota-p">Abrindo o capítulo…</p> : <section className="secao"><Nota md={md} corrida /></section>}
     {md !== undefined && <Topicos c={c} cada={t => { const o = TOPICOS.get(t)!; return <div key={t} className="pilha">{notas?.[t] && <Secao titulo="Teoria"><Nota md={notas[t]} corrida /></Secao>}{o.t.exercicios.length > 0 && <Secao titulo="Exercícios"><Exercicios o={o} /></Secao>}</div> }} />}
     <button type="button" className="botao cheio" onClick={seguir}>{prox ? `Próximo: ${prox.nome}` : 'Terminar a apostila'}</button>

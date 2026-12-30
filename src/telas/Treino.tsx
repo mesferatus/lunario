@@ -20,7 +20,7 @@ import type { Serie } from '../lib/tipos'
 import { vibrar } from '../lib/nativo'
 import { trocar } from '../lib/rota'
 import { diaDe, treinoLiberado } from '../lib/rotina'
-import { deveSubir, ehLeve, faixaMeta, fichasDe, gluteoPorSemana, historico, marcos, montar, proximaLetra, todasFichas, progressoEscondido, rapidoDemais, semanaDeTreino, tendencia, ultimaVez } from '../lib/treino'
+import { ajustar, minutosDe, montarAjustado, type Ajuste, deveSubir, ehLeve, faixaMeta, fichasDe, gluteoPorSemana, historico, marcos, montar, proximaLetra, todasFichas, progressoEscondido, rapidoDemais, semanaDeTreino, tendencia, ultimaVez } from '../lib/treino'
 
 // ---------- descanso ----------
 let fim = 0; const fs = new Set<() => void>()
@@ -73,20 +73,29 @@ function Aberto() {
     {daFicha && <TrocarExercicio x={daFicha} letra={t.letra} agora={t.ex[daFicha.id].nome} aoFechar={() => setTroca(null)} soHoje={nome => muda(daFicha.id, z => { if (z.nome === nome) return; z.nome = nome; for (const s of z.series) if (!s.ok) { delete s.carga; delete s.reps } })} />}</>
 }
 
+const TEMPOS: [string, string][] = [['20', '20 min'], ['40', '40 min'], ['60', '60 min'], ['0', 'Sem pressa']], COMO: [string, string][] = [['', 'Normal'], ['cansada', 'Pouca energia'], ['apoiada', 'Só com apoio']]
+/** O treino do dia no tamanho do dia: a prévia muda junto com as escolhas. */
+function Ajustar({ exs, sem, letra, aoFechar, comecar }: { exs: Exercicio[]; sem: number; letra: string; aoFechar: () => void; comecar: (a: Ajuste) => void }) {
+  const [min, setM] = useState('20'), [como, setC] = useState(''), a: Ajuste = { ...(+min ? { min: +min } : {}), ...(como ? { como: como as 'cansada' } : {}) }, xs = ajustar(exs, sem, a)
+  return <Folha titulo={`Treino ${letra} de hoje`} aoFechar={aoFechar}><div className="grupo"><h3>Quanto tempo você tem?</h3><Abas nome="Tempo" atual={min} aoMudar={setM} itens={TEMPOS} /></div>
+    <div className="grupo"><h3>Como você está?</h3><Abas nome="Como estou" atual={como} aoMudar={setC} itens={COMO} /><p className="nota-p">{como === 'cansada' ? 'Uma série a menos em cada exercício. Vá sem chegar no limite.' : como === 'apoiada' ? 'Só exercícios sentada, deitada ou no chão. Os de pé são trocados por outros do mesmo músculo.' : 'As séries da ficha, na ordem do que mais importa.'}</p></div>
+    <ul className="itens ajuste" aria-live="polite">{xs.map(y => <li key={y.x.id}><span className="item-texto">{y.nome}<small>{y.series} {y.series === 1 ? 'série' : 'séries'}{y.nome !== y.x.nome && `, no lugar de ${y.x.nome}`}</small></span></li>)}</ul>
+    <button type="button" className="botao cheio" disabled={!xs.length} onClick={() => comecar(a)}>Começar, cerca de {minutosDe(xs)} min</button></Folha>
+}
 function DoDia({ curto }: { curto: boolean }) {
-  const e = useEstado(), h = hoje(), libera = treinoLiberado(e, h), fichas = fichasDe(e), letras = fichas.map(x => x.letra), prox = proximaLetra(e.treinos, letras.join('')), [quer, setL] = useState(prox), letra = letras.includes(quer) ? quer : prox, sem = semanaDeTreino(e.treinos, h), f = fichas.find(x => x.letra === letra)!, [ed, setEd] = useState(false), gl = gluteoPorSemana(e, h), feito = e.treinos.some(t => t.data === h && t.fim)
+  const e = useEstado(), h = hoje(), libera = treinoLiberado(e, h), fichas = fichasDe(e), letras = fichas.map(x => x.letra), prox = proximaLetra(e.treinos, letras.join('')), [quer, setL] = useState(prox), letra = letras.includes(quer) ? quer : prox, sem = semanaDeTreino(e.treinos, h), f = fichas.find(x => x.letra === letra)!, [ed, setEd] = useState(false), [aj, setAj] = useState(curto), gl = gluteoPorSemana(e, h), feito = e.treinos.some(t => t.data === h && t.fim)
   if (e.treinoAberto) return <Aberto />
   const falta = !(e.prontoTreino.roupa && e.prontoTreino.academia)
   if (!libera) return <><section className="destaque"><div><p>Por enquanto</p><h2>Movimento leve ou descanso</h2><p>{falta ? 'O treino abre quando os dois itens abaixo estiverem marcados.' : `A academia começa na segunda semana, em ${extenso(mais(segunda(e.config.inicio), 7))}.`}</p></div></section>
     <Secao titulo="Antes de começar"><ul className="itens">{([['roupa', 'Comprei top e short', 'p-roupa'], ['academia', 'Escolhi a academia', 'p-academia']] as const).map(([k, n, p]) => <li key={k} className={e.prontoTreino[k] ? 'feito' : undefined}><Marca nome={n} feito={!!e.prontoTreino[k]} aoMudar={() => mudar(x => { const y = x.pendencias.find(z => z.id === p); if (x.prontoTreino[k]) { delete x.prontoTreino[k]; if (y) delete y.feita } else { x.prontoTreino[k] = h; if (y) y.feita = h } })} /><span className="item-texto">{n}</span></li>)}</ul></Secao><Fichas /></>
-  const comecar = (c: boolean) => { mudar(x => { x.treinoAberto = montar(letra, sem, h, novoId(), c, fichasDe(x)) }); scrollTo(0, 0) }
+  const comecar = (a?: Ajuste) => { setAj(false); mudar(x => { x.treinoAberto = a ? montarAjustado(letra, sem, h, novoId(), a, fichasDe(x)) : montar(letra, sem, h, novoId(), false, fichasDe(x)) }); scrollTo(0, 0) }
   const hojeFeito = e.treinos.filter(t => t.data === h && t.fim && t.letra !== 'D').at(-1)
   return <>{hojeFeito && !hojeFeito.sentiu && <Sentiu id={hojeFeito.id} />}{feito && <p className="nota-p">Você já treinou hoje. O próximo da fila é o {prox}.</p>}
     <Abas nome="Treino" atual={letra} aoMudar={setL} itens={letras.map(x => [x, x === prox ? `${x}, o próximo` : x])} />
     <><section className="destaque"><div><p>Treino {letra}</p><h2>{f.nome}</h2><p>{sem <= 2 ? `Semana ${sem} de adaptação: 2 séries por exercício, com folga.` : ehLeve(sem) ? 'Semana leve: metade das séries.' : `Cerca de ${letras.length > 3 ? 60 : 70} min.`}</p></div></section>
-        <div className="par"><button type="button" className="botao-2" onClick={() => comecar(true)}>Versão de 30 min</button><button type="button" className="botao" onClick={() => comecar(false)}>{curto ? 'Treino completo' : 'Começar'}</button></div>
+        <div className="par"><button type="button" className="botao-2" onClick={() => setAj(true)}>Ajustar ao meu dia</button><button type="button" className="botao" onClick={() => comecar()}>{curto ? 'Treino completo' : 'Começar'}</button></div>
         <Preparo /><Previa key={letra} exs={f.ex} letra={letra} /><button type="button" className="botao-2" onClick={() => setEd(true)}><Pencil size={17} />Mudar a ficha {letra}</button></>
-    {gl.some(x => x.v) && <Secao titulo="Séries de glúteo"><p><b>{gl.at(-1)!.v}</b> nesta semana{gl.at(-2)!.v > 0 && `, ${gl.at(-2)!.v} na passada`}.</p><Barras nome="Séries de glúteo por semana" itens={gl.map(x => [curta(x.data), x.v])} /></Secao>}{ed && <EditarFicha letra={letra} aoFechar={() => setEd(false)} />}
+    {gl.some(x => x.v) && <Secao titulo="Séries de glúteo"><p><b>{gl.at(-1)!.v}</b> nesta semana{gl.at(-2)!.v > 0 && `, ${gl.at(-2)!.v} na passada`}.</p><Barras nome="Séries de glúteo por semana" itens={gl.map(x => [curta(x.data), x.v])} /></Secao>}{ed && <EditarFicha letra={letra} aoFechar={() => setEd(false)} />}{aj && <Ajustar exs={f.ex} sem={sem} letra={letra} aoFechar={() => setAj(false)} comecar={comecar} />}
     <details className="dobra"><summary>Como fazer</summary><ul>{ORIENTACOES.map(o => <li key={o}>{o}</li>)}</ul></details></>
 }
 const LUGARES = ['Pé', 'Joelho', 'Quadril', 'Lombar', 'Ombro'], QUANTO = ['Nada', 'Um pouco', 'Médio', 'Bastante']

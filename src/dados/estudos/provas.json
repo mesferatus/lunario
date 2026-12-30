@@ -1148,8 +1148,8 @@
     "n": 4,
     "tema": "Círculos sem deslizar",
     "topicos": [
-     "ita-5.1",
-     "ita-14.2"
+     "ita-6.2",
+     "ita-5.1"
     ],
     "letra": "e",
     "pede": "Um círculo de raio r gira no lugar com velocidade φ. Outro, de raio 3r, encosta nele e translada em volta sem girar, com o centro a uma velocidade angular ω. Qual a relação?",
@@ -3401,8 +3401,8 @@
     "n": 8,
     "tema": "Rolamento dentro de cavidade",
     "topicos": [
-     "ita-5.1",
-     "ita-6.2"
+     "ita-6.2",
+     "ita-5.1"
     ],
     "letra": "c",
     "pede": "Um cilindro rola dentro de uma cavidade, com 2/3 do raio dela, girando no sentido anti-horário. O ponto P está a 120° do contato inicial, do lado direito. Em que ângulo ele toca a cavidade?",
@@ -4097,7 +4097,8 @@
     "n": 9,
     "tema": "Série geométrica na tangente da soma",
     "topicos": [
-     "ita-5.3"
+     "ita-5.3",
+     "ita-8.2"
     ],
     "letra": "b",
     "pede": "tg(a + b) escrita como (tg a + tg b) vezes uma série. Que restrição falta?",
@@ -4178,6 +4179,7 @@
     "n": 16,
     "tema": "Problema de idades",
     "topicos": [
+     "ita-2.2",
      "ita-1.3"
     ],
     "letra": "b",
@@ -4399,7 +4401,8 @@
     "n": 9,
     "tema": "Derivadas das trigonométricas inversas",
     "topicos": [
-     "ita-5.5"
+     "ita-5.5",
+     "ita-14.1"
     ],
     "letra": "e",
     "pede": "Afirmações sobre arcsen, arccos e arctg. Alguma está errada?",
@@ -4731,6 +4734,7 @@
     "n": 12,
     "tema": "Rolamento sem deslizar",
     "topicos": [
+     "ita-6.2",
      "ita-5.1"
     ],
     "letra": "e",
@@ -4743,7 +4747,8 @@
     "n": 13,
     "tema": "Planos equidistantes",
     "topicos": [
-     "ita-6.4"
+     "ita-6.4",
+     "ita-9.4"
     ],
     "letra": "b",
     "pede": "Quatro pontos não coplanares. Quantos planos ficam à mesma distância de todos?",
@@ -4766,7 +4771,8 @@
     "n": 15,
     "tema": "Série geométrica complexa",
     "topicos": [
-     "ita-11.3"
+     "ita-11.3",
+     "ita-8.2"
     ],
     "letra": "b",
     "pede": "Soma infinita de (−1)ᵏ((1 + i)/2)ᵏ.",
@@ -6274,7 +6280,8 @@
     "n": 16,
     "tema": "Desarranjos",
     "topicos": [
-     "ita-9.3"
+     "ita-9.3",
+     "ita-9.4"
     ],
     "letra": "e",
     "pede": "4 casais formam pares ao acaso. Chance de ninguém dançar com o próprio par?",
@@ -6530,7 +6537,8 @@
     "n": 12,
     "tema": "Série geométrica complexa",
     "topicos": [
-     "ita-11.3"
+     "ita-11.3",
+     "ita-8.2"
     ],
     "letra": "b",
     "pede": "1 + i/2 − 1/4 − i/8 + 1/16 + … Quanto vale a soma?",
@@ -7122,7 +7130,8 @@
     "n": 11,
     "tema": "Série geométrica complexa",
     "topicos": [
-     "ita-11.3"
+     "ita-11.3",
+     "ita-8.2"
     ],
     "letra": "b",
     "pede": "Limite da soma 1 + i/2 − 1/4 − i/8 + …",

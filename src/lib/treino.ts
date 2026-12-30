@@ -1,6 +1,6 @@
 import type { Estado, Serie, Treino } from './tipos'
 import { MOVIMENTOS } from '../dados/movimentos'
-import { OPCOES } from '../dados/opcoes'
+import { comoFazer, opcaoDe, opcoesPara, OPCOES } from '../dados/opcoes'
 import { FICHAS, FICHAS4, type Exercicio, type Ficha } from '../dados/treino'
 import { entre, mais, segunda } from './datas'
 
@@ -20,6 +20,32 @@ export const semanaDeTreino = (ts: Treino[], hoje: string) => { const p = ts.fin
 export const ehLeve = (semana: number) => semana > 2 && semana % 8 === 0
 export const seriesDe = (x: Exercicio, semana: number) => semana <= 2 ? 2 : ehLeve(semana) ? Math.max(1, Math.round(x.series / 2)) : x.series
 
+/** como está hoje: quanto tempo tem, se está cansada, ou se só quer fazer apoiada */
+export type Ajuste = NonNullable<Treino['ajuste']>
+const POR_SERIE = 45, TROCA = 75, AQUECE = 5
+/** segundos de um exercício com tantas séries; os de um lado por vez levam o dobro */
+export const segundosDe = (x: Exercicio, series: number) => TROCA + series * (POR_SERIE * (x.lado ? 2 : 1) + x.descanso) - x.descanso
+const APOIADA = (n: string) => { const j = opcaoDe(n)?.jeito; return !!j && j !== 'de pé' }
+/** A ficha cortada para caber no dia. Os primeiros são os mais importantes, então são os últimos a perder série. */
+export function ajustar(xs: Exercicio[], semana: number, a: Ajuste): { x: Exercicio; nome: string; series: number }[] {
+  const usados = new Set<string>(), base: { x: Exercicio; nome: string; series: number }[] = []
+  for (const x of xs) {
+    const nome = a.como !== 'apoiada' || APOIADA(x.nome) ? x.nome : opcoesPara(x).find(o => o.jeito !== 'de pé' && !usados.has(o.nome) && !xs.some(y => y.nome === o.nome))?.nome
+    if (!nome || usados.has(nome)) continue
+    usados.add(nome); base.push({ x, nome, series: Math.max(1, seriesDe(x, semana) - (a.como === 'cansada' ? 1 : 0)) })
+  }
+  if (!a.min) return base
+  const cabe = (a.min - AQUECE) * 60, custa = (ys: typeof base) => ys.reduce((n, y) => n + segundosDe(comoFazer(y.x, y.nome), y.series), 0)
+  const dentro: typeof base = []
+  for (const y of base) { const z = { ...y, series: Math.min(2, y.series) }; if (dentro.length < 2 || custa([...dentro, z]) <= cabe) dentro.push(z); else break }
+  for (let mudou = true; mudou;) { mudou = false; for (const z of dentro) if (z.series < base.find(y => y.x === z.x)!.series) { z.series++; if (custa(dentro) > cabe) z.series--; else mudou = true } }
+  return dentro
+}
+export const minutosDe = (xs: ReturnType<typeof ajustar>) => Math.round(AQUECE + xs.reduce((n, y) => n + segundosDe(comoFazer(y.x, y.nome), y.series), 0) / 60)
+export function montarAjustado(letra: string, semana: number, hoje: string, id: string, a: Ajuste, fichas = FICHAS): Treino {
+  const xs = ajustar(fichas.find(x => x.letra === letra)?.ex ?? [], semana, a)
+  return { id, letra, data: hoje, ajuste: a, ex: Object.fromEntries(xs.map(y => [y.x.id, { nome: y.nome, series: Array.from({ length: y.series }, () => ({})) }])) }
+}
 export function montar(letra: string, semana: number, hoje: string, id: string, curto = false, fichas = FICHAS): Treino {
   const f = fichas.find(x => x.letra === letra)
   const ex: Treino['ex'] = {}

@@ -1,7 +1,7 @@
 {
   "name": "lunario",
   "private": true,
-  "version": "0.8.2",
+  "version": "0.9.0",
   "description": "Almanaque encantado da rotina: dias, estudos e treino guiados pela lua",
   "type": "module",
   "scripts": {

@@ -12,7 +12,7 @@ import type { Criacao } from '../pecas/Criar'
 import { SECOES } from './Ajustes'
 
 const limpo = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-const LUGARES: [string, string][] = [...Object.entries(TELAS).map(([k, t]) => [k, t.n] as [string, string]), ['ita', 'ITA'], ['ita/apostilas', 'Apostilas do ITA'], ['ita/provas', 'Provas antigas'], ['ita/erros', 'Caderno de erros'], ['ita/formulas', 'Folha de fórmulas'], ['ita/tese', 'Minha tese'], ['treino/cardio', 'Cardio'], ['treino/cargas', 'Cargas'], ['treino/corpo', 'Corpo, peso e medidas'], ['faculdade', 'Faculdade'], ['semana/semana', 'Semana'], ['semana/lista', 'Lista de datas'], ...SECOES.map(x => [`ajustes/${x.id}`, `Ajustes: ${x.nome}`] as [string, string])]
+const LUGARES: [string, string][] = [...Object.entries(TELAS).map(([k, t]) => [k, t.n] as [string, string]), ['ita', 'ITA'], ['ita/apostilas', 'Apostilas do ITA'], ['ita/mapa', 'Mapa da prova do ITA'], ['ita/ingles', 'Inglês em cartões'], ['ita/leituras', 'Leituras do setor aeroespacial'], ['ita/provas', 'Provas antigas'], ['ita/erros', 'Caderno de erros'], ['ita/formulas', 'Folha de fórmulas'], ['ita/tese', 'Minha tese'], ['treino/cardio', 'Cardio'], ['treino/cargas', 'Cargas'], ['treino/corpo', 'Corpo, peso e medidas'], ['faculdade', 'Faculdade'], ['semana/semana', 'Semana'], ['semana/lista', 'Lista de datas'], ...SECOES.map(x => [`ajustes/${x.id}`, `Ajustes: ${x.nome}`] as [string, string])]
 interface Linha { nome: string; lado: string; faz: () => void; peso: number }
 /** Buscar e mandar: acha telas, aulas, pendências e também cria. Setas e Enter funcionam. */
 export function Busca({ aoFechar, criar }: { aoFechar: () => void; criar: (c: Criacao) => void }) {

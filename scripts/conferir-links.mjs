@@ -2,7 +2,7 @@
 // Pergunta ao YouTube o título de cada vídeo e visita cada link do conteúdo.
 import { readFileSync, writeFileSync } from 'node:fs'
 
-const dados = readFileSync('src/dados/estudos/indice.json', 'utf8') + ['ita', 'base', 'ia', 'blue', 'java'].map(p => readFileSync(`src/dados/estudos/notas-${p}.json`, 'utf8')).join('\n') + readFileSync('src/telas/Ita.tsx', 'utf8')
+const dados = readFileSync('src/dados/estudos/indice.json', 'utf8') + ['ita', 'base', 'ia', 'blue', 'java'].map(p => readFileSync(`src/dados/estudos/notas-${p}.json`, 'utf8')).join('\n') + readFileSync('src/dados/estudos/leituras.json', 'utf8') + readFileSync('src/telas/Ita.tsx', 'utf8')
 const ids = new Set(), indice = JSON.parse(readFileSync('src/dados/estudos/indice.json', 'utf8'))
 for (const p of indice.partes) for (const m of p.modulos) for (const t of m.topicos) for (const v of [...t.videos, ...t.extras, ...t.aulas, ...t.exercicios.flatMap(x => x.corr ?? [])]) ids.add(v.id)
 const provas = ['2025-1', '2025-2', '2026-1', '2026-2', '2027-1', '2024-2', '2024-1', '2023-2', '2023-1', '2022-2', '2022-1'].flatMap(p => { const [a, s] = p.split('-'); return ['', 'Ingles_'].map(i => `https://www.civil.ita.br/posgrad/Prova_Selecao_${i}PG-EIA_${a}-${s}oSem.pdf`) })

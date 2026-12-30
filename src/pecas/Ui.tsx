@@ -57,7 +57,10 @@ export const Titulo = ({ children, sub, acao, abas, volta }: { children: ReactNo
 </header>
 export const Secao = ({ titulo, acao, children, id }: { titulo: string; acao?: ReactNode; children: ReactNode; id?: string }) => <section className="secao" id={id}><header><h2>{titulo}</h2>{acao}</header>{children}</section>
 export function Abas({ itens, atual, aoMudar, nome }: { itens: [string, string][]; atual: string; aoMudar: (k: string) => void; nome: string }) {
-  return <div className={itens.length < 5 && itens.map(i => i[1]).join('').length < 37 ? 'abas seg' : 'abas'} role="group" aria-label={nome}>{itens.map(([k, n]) => <button type="button" key={k} aria-pressed={k === atual} onClick={() => aoMudar(k)}>{n}</button>)}</div>
+  // muitas abas rolam para o lado: a escolhida vem para o meio
+  const r = useRef<HTMLDivElement>(null)
+  useEffect(() => { const d = r.current, b = d?.querySelector<HTMLElement>('[aria-pressed=true]'); if (d && b && d.scrollWidth > d.clientWidth) d.scrollLeft += b.getBoundingClientRect().left - d.getBoundingClientRect().left - (d.clientWidth - b.offsetWidth) / 2 }, [atual])
+  return <div ref={r} className={itens.length < 5 && itens.map(i => i[1]).join('').length < 37 ? 'abas seg' : 'abas'} role="group" aria-label={nome}>{itens.map(([k, n]) => <button type="button" key={k} aria-pressed={k === atual} onClick={() => aoMudar(k)}>{n}</button>)}</div>
 }
 export const AbasEstudo = ({ atual }: { atual: string }) => <Abas nome="Partes dos estudos" atual={atual} aoMudar={ir} itens={[['estudos', 'Cursos'], ['ita', 'ITA'], ['faculdade', 'Faculdade']]} />
 export const Chave = ({ nome, sub, on, aoMudar }: { nome: string; sub?: string; on: boolean; aoMudar: (v: boolean) => void }) => <label className="chave"><span>{nome}{sub && <small>{sub}</small>}</span><input type="checkbox" role="switch" checked={on} onChange={x => aoMudar(x.target.checked)} /></label>
