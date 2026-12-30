@@ -15,7 +15,7 @@ import { hoje } from './lib/datas'
 import { assinar, desfazer, estado, mudar, refazer, useEstado } from './lib/estado'
 import { atualizarWidget, nativo, vibrar } from './lib/nativo'
 import { diasDoWidget } from './lib/widget'
-import { ir, useRota } from './lib/rota'
+import { ir, useRota, voltarNoAparelho } from './lib/rota'
 import { useTema, vestir } from './lib/tema'
 import { manterJunto } from './lib/par'
 import { abriuBem, atualizarSozinho, pc } from './lib/versao'
@@ -98,11 +98,7 @@ export function App() {
     const fim: (() => void)[] = []; let vivo = true
     void (async () => {
       const [{ App: A }, { LocalNotifications: L }] = await Promise.all([import('@capacitor/app'), import('@capacitor/local-notifications')])
-      const hs = [await A.addListener('backButton', () => {
-        const d = [...document.querySelectorAll('dialog[open]')].at(-1)
-        if (d) d.dispatchEvent(new Event('cancel', { cancelable: true }))
-        else if (location.hash && location.hash !== '#/hoje') { if (location.hash.startsWith('#/topico')) history.back(); else ir('hoje') } else void A.minimizeApp()
-      }), await L.addListener('localNotificationActionPerformed', x => { const r = (x.notification.extra as { ir?: string } | undefined)?.ir; if (r) ir(r) })]
+      const hs = [await A.addListener('backButton', () => voltarNoAparelho(() => void A.minimizeApp())), await L.addListener('localNotificationActionPerformed', x => { const r = (x.notification.extra as { ir?: string } | undefined)?.ir; if (r) ir(r) })]
       for (const h of hs) { if (vivo) fim.push(() => void h.remove()); else void h.remove() }
     })()
     return () => { vivo = false; fim.forEach(f => f()) }

@@ -26,7 +26,7 @@ export function planejar(e: Estado, agora = new Date()): Aviso[] {
   const em = (data: string, hora: string, antes = 0) => { const q = ler(data); q.setMinutes(minutos(hora) - antes); return q }, limite = mais(h0, 45)
   if (l.pendencias) {
     const xs: Omit<Aviso, 'id'>[] = []
-    for (const p of e.pendencias) if (!p.feita && !p.largada && p.data && p.hora && p.data <= limite && p.avisar !== -1) xs.push({ quando: em(p.data, p.hora, p.avisar), titulo: p.texto, texto: p.avisar ? `Às ${falaHora(p.hora)}` : 'É agora.', ir: 'hoje' })
+    for (const p of e.pendencias) if (!p.feita && !p.largada && p.data && p.hora && p.data <= limite && p.avisar !== -1) xs.push({ quando: em(p.data, p.hora, p.avisar), titulo: p.texto, texto: p.avisar ? `${p.avisar >= 1440 ? 'Amanhã, às' : 'Às'} ${falaHora(p.hora)}` : 'É agora.', ir: 'hoje' })
     for (const c of e.cuidados) if (c.marcado && c.marcado.data <= limite) xs.push({ quando: c.marcado.hora ? em(c.marcado.data, c.marcado.hora, 60) : em(c.marcado.data, '09:00'), titulo: c.nome, texto: c.marcado.hora ? `Hoje, às ${falaHora(c.marcado.hora)}` : 'É hoje.', ir: 'cuidados' })
     out.push(...xs.filter(x => x.quando > agora).sort((a, b) => +a.quando - +b.quando).slice(0, 60).map((x, i) => ({ ...x, id: 1001 + i })))
   }

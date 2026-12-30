@@ -156,3 +156,5 @@ summary > .lucide-chevron-down, .exe-topo > .lucide-chevron-down, .ver-mais > .l
 .apostila-indice, .apostila-ex { padding-left: 1.5em; display: grid; gap: 8px } .apostila-ex { gap: 18px } .capitulo { padding-top: 22px; border-top: 1px solid var(--linha) } @media print { .capitulo + .capitulo { break-before: page } .apostila-ex li { break-inside: avoid } }
 /* o toque responde na hora, antes de saber se vem o segundo */
 .luma-viva .luma-corpo { transition: scale .14s ease-out } .luma-viva:active .luma-corpo { scale: .88 }
+/* aviso por cima da janela aberta, no alto, para não tapar os botões do pé */
+.avisos[popover] { position: fixed; inset: calc(14px + env(safe-area-inset-top)) 0 auto; width: 100%; margin: 0; padding: 0; border: 0; background: none; overflow: visible; color: inherit }

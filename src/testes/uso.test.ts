@@ -1,10 +1,12 @@
-import { beforeEach, expect, test, vi } from 'vitest'
+import { beforeEach, describe, expect, test, vi } from 'vitest'
 
 vi.mock('../lib/idb', () => ({ guardar: async () => {}, pegar: async () => undefined }))
 import { casas, marcados } from '../lib/calendario'
 import { iso } from '../lib/datas'
 import { desfazer, esquecerPassos, estado, mudar, novo, refazer, trocarTudo } from '../lib/estado'
 import { entender } from '../lib/frase'
+import { largar, levar } from '../lib/pendencias'
+import type { Pendencia } from '../lib/tipos'
 
 const nome = (n: string) => mudar(e => { e.config.nome = n })
 beforeEach(async () => { vi.useFakeTimers(); vi.setSystemTime(new Date('2027-02-02T18:40:00')); await trocarTudo(novo()) })
@@ -30,4 +32,11 @@ test('a hora sozinha fica no dia escolhido, e o dia escrito na frase ganha dele'
   const h = new Date('2027-02-02T18:40:00')
   expect(entender('Buscar o livro 9h', h, '2027-02-18')).toMatchObject({ texto: 'Buscar o livro', data: '2027-02-18', hora: '09:00' })
   expect(entender('Buscar o livro sexta 9h', h, '2027-02-18').data).toBe('2027-02-05'); expect(entender('Regar toda terça', h, '2027-02-18').data).toBe('2027-02-23')
+})
+describe('o que repete não se perde', () => {
+  test('pular uma vez marca a próxima; sem repetição, sai da lista', () => {
+    const p: Pendencia = { id: 'a', texto: 'pagar', data: '2027-01-31', repete: { cada: 1, unidade: 'mes' } }; largar(p, '2027-02-02'); expect([p.data, p.largada]).toEqual(['2027-02-28', undefined]); largar(p, '2027-03-01'); expect(p.data).toBe('2027-03-31')
+    const q: Pendencia = { id: 'b', texto: 'ligar', data: '2027-01-31' }; largar(q, '2027-02-02'); expect(q.largada).toBe('2027-02-02')
+  })
+  test('reagendar não muda o dia combinado', () => { const p: Pendencia = { id: 'a', texto: 'pagar', data: '2027-01-31', repete: { cada: 1, unidade: 'mes' } }; levar(p, '2027-02-02'); expect([p.data, p.repete!.diaMes]).toEqual(['2027-02-02', 31]) })
 })

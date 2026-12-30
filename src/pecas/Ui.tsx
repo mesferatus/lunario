@@ -91,5 +91,8 @@ let aX = 0
 const deslizaFora = { onPointerDown: (x: PointerEvent) => { aX = x.clientX }, onPointerMove: (x: PointerEvent) => { if (aX) (x.currentTarget as HTMLElement).style.translate = `${x.clientX - aX}px` }, onPointerUp: (x: PointerEvent) => { const d = x.clientX - aX; aX = 0; (x.currentTarget as HTMLElement).style.translate = ''; if (Math.abs(d) > 70) { aviso = null; toca() } }, onPointerCancel: (x: PointerEvent) => { aX = 0; (x.currentTarget as HTMLElement).style.translate = '' } }
 export function Avisos() {
   const a = useSyncExternalStore(f => { fs.add(f); return () => { fs.delete(f) } }, () => aviso)
-  return <div className="avisos" role="status" aria-live="polite">{a && <div key={a.n} {...deslizaFora}><span>{a.texto}</span>{a.desfazer && <button type="button" onClick={() => { a.desfazer!(); aviso = null; toca() }}>Desfazer</button>}</div>}</div>
+  // com uma janela aberta, o aviso sobe para a camada dela: antes ficava escondido atrás
+  const r = useRef<HTMLDivElement>(null)
+  useEffect(() => { const x = r.current; if (!x?.showPopover) return; if (x.hasAttribute('popover')) { if (x.matches(':popover-open')) x.hidePopover(); x.removeAttribute('popover') } if (a && document.querySelector('dialog[open]')) { x.setAttribute('popover', 'manual'); x.showPopover() } }, [a])
+  return <div ref={r} className="avisos" role="status" aria-live="polite">{a && <div key={a.n} {...deslizaFora}><span>{a.texto}</span>{a.desfazer && <button type="button" onClick={() => { a.desfazer!(); aviso = null; toca() }}>Desfazer</button>}</div>}</div>
 }
