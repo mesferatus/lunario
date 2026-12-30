@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CARTOES, EXERCICIOS, type Cartao } from '../lib/conteudo'
 import { acharQuestao, nomeDaQuestao, useProvas } from '../lib/provas'
+import { usePalavras } from '../lib/temas'
 import { linha } from '../lib/texto'
 import { mudar, useEstado } from '../lib/estado'
 import { ESCADA, responder } from '../lib/revisao'
@@ -8,12 +9,12 @@ import { hoje } from '../lib/datas'
 import { vibrar } from '../lib/nativo'
 import { ir } from '../lib/rota'
 
-export function CartaoVirar({ frente, verso, aoResponder, rotulo }: { frente: string; verso: string; aoResponder: (lembrei: boolean) => void; rotulo?: string }) {
+export function CartaoVirar({ frente, verso, aoResponder, rotulo, exemplo }: { frente: string; verso: string; /** a palavra numa frase: na língua dela de um lado, traduzida do outro */ exemplo?: [string, string]; aoResponder: (lembrei: boolean) => void; rotulo?: string }) {
   const [virado, setV] = useState(false)
   return <div className="cartao-area">
     <button type="button" className={`cartao${virado ? ' virado' : ''}`} onClick={() => { setV(v => !v); vibrar(8) }} aria-label={virado ? 'Ver a pergunta' : 'Virar o cartão'}>
-      <span className="cartao-lado frente" aria-hidden={virado}><small>{rotulo ?? 'Pergunta'}</small><b>{linha(frente)}</b><i>toque para virar</i></span>
-      <span className="cartao-lado verso" aria-hidden={!virado}><small>Resposta</small><b>{linha(verso)}</b></span>
+      <span className="cartao-lado frente" aria-hidden={virado}><small>{rotulo ?? 'Pergunta'}</small><b>{linha(frente)}</b>{exemplo && <q>{linha(exemplo[0])}</q>}<i>toque para virar</i></span>
+      <span className="cartao-lado verso" aria-hidden={!virado}><small>Resposta</small><b>{linha(verso)}</b>{exemplo && <q>{linha(exemplo[1])}</q>}</span>
     </button>
     <div className="par" data-visivel={virado}><button type="button" className="botao-2" disabled={!virado} onClick={() => aoResponder(false)}>Não lembrei</button><button type="button" className="botao" disabled={!virado} onClick={() => aoResponder(true)}>Lembrei</button></div>
   </div>
@@ -30,11 +31,13 @@ export function Cartoes({ cartoes }: { cartoes: Cartao[] }) {
 
 /** a fila do dia: cartões e exercícios errados, misturados */
 export function Revisao({ ids, aoFim }: { ids: string[]; aoFim: () => void }) {
-  const [i, setI] = useState(0), id = ids[i], c = CARTOES.get(id), x = EXERCICIOS.get(id), daProva = id?.startsWith('prova:'), ps = useProvas(), q = daProva && ps ? acharQuestao(ps, id.slice(6)) : undefined
+  const [i, setI] = useState(0), id = ids[i], c = CARTOES.get(id), x = EXERCICIOS.get(id), daProva = id?.startsWith('prova:'), ps = useProvas(), palavras = usePalavras(), w = id?.startsWith('ing:') ? palavras?.find(y => y.id === id) : undefined, q = daProva && ps ? acharQuestao(ps, id.slice(6)) : undefined
   if (i >= ids.length) return <div className="fim-cartoes"><p>Pronto, a revisão de hoje acabou.</p><button type="button" className="botao" onClick={aoFim}>Fechar</button></div>
   if (daProva && !ps) return <p className="nota-p">Abrindo a questão…</p>
+  if (id.startsWith('ing:') && !palavras) return <p className="nota-p">Abrindo o cartão…</p>
   const o = c ?? x, prox = (l: boolean) => { mudar(e => responder(e, id, l, hoje())); setI(n => n + 1) }
   if (q) return <div><CartaoVirar key={id} rotulo={`${i + 1} de ${ids.length} · ${nomeDaQuestao(q)}`} frente={q.q.pede} verso={`${q.q.letra.toUpperCase()}. ${q.q.copiar.split('\n').join('; ')}`} aoResponder={prox} /><button type="button" className="texto-botao" onClick={() => { aoFim(); ir(`prova/${q.id}`) }}>Abrir a questão</button></div>
+  if (w) return <div><CartaoVirar key={id} rotulo={`${i + 1} de ${ids.length} · inglês`} frente={w.termo} verso={w.pt} exemplo={[w.frase, w.frasePt]} aoResponder={prox} /></div>
   if (!o) return <div className="fim-cartoes"><p>Este cartão saiu do conteúdo.</p><button type="button" className="botao" onClick={() => { mudar(e => { delete e.revisao[id] }); setI(n => n + 1) }}>Próximo</button></div>
   return <div><CartaoVirar key={id} rotulo={`${i + 1} de ${ids.length} · ${o.t.nome}`} frente={c ? c.c.f : x!.x.p} verso={c ? c.c.v : x!.x.r ?? 'Confira com a sua resolução no tópico.'} aoResponder={prox} />
     <button type="button" className="texto-botao" onClick={() => { aoFim(); ir(`topico/${o.t.id}`) }}>Abrir o tópico</button></div>

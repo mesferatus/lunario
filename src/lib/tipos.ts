@@ -8,7 +8,7 @@ export interface Pendencia { id: string; texto: string; data?: string; hora?: st
 export type Motivo = 'teoria' | 'conta' | 'leitura' | 'tempo'
 export interface Erro { id: string; questao: string; tema: string; motivo: Motivo; resolucao: string; foto?: string; criado: string; volta?: string; refeito?: string; origem?: string }
 export interface Serie { carga?: number; reps?: number; ok?: boolean; /** repetições que ainda sobravam */ sobra?: number }
-export interface Treino { id: string; letra: string; data: string; fim?: string; curto?: boolean; ex: Record<string, { nome: string; series: Serie[] }>; /** como o corpo ficou depois, de 0 a 3 */ sentiu?: { onde: string; quanto: number; nota?: string } }
+export interface Treino { id: string; letra: string; data: string; fim?: string; curto?: boolean; /** ajustado ao dia: tempo que tinha e como estava */ ajuste?: { min?: number; como?: 'cansada' | 'apoiada' }; ex: Record<string, { nome: string; series: Serie[] }>; /** como o corpo ficou depois, de 0 a 3 */ sentiu?: { onde: string; quanto: number; nota?: string } }
 export interface Peso { data: string; kg: number }
 export interface Medida { data: string; cintura?: number; quadril?: number; coxa?: number; foto?: string }
 export interface Prazo { id: string; nome: string; data: string; tipo: 'prova' | 'trabalho'; feito?: string; nota?: string; valor?: number; peso?: number }
@@ -27,6 +27,9 @@ export interface Periodo { ini: string; fim?: string }
 export interface DiaCiclo { fluxo?: number; sinais?: string[]; nota?: string }
 export interface Evento { id: string; nome: string; data: string; ini?: string; fim?: string; onde?: string }
 export interface Simulado { id: string; prova: string; data: string; min: number; comecou: string; fim?: string; /** letra marcada em cada questão */ marcou: string[]; gabarito: string[] }
+/** uma rodada de questões de um tema só */
+export interface PraticaAberta { id: string; nome: string; tema: string; qs: string[]; marcou: Record<string, string>; comecou: string; /** minutos combinados; sem isto, sem relógio */ min?: number }
+export interface Pratica { id: string; nome: string; tema: string; data: string; min: number; qs: string[]; marcou: Record<string, string>; certas: string[] }
 export interface ExercicioMeu { id: string; nome: string; desenho: string; series: number; min: number; max: number; unidade?: 's'; lado?: string; descanso: number; dica: string; alternativa: { nome: string; desenho: string } }
 
 /** uma sessão de cardio: dado de saúde, só sai do aparelho se a pessoa ligar */
@@ -92,6 +95,8 @@ export interface Estado {
   pontos: Record<string, number>
   simulados: Simulado[]
   simuladoAberto?: Simulado
+  praticas: Pratica[]
+  praticaAberta?: PraticaAberta
   /** semana nova de cada módulo do ITA, quando a data da prova muda o plano */
   planoIta: Record<string, string>
   /** fichas de treino mudadas pela pessoa: letra → exercícios na ordem */
