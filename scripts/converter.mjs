@@ -4,6 +4,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { gerar } from './apostilas.mjs'
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -132,4 +133,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const ts = partes.flatMap(p => p.modulos.flatMap(m => m.topicos))
   const n = f => ts.reduce((s, t) => s + f(t), 0)
   console.log(`módulos ${partes.reduce((s, p) => s + p.modulos.length, 0)} · tópicos ${ts.length} · vídeos ${n(t => t.videos.length)} + ${n(t => t.extras.length)} extras + ${n(t => t.aulas.length)} aulas · cartões ${n(t => t.cartoes.length)} · exercícios ${n(t => t.exercicios.length)}`)
+  gerar(raiz, partes)
 }
