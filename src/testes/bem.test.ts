@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import { NOVIDADES } from '../dados/novidades'
+import { TELAS } from '../pecas/Casca'
+import { novasDesde } from '../pecas/Novidades'
 import { achados, avisosDoBem, beber, dosesDo, horasDaAgua, litros, mesMais, proteina, serie, tomar } from '../lib/bem'
 import { mais } from '../lib/datas'
 import { achaPaginas, trechoDe } from '../lib/diario'
@@ -43,4 +46,8 @@ it('saúde e diário só saem do aparelho com a chave ligada', () => {
 it('relatório: conta só o mês e só até hoje', () => {
   const e = novo(); e.config.inicio = '2027-01-04'; e.checks = { 'topico:B1.1': '2027-02-01', 'topico:B1.2': '2027-01-30' }; e.tempo = [{ data: '2027-02-01', min: 50, area: 'ita' }, { data: '2027-01-31', min: 500, area: 'ita' }]; e.diario = { '2027-02-01': { sono: 4 }, '2027-02-02': { sono: 2 } }
   const r = resumoMes(e, '2027-02', H); expect(r.dias).toBe(2); expect(r.topicos).toEqual(['B1.1']); expect(r.ita).toBe(50); expect(r.saude.sono).toEqual({ m: 3, n: 2 }); expect(resumoMes(e, '2027-01', H).dias).toBe(31); expect(resumoMes(e, '2027-03', H).total).toBe(0)
+})
+it('novidades: só o que a pessoa não viu, e tudo leva a um lugar que existe', () => {
+  expect(novasDesde('0.13.0', '0.14.0').map(n => n.v)).toEqual(['0.14.0']); expect(novasDesde('0.14.0', '0.14.1')).toEqual([]); expect(novasDesde(undefined, '0.13.0').map(n => n.v)).toEqual(['0.13.0', '0.12.0'])
+  const telas = new Set([...Object.keys(TELAS), 'caderno', 'relatorio']); for (const n of NOVIDADES) for (const x of n.itens) if (x.ir) expect(telas.has(x.ir.split('/')[0]), x.ir).toBe(true)
 })

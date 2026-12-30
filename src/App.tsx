@@ -1,5 +1,5 @@
 import { Visita } from './pecas/Visita'
-import { Component, useEffect, useRef, useState, type CSSProperties, type ReactNode, type TouchEvent } from 'react'
+import { Component, Suspense, useEffect, useRef, useState, type CSSProperties, type ReactNode, type TouchEvent } from 'react'
 import { avisar, Avisos, Folha, MenuContexto } from './pecas/Ui'
 import { GavetaMais, Menu, NA_BARRA, telasNaOrdem, Topo, useTelas } from './pecas/Casca'
 import { Criando, Leque, type Criacao } from './pecas/Criar'
@@ -9,6 +9,7 @@ import { diaAberto } from './lib/calendario'
 import { useDaqui } from './lib/aparelho'
 import { Ar } from './pecas/Ceu'
 import { FaixaFoco, TelaFoco } from './pecas/Foco'
+import { Novidades } from './pecas/Novidades'
 import { FaixaVersao } from './pecas/Atualizacao'
 import { Luma } from './pecas/Luma'
 import { agendar } from './lib/avisos'
@@ -18,39 +19,43 @@ import { assinar, desfazer, estado, mudar, refazer, useEstado } from './lib/esta
 import { aoEntrar, atualizarWidget, nativo, vibrar, type Entrada } from './lib/nativo'
 import { diasDoWidget } from './lib/widget'
 import { ir, useRota, voltarNoAparelho } from './lib/rota'
+import { adiantar, tarde } from './lib/tarde'
 import { vestirIcone } from './lib/icone'
 import { useTema, vestir } from './lib/tema'
 import { manterJunto } from './lib/par'
 import { abriuBem, atualizarSozinho, pc } from './lib/versao'
 import { Hoje } from './telas/Hoje'
-import { Semana } from './telas/Semana'
-import { Ita } from './telas/Ita'
-import { Estudos } from './telas/Estudos'
-import { FaixaDescanso, Treino } from './telas/Treino'
-import { FaixaCardio } from './telas/Cardio'
-import { Topico } from './telas/Topico'
-import { TelaResumo } from './telas/Resumo'
-import { Caderno } from './telas/Caderno'
-import { Pratica } from './telas/Pratica'
+import { FaixaDescanso } from './pecas/Descanso'
+import { FaixaCardio } from './pecas/FaixaCardio'
 import { FaixaVoz } from './pecas/Voz'
-import { Prova } from './telas/Prova'
-import { Apostila } from './telas/Apostila'
-import { Faculdade } from './telas/Faculdade'
-import { Cuidados } from './telas/Cuidados'
-import { Espirito } from './telas/Espirito'
-import { Metas } from './telas/Metas'
-import { Diario } from './telas/Diario'
-import { Relatorio } from './telas/Relatorio'
-import { Listas } from './telas/Listas'
-import { MeuCeu } from './telas/MeuCeu'
-import { Ajustes } from './telas/Ajustes'
-import { Ciclo } from './telas/Ciclo'
 import { atualizarAgenda } from './lib/fonteAgenda'
 import { esconder } from './lib/nativo'
 import { Tranca, useTrancado } from './pecas/Tranca'
 import { useTrava } from './lib/trava'
-import { BoasVindas } from './telas/BoasVindas'
 import { Busca } from './telas/Busca'
+import { BoasVindas } from './telas/BoasVindas'
+
+// só o Início e a busca vêm junto com o app; as outras telas chegam logo depois, enquanto a pessoa olha a primeira
+const Semana = tarde(() => import('./telas/Semana').then(m => m.Semana))
+const Ita = tarde(() => import('./telas/Ita').then(m => m.Ita))
+const Estudos = tarde(() => import('./telas/Estudos').then(m => m.Estudos))
+const Treino = tarde(() => import('./telas/Treino').then(m => m.Treino))
+const Topico = tarde(() => import('./telas/Topico').then(m => m.Topico))
+const TelaResumo = tarde(() => import('./telas/Resumo').then(m => m.TelaResumo))
+const Caderno = tarde(() => import('./telas/Caderno').then(m => m.Caderno))
+const Pratica = tarde(() => import('./telas/Pratica').then(m => m.Pratica))
+const Prova = tarde(() => import('./telas/Prova').then(m => m.Prova))
+const Apostila = tarde(() => import('./telas/Apostila').then(m => m.Apostila))
+const Faculdade = tarde(() => import('./telas/Faculdade').then(m => m.Faculdade))
+const Cuidados = tarde(() => import('./telas/Cuidados').then(m => m.Cuidados))
+const Espirito = tarde(() => import('./telas/Espirito').then(m => m.Espirito))
+const Metas = tarde(() => import('./telas/Metas').then(m => m.Metas))
+const Diario = tarde(() => import('./telas/Diario').then(m => m.Diario))
+const Relatorio = tarde(() => import('./telas/Relatorio').then(m => m.Relatorio))
+const Listas = tarde(() => import('./telas/Listas').then(m => m.Listas))
+const MeuCeu = tarde(() => import('./telas/MeuCeu').then(m => m.MeuCeu))
+const Ajustes = tarde(() => import('./telas/Ajustes').then(m => m.Ajustes))
+const Ciclo = tarde(() => import('./telas/Ciclo').then(m => m.Ciclo))
 
 /** o + e a tecla N criam o que faz sentido na tela aberta */
 const criarAqui = (tela: string): Criacao => tela === 'faculdade' ? { o: 'prazo' } : tela === 'metas' ? { o: 'data' } : tela === 'semana' ? { o: 'pendencia', data: diaAberto.v } : { o: 'pendencia' }
@@ -90,6 +95,7 @@ export function App() {
   useEffect(() => { const f = () => setTeclas(true); addEventListener('lunario:atalhos', f); return () => removeEventListener('lunario:atalhos', f) }, [])
   useEffect(() => pronto ? manterJunto() : undefined, [pronto])
   useEffect(() => { pc?.aoIr?.(ir) }, [])
+  useEffect(() => adiantar(), [])
   useEffect(() => { void abriuBem(); return atualizarSozinho() }, [])
   useEffect(() => {
     if (!pronto) return
@@ -131,8 +137,8 @@ export function App() {
   return <div className={`app${e.config.menuCurto ? ' curto' : ''}`} style={{ '--menu': `${larguraMenu}px` } as CSSProperties}>{e.config.ar === 'tudo' && <Ar tipo={t.ar} fundo />}
     <a className="pular" href="#conteudo" onClick={x => { x.preventDefault(); document.getElementById('conteudo')?.focus() }}>Pular para o conteúdo</a>
     <Topo mais={mais} aoMais={() => setMais(true)} />
-    <main id="conteudo" tabIndex={-1} className={`tela tela-${tela}`} onTouchStart={pousa} onTouchEnd={solta}><div key={tela} className="passa" data-lado={lado}><Segura>{conteudo}</Segura></div></main>
-    <div className="pe"><Avisos /><FaixaVersao /><FaixaDescanso /><FaixaCardio aqui={tela === 'treino' && resto[0] === 'cardio'} /><FaixaFoco /><FaixaVoz /></div>
+    <main id="conteudo" tabIndex={-1} className={`tela tela-${tela}`} onTouchStart={pousa} onTouchEnd={solta}><div key={tela} className="passa" data-lado={lado}><Segura><Suspense fallback={<p className="so-leitor">Abrindo…</p>}>{conteudo}</Suspense></Segura></div></main>
+    <div className="pe"><Avisos /><FaixaVersao /><Novidades /><FaixaDescanso /><FaixaCardio aqui={tela === 'treino' && resto[0] === 'cardio'} /><FaixaFoco /><FaixaVoz /></div>
     <Menu parte={parte} tela={tela} curto={!!e.config.menuCurto} aoEncurtar={() => mudar(x => { x.config.menuCurto = !x.config.menuCurto })} aoBuscar={() => setBusca(true)} aoCriar={x => x ? setLeque(true) : setCriacao(criarAqui(tela))} />
     {mais && <GavetaMais fechar={() => setMais(false)} buscar={() => setBusca(true)} />}
     {leque && <Leque fechar={() => setLeque(false)} criar={setCriacao} />}

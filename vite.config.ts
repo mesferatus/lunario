@@ -16,6 +16,11 @@ export default defineConfig({
   define: { __VERSAO__: JSON.stringify(process.env.VERSAO_TESTE ?? pacote.version) },
   base: process.env.PAGES_BASE ?? '/',
   plugins: [react(), paraOffline()],
-  build: { chunkSizeWarningLimit: 900 },
+  json: { stringify: true },
+  build: {
+    chunkSizeWarningLimit: 600,
+    // o que quase não muda fica em arquivos próprios: a atualização só baixa o que mudou
+    rollupOptions: { output: { manualChunks: id => /node_modules\/(react|react-dom|scheduler|immer)\//.test(id) ? 'base' : /estudos\/(indice|titulos|apostilas)\.json/.test(id) ? 'indice' : undefined } },
+  },
   test: { include: ['src/testes/**/*.test.ts?(x)'] },
 })

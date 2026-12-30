@@ -1,11 +1,12 @@
 import { lumaVem } from '../pecas/Visita'
 import { Protegido } from '../pecas/Tranca'
-import { ChevronDown, Pencil, Repeat2, Square, Timer, TrendingUp } from 'lucide-react'
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { ChevronDown, Pencil, Repeat2, Timer, TrendingUp } from 'lucide-react'
+import { useRef, useState } from 'react'
 import { Abas, avisar, Barra, Campo, CampoNumero, Folha, Marca, mostra, Poucos, Secao, Titulo, Vazio } from '../pecas/Ui'
 import { Anotar } from '../pecas/Anotar'
 import { BotaoFoto, Foto } from '../pecas/Fotos'
 import { Barras, Linha } from '../pecas/Grafico'
+import { descansar } from '../pecas/Descanso'
 import { Contagem } from '../pecas/Contagem'
 import { EditarFicha } from '../pecas/EditarFicha'
 import { Boneco } from '../pecas/Boneco'
@@ -17,7 +18,6 @@ import { curta, extenso, hoje, mais, segunda } from '../lib/datas'
 import { estado, mudar, novoId, useEstado } from '../lib/estado'
 import { tocar } from '../lib/som'
 import { apagarFoto, useFoto } from '../lib/fotos'
-import { avisarFim } from '../lib/avisos'
 import type { Serie } from '../lib/tipos'
 import { vibrar } from '../lib/nativo'
 import { trocar } from '../lib/rota'
@@ -27,16 +27,6 @@ import { Alongar } from './Alongar'
 import { diaDe, treinoLiberado, vezesEm } from '../lib/rotina'
 import { ajustar, minutosDe, montarAjustado, type Ajuste, deveSubir, ehLeve, faixaMeta, fichasDe, gluteoPorSemana, historico, marcos, montar, proximaLetra, todasFichas, progressoEscondido, rapidoDemais, semanaDeTreino, tendencia, ultimaVez } from '../lib/treino'
 
-// ---------- descanso ----------
-let fim = 0; const fs = new Set<() => void>()
-export const descansar = (s: number) => { fim = s ? Date.now() + s * 1000 : 0; void avisarFim('descanso', fim).catch(() => { /* sem permissão: fica só a faixa */ }); fs.forEach(f => f()) }
-export function FaixaDescanso() {
-  const ate = useSyncExternalStore(f => { fs.add(f); return () => { fs.delete(f) } }, () => fim), [, bate] = useState(0)
-  useEffect(() => { if (!ate) return; const t = setInterval(() => { bate(n => n + 1); if (Date.now() >= ate) { vibrar([250, 120, 250]); descansar(0); avisar('Descanso terminado. Próxima série!') } }, 250); return () => clearInterval(t) }, [ate])
-  if (!ate) return null
-  const s = Math.max(0, Math.ceil((ate - Date.now()) / 1000))
-  return <div className="faixa-foco faixa-tempo"><span><b>{Math.floor(s / 60)}:{String(s % 60).padStart(2, '0')}</b> de descanso</span><button type="button" className="texto-botao" onClick={() => descansar(s + 30)}>+30 s</button><button type="button" className="icone" aria-label="Parar o descanso" onClick={() => descansar(0)}><Square size={18} /></button></div>
-}
 const faixa = (x: Exercicio) => `${x.min === x.max ? x.min : `${x.min} a ${x.max}`}${x.unidade === 's' ? ' s' : ''}${x.lado ? ` ${x.lado}` : ''}`
 const tempo = (s: number) => s >= 120 ? `${s / 60} min` : `${s} s`
 

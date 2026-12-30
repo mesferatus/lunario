@@ -207,7 +207,7 @@ test('treino por tema: responder, corrigir, caderno de erros e mapa', async ({ p
   await recarregar(page); await expect(page.getByRole('button', { name: 'Questão 1, respondida' })).toBeVisible()
   await page.getByRole('button', { name: 'Questão 5', exact: true }).click(); await page.getByRole('button', { name: 'Corrigir' }).click(); const d = page.getByRole('dialog'); await expect(d.getByText(/Faltam 4 questões/)).toBeVisible(); await d.getByRole('button', { name: 'Corrigir', exact: true }).click()
   await expect(page.getByRole('heading', { name: /de 5 certas/ })).toBeVisible(); await expect(page.locator('.questao-linha')).toHaveCount(5); await page.locator('.questao-linha').first().click(); await expect(page.getByText('Entender')).toBeVisible()
-  await page.goto('/#/ita/erros'); expect(await page.getByRole('checkbox', { name: /^Refeito: Prova/ }).count()).toBeGreaterThanOrEqual(4)
+  await page.goto('/#/ita/erros'); await expect.poll(() => page.getByRole('checkbox', { name: /^Refeito: Prova/ }).count()).toBeGreaterThanOrEqual(4)
   await page.goto('/#/ita/mapa'); await expect(page.getByRole('heading', { name: 'Treinos feitos' })).toBeVisible()
 })
 test('inglês: a palavra respondida entra na revisão', async ({ page }) => {
@@ -308,4 +308,10 @@ test('diário: escrever guarda sozinho, mudar de dia e buscar', async ({ page })
 })
 test('relatório do mês: saúde só entra quando a pessoa liga', async ({ page }) => {
   await abrir(page, 'relatorio'); await expect(page.getByRole('heading', { level: 1 })).toHaveText('Relatório de fevereiro de 2027'); await expect(page.getByRole('heading', { name: 'Saúde' })).toHaveCount(0); await page.getByLabel(/Incluir saúde/).first().click(); await expect(page.getByRole('heading', { name: 'Saúde' })).toBeVisible();
+})
+test('novidades: aparecem uma vez depois de atualizar, levam até a tela e dá para rever', async ({ page }) => {
+  await abrir(page); await expect(page.getByText('com novidades')).toHaveCount(0)
+  await page.waitForTimeout(450); await page.evaluate(() => localStorage.setItem('lunario:aparelho', JSON.stringify({ viu: '0.13.0' }))); await page.reload(); await page.getByRole('button', { name: 'Ver', exact: true }).click()
+  const d = page.getByRole('dialog', { name: 'O que mudou' }); await d.getByRole('button', { name: 'Próxima' }).click(); await d.getByRole('button', { name: 'Próxima' }).click(); await d.getByRole('button', { name: 'Ver a água' }).click(); await expect(page.locator('.agua')).toBeVisible()
+  await page.reload(); await expect(page.locator('.agua')).toBeVisible(); await expect(page.getByText('com novidades')).toHaveCount(0); await page.goto('/#/ajustes/versao'); await page.getByRole('button', { name: 'O que mudou' }).click(); await expect(d).toBeVisible()
 })

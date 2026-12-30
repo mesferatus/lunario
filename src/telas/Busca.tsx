@@ -9,7 +9,7 @@ import { falaRepete } from '../lib/pendencias'
 import { ir } from '../lib/rota'
 import { TELAS } from '../pecas/Casca'
 import type { Criacao } from '../pecas/Criar'
-import { SECOES } from './Ajustes'
+import { SECOES } from '../dados/secoes'
 
 const limpo = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 const LUGARES: [string, string][] = [...Object.entries(TELAS).map(([k, t]) => [k, t.n] as [string, string]), ['ita', 'ITA'], ['ita/apostilas', 'Apostilas do ITA'], ['ita/mapa', 'Mapa da prova do ITA'], ['ita/ingles', 'Inglês em cartões'], ['caderno', 'Meus grifos'], ['caderno/duvidas', 'Dúvidas para o professor'], ['caderno/cartoes', 'Meus cartões'], ['ita/leituras', 'Leituras do setor aeroespacial'], ['ita/provas', 'Provas antigas'], ['ita/erros', 'Caderno de erros'], ['ita/formulas', 'Folha de fórmulas'], ['ita/tese', 'Minha tese'], ['treino/cardio', 'Cardio'], ['treino/alongar', 'Alongamentos guiados'], ['treino/cargas', 'Cargas e recordes'], ['treino/corpo', 'Corpo, peso e medidas'], ['cuidados/bem', 'Água, remédios e refeições'], ['cuidados/casa', 'Cuidados com a casa'], ['cuidados/graficos', 'Gráficos de sono, humor e treino'], ['relatorio', 'Relatório do mês em PDF'], ['faculdade', 'Faculdade'], ['semana/semana', 'Semana'], ['semana/lista', 'Lista de datas'], ...SECOES.map(x => [`ajustes/${x.id}`, `Ajustes: ${x.nome}`] as [string, string])]
