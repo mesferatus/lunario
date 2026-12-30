@@ -32,15 +32,15 @@ function Um({ x: ini, novo, aoGuardar, aoFechar }: { x: Exercicio; novo: boolean
     <button type="button" className="botao cheio" onClick={ok}>Guardar</button></Folha>
 }
 export function EditarFicha({ letra, aoFechar }: { letra: string; aoFechar: () => void }) {
-  const e = useEstado(), xs = todasFichas(e).find(f => f.letra === letra)!.ex, [ed, setEd] = useState<Exercicio | null>(null), minha = !!e.minhasFichas[letra], [lista, setLista] = useState(false)
+  const e = useEstado(), xs = todasFichas(e).find(f => f.letra === letra)!.ex, doPlano = e.planoMeu.some(p => p.id === letra), [ed, setEd] = useState<Exercicio | null>(null), minha = !!e.minhasFichas[letra], [lista, setLista] = useState(false)
   const por = (ys: Exercicio[]) => mudar(x => { x.minhasFichas[letra] = ys })
   const move = (i: number, d: number) => { const ys = [...xs]; [ys[i], ys[i + d]] = [ys[i + d], ys[i]]; por(ys) }
   if (ed) return <Um x={ed} novo={!xs.some(x => x.id === ed.id)} aoFechar={() => setEd(null)} aoGuardar={x => { por(xs.some(y => y.id === x.id) ? xs.map(y => y.id === x.id ? x : y) : [...xs, x]); setEd(null) }} />
   if (lista) return <EscolherExercicio tem={xs.map(x => x.nome)} aoFechar={() => setLista(false)} doZero={() => { setLista(false); setEd(vazio()) }} aoEscolher={o => { setLista(false); setEd(daLista(o)) }} />
-  return <Folha titulo={`Ficha ${letra}`} aoFechar={aoFechar}><ol className="ficha-ed">{xs.map((x, i) => <li key={x.id}><span className="item-texto">{x.nome}<small>{x.series} × {x.min === x.max ? x.min : `${x.min} a ${x.max}`}{x.unidade ?? ''}</small></span>
+  return <Folha titulo={`Ficha ${letra}`} aoFechar={aoFechar}>{!xs.length && <p className="nota-p">Escolha o primeiro exercício. Os mais pesados costumam vir antes.</p>}<ol className="ficha-ed">{xs.map((x, i) => <li key={x.id}><span className="item-texto">{x.nome}<small>{x.series} × {x.min === x.max ? x.min : `${x.min} a ${x.max}`}{x.unidade ?? ''}</small></span>
     <button type="button" className="icone" aria-label={`Subir ${x.nome}`} disabled={!i} onClick={() => move(i, -1)}><ArrowUp size={18} /></button><button type="button" className="icone" aria-label={`Descer ${x.nome}`} disabled={i === xs.length - 1} onClick={() => move(i, 1)}><ArrowDown size={18} /></button>
     <button type="button" className="icone" aria-label={`Mudar ${x.nome}`} onClick={() => setEd(x)}><Pencil size={17} /></button><button type="button" className="icone" aria-label={`Tirar ${x.nome}`} disabled={xs.length === 1} onClick={() => { const antes = xs; por(xs.filter(y => y.id !== x.id)); avisar(`${x.nome} saiu da ficha. As cargas antigas continuam guardadas.`, () => por(antes)) }}><Trash2 size={17} /></button></li>)}</ol>
     <button type="button" className="botao-2 cheio" onClick={() => setLista(true)}><Plus size={18} />Novo exercício</button>
-    {minha && <button type="button" className="texto-botao" onClick={() => { const antes = xs; mudar(x => { delete x.minhasFichas[letra] }); avisar('Ficha original de volta.', () => por(antes)) }}>Voltar à ficha original</button>}
+    {minha && !doPlano && <button type="button" className="texto-botao" onClick={() => { const antes = xs; mudar(x => { delete x.minhasFichas[letra] }); avisar('Ficha original de volta.', () => por(antes)) }}>Voltar à ficha original</button>}
     <button type="button" className="botao cheio" onClick={aoFechar}>Pronto</button></Folha>
 }

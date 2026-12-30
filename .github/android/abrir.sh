@@ -27,7 +27,14 @@ abrir() {
   # terceira chance: sair e voltar, que recria a tela sem matar o processo
   sair_e_voltar "${1:-10}"
 }
-conferir() { timeout 90 node .github/android/conferir.mjs "$@" || { echo "FALHOU: $*"; quem; R=1; }; }
+# a mesma queda pode vir no meio da conferência: só quando o Android escreveu que foi ela, abre e confere mais uma vez
+conferir() {
+  local antes; antes=$(adb shell pidof $P | tr -d '\r'); timeout 90 node .github/android/conferir.mjs "$@" && return
+  if [ -n "$antes" ] && adb logcat -d | grep "Killing $antes:$P" | grep -q "depends on provider com.google.android.gms/"; then
+    echo "AVISO: o Android fechou o app no meio de '$1', junto com os serviços do Google; conferindo de novo"; abrir; timeout 90 node .github/android/conferir.mjs "$@" && return
+  fi
+  echo "FALHOU: $*"; quem; R=1
+}
 servir() { [ -n "${S:-}" ] && kill "$S"; (cd "teste/$1" && exec python3 -m http.server 8123 >/dev/null 2>&1) & S=$!; sleep 1; }
 adb install -r teste/app-debug.apk || exit 1
 adb logcat -c

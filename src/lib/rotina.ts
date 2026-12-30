@@ -3,16 +3,22 @@ import { fixosDe, TRABALHO } from '../dados/rotina'
 import { diaSemana, mais, minutos, segunda } from './datas'
 import { folgaEm } from './feriados'
 
-export type Noite = 'aula' | 'treino-estudo' | 'estudo' | 'treino-folga'
+export type Noite = 'aula' | 'treino-estudo' | 'estudo' | 'treino-folga' | 'folga'
 const UTEIS = [1, 2, 3, 4]
 
 const combina = <T,>(xs: T[], n: number): T[][] => n === 0 ? [[]] : xs.flatMap((x, i) => combina(xs.slice(i + 1), n - 1).map(r => [x, ...r]))
 const distancia = (a: number, b: number) => Math.min(Math.abs(a - b), 7 - Math.abs(a - b))
 
 /** Que tipo de noite é cada dia de segunda a sexta, a partir das noites de aula. */
-export function tiposDeNoite(aulas: number[], vezes: 3 | 4 = 3): Record<number, Noite> {
-  const r = tresTreinos(aulas); if (vezes < 4) return r
-  // o quarto treino entra na noite de estudo mais longe dos outros; o ITA continua nela, mais curto
+export function tiposDeNoite(aulas: number[], vezes = 3): Record<number, Noite> {
+  let r = tresTreinos(aulas)
+  // com menos de três, sai primeiro o treino mais perto do sábado, que sempre fica
+  for (let n = 3; n > vezes; n--) { const d = Object.keys(r).map(Number).filter(x => r[x].startsWith('treino')).sort((a, b) => distancia(a, 6) - distancia(b, 6) || b - a)[0]; if (d) r = { ...r, [d]: r[d] === 'treino-folga' ? 'folga' : 'estudo' } }
+  for (let n = 3; n < vezes; n++) r = maisUm(r)
+  return r
+}
+/** mais um treino entra na noite de estudo mais longe dos outros; o ITA continua nela, mais curto */
+function maisUm(r: Record<number, Noite>): Record<number, Noite> {
   const ja = [6, ...Object.keys(r).map(Number).filter(d => r[d].startsWith('treino'))], perto = (d: number) => Math.min(...ja.map(j => distancia(d, j))), d = UTEIS.filter(x => r[x] === 'estudo').sort((a, b) => perto(b) - perto(a) || a - b)[0]
   return d ? { ...r, [d]: 'treino-estudo' } : r
 }
@@ -43,11 +49,12 @@ const NOITES: Record<Noite, (d: number) => Bloco[]> = {
   'aula': d => [bloco(d, 'aula', '19:00', '22:40', 'Aula da faculdade', 'aula', { marca: true })],
   'treino-estudo': d => [bloco(d, 'treino', '18:30', '19:45', 'Treino', 'treino', M), bloco(d, 'ita', '20:30', '21:45', 'ITA', 'ita', M)],
   'estudo': d => [bloco(d, 'ita', '19:00', '20:30', 'ITA', 'ita', M), bloco(d, 'facul', '20:45', '21:30', 'Trabalhos da faculdade', 'facul', M)],
+  'folga': d => [bloco(d, 'folga', '19:00', '22:00', 'Noite livre', 'livre')],
   'treino-folga': d => [bloco(d, 'treino', '18:30', '19:45', 'Treino', 'treino', M), bloco(d, 'folga', '19:45', '22:00', 'Noite livre', 'livre')],
 }
 
 /** A semana inteira como a regra monta, antes das mudanças feitas à mão. */
-export function semanaPadrao(aulas: number[], horas = { acordar: '06:00', skincare: '22:00', dormir: '22:30' }, trabalho = TRABALHO, vezes: 3 | 4 = 3): Bloco[] {
+export function semanaPadrao(aulas: number[], horas = { acordar: '06:00', skincare: '22:00', dormir: '22:30' }, trabalho = TRABALHO, vezes = 3): Bloco[] {
   const tipos = tiposDeNoite(aulas, vezes), out: Bloco[] = []
   for (const d of [1, 2, 3, 4, 5]) {
     for (const f of fixosDe(trabalho)) out.push(bloco(d, f.slug, f.slug === 'manha' ? horas.acordar : f.ini, f.fim, f.nome, f.slug === 'almoco' ? 'pausa' : 'fixo'))
@@ -59,6 +66,8 @@ export function semanaPadrao(aulas: number[], horas = { acordar: '06:00', skinca
     bloco(6, 'ita', '09:00', '12:00', 'ITA: provas antigas', 'ita', M),
     bloco(6, 'treino', '15:00', '16:15', 'Treino', 'treino', M),
     bloco(6, 'cuidar', '16:30', '18:00', 'Autocuidado', 'cuidado', M),
+    // só cabe no domingo o que não coube nas noites e no sábado
+    ...(vezes > 1 + Object.values(tipos).filter(t => t.startsWith('treino')).length ? [bloco(0, 'treino', '08:30', '09:45', 'Treino', 'treino', M)] : []),
     bloco(0, 'ita', '10:00', '11:00', 'ITA: refazer erros', 'ita', M),
     bloco(0, 'estudos', '11:15', '12:45', 'Estudos', 'estudos', M),
     bloco(0, 'casa', '14:00', '17:00', 'Casa e descanso', 'casa', M),
@@ -96,14 +105,14 @@ export function aplicarTrocas(blocos: Bloco[], trocas: Record<string, Troca>): B
 
 export const noitesDe = (e: Pick<Estado, 'config' | 'noitesDaSemana'>, data: string) => e.noitesDaSemana[segunda(data)] ?? (e.config.ferias ? [] : e.config.noites)
 /** quantos treinos a semana tinha neste dia */
-export const vezesEm = (e: Pick<Estado, 'escala'>, data: string): 3 | 4 => e.escala.vezes === 4 && data >= (e.escala.desde ?? '') ? 4 : 3
+export const vezesEm = (e: Pick<Estado, 'escala'>, data: string): number => data >= (e.escala.desde ?? '') ? e.escala.vezes : e.escala.era ?? 3
 export const treinoLiberado = (e: Pick<Estado, 'prontoTreino' | 'config'>, data: string) => !!(e.prontoTreino.roupa && e.prontoTreino.academia) && data >= mais(segunda(e.config.inicio), 7)
 
 /** Todos os blocos da semana que contém a data. */
 export function semanaDe(e: Estado, data: string): Bloco[] {
   const seg = segunda(data)
-  const padrao = (v: 3 | 4) => semanaPadrao(noitesDe(e, data), e.config.horas, e.config.trabalho, v), quatro = vezesEm(e, mais(seg, 6)) === 4, com3 = padrao(3)
-  let bs = (quatro ? [...padrao(4).filter(b => vezesEm(e, dataDoDia(seg, b.dia)) === 4), ...com3.filter(b => vezesEm(e, dataDoDia(seg, b.dia)) === 3)] : com3).filter(b => b.tipo !== 'fixo' && !b.id.endsWith(':almoco') || !folgaEm(e, dataDoDia(seg, b.dia)))
+  const padrao = (v: number) => semanaPadrao(noitesDe(e, data), e.config.horas, e.config.trabalho, v), v0 = vezesEm(e, seg), v1 = vezesEm(e, mais(seg, 6))
+  let bs = (v0 === v1 ? padrao(v0) : [...new Set([v0, v1])].flatMap(v => padrao(v).filter(b => vezesEm(e, dataDoDia(seg, b.dia)) === v))).filter(b => b.tipo !== 'fixo' && !b.id.endsWith(':almoco') || !folgaEm(e, dataDoDia(seg, b.dia)))
   bs = aplicarTrocas(bs, { ...e.trocas.sempre, ...e.trocas.semanas[seg] })
   return bs.map(b => b.tipo === 'treino' && !treinoLiberado(e, dataDoDia(seg, b.dia)) ? { ...b, tipo: 'leve' as const, nome: 'Movimento leve ou descanso' } : b)
     .sort((a, b) => minutos(a.ini) - minutos(b.ini))
@@ -120,7 +129,7 @@ export function diaDe(e: Estado, data: string): Bloco[] {
   return e.dias[data]?.corrido ? bs.filter(b => !b.solto) : bs
 }
 
-export const NOME_NOITE: Record<Noite, string> = { 'aula': 'Noite de aula', 'treino-estudo': 'Treino e estudo', 'estudo': 'Noite de estudo', 'treino-folga': 'Treino e folga' }
+export const NOME_NOITE: Record<Noite, string> = { 'aula': 'Noite de aula', 'treino-estudo': 'Treino e estudo', 'estudo': 'Noite de estudo', 'treino-folga': 'Treino e folga', 'folga': 'Noite livre' }
 export function tipoDoDia(e: Estado, data: string) {
   if (data < e.config.inicio) return 'Antes do começo'
   if (e.dias[data]?.corrido) return 'Dia corrido'

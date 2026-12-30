@@ -4,12 +4,13 @@ import { comoFazer, opcaoDe, opcoesPara, OPCOES } from '../dados/opcoes'
 import { FICHAS, FICHAS4, type Exercicio, type Ficha } from '../dados/treino'
 import { entre, mais, segunda } from './datas'
 
-type ComFichas = Pick<Estado, 'minhasFichas'> & Partial<Pick<Estado, 'escala'>>
+type ComFichas = Pick<Estado, 'minhasFichas'> & Partial<Pick<Estado, 'escala' | 'planoMeu'>>
 const comoDeixou = (fs: Ficha[], e: ComFichas) => fs.map(f => e.minhasFichas[f.letra] ? { ...f, ex: e.minhasFichas[f.letra] } : f)
+const doPlano = (e: ComFichas): Ficha[] => (e.planoMeu ?? []).map(p => ({ letra: p.id, nome: p.nome, ex: e.minhasFichas[p.id] ?? [] }))
 /** as fichas da escala em uso, como a pessoa deixou */
-export const fichasDe = (e: ComFichas): Ficha[] => comoDeixou(e.escala?.vezes === 4 ? FICHAS4 : FICHAS, e)
-/** as das duas escalas: o histórico e um treino aberto continuam valendo depois de trocar */
-export const todasFichas = (e: ComFichas): Ficha[] => comoDeixou([...FICHAS, ...FICHAS4], e)
+export const fichasDe = (e: ComFichas): Ficha[] => e.escala?.minha && e.planoMeu?.length ? doPlano(e) : comoDeixou(e.escala?.vezes === 4 ? FICHAS4 : FICHAS, e)
+/** as de todas as escalas: o histórico e um treino aberto continuam valendo depois de trocar */
+export const todasFichas = (e: ComFichas): Ficha[] => [...comoDeixou([...FICHAS, ...FICHAS4], e), ...doPlano(e)]
 /** segue a ordem a partir do último feito desta escala; o leve e os da outra escala não contam */
 export const proximaLetra = (ts: Treino[], letras = 'ABC') => {
   const u = ts.filter(t => t.fim && letras.includes(t.letra)).at(-1)
@@ -65,7 +66,7 @@ export function deveSubir(x: Exercicio, series: Serie[] | undefined) {
   return series.every(s => (s.reps ?? 0) >= x.max) || series.every(s => (s.reps ?? 0) >= x.min && (s.sobra ?? 0) >= 4)
 }
 /** séries feitas de glúteo em cada uma das últimas semanas, da mais antiga para a atual */
-export function gluteoPorSemana(e: Pick<Estado, 'treinos' | 'treinoAberto' | 'minhasFichas'>, hoje: string, semanas = 6) {
+export function gluteoPorSemana(e: Pick<Estado, 'treinos' | 'treinoAberto' | 'minhasFichas'> & ComFichas, hoje: string, semanas = 6) {
   const desenho = new Map<string, string>(OPCOES.map(o => [o.nome, o.desenho]))
   for (const f of [...FICHAS, ...todasFichas(e)]) for (const x of f.ex) { desenho.set(x.nome, x.desenho); desenho.set(x.alternativa.nome, x.alternativa.desenho) }
   const conta = (seg: string) => [...e.treinos.filter(t => t.fim), ...(e.treinoAberto ? [e.treinoAberto] : [])].filter(t => segunda(t.data) === seg).flatMap(t => Object.values(t.ex)).filter(x => MOVIMENTOS[desenho.get(x.nome) ?? '']?.forte.some(m => m === 'gluteo' || m === 'medio')).reduce((n, x) => n + x.series.filter(s => s.ok).length, 0)

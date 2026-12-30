@@ -8,8 +8,11 @@ import { telaAcesa, vibrar } from '../lib/nativo'
 import { ir } from '../lib/rota'
 import { diaDe } from '../lib/rotina'
 import { tocar } from '../lib/som'
+import type { SessaoCardio } from '../lib/plano'
 import type { Cardio as Sessao, CardioAberto } from '../lib/tipos'
 import { Barras, Linha } from '../pecas/Grafico'
+import { AR_LIVRE, Percurso } from '../pecas/Percurso'
+import { CartaoPlano } from '../pecas/PlanoCardio'
 import { Abas, avisar, Barra, Campo, CampoNumero, Folha, mostra, Poucos, Secao } from '../pecas/Ui'
 
 const media = (xs: number[]) => Math.round(xs.reduce((a, b) => a + b, 0) / xs.length)
@@ -37,20 +40,21 @@ function Pulso({ aoGuardar, aoFechar }: { aoGuardar: (bpm: number) => void; aoFe
 }
 
 function Correndo({ c }: { c: CardioAberto }) {
-  const s = useSegundos(c), meta = c.meta ? c.meta * 60 : 0, bateu = meta > 0 && s >= meta, r = c.ritmo && !bateu ? parteDoRitmo(c.ritmo, s) : undefined, [pulso, setP] = useState(false), [fim, setF] = useState(false), t = tipoDe(c.tipo), ja = useRef(bateu), fase = useRef(r?.forte)
+  const plano = useEstado().planoCardio, correr = !!c.plano && plano?.id === c.plano && plano.obj === 'correr', s = useSegundos(c), meta = c.meta ? c.meta * 60 : 0, bateu = meta > 0 && s >= meta, r = c.ritmo && !bateu ? parteDoRitmo(c.ritmo, s) : undefined, [pulso, setP] = useState(false), [fim, setF] = useState(false), t = tipoDe(c.tipo), ja = useRef(bateu), fase = useRef(r?.forte)
   useEffect(() => { telaAcesa(true, 'cardio'); return () => telaAcesa(false, 'cardio') }, [])
   useEffect(() => { if (bateu && !ja.current) { ja.current = true; vibrar([250, 120, 250]); tocar('festa'); avisar('Meta alcançada! Pode desacelerar ou seguir.') } }, [bateu])
   useEffect(() => { if (fase.current !== undefined && r && r.forte !== fase.current) { vibrar(r.forte ? [180, 80, 180] : 300); tocar('feito') } fase.current = r?.forte }, [r?.forte]) // eslint-disable-line react-hooks/exhaustive-deps
   const terminar = () => { mudar(e => { if (e.cardioAberto) pausar(e.cardioAberto) }); agendar(); setF(true) }
   const largar = () => { const a = { ...c, corrido: s, desde: undefined }; mudar(e => { delete e.cardioAberto }); agendar(); avisar('Sessão descartada.', () => mudar(e => { e.cardioAberto = a })) }
   return <><section className={`cardio-topo${r ? r.forte ? ' forte' : ' leve' : ''}`}><p>{t.nome}{!c.desde && ', em pausa'}</p><b role="timer" aria-label="Tempo de cardio">{relogio(s)}</b>
-      {r ? <p aria-live="polite"><strong>{r.forte ? 'Forte' : 'Leve'}</strong>, troca em {relogio(r.falta)}</p> : <p>{meta ? bateu ? `Meta de ${c.meta} min alcançada` : `Faltam ${relogio(meta - s)}` : 'Tempo livre'}</p>}
+      {r ? <p aria-live="polite"><strong>{r.forte ? correr ? 'Corra' : 'Forte' : correr ? 'Caminhe' : 'Leve'}</strong>, troca em {relogio(r.falta)}</p> : <p>{meta ? bateu ? `Meta de ${c.meta} min alcançada` : `Faltam ${relogio(meta - s)}` : 'Tempo livre'}</p>}
       {meta > 0 && <Barra v={Math.min(s, meta)} total={meta} nome="Quanto da meta" />}
       <div className="par"><button type="button" className="botao-2" onClick={alternar}>{c.desde ? <><Pause size={19} />Pausar</> : <><Play size={19} />Continuar</>}</button><button type="button" className="botao" onClick={terminar}><Square size={17} />Terminar</button></div></section>
+    {AR_LIVRE.includes(c.tipo) && <Percurso c={c} s={s} />}
     <Secao titulo="Pulso" acao={<button type="button" className="texto-botao" onClick={() => setP(true)}><HeartPulse size={18} />Medir</button>}><p className="nota-p">{c.bpms?.length ? `Medidas desta sessão: ${c.bpms.join(', ')} bpm.` : 'Se quiser, meça no meio e no fim. Sem medir, o teste da fala já diz a intensidade.'}</p></Secao>
     <button type="button" className="texto-botao" onClick={largar}>Sair sem guardar</button>
     {pulso && <Pulso aoFechar={() => setP(false)} aoGuardar={n => { mudar(e => { if (e.cardioAberto) (e.cardioAberto.bpms ??= []).push(n) }); avisar(`${n} bpm anotados.`) }} />}
-    {fim && <Registro nova ini={{ id: c.id, tipo: c.tipo, data: c.data, seg: s, ...(c.bpms?.length ? { bpm: media(c.bpms), bpmMax: Math.max(...c.bpms) } : {}) }} aoFechar={() => setF(false)} aoGuardar={() => { mudar(e => { delete e.cardioAberto }); agendar() }} />}</>
+    {fim && <Registro nova ini={{ id: c.id, tipo: c.tipo, data: c.data, seg: s, ...(c.plano ? { plano: c.plano } : {}), ...(c.km && c.km >= .05 ? { km: +c.km.toFixed(2) } : {}), ...(c.bpms?.length ? { bpm: media(c.bpms), bpmMax: Math.max(...c.bpms) } : {}) }} aoFechar={() => setF(false)} aoGuardar={() => { mudar(e => { delete e.cardioAberto }); agendar() }} />}</>
 }
 
 /** o que foi feito: serve para terminar, anotar depois e corrigir */
@@ -84,7 +88,8 @@ export function Cardio() {
   const comecar = () => { mudar(x => { x.cardioAberto = { id: novoId(), tipo, data: h, corrido: 0, desde: Date.now(), ...(+meta ? { meta: +meta } : {}), ...(vai === 'intervalado' ? { ritmo: [60, 120] as [number, number] } : {}) } }); vibrar(); agendar(); scrollTo(0, 0) }
   const vel = e.cardio.filter(c => c.tipo === tipo && c.km && c.seg && t.conta).map(c => ({ data: c.data, v: +(c.km! / c.seg * 3600).toFixed(2) })), bpm = e.cardio.filter(c => c.tipo === tipo && c.bpm).map(c => ({ data: c.data, v: c.bpm! }))
   const graficos: [string, string][] = [['min', 'Minutos'], ...(vel.length > 1 ? [['vel', 'Velocidade'] as [string, string]] : []), ...(bpm.length > 1 ? [['bpm', 'Pulso'] as [string, string]] : [])], g = graficos.some(x => x[0] === graf) ? graf : 'min'
-  return <><section className="cartaz cardio-novo"><div className="grupo"><span>O que vai fazer</span><div className="chips" role="group" aria-label="O que vai fazer">{TIPOS.map(x => <button type="button" key={x.id} aria-pressed={x.id === tipo} onClick={() => setT(x.id)}>{x.nome}</button>)}</div><p className="nota-p">{t.dica}</p></div>
+  const doPlano = (tp: string, s: SessaoCardio, plano: string) => { mudar(x => { x.cardioAberto = { id: novoId(), tipo: tp, data: h, corrido: 0, desde: Date.now(), ...s, plano } }); vibrar(); agendar(); scrollTo(0, 0) }
+  return <><CartaoPlano comecar={doPlano} /><section className="cartaz cardio-novo"><div className="grupo"><span>O que vai fazer</span><div className="chips" role="group" aria-label="O que vai fazer">{TIPOS.map(x => <button type="button" key={x.id} aria-pressed={x.id === tipo} onClick={() => setT(x.id)}>{x.nome}</button>)}</div><p className="nota-p">{t.dica}</p></div>
       <div className="grupo"><span>Quanto tempo</span><div className="chips" role="group" aria-label="Quanto tempo">{METAS.map(([k, n]) => <button type="button" key={k} aria-pressed={k === meta} onClick={() => setM(k)}>{n}</button>)}</div></div>
       <div className="grupo"><span>Ritmo</span><div className="chips" role="group" aria-label="Ritmo"><button type="button" aria-pressed={vai === 'continuo'} onClick={() => setV('continuo')}>Contínuo</button><button type="button" aria-pressed={vai === 'intervalado'} onClick={() => setV('intervalado')}>Intervalado</button></div><p className="nota-p">{vai === 'continuo' ? 'Um ritmo só, em que dê para conversar.' : '2 min leve e 1 min forte, repetindo. O celular vibra em cada troca enquanto esta tela estiver aberta.'}</p></div>
       <button type="button" className="botao cheio" onClick={comecar}><Play size={18} />Começar</button><button type="button" className="texto-botao" onClick={() => setN(true)}><Plus size={18} />Anotar um que já fiz</button></section>
