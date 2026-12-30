@@ -91,7 +91,8 @@ export function comoFazer(x: Exercicio, nome: string): Exercicio {
   if (nome === x.nome) return x
   const op = opcaoDe(nome), alt = x.alternativa.nome === nome ? x.alternativa : undefined
   if (!op) return { ...x, nome, desenho: alt?.desenho ?? x.desenho, dica: '' }
-  const { unidade: _u, lado: _l, ...base } = x, conta = op.unidade !== x.unidade || op.min !== undefined
+  const base = { ...x }; delete base.unidade; delete base.lado
+  const conta = op.unidade !== x.unidade || op.min !== undefined
   return { ...base, nome, desenho: op.desenho, dica: op.dica, min: conta ? op.min ?? 10 : x.min, max: conta ? op.max ?? 12 : x.max, ...(op.unidade ? { unidade: op.unidade } : {}), ...(op.lado ? { lado: op.lado } : {}) }
 }
 /** o que serve no lugar deste, começando pela alternativa da ficha */
