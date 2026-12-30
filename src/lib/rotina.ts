@@ -140,16 +140,17 @@ export function tipoDoDia(e: Estado, data: string) {
   return NOME_NOITE[tiposDeNoite(noitesDe(e, data), vezesEm(e, data))[d]]
 }
 
+/** minutos de ITA de um dia: os blocos marcados ou o relógio, o que for maior */
+export function itaDoDia(e: Estado, dia: string, bs = semanaDe(e, dia)) {
+  const feitos = e.dias[dia]?.feitos ?? []
+  const porBloco = bs.filter(b => b.tipo === 'ita' && b.dia === diaSemana(dia) && feitos.includes(b.id)).reduce((s, b) => s + minutos(b.fim) - minutos(b.ini), 0) + (feitos.includes('curto:estudo') ? 25 : 0)
+  return Math.max(porBloco, e.tempo.filter(t => t.data === dia && t.area === 'ita').reduce((s, t) => s + t.min, 0))
+}
 /** minutos de ITA, por semana, já marcados */
 export function resumoSemana(e: Estado, data: string) {
   const seg = segunda(data), bs = semanaDe(e, data)
   let ita = 0, topicos = 0
-  for (let i = 0; i < 7; i++) {
-    const dia = mais(seg, i), feitos = e.dias[dia]?.feitos ?? []
-    const porBloco = bs.filter(b => b.tipo === 'ita' && b.dia === diaSemana(dia) && feitos.includes(b.id)).reduce((s, b) => s + minutos(b.fim) - minutos(b.ini), 0) + (feitos.includes('curto:estudo') ? 25 : 0)
-    const porRelogio = e.tempo.filter(t => t.data === dia && t.area === 'ita').reduce((s, t) => s + t.min, 0)
-    ita += Math.max(porBloco, porRelogio)
-  }
+  for (let i = 0; i < 7; i++) ita += itaDoDia(e, mais(seg, i), bs)
   for (const [k, d] of Object.entries(e.checks)) if (k.startsWith('topico:') && segunda(d) === seg) topicos++
   return { ita, topicos, treinos: e.treinos.filter(t => t.fim && segunda(t.data) === seg).length, cardio: Math.round(e.cardio.filter(c => segunda(c.data) === seg).reduce((s, c) => s + c.seg, 0) / 60) }
 }

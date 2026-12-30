@@ -1,5 +1,7 @@
-import { BedDouble, Brush, Check, Eye, Feather, Hand, Heart, House, Leaf, Pencil, Plus, Scissors, Shirt, Smile, SprayCan, Trash2, type LucideIcon } from 'lucide-react'
+import { BedDouble, Brush, Check, Eye, Feather, FileText, Hand, Heart, House, Leaf, Pencil, Plus, Scissors, Shirt, Smile, SprayCan, Trash2, type LucideIcon } from 'lucide-react'
 import { useRef, useState } from 'react'
+import { GraficoDoBem } from '../pecas/GraficoDoBem'
+import { Bem } from './Bem'
 import { Um } from '../pecas/Diario'
 import { Abas, avisar, Campo, CampoNumero, Chave, Folha, PeEditar, Secao, segurar, Titulo } from '../pecas/Ui'
 import { vibrar } from '../lib/nativo'
@@ -7,7 +9,7 @@ import { tocar } from '../lib/som'
 import { fazer, naoFiz, proximaVez } from '../lib/cuidados'
 import { curta, entre, extenso, falaHora, hoje, relativa } from '../lib/datas'
 import { mudar, novoId, useEstado } from '../lib/estado'
-import { trocar } from '../lib/rota'
+import { ir, trocar } from '../lib/rota'
 import type { Cuidado } from '../lib/tipos'
 
 const VEZES: [string, string][] = [['', 'escolher'], ['1 dias', 'todo dia'], ['7 dias', 'a cada 7 dias'], ['14 dias', 'a cada 14 dias'], ['21 dias', 'a cada 21 dias'], ['1 meses', 'a cada mês'], ['2 meses', 'a cada 2 meses'], ['3 meses', 'a cada 3 meses'], ['6 meses', 'a cada 6 meses']]
@@ -15,7 +17,7 @@ const DESENHOS: [RegExp, LucideIcon][] = [[/cama|len[cç]ol/i, BedDouble], [/rou
 const icone = (c: Cuidado) => { const I = DESENHOS.find(d => d[0].test(c.nome))?.[1] ?? (c.grupo === 'casa' ? House : Heart); return <I size={19} /> }
 const cada = (c: Cuidado) => !c.cada ? 'De quanto em quanto tempo?' : c.unidade === 'meses' ? `A cada ${c.cada} ${c.cada === 1 ? 'mês' : 'meses'}` : `A cada ${c.cada} ${c.cada === 1 ? 'dia' : 'dias'}`
 export function Cuidados({ aba }: { aba?: string }) {
-  const g = aba === 'casa' ? 'casa' : 'corpo', n = g === 'casa' ? 'Com a casa' : 'Comigo'
+  const g = aba === 'casa' ? 'casa' : 'corpo', parte = aba === 'bem' || aba === 'graficos' ? aba : g, n = g === 'casa' ? 'Com a casa' : 'Comigo'
   const e = useEstado(), h = hoje(), [ed, setEd] = useState<string | null>(null), c = e.cuidados.find(x => x.id === ed), muda = (f: (x: Cuidado) => void) => mudar(x => { const y = x.cuidados.find(z => z.id === ed); if (y) f(y) })
   const fiz = (x: Cuidado) => { const ja = x.ultima === h; mudar(y => { (ja ? naoFiz : fazer)(y.cuidados.find(z => z.id === x.id)!, h) }); vibrar(); tocar(ja ? 'desfeito' : 'feito'); avisar(ja ? 'Tirei o de hoje.' : 'Anotado para hoje.', () => mudar(y => { y.cuidados[y.cuidados.findIndex(w => w.id === x.id)] = x })) }
   const antes = useRef(c), [novo, setN] = useState<Record<string, string>>({}); if (antes.current?.id !== ed) antes.current = c
@@ -23,9 +25,10 @@ export function Cuidados({ aba }: { aba?: string }) {
   const apagar = (a: Cuidado) => { mudar(x => { x.cuidados = x.cuidados.filter(y => y.id !== a.id) }); setEd(null); avisar(`“${a.nome}” apagado.`, () => mudar(x => { x.cuidados.push(a) })) }
   const vence = (x: Cuidado) => { const p = proximaVez(x); return !!p && entre(h, p) <= 0 }
   return <><Titulo sub="Cada um volta contando da última vez que você fez">Cuidados</Titulo>
-    <Abas nome="Partes dos cuidados" atual={g} aoMudar={k => trocar(k === 'casa' ? 'cuidados/casa' : 'cuidados')} itens={[['corpo', 'Comigo'], ['casa', 'Com a casa']]} />
-    {g === 'corpo' && <Secao titulo="Como você está hoje?"><Um qual="sono" titulo="Como dormi" /><Um qual="humor" titulo="Como estou" /></Secao>}
-    {(() => { const xs = e.cuidados.filter(x => x.grupo === g), para = xs.filter(vence).length, hj = xs.filter(x => x.ultima === h).length
+    <Abas nome="Partes dos cuidados" atual={parte} aoMudar={k => trocar(k === 'corpo' ? 'cuidados' : `cuidados/${k}`)} itens={[['corpo', 'Comigo'], ['bem', 'Água e remédios'], ['casa', 'Com a casa'], ['graficos', 'Gráficos']]} />
+    {parte === 'bem' && <Bem />}{parte === 'graficos' && <><GraficoDoBem /><button type="button" className="botao-2 cheio" onClick={() => ir('relatorio')}><FileText size={18} />Relatório do mês</button></>}
+    {parte === 'corpo' && <Secao titulo="Como você está hoje?"><Um qual="sono" titulo="Como dormi" /><Um qual="humor" titulo="Como estou" /></Secao>}
+    {parte === g && (() => { const xs = e.cuidados.filter(x => x.grupo === g), para = xs.filter(vence).length, hj = xs.filter(x => x.ultima === h).length
       return <Secao key={g} titulo={g === 'casa' ? n : 'De tempos em tempos'} acao={<small>{[para && `${para} para hoje`, hj && `${hj} ${hj === 1 ? 'feito' : 'feitos'}`].filter(Boolean).join(' · ')}</small>}><ul className="habitos">{xs.map(x => { const p = proximaVez(x), on = x.ultima === h, passou = p ? entre(p, h) : -1, usado = x.ultima && p ? Math.min(1, entre(x.ultima, h) / Math.max(1, entre(x.ultima, p))) : 0
         return <li key={x.id} className={on ? 'on' : undefined} {...segurar(x.nome, () => [{ nome: on ? 'Desmarcar' : 'Fiz hoje', icone: <Check size={17} />, faz: () => fiz(x) }, { nome: 'Abrir', icone: <Pencil size={17} />, faz: () => setEd(x.id) }, { nome: 'Apagar', icone: <Trash2 size={17} />, perigo: true, faz: () => apagar(x) }])}>
           <button type="button" role="checkbox" aria-checked={on} aria-label={`Fiz hoje: ${x.nome}`} className="quadradinho" onClick={() => fiz(x)}>{on ? <Check size={20} strokeWidth={2.6} /> : icone(x)}</button>

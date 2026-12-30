@@ -2,6 +2,7 @@ import { produce } from 'immer'
 import { useSyncExternalStore } from 'react'
 import type { Estado } from './tipos'
 import { guardar, pegar } from './idb'
+import { BEM } from './bem'
 import { CUIDADOS } from '../dados/cuidados'
 import { DATAS, METAS } from '../dados/metas'
 import { PENDENCIAS } from '../dados/rotina'
@@ -24,7 +25,7 @@ export const novo = (): Estado => ({
   prontoTreino: {}, treinos: [], corpo: { pesos: [], medidas: [], plano: '' },
   materias: [], cuidados: structuredClone(CUIDADOS), tiragens: [], rituais: [], kali: '', cartaDoDia: {},
   metas: structuredClone(METAS), datas: structuredClone(DATAS), fichas: {}, matriz: [], artigosMeus: [],
-  pontos: {}, simulados: [], praticas: [], grifos: [], duvidas: [], meusCartoes: {}, planoIta: {}, minhasFichas: {}, escala: { vezes: 3 }, planoMeu: [], listas: [], cardio: [], metaCardio: 90, fechos: {}, ciclo: { periodos: [], dias: {} }, diario: {},
+  pontos: {}, simulados: [], praticas: [], grifos: [], duvidas: [], meusCartoes: {}, planoIta: {}, minhasFichas: {}, escala: { vezes: 3 }, planoMeu: [], listas: [], cardio: [], metaCardio: 90, fechos: {}, ciclo: { periodos: [], dias: {} }, diario: {}, bem: structuredClone(BEM), paginas: {}, gastos: [],
 })
 
 const objeto = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x)

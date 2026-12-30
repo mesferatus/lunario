@@ -39,6 +39,9 @@ import { Faculdade } from './telas/Faculdade'
 import { Cuidados } from './telas/Cuidados'
 import { Espirito } from './telas/Espirito'
 import { Metas } from './telas/Metas'
+import { Diario } from './telas/Diario'
+import { Gastos } from './telas/Gastos'
+import { Relatorio } from './telas/Relatorio'
 import { Listas } from './telas/Listas'
 import { MeuCeu } from './telas/MeuCeu'
 import { Ajustes } from './telas/Ajustes'
@@ -53,7 +56,7 @@ import { Busca } from './telas/Busca'
 /** o + e a tecla N criam o que faz sentido na tela aberta */
 const criarAqui = (tela: string): Criacao => tela === 'faculdade' ? { o: 'prazo' } : tela === 'metas' ? { o: 'data' } : tela === 'semana' ? { o: 'pendencia', data: diaAberto.v } : { o: 'pendencia' }
 const ATALHOS: [string, string][] = [['Ctrl K', 'Buscar e comandos'], ['N', 'Criar, conforme a tela aberta'], ['Alt 1 a 0', 'Ir direto para uma tela'], ['[ e ]', 'Tela anterior e próxima'], ['Ctrl Z e Ctrl Y', 'Desfazer e refazer'], ['Ctrl B', 'Recolher ou abrir o menu'], ['Botão direito', 'Ações da pendência'], ['Esc', 'Fechar a janela'], ['?', 'Esta lista']]
-const parteDe = (tela: string) => ['topico', 'prova', 'pratica', 'resumo', 'caderno', 'apostila', 'ita'].includes(tela) || tela === 'faculdade' ? 'estudos' : tela
+const parteDe = (tela: string) => ['topico', 'prova', 'pratica', 'resumo', 'caderno', 'apostila', 'ita'].includes(tela) || tela === 'faculdade' ? 'estudos' : tela === 'relatorio' ? 'semana' : tela
 class Segura extends Component<{ children: ReactNode }, { erro: boolean }> {
   state = { erro: false }
   static getDerivedStateFromError() { return { erro: true } }
@@ -115,14 +118,14 @@ export function App() {
   }, [])
   const [chegou, setChegou] = useState<Entrada | null>(null)
   useEffect(() => pronto ? aoEntrar(x => { if (x.ir) ir(x.ir); else setChegou(x) }) : undefined, [pronto])
-  const fechado = useTrancado('app'), { f: senha } = useTrava(), privado = !!senha && (senha.escopo === 'app' || tela === 'ciclo' || tela === 'treino' && resto[0] === 'corpo')
+  const fechado = useTrancado('app'), { f: senha } = useTrava(), privado = !!senha && (senha.escopo === 'app' || tela === 'ciclo' || tela === 'diario' || tela === 'relatorio' || tela === 'treino' && resto[0] === 'corpo')
   useEffect(() => { esconder(privado) }, [privado])
   useEffect(() => { const f = () => { if (!document.hidden) void atualizarAgenda().catch(() => { /* sem internet: fica a última lista */ }) }; f(); const t = setInterval(f, 30 * 60_000); addEventListener('visibilitychange', f); return () => { clearInterval(t); removeEventListener('visibilitychange', f) } }, [])
   const parte = parteDe(tela), ordem = telas.indexOf(parte), antes = useRef(ordem), lado = ordem >= antes.current ? 'frente' : 'tras'
   useEffect(() => { antes.current = ordem }, [ordem])
   if (!pronto) return <BoasVindas />
   if (fechado) return <Tranca inteira />
-  const conteudo = { semana: <Semana vista={resto[0]} criar={setCriacao} />, ita: <Ita aba={resto[0]} />, estudos: <Estudos />, topico: <Topico id={resto[0]} aba={resto[1]} />, prova: <Prova id={resto[0]} n={resto[1]} />, caderno: <Caderno aba={resto[0]} />, resumo: <TelaResumo id={resto[0]} />, pratica: <Pratica key={resto[0]} id={resto[0]} />, apostila: <Apostila id={resto[0]} cap={resto[1]} />, treino: <Treino aba={resto[0]} />, faculdade: <Faculdade />, cuidados: <Cuidados aba={resto[0]} />, ciclo: <Ciclo />, espirito: <Espirito aba={resto[0]} />, metas: <Metas aba={resto[0]} />, listas: <Listas id={resto[0]} />, ceu: <MeuCeu />, ajustes: <Ajustes aba={resto[0]} /> }[tela] ?? <Hoje criar={setCriacao} />
+  const conteudo = { semana: <Semana vista={resto[0]} criar={setCriacao} />, ita: <Ita aba={resto[0]} />, estudos: <Estudos />, topico: <Topico id={resto[0]} aba={resto[1]} />, prova: <Prova id={resto[0]} n={resto[1]} />, caderno: <Caderno aba={resto[0]} />, resumo: <TelaResumo id={resto[0]} />, pratica: <Pratica key={resto[0]} id={resto[0]} />, apostila: <Apostila id={resto[0]} cap={resto[1]} />, treino: <Treino aba={resto[0]} />, faculdade: <Faculdade />, cuidados: <Cuidados aba={resto[0]} />, ciclo: <Ciclo />, espirito: <Espirito aba={resto[0]} />, metas: <Metas aba={resto[0]} />, listas: <Listas id={resto[0]} />, diario: <Diario dia={resto[0]} />, gastos: <Gastos mes={resto[0]} />, relatorio: <Relatorio mes={resto[0]} />, ceu: <MeuCeu />, ajustes: <Ajustes aba={resto[0]} /> }[tela] ?? <Hoje criar={setCriacao} />
   // no celular, deslizar para os lados troca entre as telas da barra
   const pousa = (x: TouchEvent) => { const p = x.touches[0]; dedo.current = x.touches.length === 1 && !(x.target as HTMLElement).closest('input, select, textarea, dialog, iframe, .abas, .desliza, .tabela, .codigo, .conta, .sem-deslize, [contenteditable]') && p.clientX > 24 && p.clientX < innerWidth - 24 ? { x: p.clientX, y: p.clientY, t: Date.now() } : null }
   const solta = (x: TouchEvent) => { const a = dedo.current, i = telas.indexOf(tela); dedo.current = null; if (!a || i < 0 || i >= NA_BARRA) return; const p = x.changedTouches[0], dx = p.clientX - a.x, dy = p.clientY - a.y, j = i + (dx < 0 ? 1 : -1), v = j < NA_BARRA ? telas[j] : undefined; if (v && Math.abs(dx) > 70 && Math.abs(dy) < Math.abs(dx) * .6 && Date.now() - a.t < 600) { vibrar(8); ir(v) } }

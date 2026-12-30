@@ -1,5 +1,6 @@
 import type { Estado } from './tipos'
 import { diaDe } from './rotina'
+import { avisosDoBem } from './bem'
 import { resumir } from './ciclo'
 import { falaHora, hoje, ler, mais, minutos } from './datas'
 import { daqui } from './aparelho'
@@ -9,7 +10,8 @@ import { pc } from './versao'
 export interface Aviso { id: number; quando: Date; titulo: string; texto: string; ir: string }
 const DIAS_A_FRENTE = 10
 /** Da rotina, no máximo 4 por dia: resumo da manhã, início da noite, preparar amanhã e hora de dormir. As pendências com hora têm o seu próprio. */
-export function planejar(e: Estado, agora = new Date()): Aviso[] {
+export const planejar = (e: Estado, agora = new Date()): Aviso[] => [...daRotina(e, agora), ...avisosDoBem(e, agora)]
+function daRotina(e: Estado, agora: Date): Aviso[] {
   const l = e.config.lembretes, out: Aviso[] = [], h0 = hoje()
   if (!l.ligado) return out
   for (let i = 0; i < DIAS_A_FRENTE; i++) {
