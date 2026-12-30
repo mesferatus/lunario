@@ -3,7 +3,7 @@ export type TipoBloco = 'fixo' | 'aula' | 'treino' | 'leve' | 'ita' | 'estudos' 
 export interface Bloco { id: string; dia: number; ini: string; fim: string; nome: string; tipo: TipoBloco; /** tem check */ marca?: boolean; /** pode mudar de lugar */ solto?: boolean; opcional?: boolean; mudou?: boolean }
 export interface Troca { dia?: number; ini?: string; fim?: string; cancelado?: boolean }
 
-export interface Repete { cada: number; unidade: 'dia' | 'semana' | 'mes'; /** dias da semana, 0 = domingo; só vale para semana */ dias?: number[] }
+export interface Repete { cada: number; unidade: 'dia' | 'semana' | 'mes'; /** dias da semana, 0 = domingo; só vale para semana */ dias?: number[]; /** no mensal, o dia combinado: 31 vira 28 em fevereiro e volta a 31 em março */ diaMes?: number }
 export interface Pendencia { id: string; texto: string; data?: string; hora?: string; feita?: string; largada?: string; de?: string; repete?: Repete; /** a repetição que criou esta */ veio?: string; sub?: { id: string; t: string; feito?: string }[]; /** minutos antes da hora; -1 não avisa */ avisar?: number; /** passo de meta que esta pendência conclui: "meta:passo" */ passo?: string }
 export type Motivo = 'teoria' | 'conta' | 'leitura' | 'tempo'
 export interface Erro { id: string; questao: string; tema: string; motivo: Motivo; resolucao: string; foto?: string; criado: string; volta?: string; refeito?: string; origem?: string }
@@ -28,6 +28,10 @@ export interface DiaCiclo { fluxo?: number; sinais?: string[]; nota?: string }
 export interface Evento { id: string; nome: string; data: string; ini?: string; fim?: string; onde?: string }
 export interface Simulado { id: string; prova: string; data: string; min: number; comecou: string; fim?: string; /** letra marcada em cada questão */ marcou: string[]; gabarito: string[] }
 export interface ExercicioMeu { id: string; nome: string; desenho: string; series: number; min: number; max: number; unidade?: 's'; lado?: string; descanso: number; dica: string; alternativa: { nome: string; desenho: string } }
+
+/** uma sessão de cardio: dado de saúde, só sai do aparelho se a pessoa ligar */
+export interface Cardio { id: string; tipo: string; data: string; /** segundos em movimento, sem as pausas */ seg: number; km?: number; /** de 1, bem leve, a 5, no limite */ esforco?: number; bpm?: number; bpmMax?: number; nota?: string }
+export interface CardioAberto { id: string; tipo: string; data: string; corrido: number; /** quando voltou a correr; sem isto está em pausa */ desde?: number; /** minutos combinados */ meta?: number; /** segundos forte e leve, repetidos até o fim */ ritmo?: [number, number]; /** pulso medido no meio do caminho */ bpms?: number[] }
 
 export interface Estado {
   v: number
@@ -66,7 +70,13 @@ export interface Estado {
   prontoTreino: { roupa?: string; academia?: string }
   treinos: Treino[]
   treinoAberto?: Treino
-  corpo: { altura?: number; meta?: number; pesos: Peso[]; medidas: Medida[]; plano: string }
+  /** 3 ou 4 treinos por semana. `desde` guarda o dia da troca, para a semana passada não mudar */
+  escala: { vezes: 3 | 4; desde?: string }
+  cardio: Cardio[]
+  cardioAberto?: CardioAberto
+  /** minutos de cardio por semana que a pessoa escolheu */
+  metaCardio: number
+  corpo: { altura?: number; nasceu?: number; meta?: number; pesos: Peso[]; medidas: Medida[]; plano: string }
   materias: Materia[]
   cuidados: Cuidado[]
   tiragens: Tiragem[]; rituais: Ritual[]; kali: string; cartaDoDia: Record<string, { carta: string; virada?: boolean }>

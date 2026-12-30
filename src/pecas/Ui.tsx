@@ -18,7 +18,10 @@ function useArrasto(alvo: React.RefObject<HTMLElement>, fechar: () => void) {
 /** Janela do app. No celular sobe de baixo e fecha arrastando; no computador fica no meio ou, com `lado`, vira painel à direita. */
 export function Folha({ titulo, topo, aoFechar, children, larga, lado, rodape, classe }: { titulo: string; /** no lugar do título escrito */ topo?: ReactNode; aoFechar: () => void; children: ReactNode; larga?: boolean; lado?: boolean; rodape?: ReactNode; classe?: string }) {
   const r = useRef<HTMLDialogElement>(null), f = useRef(aoFechar), saindo = useRef(false); f.current = aoFechar
-  const sai = () => { if (saindo.current) return; saindo.current = true; r.current?.classList.add('saindo'); setTimeout(() => f.current(), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 150) }, arrasto = useArrasto(r, sai)
+  const sai = () => { if (saindo.current) return; saindo.current = true
+    // quem fecha pelo voltar, pelo Esc ou arrastando ainda não saiu do campo: sem isto o texto digitado se perdia
+    const foco = document.activeElement as HTMLElement | null; if (foco && r.current?.contains(foco)) foco.blur()
+    r.current?.classList.add('saindo'); setTimeout(() => f.current(), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 150) }, arrasto = useArrasto(r, sai)
   useEffect(() => { const d = r.current!; if (!d.open) d.showModal(); return () => d.close() }, [])
   return <dialog ref={r} className={`folha${larga ? ' folha-larga' : ''}${lado ? ' folha-lado' : ''}${classe ? ` ${classe}` : ''}`} aria-label={titulo} onCancel={x => { x.preventDefault(); sai() }} onMouseDown={x => { if (x.target === r.current) sai() }}>
     <div className="folha-dentro"><header {...arrasto}><i className="alca" aria-hidden="true" />{topo ?? <h2>{titulo}</h2>}<button type="button" className="icone" onClick={sai} aria-label="Fechar"><X size={20} /></button></header>{children}{rodape && <footer className="folha-pe">{rodape}</footer>}</div>
@@ -74,8 +77,9 @@ export const Atalho = ({ para, children }: { para: string; children: ReactNode }
 /** número com vírgula, como se escreve em português */
 export const numero = (s: string) => { const n = parseFloat(s.replace(/\s/g, '').replace(',', '.')); return Number.isFinite(n) && n >= 0 ? n : undefined }
 export const mostra = (n?: number, casas = 1) => n === undefined ? '' : n.toLocaleString('pt-BR', { maximumFractionDigits: casas })
+// sem ponto de milhar no campo: 1.500 voltava como 1,5
 export function CampoNumero({ valor, aoMudar, nome, sufixo, passo, compacto }: { valor?: number; aoMudar: (n?: number) => void; nome: string; sufixo?: string; passo?: string; compacto?: boolean }) {
-  return <span className={`numero${compacto ? ' numero-p' : ''}`}><input key={valor ?? 'vazio'} type="text" inputMode="decimal" aria-label={nome} placeholder={passo} defaultValue={mostra(valor, 2)} onBlur={x => { const n = numero(x.target.value); if (n !== valor) aoMudar(n) }} onKeyDown={x => { if (x.key === 'Enter') x.currentTarget.blur() }} />{sufixo && <i>{sufixo}</i>}</span>
+  return <span className={`numero${compacto ? ' numero-p' : ''}`}><input key={valor ?? 'vazio'} type="text" inputMode="decimal" aria-label={nome} placeholder={passo} defaultValue={valor?.toLocaleString('pt-BR', { maximumFractionDigits: 2, useGrouping: false })} onBlur={x => { const n = numero(x.target.value); if (n !== valor) aoMudar(n) }} onKeyDown={x => { if (x.key === 'Enter') x.currentTarget.blur() }} />{sufixo && <i>{sufixo}</i>}</span>
 }
 
 // ---------- avisos curtos no pé da tela ----------

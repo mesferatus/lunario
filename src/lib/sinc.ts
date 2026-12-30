@@ -1,6 +1,6 @@
 import type { Estado } from './tipos'
 import { normalizar, novo } from './estado'
-import { comMinhaSaude, fotosDe, juntar, semSaude } from './juntar'
+import { comMinhaSaude, emOrdem, fotosDe, juntar, semSaude } from './juntar'
 
 /** Celular e computador conversam direto, no Wi‑Fi de casa. Tudo vai cifrado com a chave do código de pareamento, e nada passa por servidor. */
 type Bytes = Uint8Array
@@ -41,7 +41,7 @@ function receber(junto: Estado, meu: Estado, saude: boolean): Estado {
   const n = normalizar(junto), r = saude ? structuredClone(n) : comMinhaSaude(n, meu), c = r.config as unknown as Record<string, unknown>, m = meu.config as unknown as Record<string, unknown>
   for (const k of DAQUI) if (m[k] === undefined) delete c[k]; else c[k] = m[k]
   if (meu.simuladoAberto && !r.simuladoAberto && !r.simulados.some(s => s.id === meu.simuladoAberto!.id)) r.simuladoAberto = meu.simuladoAberto
-  return r
+  return emOrdem(r)
 }
 const faltando = async (casa: Casa, e: Estado) => { const xs: string[] = []; for (const k of fotosDe(e)) if (!await casa.foto(k)) xs.push(k); return xs }
 

@@ -1,7 +1,7 @@
 import { proximaVez } from './cuidados'
 import { DIAS_CURTOS, diaSemana, falaHora } from './datas'
 import { feriadosDe } from './feriados'
-import { proximaData } from './pendencias'
+import { comDia, proximaData } from './pendencias'
 import { diaDe } from './rotina'
 import type { Bloco, Estado, Evento, Pendencia } from './tipos'
 
@@ -27,7 +27,7 @@ export function marcados(e: Estado, de: string, ate: string, eventos: Evento[] =
     if (p.largada || !p.data) continue
     if (cabe(p.feita ?? p.data)) xs.push({ id: p.id, data: p.feita ?? p.data, tipo: 'pendencia', nome: p.texto, hora: p.hora, feito: !!p.feita, pend: p })
     // as próximas de quem repete aparecem, menos as de todo dia, que encheriam o mês
-    if (p.repete && !p.feita && p.repete.unidade !== 'dia' && !(p.repete.dias && p.repete.dias.length > 2)) for (let d = proximaData(p.repete, p.data, p.data), i = 0; d <= ate && i < 400; d = proximaData(p.repete, d, d), i++) if (cabe(d)) xs.push({ id: `${p.id}:${d}`, data: d, tipo: 'pendencia', nome: p.texto, hora: p.hora, sub: 'repete' })
+    if (p.repete && !p.feita && p.repete.unidade !== 'dia' && !(p.repete.dias && p.repete.dias.length > 2)) for (let r = comDia(p.repete, p.data), d = proximaData(r, p.data, p.data), i = 0; d <= ate && i < 400; d = proximaData(r, d, d), i++) if (cabe(d)) xs.push({ id: `${p.id}:${d}`, data: d, tipo: 'pendencia', nome: p.texto, hora: p.hora, sub: 'repete' })
   }
   return xs.sort((a, b) => a.data.localeCompare(b.data) || (a.hora ?? '').localeCompare(b.hora ?? ''))
 }

@@ -14,6 +14,7 @@ export function paraHoje(e: Pick<Estado, 'revisao' | 'revistos'>, hoje: string) 
   return Object.entries(e.revisao).filter(([, r]) => r.vence <= hoje).sort((a, b) => a[1].vence.localeCompare(b[1].vence)).slice(0, vagas).map(([id]) => id)
 }
 export function responder(e: Estado, id: string, lembrei: boolean, hoje: string, conta = true) {
-  e.revisao[id] = proximaRevisao(e.revisao[id], lembrei, hoje)
+  // lembrar de novo antes do dia de voltar não sobe degrau: senão três toques seguidos mandavam o cartão para daqui a uma semana
+  const r = e.revisao[id]; if (!(lembrei && r && r.vence > hoje)) e.revisao[id] = proximaRevisao(r, lembrei, hoje)
   if (conta) e.revistos[hoje] = (e.revistos[hoje] ?? 0) + 1
 }

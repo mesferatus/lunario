@@ -1,16 +1,22 @@
 import type { Estado, Serie, Treino } from './tipos'
 import { MOVIMENTOS } from '../dados/movimentos'
-import { FICHAS, type Exercicio, type Ficha } from '../dados/treino'
+import { OPCOES } from '../dados/opcoes'
+import { FICHAS, FICHAS4, type Exercicio, type Ficha } from '../dados/treino'
 import { entre, mais, segunda } from './datas'
 
-/** as fichas como a pessoa deixou */
-export const fichasDe = (e: Pick<Estado, 'minhasFichas'>): Ficha[] => FICHAS.map(f => e.minhasFichas[f.letra] ? { ...f, ex: e.minhasFichas[f.letra] } : f)
-export const proximaLetra = (ts: Treino[]) => {
-  const u = ts.filter(t => t.fim && t.letra !== 'D').at(-1)
-  return u ? 'ABC'[('ABC'.indexOf(u.letra) + 1) % 3] : 'A'
+type ComFichas = Pick<Estado, 'minhasFichas'> & Partial<Pick<Estado, 'escala'>>
+const comoDeixou = (fs: Ficha[], e: ComFichas) => fs.map(f => e.minhasFichas[f.letra] ? { ...f, ex: e.minhasFichas[f.letra] } : f)
+/** as fichas da escala em uso, como a pessoa deixou */
+export const fichasDe = (e: ComFichas): Ficha[] => comoDeixou(e.escala?.vezes === 4 ? FICHAS4 : FICHAS, e)
+/** as das duas escalas: o histórico e um treino aberto continuam valendo depois de trocar */
+export const todasFichas = (e: ComFichas): Ficha[] => comoDeixou([...FICHAS, ...FICHAS4], e)
+/** segue a ordem a partir do último feito desta escala; o leve e os da outra escala não contam */
+export const proximaLetra = (ts: Treino[], letras = 'ABC') => {
+  const u = ts.filter(t => t.fim && letras.includes(t.letra)).at(-1)
+  return u ? letras[(letras.indexOf(u.letra) + 1) % letras.length] : letras[0]
 }
-/** semana 1 é a do primeiro treino */
-export const semanaDeTreino = (ts: Treino[], hoje: string) => { const p = ts.find(t => t.fim); return p ? Math.floor(entre(segunda(p.data), hoje) / 7) + 1 : 1 }
+/** semana 1 é a do primeiro treino com carga; o movimento leve não gasta a adaptação */
+export const semanaDeTreino = (ts: Treino[], hoje: string) => { const p = ts.find(t => t.fim && t.letra !== 'D'); return p ? Math.floor(entre(segunda(p.data), hoje) / 7) + 1 : 1 }
 export const ehLeve = (semana: number) => semana > 2 && semana % 8 === 0
 export const seriesDe = (x: Exercicio, semana: number) => semana <= 2 ? 2 : ehLeve(semana) ? Math.max(1, Math.round(x.series / 2)) : x.series
 
@@ -21,8 +27,12 @@ export function montar(letra: string, semana: number, hoje: string, id: string, 
   return { id, letra, data: hoje, ...(curto ? { curto } : {}), ex }
 }
 const temCarga = (s: Serie[]) => s.some(x => x.carga || x.reps)
-/** última vez que fez este exercício (com o mesmo nome, porque a alternativa tem outra carga) */
-export const ultimaVez = (ts: Treino[], id: string, nome: string) => ts.filter(t => t.fim && t.ex[id]?.nome === nome && temCarga(t.ex[id].series)).at(-1)
+/** Última vez que fez este exercício, pelo nome, porque cada opção tem a sua carga. Sem registro nesta ficha, vale o de outra. */
+export function ultimaVez(ts: Treino[], id: string, nome: string): { data: string; series: Serie[] } | undefined {
+  const serve = (x?: Treino['ex'][string]) => x?.nome === nome && temCarga(x.series), daqui = ts.filter(t => t.fim && serve(t.ex[id])).at(-1)
+  if (daqui) return { data: daqui.data, series: daqui.ex[id].series }
+  for (const t of [...ts].reverse()) if (t.fim) { const x = Object.values(t.ex).find(serve); if (x) return { data: t.data, series: x.series } }
+}
 /** todas as séries no topo da faixa, ou com muita força sobrando: hora de subir. Se alguma foi no limite, espera mais um treino */
 export function deveSubir(x: Exercicio, series: Serie[] | undefined) {
   if (!series?.length || series.length < Math.min(x.series, 2) || !series.every(s => s.ok) || series.some(s => s.sobra === 0)) return false
@@ -30,8 +40,8 @@ export function deveSubir(x: Exercicio, series: Serie[] | undefined) {
 }
 /** séries feitas de glúteo em cada uma das últimas semanas, da mais antiga para a atual */
 export function gluteoPorSemana(e: Pick<Estado, 'treinos' | 'treinoAberto' | 'minhasFichas'>, hoje: string, semanas = 6) {
-  const desenho = new Map<string, string>()
-  for (const f of [...FICHAS, ...fichasDe(e)]) for (const x of f.ex) { desenho.set(x.nome, x.desenho); desenho.set(x.alternativa.nome, x.alternativa.desenho) }
+  const desenho = new Map<string, string>(OPCOES.map(o => [o.nome, o.desenho]))
+  for (const f of [...FICHAS, ...todasFichas(e)]) for (const x of f.ex) { desenho.set(x.nome, x.desenho); desenho.set(x.alternativa.nome, x.alternativa.desenho) }
   const conta = (seg: string) => [...e.treinos.filter(t => t.fim), ...(e.treinoAberto ? [e.treinoAberto] : [])].filter(t => segunda(t.data) === seg).flatMap(t => Object.values(t.ex)).filter(x => MOVIMENTOS[desenho.get(x.nome) ?? '']?.forte.some(m => m === 'gluteo' || m === 'medio')).reduce((n, x) => n + x.series.filter(s => s.ok).length, 0)
   return Array.from({ length: semanas }, (_, i) => { const data = mais(segunda(hoje), (i - semanas + 1) * 7); return { data, v: conta(data) } })
 }
@@ -63,7 +73,7 @@ export function progressoEscondido(e: Pick<Estado, 'corpo' | 'treinos'>): string
   if (t.length < 3 || Math.abs(t[0].v - t.at(-1)!.v) > 0.5) return null
   const c = e.corpo.medidas.filter(m => m.cintura).slice(-2)
   if (c.length === 2 && c[1].cintura! < c[0].cintura!) return `A cintura diminuiu ${(c[0].cintura! - c[1].cintura!).toFixed(1).replace('.', ',')} cm. Isso é progresso.`
-  const h = historico(e.treinos, 'a-pelvica', 'Elevação pélvica').slice(-4)
+  const h = ['a-pelvica', '1-pelvica'].map(id => historico(e.treinos, id, 'Elevação pélvica')).sort((a, b) => (b.at(-1)?.data ?? '').localeCompare(a.at(-1)?.data ?? ''))[0].slice(-4)
   if (h.length > 1 && h.at(-1)!.v > h[0].v) return `A carga da elevação pélvica subiu de ${h[0].v} para ${h.at(-1)!.v} kg. Isso é progresso.`
   return null
 }

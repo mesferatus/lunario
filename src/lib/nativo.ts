@@ -15,7 +15,11 @@ export const esconder = (ligado: boolean) => { if (nativo) quieto(plugin.esconde
 export const imprimir = (nome: string) => { if (nativo) quieto(plugin.imprimir({ nome })); else { const antes = document.title; document.title = nome; print(); document.title = antes } }
 
 let trava: { release(): Promise<void> } | undefined
-export function telaAcesa(ligado: boolean) {
+const acesos = new Set<string>()
+/** cada relógio diz o seu nome: um que termina não apaga a tela de outro que ainda corre */
+export function telaAcesa(quer: boolean, quem = 'foco') {
+  const antes = acesos.size > 0; if (quer) acesos.add(quem); else acesos.delete(quem)
+  const ligado = acesos.size > 0; if (ligado === antes) return
   if (nativo) return quieto(plugin.telaAcesa({ ligado }))
   const w = (navigator as Navigator & { wakeLock?: { request(t: 'screen'): Promise<{ release(): Promise<void> }> } }).wakeLock
   if (ligado) w?.request('screen').then(t => { trava = t }, () => { /* sem suporte */ })

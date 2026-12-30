@@ -1,4 +1,5 @@
 import type { Estado } from './tipos'
+import { arrumar } from './ciclo'
 
 /** Junta duas versões dos dados a partir da última que as duas tinham em comum. Só o que mudou de um lado passa para o outro. */
 type O = Record<string, unknown>
@@ -33,10 +34,10 @@ export function juntar(base: unknown, meu: unknown, outro: unknown): unknown {
   // os dois mudaram a mesma coisa: apagar perde para editar, e entre duas edições fica a deste aparelho
   return meu === undefined ? outro : meu
 }
-/** o que só sai do aparelho se a pessoa ligar: corpo, ciclo, sono, humor e como ficou depois do treino */
+/** o que só sai do aparelho se a pessoa ligar: corpo, ciclo, sono, humor, cardio e como ficou depois do treino */
 export function semSaude(e: Estado): Estado {
   const r = structuredClone(e) as Partial<Estado> & O
-  delete r.corpo; delete r.ciclo; delete r.diario
+  delete r.corpo; delete r.ciclo; delete r.diario; delete r.cardio; delete r.cardioAberto; delete r.metaCardio
   if (r.notas) delete r.notas.plano
   for (const t of [...(r.treinos ?? []), ...(r.treinoAberto ? [r.treinoAberto] : [])]) delete t.sentiu
   return r as Estado
@@ -44,10 +45,18 @@ export function semSaude(e: Estado): Estado {
 /** devolve aos dados juntados a parte de saúde deste aparelho */
 export function comMinhaSaude(junto: Estado, meu: Estado): Estado {
   const r = structuredClone(junto)
-  r.corpo = meu.corpo; r.ciclo = meu.ciclo; r.diario = meu.diario
+  r.corpo = meu.corpo; r.ciclo = meu.ciclo; r.diario = meu.diario; r.cardio = meu.cardio; r.metaCardio = meu.metaCardio; if (meu.cardioAberto) r.cardioAberto = meu.cardioAberto; else delete r.cardioAberto
   if (meu.notas.plano) r.notas.plano = meu.notas.plano; else delete r.notas.plano
   const s = new Map(meu.treinos.map(t => [t.id, t.sentiu])); for (const t of r.treinos) { const x = s.get(t.id); if (x) t.sentiu = x; else delete t.sentiu }
   return r
+}
+/** O que veio do outro aparelho entra no fim das listas. Aqui volta para a ordem do tempo, porque "o último" decide o próximo treino e a tendência do peso. */
+export function emOrdem(junto: Estado): Estado {
+  const e = structuredClone(junto)
+  const por = <T extends { data: string }>(xs: T[], k: (x: T) => string = x => x.data) => xs.sort((a, b) => k(a).localeCompare(k(b)))
+  por(e.treinos, t => `${t.data} ${t.fim ?? ''}`); por(e.corpo.pesos); por(e.corpo.medidas); por(e.cardio); por(e.tempo); por(e.tiragens); por(e.simulados, s => s.comecou)
+  e.ciclo.periodos = arrumar(e.ciclo.periodos)
+  return e
 }
 /** as fotos que os dados citam */
 export function fotosDe(e: Partial<Estado>): string[] {
