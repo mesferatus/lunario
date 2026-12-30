@@ -1,16 +1,20 @@
 import { Heart, Music, Plus, Rocket, Search, Sparkles } from 'lucide-react'
 import { Fragment, useEffect, useRef, useState, type PointerEvent } from 'react'
 import { Logo } from './Logo'
-import { LumaViva, lumaFaz, type Gesto } from './LumaViva'
+import type { Humor } from './Luma'
+import { LumaViva, lumaFaz, truqueDoTema, type Gesto } from './LumaViva'
 import { Folha } from './Ui'
 import { fala, FALAS } from '../dados/falas'
 import { useEstado } from '../lib/estado'
 import { contaDoDia, useHumor } from '../lib/humor'
 import { hoje } from '../lib/datas'
-import { ir } from '../lib/rota'
 import { daqui, mudarDaqui, useDaqui } from '../lib/aparelho'
 import { tocar } from '../lib/som'
+import { roupaHoje } from '../lib/epoca'
+import { ir, useRota } from '../lib/rota'
 import { useTema } from '../lib/tema'
+import { RodaMagica } from './Selo'
+import { TRUQUES } from './magia'
 
 // ícones da casa, no mesmo traço dos desenhos do almanaque
 const TRACO: Record<string, string> = {
@@ -38,10 +42,14 @@ export const useTelas = () => telasNaOrdem(useDaqui().barra)
 
 export const saudacao = (nome?: string, h = new Date().getHours()) => `${h < 5 ? 'Boa madrugada' : h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'}${nome ? `, ${nome}` : ''}`
 
+/** ela muda com a tela: faixinha no treino, óculos nos estudos, coraçõezinhos nos cuidados */
+const naTela = (t: string, aba?: string): Humor | undefined => t === 'treino' && aba !== 'corpo' ? 'treino' : ['estudos', 'ita', 'topico', 'caderno', 'prova', 'apostila', 'resumo', 'pratica', 'faculdade'].includes(t) ? 'foco' : t === 'ciclo' || t === 'cuidados' ? 'amor' : undefined
+const falaDaTela = (t: string): keyof typeof FALAS | undefined => t in FALAS_DE ? FALAS_DE[t] : undefined
+const FALAS_DE: Record<string, keyof typeof FALAS> = { semana: 'semana', estudos: 'foco', ita: 'foco', topico: 'foco', caderno: 'foco', prova: 'foco', apostila: 'foco', pratica: 'foco', treino: 'treino', cuidados: 'cuidados', ciclo: 'cuidados', espirito: 'espirito', metas: 'metas', listas: 'listas', ceu: 'ceu', ajustes: 'ajustes' }
 /** a Luma vestida e com o humor do dia, pronta para brincar */
 function LumaDoDia({ tamanho, rotulo, aoTocar }: { tamanho: number; rotulo: string; aoTocar: () => void }) {
-  const e = useEstado(), t = useTema(), { humor, cheia } = useHumor()
-  return <LumaViva chega cheia={cheia} humor={humor} roupa={e.config.roupa === 'tema' ? t.roupa : e.config.roupa as never} tamanho={tamanho} nome={e.config.nomeLuma} rotulo={rotulo} aoTocar={aoTocar} />
+  const e = useEstado(), t = useTema(), { humor: doDia, cheia } = useHumor(), { tela, resto } = useRota(), humor = doDia === 'animada' || doDia === 'foco' ? naTela(tela, resto[0]) ?? doDia : doDia
+  return <LumaViva chega cheia={cheia} humor={humor} roupa={roupaHoje(e.config, t.roupa, hoje())} tamanho={tamanho} nome={e.config.nomeLuma} rotulo={rotulo} aoTocar={aoTocar} />
 }
 /** a Luma do canto: abre a janelinha e vai voando para dentro dela, por isso o lugar fica vago enquanto isso */
 function MiniLuma({ aberta, aoAbrir }: { aberta: boolean; aoAbrir: () => void }) {
@@ -50,17 +58,19 @@ function MiniLuma({ aberta, aoAbrir }: { aberta: boolean; aoAbrir: () => void })
 }
 const PEDIDOS: [Gesto | 'surpresa', string, typeof Heart][] = [['danca', 'Dançar', Music], ['voo', 'Voar', Rocket], ['carinho', 'Carinho', Heart], ['surpresa', 'Surpresa', Sparkles]]
 function JanelaLuma({ fechar }: { fechar: () => void }) {
-  const e = useEstado(), { falando } = useHumor(), { prontos, total } = contaDoDia(e, hoje()), [frase, setF] = useState(() => fala(falando, new Date().getDate())), nome = e.config.nomeLuma
+  const e = useEstado(), { falando } = useHumor(), { prontos, total } = contaDoDia(e, hoje()), { tela } = useRota(), t = useTema(), [truques, setT] = useState(false), [frase, setF] = useState(() => fala(falando === 'cheia' || falando === 'sono' || falando === 'antes' ? falando : falaDaTela(tela) ?? falando, new Date().getDate())), nome = e.config.nomeLuma
   const leva = (r: string) => { fechar(); ir(r) }, brinca = () => { tocar('luma'); lumaFaz('surpresa'); setF(fala('toque', Math.floor(Math.random() * FALAS.toque.length))) }
-  return <Folha titulo={nome} classe="folha-canto" aoFechar={fechar}><div className="janela-luma"><LumaDoDia tamanho={150} rotulo={`Brincar com a ${nome}`} aoTocar={brinca} /><p className="balao">{frase}</p>{total > 0 && <p className="nota-p">{prontos === total ? 'Dia completo, lua cheia.' : `${prontos} de ${total} de hoje. Cada item feito me deixa mais cheia.`}</p>}</div>
+  return <Folha titulo={nome} classe="folha-canto" aoFechar={fechar}><div className="janela-luma"><span className="luma-na-roda"><RodaMagica id={t.id} /><LumaDoDia tamanho={150} rotulo={`Brincar com a ${nome}`} aoTocar={brinca} /></span><p className="balao">{frase}</p>{total > 0 && <p className="nota-p">{prontos === total ? 'Dia completo, lua cheia.' : `${prontos} de ${total} de hoje. Cada item feito me deixa mais cheia.`}</p>}</div>
     <div className="pedidos" role="group" aria-label={`Pedir para a ${nome}`}>{PEDIDOS.map(([g, n, I]) => <button type="button" key={g} onClick={() => { tocar('luma'); lumaFaz(g) }}><I size={20} aria-hidden="true" />{n}</button>)}</div>
+    <button type="button" className="ver-mais" aria-expanded={truques} onClick={() => setT(v => !v)}>{truques ? 'Guardar os truques' : 'Truques mágicos'}</button>
+    {truques && <div className="truques" role="group" aria-label="Truques mágicos">{[...TRUQUES].sort((a, b) => +(b[0] === truqueDoTema(t.id)) - +(a[0] === truqueDoTema(t.id))).map(([g, n]) => <button type="button" key={g} onClick={() => { tocar('luma'); lumaFaz(g) }}>{n}{g === truqueDoTema(t.id) && <small>deste tema</small>}</button>)}</div>}
     <p className="nota-p luma-dica">Arraste para passear com ela, segure para dar carinho e dê dois toques para dançar.</p>
     <div className="par"><button type="button" className="botao-2" onClick={() => leva('ceu')}>Ver meu céu</button><button type="button" className="botao-2" onClick={() => leva('ajustes/luma')}>Trocar roupinha</button></div></Folha>
 }
 /** cada item concluído ganha uma comemoração; o dia completo ganha a dança */
 function useTorcida() {
   const e = useEstado(), h = hoje(), { prontos, total } = contaDoDia(e, h), antes = useRef({ h, prontos })
-  useEffect(() => { const a = antes.current; antes.current = { h, prontos }; if (a.h === h && prontos > a.prontos) lumaFaz(prontos === total ? 'danca' : 'viva') }, [h, prontos, total])
+  useEffect(() => { const a = antes.current; antes.current = { h, prontos }; if (a.h === h && prontos > a.prontos) lumaFaz(prontos === total ? 'tema' : 'viva') }, [h, prontos, total])
 }
 
 /** Barra de cima do celular. */

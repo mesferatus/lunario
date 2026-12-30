@@ -18,7 +18,7 @@ const PRONTA = 'lunario:versao-pronta', MANUAL = 'lunario:atualiza-manual'
 
 export interface Pacote { v: number; nativo: number; arquivos: { n: string; h: string }[] }
 export type Achado = { r: 'pronta' | 'apk'; v: number } | { r: 'atual' | 'erro' }
-interface PontePC { sinc?: { ligar(id: Uint8Array): Promise<{ ip?: string; porta: number }>; desligar(): Promise<void>; aoPedir(f: (desafio: Uint8Array, corpo: Uint8Array) => Promise<Uint8Array | null>): void }; copiar?(nome: string, texto: string): Promise<string>; avisos?(xs: { quando: number; titulo: string; texto: string; ir: string }[], ligado: boolean): Promise<void>; aoIr?(f: (r: string) => void): void; agenda?(url: string): Promise<string>; procurar(): Promise<Achado>; aplicar(): Promise<boolean>; pronto(v: number): void }
+interface PontePC { icone?(png: string): void; sinc?: { ligar(id: Uint8Array): Promise<{ ip?: string; porta: number }>; desligar(): Promise<void>; aoPedir(f: (desafio: Uint8Array, corpo: Uint8Array) => Promise<Uint8Array | null>): void }; copiar?(nome: string, texto: string): Promise<string>; avisos?(xs: { quando: number; titulo: string; texto: string; ir: string }[], ligado: boolean): Promise<void>; aoIr?(f: (r: string) => void): void; agenda?(url: string): Promise<string>; procurar(): Promise<Achado>; aplicar(): Promise<boolean>; pronto(v: number): void }
 export const pc = typeof window === 'undefined' ? undefined : (window as unknown as { lunarioPC?: PontePC }).lunarioPC
 export const seAtualiza = nativo || !!pc
 const Versao = registerPlugin<{ usar(o: { v: string }): Promise<void>; pronto(): Promise<{ ruim?: string }> }>('Versao')

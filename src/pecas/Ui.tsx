@@ -74,7 +74,7 @@ export function Poucos({ itens, n, classe, nome, lista = true }: { itens: ReactN
   return <><T className={classe}>{tudo || resto < 2 ? itens : itens.slice(0, n)}</T>{resto > 1 && <button type="button" className="ver-mais" aria-expanded={tudo} aria-label={tudo ? `Mostrar menos: ${nome}` : `Ver mais ${resto}: ${nome}`} onClick={() => setT(v => !v)}>{tudo ? 'Mostrar menos' : `Ver mais ${resto}`}<ChevronDown size={18} aria-hidden="true" /></button>}</>
 }
 export const Barra = ({ v, total, nome }: { v: number; total: number; nome: string }) => <div className="barra" role="progressbar" aria-label={nome} aria-valuemin={0} aria-valuemax={total} aria-valuenow={v}><span style={{ width: `${total ? v / total * 100 : 0}%` }} /></div>
-export const Vazio = ({ children, acao }: { children: ReactNode; acao?: ReactNode }) => <div className="vazio"><p>{children}</p>{acao}</div>
+export const Vazio = ({ children, acao }: { children: ReactNode; acao?: ReactNode }) => <div className="vazio"><i className="vazio-selo" aria-hidden="true" /><p>{children}</p>{acao}</div>
 export const Atalho = ({ para, children }: { para: string; children: ReactNode }) => <button type="button" className="texto-botao" onClick={() => ir(para)}>{children}</button>
 
 /** número com vírgula, como se escreve em português */

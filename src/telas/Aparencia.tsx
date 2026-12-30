@@ -2,7 +2,15 @@ import { Check, ChevronDown, Shuffle } from 'lucide-react'
 import { useState, type CSSProperties } from 'react'
 import { Paisagem } from '../pecas/Ceu'
 import { Luma } from '../pecas/Luma'
-import { Abas, Campo, Chave, Folha, Secao } from '../pecas/Ui'
+import { iconeUrl, porNaTelaInicial } from '../lib/icone'
+import { epocaDe, roupaHoje } from '../lib/epoca'
+import { hoje } from '../lib/datas'
+import { iconeNativo } from '../lib/nativo'
+import { seloDe } from '../dados/selos'
+import { lumaFaz, truqueDoTema } from '../pecas/LumaViva'
+import { TRUQUES } from '../pecas/magia'
+import { RodaMagica, Simbolo } from '../pecas/Selo'
+import { avisar, Abas, Campo, Chave, Folha, Secao } from '../pecas/Ui'
 import { ARES, CENAS, DA_LUA, FONTES, MEU, montar, MOTIVOS, PASTAS, ROUPAS, TEMAS, temaDe, type Fonte, type MeuTema, type Tema } from '../dados/temas'
 import { mudar, useEstado } from '../lib/estado'
 import { fase } from '../lib/lua'
@@ -12,7 +20,7 @@ import { useTema, variaveis } from '../lib/tema'
 import { LETRAS } from './Topico'
 
 function Quadro({ t, on, aoEscolher }: { t: Tema; on: boolean; aoEscolher: () => void }) {
-  return <button type="button" className="tema" aria-pressed={on} onClick={aoEscolher} style={variaveis(t) as CSSProperties}><span className="tema-cena"><Paisagem cena={t.cena} escuro={t.escuro} /><Luma roupa={t.roupa} tamanho={62} /></span><b style={{ fontFamily: FONTES[t.fonte].familia, fontSize: `${FONTES[t.fonte].escala * 1.15}rem` }}>{t.nome}{on && <Check size={17} />}</b><small>{t.frase}</small></button>
+  return <button type="button" className="tema" aria-pressed={on} onClick={aoEscolher} style={variaveis(t) as CSSProperties}><span className="tema-cena"><Paisagem cena={t.cena} escuro={t.escuro} /><RodaMagica id={t.id} /><Luma roupa={t.roupa} tamanho={62} /></span><b style={{ fontFamily: FONTES[t.fonte].familia, fontSize: `${FONTES[t.fonte].escala * 1.15}rem` }}>{t.nome}{on ? <Check size={17} /> : <Simbolo id={t.id} t={20} />}</b><small>{t.frase}</small></button>
 }
 /** Uma pasta de temas. Os quadros só são desenhados quando ela abre. */
 function PastaDeTemas({ nome, temas, atual, aoEscolher }: { nome: string; temas: Tema[]; atual: string; aoEscolher: (id: string) => void }) {
@@ -39,12 +47,21 @@ function Oficina({ aoFechar, aoUsar }: { aoFechar: () => void; aoUsar: () => voi
 const MODOS: [string, string][] = [['fixo', 'Sempre o mesmo'], ['sistema', 'Com o aparelho'], ['horario', 'Pelo horário'], ['lua', 'Pela lua']]
 const DIZ: Record<string, string> = { fixo: 'Um tema só, até você trocar.', sistema: 'Um tema para o modo claro do aparelho e outro para o escuro.', horario: 'O claro das 6h às 18h, o escuro no resto.', lua: 'O tema muda sozinho a cada fase da lua de verdade.' }
 
+const NOME_DO_TRUQUE: Record<string, string> = { eclipse: 'Eclipse', voo: 'Voo de cometa', some: 'Sumiço', flutua: 'Flutuar' }
+/** o tema em uso visto de perto: a roda, o símbolo, o que ele quer dizer e o truque da Luma */
+function FichaDoTema({ t }: { t: Tema }) {
+  const x = seloDe(t.id), g = truqueDoTema(t.id), semLuma = useEstado().config.esconderLuma
+  const icone = async () => { const r = await porNaTelaInicial(t).catch(() => undefined); avisar(r?.tem ? 'O ícone da tela inicial já está com as cores deste tema.' : r?.ok ? 'Confirme na janela do Android para colocar na tela inicial.' : 'Este aparelho não deixou criar o ícone.') }
+  return <section className="cartaz ficha-tema"><RodaMagica id={t.id} centro /><div><small>Tema em uso</small><h2>{t.nome}</h2><p>{x?.sentido ?? t.frase}</p></div>
+    <div className="ficha-pe">{x && !semLuma && <button type="button" className="botao-2" onClick={() => lumaFaz('tema')}>Truque: {TRUQUES.find(y => y[0] === g)?.[1] ?? NOME_DO_TRUQUE[g]}</button>}<span className="ficha-icone"><img src={iconeUrl(t)} alt="" width={44} height={44} />{iconeNativo ? <button type="button" className="texto-botao" onClick={() => void icone()}>Usar este ícone na tela inicial</button> : <small>O ícone acompanha o tema</small>}</span></div></section>
+}
+
 export function Aparencia() {
   const c = useEstado().config, atual = useTema(), [parte, setParte] = useState<'escuro' | 'claro'>(atual.escuro ? 'escuro' : 'claro'), [oficina, setO] = useState(false)
   const conf = (f: (x: typeof c) => void) => mudar(x => { f(x.config) }), fixo = c.temaModo === 'fixo', meu = temaDe('meu', c.meuTema), telas = useTelas()
   const chave = fixo ? 'tema' : parte === 'escuro' ? 'temaEscuro' : 'temaClaro', escolhido = c[chave], cabe = (t: Tema) => fixo || t.escuro === (parte === 'escuro')
   const escolher = (id: string) => conf(x => { x[chave] = id })
-  return <><Secao titulo="Tema"><Abas nome="Como o tema muda" atual={c.temaModo} aoMudar={k => conf(x => { x.temaModo = k as typeof c.temaModo; if (k === 'fixo') x.tema = atual.id })} itens={MODOS} /><p className="nota-p">{DIZ[c.temaModo]}</p>
+  return <><FichaDoTema t={atual} /><Secao titulo="Tema"><Abas nome="Como o tema muda" atual={c.temaModo} aoMudar={k => conf(x => { x.temaModo = k as typeof c.temaModo; if (k === 'fixo') x.tema = atual.id })} itens={MODOS} /><p className="nota-p">{DIZ[c.temaModo]}</p>
     {c.temaModo === 'lua' ? <ol className="fases">{DA_LUA.map((id, i) => { const t = temaDe(id), on = Math.round(fase(new Date()).giro * 8) % 8 === i; return <li key={id} aria-current={on || undefined} style={variaveis(t) as CSSProperties}><Luma cheia={1 - Math.abs(i - 4) / 4} roupa={t.roupa} tamanho={50} /><span>{t.nome}<small>{['nova', 'crescente', 'quarto crescente', 'crescente gibosa', 'cheia', 'minguante gibosa', 'quarto minguante', 'minguante'][i]}{on && ', agora'}</small></span></li> })}</ol>
       : <>{!fixo && <Abas nome="Qual deles escolher" atual={parte} aoMudar={k => setParte(k as typeof parte)} itens={[['escuro', `Escuro: ${temaDe(c.temaEscuro, c.meuTema).nome}`], ['claro', `Claro: ${temaDe(c.temaClaro, c.meuTema).nome}`]]} />}
         <div className="pastas" key={chave}>{PASTAS.map(([k, n]) => <PastaDeTemas key={k} nome={n} temas={TEMAS.filter(t => t.pasta === k && cabe(t))} atual={escolhido} aoEscolher={escolher} />)}
@@ -60,7 +77,8 @@ export function DaLuma() {
   const c = useEstado().config, atual = useTema(), [guarda, setG] = useState(false), conf = (f: (x: typeof c) => void) => mudar(x => { f(x.config) })
   return <Secao titulo={c.nomeLuma}><p className="nota-p">Toque nela para conversar, arraste para onde quiser que ela volta voando, segure para dar carinho e dê dois toques para dançar.</p>
       <Campo nome="Nome"><input defaultValue={c.nomeLuma} maxLength={20} onBlur={x => conf(y => { y.nomeLuma = x.target.value.trim() || 'Luma' })} /></Campo>
-      <button type="button" className="pasta-topo" aria-expanded={guarda} onClick={() => setG(v => !v)}><span>Guarda-roupa<small>{c.roupa === 'tema' ? 'Veste a roupa de cada tema' : ROUPAS.find(r => r[0] === c.roupa)?.[1]}</small></span><Luma roupa={(c.roupa === 'tema' ? atual.roupa : c.roupa) as Tema['roupa']} tamanho={54} nome={c.nomeLuma} /><ChevronDown size={20} /></button>
-      {guarda && <div className="armario">{[['tema', 'A do tema'] as const, ...ROUPAS].map(([k, n]) => <button type="button" key={k} aria-pressed={c.roupa === k} onClick={() => conf(x => { x.roupa = k })}><Luma roupa={k === 'tema' ? atual.roupa : k} tamanho={64} />{n}</button>)}</div>}
+      <button type="button" className="pasta-topo" aria-expanded={guarda} onClick={() => setG(v => !v)}><span>Guarda-roupa<small>{c.roupa === 'tema' ? 'Veste a roupa de cada tema' : c.roupa === 'epoca' ? `Pela época: ${epocaDe(hoje()).nome}` : ROUPAS.find(r => r[0] === c.roupa)?.[1]}</small></span><Luma roupa={roupaHoje(c, atual.roupa, hoje())} tamanho={54} nome={c.nomeLuma} /><ChevronDown size={20} /></button>
+      {guarda && <div className="armario">{[['tema', 'A do tema'] as const, ['epoca', 'Da época'] as const, ...ROUPAS].map(([k, n]) => <button type="button" key={k} aria-pressed={c.roupa === k} onClick={() => conf(x => { x.roupa = k })}><Luma roupa={k === 'tema' ? atual.roupa : k === 'epoca' ? epocaDe(hoje()).roupa : k} tamanho={64} />{n}</button>)}</div>}
+      {c.roupa === 'tema' && <Chave nome="Roupinha nas datas festivas" sub="Carnaval, Páscoa, festa junina, Dia das Bruxas, Natal e virada do ano" on={!c.semDatas} aoMudar={v => conf(x => { x.semDatas = !v })} />}
       <Chave nome="Esconder a mascote" on={c.esconderLuma} aoMudar={v => conf(x => { x.esconderLuma = v })} /></Secao>
 }

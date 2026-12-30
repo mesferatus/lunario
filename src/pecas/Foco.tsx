@@ -7,6 +7,7 @@ import { telaAcesa, vibrar } from '../lib/nativo'
 import { daqui, mudarDaqui } from '../lib/aparelho'
 import { desenhoLuz } from '../lib/lua'
 import { avisar } from './Ui'
+import { lumaVem } from './Visita'
 
 type Area = 'ita' | 'estudos' | 'facul'
 interface Relogio { area: Area; nome: string; meta: number; corrido: number; desde?: number }
@@ -23,7 +24,7 @@ export function comecarFoco(area: Area, nome: string, min: number) { if (atual) 
 export function pararFoco() {
   if (!atual) return
   const min = Math.round(Math.min(passou(atual), 4 * 3600) / 60), { area } = atual
-  if (min > 0) { mudar(e => { e.tempo.push({ data: hoje(), min, area }) }); avisar(`${min} min de foco guardados.`) }
+  if (min > 0) { mudar(e => { e.tempo.push({ data: hoje(), min, area }) }); avisar(`${min} min de foco guardados.`); if (min >= 10) lumaVem('Que foco bonito! Agora levanta e estica um pouquinho.', 'amor') }
   por(null); telaAcesa(false); cheia(false)
 }
 /** Sem distração: enquanto o foco corre, a tela só tem o tempo e uma lua que vai enchendo. */
