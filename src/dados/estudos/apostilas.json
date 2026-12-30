@@ -1,0 +1,984 @@
+[
+ {
+  "id": "ita-conjuntos-e-aritmetica",
+  "nome": "Conjuntos e aritmética",
+  "parte": "ita",
+  "resumo": "Contar sem repetir, taxas de trabalho, porcentagem, divisibilidade e suficiência de dados.",
+  "min": 29,
+  "modulo": "ita-1",
+  "provas": [
+   "2022-1/3",
+   "2022-1/4",
+   "2022-1/16",
+   "2022-2/3",
+   "2022-2/8",
+   "2022-2/10",
+   "2022-2/12",
+   "2022-2/14",
+   "2023-1/6",
+   "2023-2/8",
+   "2023-2/13",
+   "2024-1/3",
+   "2024-1/9",
+   "2024-1/10",
+   "2024-2/1",
+   "2025-1/8",
+   "2025-2/6",
+   "2025-2/9",
+   "2025-2/12",
+   "2025-2/14",
+   "2026-1/2",
+   "2026-2/10",
+   "2026-2/16"
+  ],
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que cai e como reconhecer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Conjuntos",
+    "topicos": [
+     "ita-1.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Divisibilidade, primos, MDC e MMC",
+    "topicos": [
+     "ita-1.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Razão, porcentagem e taxas",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Congruências e inteiros",
+    "topicos": [
+     "ita-1.4"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c6",
+    "nome": "Suficiência de dados e lógica",
+    "topicos": [
+     "ita-1.5"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c7",
+    "nome": "Questões comentadas no estilo da prova",
+    "topicos": []
+   },
+   {
+    "id": "c8",
+    "nome": "Folha de véspera",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "ita-algebra",
+  "nome": "Álgebra",
+  "parte": "ita",
+  "resumo": "Fatorar, resolver equações e inequações sem criar raiz falsa e enxergar simetria nos sistemas.",
+  "min": 26,
+  "modulo": "ita-2",
+  "provas": [
+   "2022-2/4",
+   "2022-2/5",
+   "2023-1/10",
+   "2023-1/16",
+   "2024-1/6",
+   "2024-2/5",
+   "2025-1/9",
+   "2025-1/14",
+   "2025-2/2",
+   "2025-2/15",
+   "2026-2/9",
+   "2027-1/3",
+   "2027-1/16"
+  ],
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que cai e como reconhecer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Potências, raízes e fatoração",
+    "topicos": [
+     "ita-2.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Equações",
+    "topicos": [
+     "ita-2.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Inequações",
+    "topicos": [
+     "ita-2.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Sistemas não lineares e radicais duplos",
+    "topicos": [
+     "ita-2.4"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c6",
+    "nome": "Questões comentadas no estilo da prova",
+    "topicos": []
+   },
+   {
+    "id": "c7",
+    "nome": "Folha de véspera",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "ita-exponenciais-e-logaritmos",
+  "nome": "Exponenciais, logaritmos e hiperbólicas",
+  "parte": "ita",
+  "resumo": "Igualar bases, trocar de variável, respeitar a existência e usar senh e cosh.",
+  "min": 18,
+  "modulo": "ita-3",
+  "provas": [
+   "2022-2/11",
+   "2023-1/9",
+   "2023-2/14",
+   "2024-2/9",
+   "2024-2/11",
+   "2025-2/7",
+   "2026-1/4",
+   "2027-1/13"
+  ],
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que cai e como reconhecer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Exponencial",
+    "topicos": [
+     "ita-3.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Logaritmo",
+    "topicos": [
+     "ita-3.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Funções hiperbólicas",
+    "topicos": [
+     "ita-3.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Questões comentadas no estilo da prova",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Folha de véspera",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "ita-funcoes",
+  "nome": "Funções",
+  "parte": "ita",
+  "resumo": "Domínio, paridade, composta, inversa, quadrática, módulo e equações funcionais.",
+  "min": 19,
+  "modulo": "ita-4",
+  "provas": [
+   "2026-2/11",
+   "2027-1/9"
+  ],
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que cai e como reconhecer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Domínio, gráfico e paridade",
+    "topicos": [
+     "ita-4.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Injetora, sobrejetora, composta e inversa",
+    "topicos": [
+     "ita-4.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Quadrática e modular",
+    "topicos": [
+     "ita-4.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Questões comentadas no estilo da prova",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Folha de véspera",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "ita-trigonometria",
+  "nome": "Trigonometria",
+  "parte": "ita",
+  "resumo": "Do ciclo às equações, soma de arcos, leis dos senos e dos cossenos e funções inversas.",
+  "min": 28,
+  "modulo": "ita-5",
+  "provas": [
+   "2022-1/5",
+   "2022-1/9",
+   "2022-1/10",
+   "2022-2/9",
+   "2022-2/13",
+   "2023-1/1",
+   "2023-1/12",
+   "2023-2/16",
+   "2024-2/12",
+   "2026-2/2",
+   "2027-1/4"
+  ],
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que cai e como reconhecer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Arcos, triângulo retângulo e ciclo",
+    "topicos": [
+     "ita-5.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Equações trigonométricas",
+    "topicos": [
+     "ita-5.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Soma de arcos e arco duplo",
+    "topicos": [
+     "ita-5.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Leis dos senos e dos cossenos",
+    "topicos": [
+     "ita-5.4"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c6",
+    "nome": "Funções trigonométricas inversas",
+    "topicos": [
+     "ita-5.5"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c7",
+    "nome": "Questões comentadas no estilo da prova",
+    "topicos": []
+   },
+   {
+    "id": "c8",
+    "nome": "Folha de véspera",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "ita-geometria",
+  "nome": "Geometria plana e espacial",
+  "parte": "ita",
+  "resumo": "Semelhança, circunferências tangentes, sólidos, poliedros e cortes.",
+  "min": 25,
+  "modulo": "ita-6",
+  "provas": [
+   "2022-1/12",
+   "2022-1/15",
+   "2022-2/2",
+   "2022-2/16",
+   "2023-1/13",
+   "2023-2/2",
+   "2024-1/2",
+   "2024-2/16",
+   "2025-1/10",
+   "2025-2/5",
+   "2026-1/3",
+   "2026-1/15",
+   "2026-1/16",
+   "2026-2/15",
+   "2027-1/1",
+   "2027-1/6",
+   "2027-1/8",
+   "2027-1/12"
+  ],
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que cai e como reconhecer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Triângulos e semelhança",
+    "topicos": [
+     "ita-6.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Circunferência",
+    "topicos": [
+     "ita-6.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Geometria espacial",
+    "topicos": [
+     "ita-6.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Poliedros, planificações e cortes",
+    "topicos": [
+     "ita-6.4"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c6",
+    "nome": "Questões comentadas no estilo da prova",
+    "topicos": []
+   },
+   {
+    "id": "c7",
+    "nome": "Folha de véspera",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "ita-geometria-analitica",
+  "nome": "Geometria analítica",
+  "parte": "ita",
+  "resumo": "Retas, circunferências, cônicas e pontos notáveis em coordenadas.",
+  "min": 19,
+  "modulo": "ita-7",
+  "provas": [
+   "2022-1/13",
+   "2023-1/4",
+   "2023-2/7",
+   "2024-1/4",
+   "2024-2/15",
+   "2026-2/13",
+   "2026-2/14"
+  ],
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que cai e como reconhecer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Pontos e retas",
+    "topicos": [
+     "ita-7.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Circunferência",
+    "topicos": [
+     "ita-7.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Cônicas, vetores e pontos notáveis",
+    "topicos": [
+     "ita-7.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Questões comentadas no estilo da prova",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Folha de véspera",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "ita-sequencias-e-series",
+  "nome": "Sequências e séries",
+  "parte": "ita",
+  "resumo": "PA, PG, somas que se cancelam e quando uma soma infinita existe.",
+  "min": 20,
+  "modulo": "ita-8",
+  "provas": [
+   "2023-2/6",
+   "2024-2/7",
+   "2026-1/14",
+   "2026-2/3",
+   "2026-2/8",
+   "2027-1/15"
+  ],
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que cai e como reconhecer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Progressão aritmética",
+    "topicos": [
+     "ita-8.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Progressão geométrica e série infinita",
+    "topicos": [
+     "ita-8.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Limites de sequências e séries",
+    "topicos": [
+     "ita-8.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Questões comentadas no estilo da prova",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Folha de véspera",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "ita-combinatoria-e-probabilidade",
+  "nome": "Combinatória e probabilidade",
+  "parte": "ita",
+  "resumo": "Contar com e sem ordem, binômio, simetria de rotação, grafos e chance condicional.",
+  "min": 25,
+  "modulo": "ita-9",
+  "provas": [
+   "2022-1/8",
+   "2022-1/14",
+   "2022-2/1",
+   "2023-1/2",
+   "2023-1/5",
+   "2023-1/14",
+   "2023-2/4",
+   "2023-2/5",
+   "2023-2/10",
+   "2024-1/1",
+   "2024-1/7",
+   "2024-1/16",
+   "2024-2/14",
+   "2025-1/1",
+   "2025-1/3",
+   "2025-1/4",
+   "2025-1/12",
+   "2025-2/16",
+   "2026-1/5",
+   "2026-1/7",
+   "2026-2/4",
+   "2026-2/5",
+   "2027-1/2"
+  ],
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que cai e como reconhecer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Contagem",
+    "topicos": [
+     "ita-9.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Binômio de Newton",
+    "topicos": [
+     "ita-9.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Probabilidade",
+    "topicos": [
+     "ita-9.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Simetria, grafos e estratégia",
+    "topicos": [
+     "ita-9.4"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c6",
+    "nome": "Questões comentadas no estilo da prova",
+    "topicos": []
+   },
+   {
+    "id": "c7",
+    "nome": "Folha de véspera",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "ita-matrizes-e-sistemas",
+  "nome": "Matrizes, determinantes e sistemas",
+  "parte": "ita",
+  "resumo": "Matrizes como transformações, determinante rápido, discussão de sistemas e autovetores.",
+  "min": 24,
+  "modulo": "ita-10",
+  "provas": [
+   "2022-1/1",
+   "2023-1/8",
+   "2023-2/1",
+   "2023-2/11",
+   "2024-1/11",
+   "2024-1/15",
+   "2024-2/6",
+   "2025-1/2",
+   "2025-1/6",
+   "2025-2/10",
+   "2026-1/1",
+   "2026-1/11",
+   "2027-1/7"
+  ],
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que cai e como reconhecer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Matrizes",
+    "topicos": [
+     "ita-10.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Determinantes",
+    "topicos": [
+     "ita-10.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Sistemas lineares",
+    "topicos": [
+     "ita-10.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Autovalores e autovetores",
+    "topicos": [
+     "ita-10.4"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c6",
+    "nome": "Questões comentadas no estilo da prova",
+    "topicos": []
+   },
+   {
+    "id": "c7",
+    "nome": "Folha de véspera",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "ita-polinomios-e-complexos",
+  "nome": "Polinômios e números complexos",
+  "parte": "ita",
+  "resumo": "Raízes, Girard, forma polar, potências e lugares geométricos no plano complexo.",
+  "min": 24,
+  "modulo": "ita-11",
+  "provas": [
+   "2023-1/15",
+   "2023-2/3",
+   "2024-2/8",
+   "2024-2/10",
+   "2025-1/7",
+   "2025-2/3",
+   "2026-1/9",
+   "2026-1/12",
+   "2026-2/7",
+   "2027-1/5",
+   "2027-1/10",
+   "2027-1/11"
+  ],
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que cai e como reconhecer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Polinômios",
+    "topicos": [
+     "ita-11.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Raízes e relações de Girard",
+    "topicos": [
+     "ita-11.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Números complexos",
+    "topicos": [
+     "ita-11.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Exponencial complexa e cúbicas",
+    "topicos": [
+     "ita-11.4"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c6",
+    "nome": "Questões comentadas no estilo da prova",
+    "topicos": []
+   },
+   {
+    "id": "c7",
+    "nome": "Folha de véspera",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "ita-limites",
+  "nome": "Limites",
+  "parte": "ita",
+  "resumo": "Indeterminações, limites fundamentais, infinito e continuidade.",
+  "min": 13,
+  "modulo": "ita-13",
+  "provas": [
+   "2025-2/1"
+  ],
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que cai e como reconhecer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Ideia, propriedades e indeterminação",
+    "topicos": [
+     "ita-13.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Infinito, limites fundamentais e continuidade",
+    "topicos": [
+     "ita-13.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Questões comentadas no estilo da prova",
+    "topicos": []
+   },
+   {
+    "id": "c5",
+    "nome": "Folha de véspera",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "ita-derivadas",
+  "nome": "Derivadas",
+  "parte": "ita",
+  "resumo": "Regras, tangentes, máximos, taxas de variação, curvas paramétricas e polares.",
+  "min": 18,
+  "modulo": "ita-14",
+  "provas": [
+   "2022-1/2",
+   "2023-1/7",
+   "2023-1/11",
+   "2023-2/12",
+   "2024-1/13",
+   "2024-2/2",
+   "2025-1/16",
+   "2026-1/8",
+   "2026-2/6"
+  ],
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que cai e como reconhecer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Definição e regras",
+    "topicos": [
+     "ita-14.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Aplicações",
+    "topicos": [
+     "ita-14.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Curvas paramétricas, polares e derivadas parciais",
+    "topicos": [
+     "ita-14.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Questões comentadas no estilo da prova",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Folha de véspera",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "ita-integrais",
+  "nome": "Integrais",
+  "parte": "ita",
+  "resumo": "Substituição, partes, áreas, volumes, integrais impróprias e derivada de integral.",
+  "min": 19,
+  "modulo": "ita-15",
+  "provas": [
+   "2023-2/9",
+   "2023-2/15",
+   "2024-1/14",
+   "2024-2/3",
+   "2025-1/13",
+   "2026-2/12",
+   "2027-1/14"
+  ],
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que cai e como reconhecer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Primitivas e técnicas",
+    "topicos": [
+     "ita-15.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Integral definida e área",
+    "topicos": [
+     "ita-15.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Integrais impróprias e casos difíceis",
+    "topicos": [
+     "ita-15.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Questões comentadas no estilo da prova",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Folha de véspera",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "ita-ingles-e-estrategia",
+  "nome": "Inglês e estratégia de prova",
+  "parte": "ita",
+  "resumo": "Gramática que cai, leitura de texto científico, tempo por questão e o método de copiar e responder sem olhar.",
+  "min": 15,
+  "modulo": "ita-16",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que cai e como reconhecer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Inglês da prova",
+    "topicos": [
+     "ita-16.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Estratégia: 16 questões em 90 minutos",
+    "topicos": [
+     "ita-16.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "O método de copiar e responder sem olhar",
+    "topicos": []
+   },
+   {
+    "id": "c5",
+    "nome": "Os 90 minutos, minuto a minuto",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Questões comentadas no estilo da prova",
+    "topicos": []
+   },
+   {
+    "id": "c7",
+    "nome": "Folha de véspera",
+    "topicos": []
+   }
+  ]
+ }
+]

@@ -31,7 +31,7 @@ export function lerPassos(texto, topicos, prefixo) {
   return saida
 }
 
-export function gerar(raiz, partes) {
+export function gerar(raiz, partes, notas = {}) {
   const saida = join(raiz, 'src/dados/estudos'), grava = (f, d) => writeFileSync(join(saida, f), JSON.stringify(d, null, 1) + '\n')
   mkdirSync(saida, { recursive: true })
   const topicos = new Map(partes.flatMap(p => p.modulos.flatMap(m => m.topicos.map(t => [t.id, t]))))
@@ -56,10 +56,13 @@ export function gerar(raiz, partes) {
         for (const t of tps) if (!topicos.has(t)) throw new Error(`apostila ${id}: tópico ${t} não existe`)
         if (!md) throw new Error(`apostila ${id}: capítulo vazio ${nome}`)
         textos[`${id}/${cid}`] = md
-        return { id: cid, nome, topicos: tps }
+        return { id: cid, nome, topicos: tps, ...(tps.length ? { junta: true } : {}) }
       })
-      const palavras = capitulos.reduce((s, c) => s + textos[`${id}/${c.id}`].split(/\s+/).length, 0)
-      lista.push({ id, nome: linhas[0].trim(), parte: parte.id, resumo: campo('resumo'), min: Math.max(5, Math.round(palavras / 130)), ...(campo('modulo') ? { modulo: campo('modulo') } : {}), capitulos })
+      // capítulo com "junta" segue com a anotação e os exercícios de cada tópico: o tempo de leitura conta os dois
+      const conta = s => s.split(/\s+/).length, seus = capitulos.flatMap(c => c.topicos)
+      const palavras = capitulos.reduce((s, c) => s + conta(textos[`${id}/${c.id}`]), 0) + seus.reduce((s, t) => s + conta(notas[parte.id]?.[t] ?? ''), 0)
+      const questoes = Object.entries(provas).flatMap(([p, d]) => d.matematica.filter(q => seus.includes(q.topicos[0])).map(q => `${p}/${q.n}`))
+      lista.push({ id, nome: linhas[0].trim(), parte: parte.id, resumo: campo('resumo'), min: Math.max(5, Math.round(palavras / 130)), ...(campo('modulo') ? { modulo: campo('modulo') } : {}), ...(questoes.length ? { provas: questoes } : {}), capitulos })
     }
     if (Object.keys(textos).length) grava(`apostila-${parte.id}.json`, textos)
   }
