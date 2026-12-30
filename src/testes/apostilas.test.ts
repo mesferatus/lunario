@@ -23,6 +23,18 @@ test('cada questão de prova tem letra, resolução e versão curta para copiar'
     }
   }
 })
+test('cada questão está em um tema só, e o maior peso é 100', () => {
+  const temas = ler<{ id: string; ingles?: boolean; questoes: string[]; tambem: string[]; topicos: string[]; peso: number }[]>('temas.json')
+  const todas = Object.entries(provas).flatMap(([id, p]) => [...p.matematica.map(q => `${id}/${q.n}`), ...p.ingles.map(q => `${id}/i${q.n}`)])
+  expect(temas.flatMap(t => t.questoes).sort()).toEqual(todas.sort())
+  for (const t of temas) { expect(t.questoes.length, t.id).toBeGreaterThan(4); for (const x of t.topicos) expect(TOPICOS.has(x), x).toBe(true); for (const q of t.tambem) expect(t.questoes, t.id).not.toContain(q) }
+  for (const lado of [true, false]) expect(Math.max(...temas.filter(t => !!t.ingles === lado).map(t => t.peso))).toBe(100)
+})
+test('o vocabulário não repete palavra e não usa prova de simulado', () => {
+  const vs = ler<{ id: string; termo: string; pt: string; frase: string; frasePt: string; baralho: string; provas?: string[] }[]>('vocabulario.json')
+  expect(new Set(vs.map(v => v.id)).size).toBe(vs.length); expect(new Set(vs.map(v => v.termo)).size).toBe(vs.length)
+  for (const v of vs) { expect(v.id).toMatch(/^ing:/); expect(v.pt && v.frase && v.frasePt && v.baralho, v.termo).toBeTruthy(); for (const q of v.provas ?? []) { const [p, n] = q.split('/i'); expect(provas[p].trava, q).toBeFalsy(); expect(provas[p].ingles.some(x => x.n === +n), q).toBe(true) } }
+})
 test('as provas dos simulados ficam trancadas', () => expect(Object.keys(provas).filter(p => provas[p].trava).sort()).toEqual(['2025-1', '2025-2', '2026-1', '2026-2', '2027-1']))
 test('todo passo a passo é de um exercício que existe, e o ITA tem todos', () => {
   const todos = readdirSync('src/dados/estudos').filter(f => f.startsWith('passos-')).map(f => ler<Record<string, string>>(f))
