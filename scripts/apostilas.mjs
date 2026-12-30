@@ -31,6 +31,9 @@ export function lerPassos(texto, topicos, prefixo) {
   return saida
 }
 
+/** corta nos títulos "# ", menos dentro de bloco de código */
+const partesDe = texto => { const xs = []; let codigo = false; for (const l of texto.split('\n')) { if (l.startsWith('```')) codigo = !codigo; if (!codigo && l.startsWith('# ')) xs.push(l.slice(2)); else if (xs.length) xs[xs.length - 1] += '\n' + l } return xs }
+
 export function gerar(raiz, partes, notas = {}) {
   const saida = join(raiz, 'src/dados/estudos'), grava = (f, d) => writeFileSync(join(saida, f), JSON.stringify(d, null, 1) + '\n')
   mkdirSync(saida, { recursive: true })
@@ -49,8 +52,11 @@ export function gerar(raiz, partes, notas = {}) {
   for (const parte of partes) {
     const textos = {}
     for (const [f, texto] of ler(raiz, `apostilas/${parte.id}`)) {
-      const [cab, ...caps] = texto.split(/^# /m).slice(1), linhas = cab.split('\n'), campo = k => linhas.find(l => l.startsWith(`${k}: `))?.slice(k.length + 2) ?? ''
-      const id = f.replace(/^\d+-/, ''), capitulos = caps.map((c, i) => {
+      const [cab, ...escritos] = partesDe(texto), linhas = cab.split('\n'), campo = k => linhas.find(l => l.startsWith(`${k}: `))?.slice(k.length + 2) ?? ''
+      const id = f.replace(/^\d+-/, ''), mod = parte.modulos.find(m => m.id === campo('modulo'))
+      if (!mod) throw new Error(`apostila ${f}: módulo não existe`)
+      // "# *" vira um capítulo para cada tópico do módulo, aberto pela frase dele
+      const caps = escritos.flatMap(c => c.startsWith('*') ? mod.topicos.map(t => `${t.nome} | ${t.cod}\n${t.frase}`) : [c]), capitulos = caps.map((c, i) => {
         const fim = c.indexOf('\n'), [nome, cods] = c.slice(0, fim).split(' | '), md = c.slice(fim + 1).trim(), cid = `c${i + 1}`
         const tps = (cods ?? '').split(',').map(x => x.trim()).filter(Boolean).map(x => parte.id === 'ita' ? `ita-${x}` : x)
         for (const t of tps) if (!topicos.has(t)) throw new Error(`apostila ${id}: tópico ${t} não existe`)
