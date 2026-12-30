@@ -2,6 +2,7 @@ import { Bold, Highlighter, List } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { mudar, useEstado } from '../lib/estado'
 import { apagarFoto } from '../lib/fotos'
+import { Microfone, somar } from './Microfone'
 import { BotaoFoto, Foto } from './Fotos'
 
 const PODE = new Set(['B', 'STRONG', 'I', 'EM', 'U', 'UL', 'OL', 'LI', 'BR', 'DIV', 'P', 'MARK'])
@@ -32,6 +33,7 @@ export function Anotar({ id, dica = 'Escreva do seu jeito…' }: { id: string; d
       <button type="button" className="icone" aria-label="Negrito" onClick={() => { r.current?.focus(); document.execCommand('styleWithCSS', false, 'false'); document.execCommand('bold'); g.current() }}><Bold size={19} /></button>
       <button type="button" className="icone" aria-label="Lista" onClick={() => faz('insertUnorderedList')}><List size={19} /></button>
       <button type="button" className="icone" aria-label="Marca-texto" onClick={marcarTexto}><Highlighter size={19} /></button>
+      <Microfone aoTexto={t => { const el = r.current!, antes = el.innerText.trim(); el.focus(); getSelection()?.selectAllChildren(el); getSelection()?.collapseToEnd(); document.execCommand('insertText', false, `${antes ? ' ' : ''}${somar('', t)}`) }} />
       <span aria-live="polite">{salvo ? 'salvo' : ''}</span>
     </div>
     <div ref={r} className="anotar-texto" contentEditable role="textbox" aria-multiline="true" aria-label="Minhas anotações" data-dica={dica} suppressContentEditableWarning

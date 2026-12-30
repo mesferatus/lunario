@@ -181,7 +181,7 @@ test('telas mais leves: listas compridas e anotações abrem aos poucos, sem per
   await page.goto('/#/topico/B5.1/anotacoes'); const fim = page.getByText('FIFO tira a mais antiga'); await expect(fim).toBeHidden(); await page.getByRole('button', { name: 'Abrir tudo' }).click(); await expect(fim).toBeVisible(); await recarregar(page); await expect(fim).toBeVisible()
   await page.goto('/#/metas/datas'); await page.getByText(/^Já passaram/).click(); await expect(page.getByText('Rituais de Ano Novo')).toBeVisible()
 })
-const TELAS = ['hoje', 'semana/mes', 'semana/semana', 'semana/lista', 'semana/ano', 'ita', 'ita/provas', 'ita/apostilas', 'prova/2024-2', 'prova/2024-2/1', 'prova/2025-1', 'apostila/ita-algebra', 'apostila/ita-algebra/c2', 'ita/mapa', 'ita/ingles', 'ita/leituras', 'resumo/res-ita-1', 'caderno', 'caderno/duvidas', 'caderno/cartoes', 'ita/erros', 'ita/formulas', 'ita/tese', 'estudos', 'topico/ita-4.1', 'topico/B5.1/anotacoes', 'topico/J1.1/cartoes', 'topico/J1.1/exercicios', 'treino', 'treino/cardio', 'treino/alongar', 'treino/cargas', 'treino/corpo', 'faculdade', 'cuidados', 'cuidados/casa', 'ciclo', 'espirito', 'espirito/lua', 'espirito/diario', 'metas', 'metas/datas', 'metas/quadro', 'ceu', 'ajustes', 'ajustes/tema', 'ajustes/luma', 'ajustes/horarios', 'ajustes/lembretes', 'ajustes/dados']
+const TELAS = ['hoje', 'semana/mes', 'semana/semana', 'semana/lista', 'semana/ano', 'ita', 'ita/provas', 'ita/apostilas', 'prova/2024-2', 'prova/2024-2/1', 'prova/2025-1', 'apostila/ita-algebra', 'apostila/ita-algebra/c2', 'ita/mapa', 'ita/ingles', 'ita/leituras', 'resumo/res-ita-1', 'caderno', 'caderno/duvidas', 'caderno/cartoes', 'ita/erros', 'ita/formulas', 'ita/tese', 'estudos', 'topico/ita-4.1', 'topico/B5.1/anotacoes', 'topico/J1.1/cartoes', 'topico/J1.1/exercicios', 'treino', 'treino/cardio', 'treino/alongar', 'treino/cargas', 'treino/corpo', 'faculdade', 'cuidados', 'cuidados/casa', 'ciclo', 'espirito', 'espirito/lua', 'espirito/diario', 'metas', 'metas/datas', 'metas/quadro', 'listas', 'ceu', 'ajustes', 'ajustes/tema', 'ajustes/luma', 'ajustes/horarios', 'ajustes/lembretes', 'ajustes/dados']
 for (const colorScheme of ['dark', 'light'] as const) test.describe(colorScheme, () => {
   test.use({ colorScheme })
   for (const grupo of [0, 1, 2, 3]) test(`telas ${grupo + 1}: sem erro, sem vazar para o lado e acessíveis`, async ({ page }) => {
@@ -269,4 +269,21 @@ test('alongar guiado passa sozinho e plano de cardio anda com a sessão', async 
   await page.clock.setFixedTime(new Date(TERCA.getTime() + 37000)); await expect(page.getByRole('heading', { name: 'Abrir o peito' })).toBeVisible(); for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Pular para o próximo' }).click(); await page.getByRole('button', { name: 'Terminar' }).click(); await expect(page.getByText(/Feito hoje/)).toBeVisible()
   await page.goto('/#/treino/cardio'); await page.getByRole('button', { name: 'Escolher', exact: true }).click(); await page.getByRole('button', { name: 'Começar este plano' }).click(); await page.getByRole('button', { name: 'Começar a sessão' }).click(); await page.clock.setFixedTime(new Date(TERCA.getTime() + 900000)); await page.getByRole('button', { name: 'Terminar' }).click(); await page.getByRole('button', { name: 'Guardar', exact: true }).click()
   await expect(page.getByText('Semana 1 de 6, sessão 2 de 3')).toBeVisible()
+})
+test('listas: começar de uma pronta, somar vários, marcar, desmarcar e pôr em hoje', async ({ page }) => {
+  await abrir(page, 'listas'); await page.getByRole('button', { name: 'Usar Mercado' }).click(); await expect(page.getByRole('heading', { level: 1, name: 'Mercado' })).toBeVisible()
+  await page.getByRole('textbox', { name: 'Novo item' }).fill('mel, granola'); await page.getByRole('button', { name: 'Adicionar' }).click(); await page.getByRole('checkbox', { name: 'Granola' }).click(); await expect(page.getByText('1 de 25')).toBeVisible()
+  await recarregar(page); await expect(page.getByRole('checkbox', { name: 'Granola' })).toBeChecked(); await page.getByRole('button', { name: 'Pôr em hoje' }).click()
+  await page.getByRole('button', { name: 'Mais opções' }).click(); await page.getByRole('button', { name: 'Desmarcar tudo' }).click(); await expect(page.getByText('0 de 25')).toBeVisible()
+  await page.goto('/#/hoje'); await page.getByRole('button', { name: 'Lista: Mercado', exact: true }).click(); await page.getByRole('button', { name: 'Abrir a lista' }).click(); await expect(page.getByRole('heading', { level: 1, name: 'Mercado' })).toBeVisible()
+})
+test('foco sem distração: só o tempo na tela, pausa, volta e guarda', async ({ page }) => {
+  await abrir(page); await page.getByRole('button', { name: 'Foco', exact: true }).click(); await page.getByRole('switch', { name: /Sem distração/ }).click(); await page.getByRole('button', { name: 'ITA', exact: true }).click()
+  const f = page.getByRole('dialog', { name: 'Foco: ITA' }); await expect(f.getByRole('timer')).toHaveText('25:00'); expect((await new AxeBuilder({ page: page as never }).include('.foco-cheio').analyze()).violations.map(v => v.id)).toEqual([])
+  await page.clock.setFixedTime(new Date(TERCA.getTime() + 600000)); await expect(f.getByRole('timer')).toHaveText('15:00'); await f.getByRole('button', { name: 'Pausar' }).click(); await expect(f.getByText(/em pausa/)).toBeVisible()
+  await f.getByRole('button', { name: 'Sair da tela cheia' }).click(); await expect(f).toHaveCount(0); await page.getByRole('button', { name: 'Terminar e guardar' }).click(); await expect(page.getByText('10 min de foco guardados.')).toBeVisible()
+})
+test('cabe agora: sugere o que cabe no tempo escolhido', async ({ page }) => {
+  await abrir(page); await page.getByRole('checkbox', { name: 'ITA', exact: true }).click(); const c = page.locator('.secao', { has: page.getByRole('heading', { name: 'Cabe agora' }) })
+  await expect(c).toBeVisible(); await c.getByRole('button', { name: '5 min', exact: true }).click(); await expect(c.locator('.cabe li')).toHaveCount(2); await c.getByRole('button', { name: /Pausa para alongar/ }).click(); await expect(page).toHaveURL(/treino\/alongar/)
 })

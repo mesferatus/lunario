@@ -1,10 +1,12 @@
-import { BookOpenCheck, CalendarDays, Check, CircleCheck, Clock, GraduationCap, MoonStar, PenLine, Repeat, Sparkles, Timer } from 'lucide-react'
+import { BookOpenCheck, CalendarDays, Check, CircleCheck, Clock, GraduationCap, ListChecks, MoonStar, PenLine, Repeat, Sparkles, Timer } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Revisao } from './Cartoes'
 import { comecarFoco } from './Foco'
 import { EditarPendencia } from './Pendencia'
 import type { Repete } from '../lib/tipos'
-import { Abas, avisar, Folha, Vazio } from './Ui'
+import { Microfone, somar } from './Microfone'
+import { daqui, mudarDaqui } from '../lib/aparelho'
+import { Abas, avisar, Chave, Folha, Vazio } from './Ui'
 import { Historia, Um } from './Diario'
 import { curta, DIAS_CURTOS, diaSemana, falaHora, hoje, mais, relativa } from '../lib/datas'
 import { estado, mudar, novoId, useEstado } from '../lib/estado'
@@ -41,7 +43,7 @@ function Rapida({ tipo, dia, fechar }: { tipo: Tipo; dia?: string; fechar: () =>
   if (det) return <EditarPendencia id={det} aoFechar={fechar} />
   return <Folha titulo="Criar" classe="folha-rapida" aoFechar={fechar} topo={<Abas nome="O que criar" atual={k} aoMudar={x => { setK(x as Tipo); campo.current?.focus() }} itens={[['pendencia', 'Pendência'], ['prazo', 'Prazo'], ['data', 'Data']]} />}
     rodape={<><button type="button" className="botao-3" disabled={trava} onClick={() => criar(true)}>Mais detalhes</button><span className="vao" /><button type="button" className="botao" disabled={trava} onClick={() => criar()}><Check size={18} />Criar</button></>}>
-    <form onSubmit={x => { x.preventDefault(); criar() }}><input ref={campo} autoFocus className="grande" value={t} onChange={x => setT(x.target.value)} aria-label="O que precisa fazer" placeholder={EXEMPLO[k]} enterKeyHint="done" /></form>
+    <form className="rapida grande-voz" onSubmit={x => { x.preventDefault(); criar() }}><input ref={campo} autoFocus className="grande" value={t} onChange={x => setT(x.target.value)} aria-label="O que precisa fazer" placeholder={EXEMPLO[k]} enterKeyHint="done" /><Microfone dica={EXEMPLO[k]} aoTexto={x => setT(y => somar(y, x))} /></form>
     <div className="fichinhas" aria-live="polite"><span><CalendarDays size={14} aria-hidden="true" />{data ? `${DIAS_CURTOS[diaSemana(data)]} ${curta(data)}` : 'Sem data'}</span>{hr && <span><Clock size={14} aria-hidden="true" />{falaHora(hr)}</span>}{k === 'pendencia' && (l.repete || rep > 0) && <span><Repeat size={14} aria-hidden="true" />{l.repete ? falaRepete(l.repete) : REPETE[rep][0].toLowerCase()}</span>}</div>
     <div className="grupo"><span>Quando</span><div className="chips" role="group" aria-label="Quando">{([[h, 'Hoje'], [mais(h, 1), 'Amanhã'], [prox(6), 'Sábado'], [prox(1), 'Próx. segunda'], ...(k === 'pendencia' ? [[undefined, 'Sem data']] : [])] as [string | undefined, string][]).map(([v, n]) => <button type="button" key={n} aria-pressed={data === v} disabled={dita} onClick={() => setD(v)}>{n}</button>)}</div>
       <div className="dois"><input type="date" aria-label="Escolher o dia" disabled={dita} value={data ?? ''} onChange={x => setD(x.target.value || undefined)} />{k === 'pendencia' && <input type="time" aria-label="Hora" disabled={!!l.hora} value={hr ?? ''} onChange={x => setHora(x.target.value)} />}</div></div>
@@ -50,9 +52,9 @@ function Rapida({ tipo, dia, fechar }: { tipo: Tipo; dia?: string; fechar: () =>
     <p className="dica-p">Escreva do seu jeito: <b>amanhã</b>, <b>sexta</b>, <b>05/12</b>, <b>14h</b>, <b>todo dia</b>. Enter salva.</p></Folha>
 }
 function Foco({ fechar }: { fechar: () => void }) {
-  const comecar = (min: number, a: 'ita' | 'estudos' | 'facul', n: string) => { comecarFoco(a, n, min); fechar() }, [min, setM] = useState(25)
+  const comecar = (min: number, a: 'ita' | 'estudos' | 'facul', n: string) => { mudarDaqui({ focoCheio: cheio }); comecarFoco(a, n, min); fechar() }, [min, setM] = useState(25), [cheio, setC] = useState(() => !!daqui().focoCheio)
   return <Folha titulo="Começar um foco" aoFechar={fechar}><div className="chips" role="group" aria-label="Duração">{[15, 25, 45, 60].map(m => <button type="button" key={m} aria-pressed={m === min} onClick={() => setM(m)}>{m} min</button>)}</div>
-    <div className="tres"><button type="button" className="botao-2" onClick={() => comecar(min, 'ita', 'ITA')}>ITA</button><button type="button" className="botao-2" onClick={() => comecar(min, 'estudos', 'Estudos')}>Cursos</button><button type="button" className="botao-2" onClick={() => comecar(min, 'facul', 'Faculdade')}>Faculdade</button></div></Folha>
+    <div className="tres"><button type="button" className="botao-2" onClick={() => comecar(min, 'ita', 'ITA')}>ITA</button><button type="button" className="botao-2" onClick={() => comecar(min, 'estudos', 'Estudos')}>Cursos</button><button type="button" className="botao-2" onClick={() => comecar(min, 'facul', 'Faculdade')}>Faculdade</button></div><Chave nome="Sem distração" sub="Só o tempo na tela, com a lua enchendo" on={cheio} aoMudar={setC} /></Folha>
 }
 export function Criando({ c, fechar }: { c: Criacao; fechar: () => void }) {
   const e = useEstado(), fila = useRef<string[]>()
@@ -67,7 +69,7 @@ export function Leque({ fechar, criar }: { fechar: () => void; criar: (c: Criaca
   const r = useRef<HTMLDialogElement>(null)
   useEffect(() => { const d = r.current!; if (!d.open) d.showModal(); return () => d.close() }, [])
   const ops: [ReactNode, string, () => void][] = [
-    [<CircleCheck key="" />, 'Pendência', () => criar({ o: 'pendencia' })], [<GraduationCap key="" />, 'Prazo', () => criar({ o: 'prazo' })], [<CalendarDays key="" />, 'Data', () => criar({ o: 'data' })], [<PenLine key="" />, 'Erro', () => ir('ita/erros')],
+    [<CircleCheck key="" />, 'Pendência', () => criar({ o: 'pendencia' })], [<ListChecks key="" />, 'Lista', () => ir('listas')], [<GraduationCap key="" />, 'Prazo', () => criar({ o: 'prazo' })], [<CalendarDays key="" />, 'Data', () => criar({ o: 'data' })], [<PenLine key="" />, 'Erro', () => ir('ita/erros')],
     [<Timer key="" />, 'Foco', () => criar({ o: 'foco' })], [<Sparkles key="" />, 'Revisar', () => criar({ o: 'revisar' })], [<MoonStar key="" />, 'Meu dia', () => criar({ o: 'dia' })], [<BookOpenCheck key="" />, 'Aula', () => { const id = estado().ultimoTopico; ir(id ? `topico/${id}` : 'estudos') }]]
   return <dialog ref={r} className="leque-fundo" aria-label="Criar" onCancel={x => { x.preventDefault(); fechar() }} onClick={fechar}><div className="leque" role="menu">{ops.map(([ic, n, f], i) => <button type="button" role="menuitem" key={n} style={{ animationDelay: `${i * 30}ms` }} onClick={x => { x.stopPropagation(); fechar(); f() }}>{ic}{n}</button>)}</div></dialog>
 }
