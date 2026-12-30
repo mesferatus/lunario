@@ -1,4 +1,4 @@
-import { ArrowUp } from 'lucide-react'
+import { ArrowUp, NotebookPen } from 'lucide-react'
 import { useState } from 'react'
 import { Abas, AbasEstudo, avisar, Secao, SecaoQueAbre, Titulo } from '../pecas/Ui'
 import { AVULSO, continuar, ESTUDOS, NOMES, partesNaOrdem, previsao, progresso } from '../lib/conteudo'
@@ -23,6 +23,7 @@ export function Estudos() {
   const subir = (id: string) => { mudar(x => { const o = partesNaOrdem(e).map(y => y.id), i = o.indexOf(id); [o[i - 1], o[i]] = [o[i], o[i - 1]]; x.config.ordem = o }); avisar('Ordem trocada.') }
   return <><Titulo abas={<AbasEstudo atual="estudos" />} sub={`${ESTUDOS.reduce((s, x) => s + x.modulos.length, 0)} módulos numa lista só`}>Estudos</Titulo>
     {c && <section className="continuar"><div><p>Continuar de onde parei</p><h2>{c.t.nome}</h2><p>{NOMES[c.p.id]} · {c.m.nome}</p></div><button type="button" className="botao" onClick={() => ir(`topico/${c.t.id}`)}>Continuar</button></section>}
+    <button type="button" className="botao-2 cheio" onClick={() => ir('caderno')}><NotebookPen size={18} />Meu caderno: grifos, dúvidas e cartões</button>
     <Abas nome="Filtrar por parte" atual={filtro} aoMudar={setF} itens={[['tudo', 'Tudo'], ...partesNaOrdem(e).map(x => [x.id, NOMES[x.id]] as [string, string])]} />
     {ps.map((x, i) => { const dentro = <>{x.id === 'blue' && <p className="aviso-uso">Pratique só em máquinas suas, laboratórios e ambientes autorizados.</p>}{APOSTILAS.some(a => a.parte === x.id) && <details className="dobra"><summary>Apostilas de {NOMES[x.id]}</summary><ListaApostilas parte={x.id} /></details>}{x.modulos.map(m => <CartaoModulo key={m.id} m={m} />)}{x.intro && <details className="dobra"><summary>Cursos que reforçam esta parte</summary><div className="guias"><Texto md={x.intro} /></div></details>}</>, f = x.modulos.reduce((s, m) => { const p = progresso(e, m); return [s[0] + p.feitos, s[1] + p.total] }, [0, 0])
       return filtro === 'tudo' ? <SecaoQueAbre key={x.id} titulo={NOMES[x.id]} resumo={`${x.modulos.length} módulos · ${f[0]} de ${f[1]} tópicos`}>{dentro}{i > 0 && <button type="button" className="texto-botao" onClick={() => subir(x.id)}><ArrowUp size={18} />Estudar {NOMES[x.id]} antes</button>}</SecaoQueAbre> : <Secao key={x.id} titulo={NOMES[x.id]}>{dentro}</Secao> })}

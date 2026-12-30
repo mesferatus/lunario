@@ -9,6 +9,7 @@ import { novo } from '../lib/estado'
 import { diasDoWidget } from '../lib/widget'
 import { ajustar, minutosDe, montarAjustado } from '../lib/treino'
 import { livresDe, mapa, minutosPara, sortearQuestoes, terminarPratica, type Tema } from '../lib/temas'
+import { metaSugerida, questoesPorSemana, textoDasDuvidas, textoDosGrifos } from '../lib/caderno'
 import { falado, trechosDe } from '../lib/voz'
 
 const PS = provas as unknown as Provas, TS = temas as unknown as Tema[], T = TS[0]
@@ -61,4 +62,15 @@ describe('leitura em voz alta', () => {
 test('widgets: cada dia leva treino, questão e lua, com a tela que abrem', () => {
   const e = novo(); e.ultimaQuestao = '2024-2/i5'
   for (const d of Object.values(diasDoWidget(e, '2027-02-02'))) { for (const k of ['treino', 'questao', 'lua'] as const) { expect(d[k].titulo).toBeTruthy(); expect(d[k].linhas).toBeTruthy(); expect(d[k].ir).toMatch(/^[a-z]/) } expect(d.questao.linhas).toContain('inglês 5') }
+})
+describe('caderno e meta', () => {
+  test('conta cada questão uma vez por semana, venha de onde vier', () => {
+    const e = novo(); e.metodo['2024-2/1'] = { vezes: 2, data: '2027-02-02' }; e.praticas.push({ id: 'p', nome: '', tema: '', data: '2027-02-03', min: 1, qs: ['2024-2/1', '2024-2/2', '2024-2/3'], marcou: { '2024-2/1': 'A', '2024-2/2': 'B' }, certas: [] })
+    expect(questoesPorSemana(e, '2027-02-04').at(-1)!.v).toBe(2); expect(questoesPorSemana(e, '2027-02-04')[0].v).toBe(0)
+  })
+  test('a sugestão cabe até uma semana antes da prova', () => { expect(metaSugerida(100, '2027-04-20', '2027-02-02')).toEqual({ semanas: 10, porSemana: 10 }); expect(metaSugerida(100, undefined, '2027-02-02').semanas).toBe(19) })
+  test('o texto para mandar diz de onde veio cada coisa', () => {
+    expect(textoDasDuvidas([{ id: 'a', texto: 'Por quê?', data: '', onde: 'prova/2024-2/5' }, { id: 'b', texto: 'E aqui?', data: '', foto: 'f' }])).toBe('1. Prova 2024-2, questão 5. Por quê?\n\n2. E aqui? (tenho foto da conta)')
+    expect(textoDosGrifos([{ id: '1', onde: 'prova/2024-2/i3', texto: 'um', data: '' }, { id: '2', onde: 'prova/2024-2/i3', texto: 'dois', data: '' }])).toBe('Prova 2024-2, inglês 3\n- um\n- dois')
+  })
 })

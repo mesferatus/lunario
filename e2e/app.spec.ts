@@ -181,7 +181,7 @@ test('telas mais leves: listas compridas e anotações abrem aos poucos, sem per
   await page.goto('/#/topico/B5.1/anotacoes'); const fim = page.getByText('FIFO tira a mais antiga'); await expect(fim).toBeHidden(); await page.getByRole('button', { name: 'Abrir tudo' }).click(); await expect(fim).toBeVisible(); await recarregar(page); await expect(fim).toBeVisible()
   await page.goto('/#/metas/datas'); await page.getByText(/^Já passaram/).click(); await expect(page.getByText('Rituais de Ano Novo')).toBeVisible()
 })
-const TELAS = ['hoje', 'semana/mes', 'semana/semana', 'semana/lista', 'semana/ano', 'ita', 'ita/provas', 'ita/apostilas', 'prova/2024-2', 'prova/2024-2/1', 'prova/2025-1', 'apostila/ita-algebra', 'apostila/ita-algebra/c2', 'ita/mapa', 'ita/ingles', 'ita/leituras', 'resumo/res-ita-1', 'ita/erros', 'ita/formulas', 'ita/tese', 'estudos', 'topico/ita-4.1', 'topico/B5.1/anotacoes', 'topico/J1.1/cartoes', 'topico/J1.1/exercicios', 'treino', 'treino/cardio', 'treino/cargas', 'treino/corpo', 'faculdade', 'cuidados', 'cuidados/casa', 'ciclo', 'espirito', 'espirito/lua', 'espirito/diario', 'metas', 'metas/datas', 'metas/quadro', 'ceu', 'ajustes', 'ajustes/tema', 'ajustes/luma', 'ajustes/horarios', 'ajustes/lembretes', 'ajustes/dados']
+const TELAS = ['hoje', 'semana/mes', 'semana/semana', 'semana/lista', 'semana/ano', 'ita', 'ita/provas', 'ita/apostilas', 'prova/2024-2', 'prova/2024-2/1', 'prova/2025-1', 'apostila/ita-algebra', 'apostila/ita-algebra/c2', 'ita/mapa', 'ita/ingles', 'ita/leituras', 'resumo/res-ita-1', 'caderno', 'caderno/duvidas', 'caderno/cartoes', 'ita/erros', 'ita/formulas', 'ita/tese', 'estudos', 'topico/ita-4.1', 'topico/B5.1/anotacoes', 'topico/J1.1/cartoes', 'topico/J1.1/exercicios', 'treino', 'treino/cardio', 'treino/cargas', 'treino/corpo', 'faculdade', 'cuidados', 'cuidados/casa', 'ciclo', 'espirito', 'espirito/lua', 'espirito/diario', 'metas', 'metas/datas', 'metas/quadro', 'ceu', 'ajustes', 'ajustes/tema', 'ajustes/luma', 'ajustes/horarios', 'ajustes/lembretes', 'ajustes/dados']
 for (const colorScheme of ['dark', 'light'] as const) test.describe(colorScheme, () => {
   test.use({ colorScheme })
   for (const grupo of [0, 1, 2, 3]) test(`telas ${grupo + 1}: sem erro, sem vazar para o lado e acessíveis`, async ({ page }) => {
@@ -230,4 +230,20 @@ test('apostila em voz alta: segue os trechos, pausa, muda a velocidade e fecha',
   const v = page.getByRole('region', { name: 'Leitura em voz alta' }); await expect(v.getByText(/trecho 1 de/)).toBeVisible(); await acaba(); await expect(v.getByText(/trecho 2 de/)).toBeVisible(); const t = (await ultima()).t
   await v.getByRole('button', { name: 'Pausar a leitura' }).click(); await page.goto('/#/hoje'); await v.getByRole('button', { name: /^Velocidade/ }).click(); await v.getByRole('button', { name: 'Continuar a leitura' }).click(); expect(await ultima()).toEqual({ t, r: 1.25 })
   await v.getByRole('button', { name: 'Fechar a leitura' }).click(); await expect(v).toHaveCount(0)
+})
+test('caderno: grifar, fazer cartão do trecho, dúvida para o professor e cartão na revisão', async ({ page }) => {
+  await abrir(page, 'topico/ita-1.1/anotacoes'); await expect(page.locator('.nota p').first()).toBeVisible()
+  const escolher = () => page.evaluate(() => { const p = document.querySelector('.nota p')!, r = document.createRange(); r.selectNodeContents(p); const s = getSelection()!; s.removeAllRanges(); s.addRange(r) }), barra = page.getByRole('toolbar', { name: 'Com o trecho escolhido' })
+  await escolher(); await barra.getByRole('button', { name: 'Grifar' }).click(); await expect(barra).toHaveCount(0)
+  expect(await page.evaluate(() => (CSS as unknown as { highlights: Map<string, unknown> }).highlights.has('grifo'))).toBe(true)
+  await escolher(); await expect(barra.getByRole('button', { name: 'Tirar grifo' })).toBeVisible(); await barra.getByRole('button', { name: 'Cartão' }).click(); const d = page.getByRole('dialog'); await d.getByLabel('Pergunta').fill('O que é isto?'); await d.getByRole('button', { name: 'Guardar', exact: true }).click()
+  await page.getByRole('button', { name: 'Tenho uma dúvida' }).click(); await d.getByLabel('O que você não entendeu?').fill('Por que vale para três?'); await d.getByRole('button', { name: 'Guardar', exact: true }).click()
+  await recarregar(page); await page.goto('/#/caderno'); await expect(page.locator('.grifos q')).toHaveCount(1); await page.goto('/#/caderno/duvidas'); await expect(page.getByText('Por que vale para três?')).toBeVisible()
+  await page.getByRole('checkbox', { name: /^Resolvida/ }).click(); await d.getByRole('button', { name: 'Marcar como resolvida' }).click(); await expect(page.getByText('Nenhuma dúvida aberta.')).toBeVisible()
+  await page.goto('/#/caderno/cartoes'); await page.locator('summary').first().click(); await expect(page.getByText('O que é isto?')).toBeVisible()
+})
+test('foto da conta e meta de questões', async ({ page }) => {
+  await abrir(page, 'prova/2024-2/1'); const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64')
+  await page.locator('.conta-foto input[type=file]').setInputFiles({ name: 'c.png', mimeType: 'image/png', buffer: png }); await expect(page.getByRole('img', { name: 'Minha conta' })).toBeVisible(); await recarregar(page); await expect(page.getByRole('img', { name: 'Minha conta' })).toBeVisible()
+  await page.goto('/#/ita/mapa'); await page.getByRole('button', { name: 'Mudar', exact: true }).click(); await page.getByRole('dialog').getByRole('button', { name: '10', exact: true }).click(); await page.getByRole('dialog').getByRole('button', { name: 'Pronto' }).click(); await expect(page.getByText(/^0 de 10 questões/)).toBeVisible()
 })

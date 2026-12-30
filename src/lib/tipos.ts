@@ -27,6 +27,9 @@ export interface Periodo { ini: string; fim?: string }
 export interface DiaCiclo { fluxo?: number; sinais?: string[]; nota?: string }
 export interface Evento { id: string; nome: string; data: string; ini?: string; fim?: string; onde?: string }
 export interface Simulado { id: string; prova: string; data: string; min: number; comecou: string; fim?: string; /** letra marcada em cada questão */ marcou: string[]; gabarito: string[] }
+/** trecho marcado numa aula, apostila ou resolução; "onde" é o endereço da tela */
+export interface Grifo { id: string; onde: string; texto: string; data: string }
+export interface Duvida { id: string; texto: string; data: string; onde?: string; foto?: string; resolvida?: string; resposta?: string }
 /** uma rodada de questões de um tema só */
 export interface PraticaAberta { id: string; nome: string; tema: string; qs: string[]; marcou: Record<string, string>; comecou: string; /** minutos combinados; sem isto, sem relógio */ min?: number }
 export interface Pratica { id: string; nome: string; tema: string; data: string; min: number; qs: string[]; marcou: Record<string, string>; certas: string[] }
@@ -50,13 +53,13 @@ export interface Estado {
     trabalho: { ida: string; entrada: string; almoco: string; volta: string; saida: string; casa: string }
     feriados: boolean; folgas: { data: string; nome: string }[]
     lembretes: { ligado: boolean; manha: boolean; noite: boolean; preparar: boolean; dormir: boolean; hora: string; pendencias: boolean; ciclo: boolean }
-    provaIta?: string; planilha?: string; visao?: string
+    provaIta?: string; /** questões por semana até a prova */ metaQuestoes?: number; planilha?: string; visao?: string
     ordem: string[]
   }
   /** check de vídeo, item de lista, tópico concluído: id → data */
   checks: Record<string, string>
   notas: Record<string, { html: string; fotos: string[] }>
-  respostas: Record<string, { texto?: string; ok?: boolean }>
+  respostas: Record<string, { texto?: string; ok?: boolean; foto?: string }>
   meusEx: Record<string, MeuExercicio[]>
   /** cartão ou exercício em revisão: passo na escada e dia em que volta */
   revisao: Record<string, { passo: number; vence: string }>
@@ -64,7 +67,7 @@ export interface Estado {
   erros: Erro[]
   provas: Record<string, { nota?: string; tempo?: string; data?: string; /** a pessoa abriu a resolução antes do simulado */ aberta?: string }>
   /** ler, copiar e responder sem olhar: em que passo está cada questão de prova, como "2024-2/5" */
-  metodo: Record<string, { leu?: string; copias?: number; ok?: boolean; vezes?: number; data?: string }>
+  metodo: Record<string, { leu?: string; copias?: number; ok?: boolean; vezes?: number; data?: string; /** a conta feita no papel */ foto?: string }>
   ultimaQuestao?: string
   ultimoTopico?: string
   pendencias: Pendencia[]
@@ -96,6 +99,10 @@ export interface Estado {
   simulados: Simulado[]
   simuladoAberto?: Simulado
   praticas: Pratica[]
+  grifos: Grifo[]
+  duvidas: Duvida[]
+  /** cartões feitos pela pessoa, por tópico */
+  meusCartoes: Record<string, { id: string; f: string; v: string }[]>
   praticaAberta?: PraticaAberta
   /** semana nova de cada módulo do ITA, quando a data da prova muda o plano */
   planoIta: Record<string, string>

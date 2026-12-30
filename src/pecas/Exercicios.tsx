@@ -28,6 +28,7 @@ function Um({ x, n, o, passos }: { x: Exerc; n: number; o: Onde; passos?: string
       <div className="resposta">{x.r ? <><small>Resposta</small><b>{linha(x.r)}</b></> : <span>Este exercício é de fazer. Confira você, com calma, se chegou lá.</span>}</div>
       {passos && <details className="dobra passos"><summary>Ver passo a passo</summary><Texto md={passos} /></details>}
       <div className="par"><button type="button" className="botao-2" aria-pressed={r?.ok === false} onClick={() => dizer(false)}>Errei</button><button type="button" className="botao-2" aria-pressed={r?.ok === true} onClick={() => dizer(true)}>Acertei</button></div></>}
+    <div className="linha-botoes">{r?.foto ? <Foto id={r.foto} nome="Minha conta" aoTirar={() => { void apagarFoto(r.foto!); mudar(y => { delete y.respostas[x.id].foto }) }} /> : <BotaoFoto nome="Foto da conta" aoGuardar={f => mudar(y => { y.respostas[x.id] = { ...y.respostas[x.id], foto: f } })} />}</div>
     {x.corr && <p className="nota-p">Correções: {x.corr.map((v, i) => <a key={v.id} href={linkVideo(v.id)} target="_blank" rel="noopener noreferrer">{i ? ' · ' : ''}vídeo {i + 1}</a>)}</p>}
   </li>
 }
