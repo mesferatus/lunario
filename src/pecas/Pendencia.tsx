@@ -2,7 +2,7 @@ import { ArrowRight, Bell, CalendarDays, Check, Pencil, Plus, Repeat, Sun, Timer
 import { useRef, useState } from 'react'
 import { DIAS_CURTOS, diaSemana, hoje, mais, relativa, SEMANA } from '../lib/datas'
 import { mudar, novoId, useEstado } from '../lib/estado'
-import { alternar, comDia, falaRepete } from '../lib/pendencias'
+import { alternar, falaRepete, levar } from '../lib/pendencias'
 import type { Pendencia, Repete } from '../lib/tipos'
 import { comecarFoco } from './Foco'
 import { avisar, Campo, Folha, Marca, PeEditar, type Acao } from './Ui'
@@ -10,7 +10,7 @@ import { avisar, Campo, Folha, Marca, PeEditar, type Acao } from './Ui'
 /** o que vem embaixo do texto da pendência: repetição e quantas partes já foram */
 export const Detalhe = ({ p }: { p: Pendencia }) => p.repete || p.sub?.length || p.de ? <small>{p.repete && <><Repeat size={13} aria-hidden="true" /> {falaRepete(p.repete)}</>}{p.repete && p.sub?.length ? ' · ' : ''}{!!p.sub?.length && `${p.sub.filter(s => s.feito).length} de ${p.sub.length}`}{p.de && ' de outro dia'}</small> : null
 export const apagarPendencia = (p: Pendencia) => { mudar(x => { x.pendencias = x.pendencias.filter(y => y.id !== p.id) }); avisar(`“${p.texto}” apagada.`, () => mudar(x => { x.pendencias.push(p) })) }
-export const levarPara = (p: Pendencia, data: string) => { mudar(x => { const y = x.pendencias.find(z => z.id === p.id); if (y) { if (y.repete) y.repete = comDia(y.repete, y.data); y.data = data } }); avisar(`Ficou para ${relativa(data)}.`, () => mudar(x => { const y = x.pendencias.find(z => z.id === p.id); if (y) { if (p.data) y.data = p.data; else delete y.data } })) }
+export const levarPara = (p: Pendencia, data: string) => { mudar(x => { const y = x.pendencias.find(z => z.id === p.id); if (y) levar(y, data) }); avisar(`Ficou para ${relativa(data)}.`, () => mudar(x => { const y = x.pendencias.find(z => z.id === p.id); if (y) { if (p.data) y.data = p.data; else delete y.data } })) }
 /** o que aparece ao segurar o dedo ou clicar com o botão direito numa pendência */
 export const acoesDe = (p: Pendencia, abrir: () => void): Acao[] => { const h = hoje(); return [
   { nome: p.feita ? 'Reabrir' : 'Concluir', icone: p.feita ? <Undo2 size={17} /> : <Check size={17} />, faz: () => mudar(x => { alternar(x, p.id, h, novoId) }) }, { nome: 'Abrir', icone: <Pencil size={17} />, faz: abrir },

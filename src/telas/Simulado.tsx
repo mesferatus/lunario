@@ -37,6 +37,8 @@ export function Corrigir({ id, aoFechar }: { id: string; aoFechar: () => void })
   const r = acertos(s), muda = (f: (y: Simulado) => void) => mudar(x => { const y = x.simulados.find(z => z.id === id); if (y) f(y) })
   const guardar = () => {
     mudar(x => { if (r.corrigidas) (x.provas[s.prova] ??= {}).nota = `${r.certas} de ${r.corrigidas}`
+      // o gabarito pode ter sido corrigido: o que virou acerto sai do caderno, se ainda não foi mexido
+      x.erros = x.erros.filter(y => !y.origem?.startsWith(`sim:${s.id}:`) || y.refeito || y.resolucao || y.foto || r.erradas.includes(+y.origem.split(':')[2]))
       for (const i of r.erradas) { const origem = `sim:${s.id}:${i}`; if (!x.erros.some(y => y.origem === origem)) x.erros.push({ id: novoId(), questao: `Prova ${s.prova}, questão ${i + 1}`, tema: 'Provas anteriores', motivo: 'teoria', resolucao: '', criado: hoje(), volta: mais(hoje(), 7), origem }) } })
     avisar(r.erradas.length ? `${r.certas} de ${r.corrigidas}. As erradas foram para o caderno.` : r.corrigidas ? `${r.certas} de ${r.corrigidas}!` : 'Guardado. Corrija quando quiser.'); aoFechar()
   }

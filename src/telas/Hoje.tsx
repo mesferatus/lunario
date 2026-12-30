@@ -7,7 +7,7 @@ import { fala } from '../dados/falas'
 import { marcados, rotinaDo } from '../lib/calendario'
 import { acoesDe, Detalhe, EditarPendencia, levarPara } from '../pecas/Pendencia'
 import { Um } from '../pecas/Diario'
-import { alternar } from '../lib/pendencias'
+import { alternar, largar, levar } from '../lib/pendencias'
 import { useEventos } from '../lib/fonteAgenda'
 import { feriadosDe } from '../lib/feriados'
 import { FaixaCiclo } from './Ciclo'
@@ -74,7 +74,7 @@ export function Hoje({ criar }: { criar: (c: Criacao) => void }) {
   const anotar = () => { if (!entrada.trim()) return; guardarPendencia(entrada); setEntrada('') }
   const resumo = resumoSemana(e, h), fila = paraHoje(e, h), atras = atrasados(e, h), real = fase(agora), cheiaEm = proxima(agora, .5)
   const tiraAtrasado = (a: Atrasado, data?: string) => mudar(x => {
-    if (a.pend) { const p = x.pendencias.find(y => y.id === a.pend)!; if (data) p.data = data; else p.largada = h; return }
+    if (a.pend) { const p = x.pendencias.find(y => y.id === a.pend)!; if (data) levar(p, data); else largar(p, h); return }
     const d = (x.dias[a.data] ??= { feitos: [] }); (d.largados ??= []).push(a.bloco!.id)
     if (data) x.pendencias.push({ id: novoId(), texto: a.texto, data, de: a.bloco!.tipo })
   })
@@ -117,7 +117,7 @@ export function Hoje({ criar }: { criar: (c: Criacao) => void }) {
         <form className="rapida" onSubmit={x => { x.preventDefault(); anotar() }}><input value={entrada} onChange={x => setEntrada(x.target.value)} aria-label="Nova pendência" placeholder="Ligar para a clínica sexta 14h" enterKeyHint="done" /><button className="botao" aria-label="Adicionar"><Plus size={22} /></button></form>
         <Lido texto={entrada} />{soltas.length > 0 ? <Poucos nome="pendências" classe="itens" n={4} itens={[...soltas].reverse().map(linhaPend)} /> : <p className="nota-p">Nada solto por aqui.</p>}
       </Secao>
-    {atras.length > 0 && <Secao titulo="Ficou para trás"><Poucos nome="o que ficou para trás" classe="itens" n={2} itens={atras.map(a => <li key={a.id} className="atras"><p>{a.texto}<small>{relativa(a.data)}</small></p><div className="linha-botoes"><button type="button" className="botao-2" onClick={() => tiraAtrasado(a, h)}>Fazer hoje</button><button type="button" className="botao-2" onClick={() => setMover(a)}>Reagendar</button><button type="button" className="texto-botao" onClick={() => tiraAtrasado(a)}>Deixar pra lá</button></div></li>)} /></Secao>}
+    {atras.length > 0 && <Secao titulo="Ficou para trás"><Poucos nome="o que ficou para trás" classe="itens" n={2} itens={atras.map(a => <li key={a.id} className="atras"><p>{a.texto}<small>{relativa(a.data)}</small></p><div className="linha-botoes"><button type="button" className="botao-2" onClick={() => tiraAtrasado(a, h)}>Fazer hoje</button><button type="button" className="botao-2" onClick={() => setMover(a)}>Reagendar</button><button type="button" className="texto-botao" onClick={() => { const antes = a.pend && e.pendencias.find(p => p.id === a.pend), dia = e.dias[a.data]; tiraAtrasado(a); avisar(antes && antes.repete ? 'Pulei esta vez. A próxima continua marcada.' : 'Saiu da lista.', () => mudar(x => { if (antes) { const i = x.pendencias.findIndex(p => p.id === antes.id); if (i >= 0) x.pendencias[i] = antes } else if (dia) x.dias[a.data] = dia; else delete x.dias[a.data] })) }}>{a.pend && e.pendencias.find(p => p.id === a.pend)?.repete ? 'Pular esta' : 'Deixar pra lá'}</button></div></li>)} /></Secao>}
       <FaixaCiclo />
       <Secao titulo="Como você está?"><Um qual="sono" titulo="Como dormi" /><Um qual="humor" titulo="Como estou" /></Secao>
     {(aulas.length > 0 || cuidados.length > 0 || prazos.length > 0 || erros.length > 0 || rituais.length > 0) && <Secao titulo="Também hoje"><ul className="itens">

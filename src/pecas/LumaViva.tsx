@@ -97,6 +97,28 @@ export function LumaViva({ aoTocar, rotulo, humor = 'animada', tamanho = 46, che
     corpo.current?.animate([t(0, 9, 0, 1.18, .78), t(0, -5, 0, .94, 1.1), Z], { duration: 420, easing: 'ease-out' })
   }
 
+  /** Troca de casa, do canto para a janela e de volta: sai na hora, sem sumir, e segue a casa nova mesmo com a folha ainda subindo. */
+  const chegar = (de: Lugar) => {
+    const c = corpo.current!, eu = ++vez.current, janela = c.closest('dialog'), dura = 620; let ini = 0, rastro = 0, g: HTMLElement | undefined
+    c.style.opacity = '0'; ocupada.current = true
+    const quadro = (agora: number) => {
+      if (eu !== vez.current) return
+      if (janela && !janela.open) { requestAnimationFrame(quadro); return }
+      const l = lugarDe(c); if (!l) { largar(); return }
+      if (!g) {
+        g = document.createElement('div'); g.className = 'luma-solta'; Object.assign(g.style, { left: '0', top: '0', width: `${l.w}px`, height: `${c.getBoundingClientRect().height}px` }); g.append(c.firstElementChild!.cloneNode(true)); const ceu = camada()
+        // sem a camada de cima, a janela esconderia o voo: ela já aparece em casa
+        if (janela && !ceu.hasAttribute('popover')) { largar(); return }
+        ceu.append(g); solta.current = g; ini = agora; tocar('luma')
+      }
+      const k = Math.min(1, (agora - ini) / dura), f = k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2, arco = Math.sin(Math.PI * f) * Math.min(36, Math.abs(l.y - de.y) * .1), x = de.x + (l.x - de.x) * f + arco, y = de.y + (l.y - de.y) * f, w = de.w + (l.w - de.w) * f
+      g.style.transform = `translate(${x - g.offsetWidth / 2}px, ${y - g.offsetHeight / 2}px) rotate(${Math.sin(Math.PI * f) * (l.x > de.x ? 12 : -12)}deg) scale(${w / g.offsetWidth})`
+      if (k < 1) { if (agora - rastro > 60) { rastro = agora; soltar({ x, y, w: w * .7 }, 'estrela', 1) } requestAnimationFrame(quadro); return }
+      largar(); c.animate([t(0, 7, 0, 1.12, .86), t(0, -4, 0, .96, 1.06), Z], { duration: 340, easing: 'ease-out' }); soltar(l, 'estrela', 5)
+    }
+    requestAnimationFrame(quadro)
+  }
+
   /** `manda`: pedido de alguém, interrompe o que ela estiver fazendo; sozinha, espera a vez */
   const faz = async (g: Gesto, manda = false) => {
     const c = corpo.current; if (!c || !c.getClientRects().length || (ocupada.current && !manda) || (mao.current && solta.current)) return
@@ -136,10 +158,8 @@ export function LumaViva({ aoTocar, rotulo, humor = 'animada', tamanho = 46, che
     const eu = el.current!, de = saida && Date.now() - saida.em < 1500 ? saida : undefined; vivas.push(eu); saida = undefined
     // a janela fechou e o foco ficou solto: ele volta para a Luma
     const foco = de && chega ? setTimeout(() => { if (document.activeElement === document.body) eu.focus({ preventScroll: true }) }, 60) : undefined
-    let espera: ReturnType<typeof setTimeout> | undefined
-    // a folha leva um instante para assentar: só então dá para saber onde é a casa dela
-    if (chega && de && !parada()) { corpo.current!.style.opacity = '0'; espera = setTimeout(() => { const l = lugarDe(corpo.current); if (l) { sair(); solta.current!.style.transform = `translate(${de.x - l.x}px, ${de.y - l.y}px) scale(${de.w / l.w})`; void voltar(de.x - l.x, de.y - l.y, de.w / l.w) } else corpo.current?.style.removeProperty('opacity') }, 240) }
-    return () => { clearTimeout(espera); clearTimeout(foco); vez.current++; vivas.splice(vivas.indexOf(eu), 1); const l = lugarDe(eu); if (l) saida = { ...l, em: Date.now() }; largar() }
+    if (chega && de && !parada()) chegar(de)
+    return () => { clearTimeout(foco); vez.current++; vivas.splice(vivas.indexOf(eu), 1); const l = lugarDe(solta.current ?? eu); if (l) saida = { ...l, em: Date.now() }; largar() }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   // o toque espera um instante para saber se vem outro: dois toques são a dança

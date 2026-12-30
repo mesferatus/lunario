@@ -160,6 +160,14 @@ test('Luma: arrastar solta ela da casa e ela volta voando; toque conversa, segur
   await l.click(); await expect(janela).toBeVisible(); await janela.getByRole('button', { name: 'Voar', exact: true }).click(); await expect(solta).toHaveCount(1); await expect(solta).toHaveCount(0)
   await page.keyboard.press('Escape'); await expect(janela).toHaveCount(0); await expect(l).toBeFocused(); await page.keyboard.press('Enter'); await expect(janela).toBeVisible()
 })
+test('Luma no celular: arrastar para baixo não puxa a tela, e ela não some ao abrir a janela', async ({ browser }) => {
+  const c = await browser.newContext({ viewport: { width: 393, height: 851 }, hasTouch: true, isMobile: true, serviceWorkers: 'block' }), page = await c.newPage(); await page.goto('/'); await page.getByLabel('Como te chamo').fill('Duda'); await page.getByRole('button', { name: 'Começar' }).click(); await page.getByRole('button', { name: 'Pular', exact: true }).click()
+  const b = (await page.getByRole('button', { name: 'Falar com a Luma' }).boundingBox())!, x = b.x + b.width / 2, y = b.y + b.height / 2, dedo = await c.newCDPSession(page), manda = (type: 'touchStart' | 'touchMove' | 'touchEnd', py = 0) => dedo.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: py }] })
+  await manda('touchStart', y); for (let i = 1; i < 9; i++) await manda('touchMove', y + i * 45)
+  await expect(page.locator('.luma-solta')).toHaveCount(1); await expect(page.locator('.puxar')).toHaveCount(0); await manda('touchEnd'); await expect(page.locator('.luma-solta')).toHaveCount(0); await page.waitForTimeout(900) // o Chromium ignora toques logo depois de um arrasto rápido
+  const some = page.evaluate(() => new Promise<number>(ok => { let n = 0; const t0 = performance.now(), f = () => { const vista = [...document.querySelectorAll('.luma-solta, .luma-viva .luma-corpo')].some(l => +getComputedStyle(l).opacity > .5); if (!vista) n++; if (performance.now() - t0 < 1500) requestAnimationFrame(f); else ok(n) }; f() }))
+  await page.touchscreen.tap(x, y); expect(await some).toBeLessThan(4); await expect(page.getByRole('dialog', { name: 'Luma' })).toBeVisible(); await c.close()
+})
 test('Luma com menos movimento: dá para arrastar e ela volta sem voar', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' }); await abrir(page)
   const l = page.getByRole('button', { name: 'Falar com a Luma' }), b = (await l.boundingBox())!
@@ -187,4 +195,9 @@ for (const colorScheme of ['dark', 'light'] as const) test.describe(colorScheme,
     }
     expect(erros).toEqual([])
   })
+})
+test('aviso aparece por cima da janela aberta, não atrás dela', async ({ page }) => {
+  await abrir(page, 'treino/corpo'); await page.getByRole('button', { name: 'Registrar' }).first().click(); await page.getByRole('button', { name: 'Guardar' }).click()
+  const a = page.locator('.avisos'); await expect(a).toHaveText('Digite o peso.'); expect(await a.evaluate(x => x.matches(':popover-open') && x.getBoundingClientRect().top < 40)).toBe(true)
+  await page.keyboard.press('Escape'); await expect(page.locator('dialog[open]')).toHaveCount(0)
 })

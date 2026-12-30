@@ -17,6 +17,10 @@ export function falaRepete(r: Repete) {
 }
 /** guarda o dia combinado do mensal, para o dia 31 não virar 28 para sempre depois de fevereiro */
 export const comDia = (r: Repete, data?: string): Repete => r.unidade === 'mes' && !r.diaMes && data ? { ...r, diaMes: +data.slice(8) } : { ...r }
+/** Leva para outro dia sem mudar o dia combinado de quem repete. */
+export function levar(p: Pendencia, data: string) { if (p.repete) p.repete = comDia(p.repete, p.data); p.data = data }
+/** "Deixar pra lá": quem repete só pula esta vez; o resto sai da lista. */
+export function largar(p: Pendencia, hoje: string) { if (p.repete) levar(p, proximaData(p.repete, p.data ?? hoje, hoje)); else p.largada = hoje }
 /** Marca ou desmarca. Ao concluir uma que se repete, a próxima já nasce; desmarcar no mesmo dia a retira. */
 export function alternar(e: Estado, id: string, hoje: string, novoId: () => string) {
   const p = e.pendencias.find(x => x.id === id); if (!p) return
