@@ -295,7 +295,7 @@ dois lados não fixam o terceiro`},{n:16,tema:"Média por hora com hora extra",t
 - São 20 horistas com 20 carros: 0% sem carro.
 **Método:** com porcentagens, suponha 100.`,copiar:`100 pessoas: 40 homens empregados, 20 horistas, 40 mulheres
 carros: 50 − 20 − 10 = 20 para os horistas
-sem carro: 0%`},{n:4,tema:"Círculos sem deslizar",topicos:["ita-5.1","ita-14.2"],letra:"e",pede:"Um círculo de raio r gira no lugar com velocidade φ. Outro, de raio 3r, encosta nele e translada em volta sem girar, com o centro a uma velocidade angular ω. Qual a relação?",md:`Sem deslizar, os dois têm a mesma velocidade no ponto de contato.
+sem carro: 0%`},{n:4,tema:"Círculos sem deslizar",topicos:["ita-6.2","ita-5.1"],letra:"e",pede:"Um círculo de raio r gira no lugar com velocidade φ. Outro, de raio 3r, encosta nele e translada em volta sem girar, com o centro a uma velocidade angular ω. Qual a relação?",md:`Sem deslizar, os dois têm a mesma velocidade no ponto de contato.
 - No menor, a borda anda a φ r.
 - O maior não gira, então todos os pontos dele andam como o centro. O centro está a r + 3r = 4r do eixo: velocidade ω · 4r.
 - φ r = 4ω r, então φ = 4ω.
@@ -767,7 +767,7 @@ tg β = √2 − 1`,figura:!0},{n:4,tema:"Razão de áreas",topicos:["ita-6.1"],
 - C(8, 3)(−2)³ = 56 · (−8) = −448.`,copiar:`P = (x − 2)⁸
 C(8, 3)(−2)³ = −448`},{n:7,tema:"Volume deslocado",topicos:["ita-6.3"],letra:"a",pede:"Uma esfera de raio r faz a água de um cilindro de raio R subir 2R/3. Qual é R/r?",md:`- πR² · 2R/3 = 4πr³/3, então R³ = 2r³.
 - R/r = ∛2.`,copiar:`2πR³/3 = 4πr³/3
-R/r = ∛2`},{n:8,tema:"Rolamento dentro de cavidade",topicos:["ita-5.1","ita-6.2"],letra:"c",pede:"Um cilindro rola dentro de uma cavidade, com 2/3 do raio dela, girando no sentido anti-horário. O ponto P está a 120° do contato inicial, do lado direito. Em que ângulo ele toca a cavidade?",md:`- Girando no sentido anti-horário e apoiado por dentro, o contato anda para a esquerda.
+R/r = ∛2`},{n:8,tema:"Rolamento dentro de cavidade",topicos:["ita-6.2","ita-5.1"],letra:"c",pede:"Um cilindro rola dentro de uma cavidade, com 2/3 do raio dela, girando no sentido anti-horário. O ponto P está a 120° do contato inicial, do lado direito. Em que ângulo ele toca a cavidade?",md:`- Girando no sentido anti-horário e apoiado por dentro, o contato anda para a esquerda.
 - P está à direita: até ele encostar, o cilindro precisa rolar 360° − 120° = 240° da própria borda.
 - O arco é o mesmo na cavidade, que é maior: 240° · 2/3 = 160°.
 **Armadilha:** usar 120° e achar 80°, que é o caso do rolamento para o outro lado.`,copiar:`arco no cilindro: 240° · (2R/3)
@@ -906,7 +906,7 @@ inteiras: 2 e −2; complexas: −1 ± √3 i e 1 ± √3 i`},{n:7,tema:"Logarit
 **Atenção:** no PDF, a (e) está impressa com x³ − 1, e assim nenhuma opção funcionaria. Tudo indica erro de digitação: com x³ + 1 a conta fecha. Não achei gabarito publicado desta prova.`,copiar:`x³ + 1 = (x + 1)(x² − x + 1)
 ln(x³ + 1) − ln(x² − x + 1) = ln(x + 1)
 dividido por ln(x + 1): 1`},{n:8,tema:"Contagem de pares",topicos:["ita-9.1"],letra:"e",pede:"Quantos pares de inteiros (x, y) têm 0 ≤ x < y ≤ 9?",md:`São 10 números, de 0 a 9. Escolher 2 já define o par, porque a ordem fica obrigada pelo x < y: C(10, 2) = 45.
-**Armadilha:** com x ≤ y seriam 55, que está nas opções.`,copiar:"C(10, 2) = 45"},{n:9,tema:"Série geométrica na tangente da soma",topicos:["ita-5.3"],letra:"b",pede:"tg(a + b) escrita como (tg a + tg b) vezes uma série. Que restrição falta?",md:`- A série 1 + u + u² + … com u = tg a tg b vale 1/(1 − u) só quando |u| < 1.
+**Armadilha:** com x ≤ y seriam 55, que está nas opções.`,copiar:"C(10, 2) = 45"},{n:9,tema:"Série geométrica na tangente da soma",topicos:["ita-5.3","ita-8.2"],letra:"b",pede:"tg(a + b) escrita como (tg a + tg b) vezes uma série. Que restrição falta?",md:`- A série 1 + u + u² + … com u = tg a tg b vale 1/(1 − u) só quando |u| < 1.
 - Com a e b em [0, π/2), a condição é tg a tg b < 1.
 - Isso é sen a sen b < cos a cos b, ou cos(a + b) > 0, ou a + b < π/2.`,copiar:`converge se tg a tg b < 1
 sen a sen b < cos a cos b ⇔ cos(a + b) > 0
@@ -937,7 +937,7 @@ sen φ = R/d e a = R/sen φ = L − R
 - Nesse círculo, os ângulos KAH e KJH olham o mesmo arco KH: são iguais. Certa.
 - Fazendo o mesmo do outro lado, a altura divide o ângulo do triângulo IJK ao meio. Então as alturas são bissetrizes dele, e H é o **incentro** de IJK, não o circuncentro. A (d) é a errada.
 - O triângulo órtico é o de menor perímetro inscrito num acutângulo (problema de Fagnano). Certa.`,copiar:`alturas de ABC = bissetrizes do triângulo órtico
-H é o incentro de IJK, e não o circuncentro`,figura:!0},{n:16,tema:"Problema de idades",topicos:["ita-1.3"],letra:"b",pede:'"Tenho três vezes a idade que você tinha quando eu tinha o dobro da sua idade de hoje." Depois, as idades somam 69.',md:`Chame E a minha idade e V a sua. A diferença não muda.
+H é o incentro de IJK, e não o circuncentro`,figura:!0},{n:16,tema:"Problema de idades",topicos:["ita-2.2","ita-1.3"],letra:"b",pede:'"Tenho três vezes a idade que você tinha quando eu tinha o dobro da sua idade de hoje." Depois, as idades somam 69.',md:`Chame E a minha idade e V a sua. A diferença não muda.
 - Eu tinha 2V há E − 2V anos. Você tinha V − (E − 2V) = 3V − E.
 - E = 3(3V − E), então 4E = 9V. Logo E = 9k e V = 4k.
 - Quando você tiver E, eu terei E + (E − V) = 2E − V. A soma é 3E − V = 27k − 4k = 23k = 69, e k = 3.
@@ -1008,7 +1008,7 @@ nenhuma vale 1 → (e)`},{n:8,tema:"Suficiência de dados com tabela",topicos:["
 - Luxo: até 5 dias, 19,50 por dia: 78 e 97,50. Não.
 Dentro da primeira semana, 92 também passa do teto dos quatro primeiros. Só o econômico serve, então I basta.
 **Armadilha:** a palavra "só I basta" não pede o cálculo do prazo. Pede saber se a resposta é única.`,copiar:`II serve para todos os carros → não basta
-I: 92 = 50 + 3 · 14, só no econômico → basta`},{n:9,tema:"Derivadas das trigonométricas inversas",topicos:["ita-5.5"],letra:"e",pede:"Afirmações sobre arcsen, arccos e arctg. Alguma está errada?",md:`- arcsen x + arccos x = π/2, então as derivadas somam zero. Certa.
+I: 92 = 50 + 3 · 14, só no econômico → basta`},{n:9,tema:"Derivadas das trigonométricas inversas",topicos:["ita-5.5","ita-14.1"],letra:"e",pede:"Afirmações sobre arcsen, arccos e arctg. Alguma está errada?",md:`- arcsen x + arccos x = π/2, então as derivadas somam zero. Certa.
 - sen(arccos x) = √(1 − x²) = cos(arcsen x). Certa.
 - g′ = −f′, então a razão entre elas é −1. Certa.
 - 1/h′ = 1 + x² e 1/(f′ · g′) = −(1 − x²). A diferença é 1 + x² + 1 − x² = 2. Certa.
@@ -1112,11 +1112,11 @@ y = 5 e x = 0 ou x = −5 → duas soluções reais`},{n:11,tema:"Reta tangente 
 - Inclinação: −1/√(1 − x²) = −1/√(3/4) = −2/√3 = −2√3/3.
 - Reta: y = π/3 − (2√3/3)(x − 1/2) = (π + √3)/3 − (2√3/3) x.`,copiar:`x = 1/2
 y′ = −1/√(1 − 1/4) = −2√3/3
-y = (π + √3)/3 − (2√3/3) x`},{n:12,tema:"Rolamento sem deslizar",topicos:["ita-5.1"],letra:"e",pede:"Um círculo rola por fora de outro com o triplo do raio, por um quarto de volta. Quanto ele gira?",md:`- O centro do pequeno anda num arco de raio r₁ + r₂ = 4r₂ e ângulo π/2: comprimento 2πr₂.
+y = (π + √3)/3 − (2√3/3) x`},{n:12,tema:"Rolamento sem deslizar",topicos:["ita-6.2","ita-5.1"],letra:"e",pede:"Um círculo rola por fora de outro com o triplo do raio, por um quarto de volta. Quanto ele gira?",md:`- O centro do pequeno anda num arco de raio r₁ + r₂ = 4r₂ e ângulo π/2: comprimento 2πr₂.
 - Sem deslizar, o giro é o caminho do centro dividido pelo raio: 2πr₂/r₂ = 2π.
 Uma volta completa.
 **Armadilha:** usar só o arco de contato dá 3 · π/2 = 3π/2, que está nas opções. Falta somar o quarto de volta que a própria órbita acrescenta.`,copiar:`caminho do centro = (r₁ + r₂) · π/2 = 4r₂ · π/2 = 2πr₂
-giro = 2πr₂/r₂ = 2π`,figura:!0},{n:13,tema:"Planos equidistantes",topicos:["ita-6.4"],letra:"b",pede:"Quatro pontos não coplanares. Quantos planos ficam à mesma distância de todos?",md:`O plano separa os pontos em dois grupos.
+giro = 2πr₂/r₂ = 2π`,figura:!0},{n:13,tema:"Planos equidistantes",topicos:["ita-6.4","ita-9.4"],letra:"b",pede:"Quatro pontos não coplanares. Quantos planos ficam à mesma distância de todos?",md:`O plano separa os pontos em dois grupos.
 - 1 de um lado e 3 do outro: o plano é paralelo à face dos três, na metade da altura. São 4 escolhas.
 - 2 de cada lado: o plano é paralelo às duas arestas opostas, no meio delas. São C(4, 2)/2 = 3 escolhas.
 - 4 do mesmo lado não dá, porque eles seriam coplanares.
@@ -1124,7 +1124,7 @@ Total: 7.`,copiar:`1 + 3: 4 planos
 2 + 2: 3 planos
 total: 7`},{n:14,tema:"Interseções de diagonais",topicos:["ita-9.1"],letra:"c",pede:"Quantos pontos de interseção têm as diagonais de um eneágono regular?",md:`- Cada 4 vértices formam um quadrilátero, e as diagonais dele se cruzam em um ponto. São C(9, 4) = 126.
 - Nenhum ponto se repete, porque num polígono regular com número ímpar de lados não há três diagonais no mesmo ponto interior.`,copiar:`4 vértices → 1 cruzamento
-C(9, 4) = 126`,figura:!0},{n:15,tema:"Série geométrica complexa",topicos:["ita-11.3"],letra:"b",pede:"Soma infinita de (−1)ᵏ((1 + i)/2)ᵏ.",md:`- É uma PG de razão q = −(1 + i)/2. O módulo é √2/2 < 1, então converge.
+C(9, 4) = 126`,figura:!0},{n:15,tema:"Série geométrica complexa",topicos:["ita-11.3","ita-8.2"],letra:"b",pede:"Soma infinita de (−1)ᵏ((1 + i)/2)ᵏ.",md:`- É uma PG de razão q = −(1 + i)/2. O módulo é √2/2 < 1, então converge.
 - S = 1/(1 + (1 + i)/2) = 2/(3 + i).
 - Multiplicando pelo conjugado: 2(3 − i)/10 = 0,6 − 0,2i.`,copiar:`q = −(1 + i)/2, |q| = √2/2 < 1
 S = 2/(3 + i) = (3 − i)/5 = 0,6 − 0,2i`},{n:16,tema:"Fração composta",topicos:["ita-2.1"],letra:"c",pede:"Se 1/x é o número misto 2 2/5, quanto vale o quadrado de 1/(x + 1)?",md:`- 2 2/5 = 12/5, então x = 5/12.
@@ -1578,7 +1578,7 @@ BC = AD = 6; só o ângulo não dá tamanho`,figura:!0},{n:14,tema:"Mais e menos
 A = 9.000 · 4/3 = 12.000`},{n:15,tema:"Equação literal",topicos:["ita-2.2"],letra:"a",pede:"Isole m em (m + a)/(m + b) = 3a/b.",md:`- Multiplique em cruz: b(m + a) = 3a(m + b), isto é, bm + ab = 3am + 3ab.
 - m(b − 3a) = 2ab, então m = 2ab/(b − 3a).
 **Conferindo:** a = 1, b = 4 dá m = 8, e 9/12 = 3/4.`,copiar:`bm + ab = 3am + 3ab
-m = 2ab/(b − 3a)`},{n:16,tema:"Desarranjos",topicos:["ita-9.3"],letra:"e",pede:"4 casais formam pares ao acaso. Chance de ninguém dançar com o próprio par?",md:`- Formas de juntar 4 homens com 4 mulheres: 4! = 24.
+m = 2ab/(b − 3a)`},{n:16,tema:"Desarranjos",topicos:["ita-9.3","ita-9.4"],letra:"e",pede:"4 casais formam pares ao acaso. Chance de ninguém dançar com o próprio par?",md:`- Formas de juntar 4 homens com 4 mulheres: 4! = 24.
 - Sem ninguém no lugar certo (desarranjo): 4!(1 − 1 + 1/2 − 1/6 + 1/24) = 12 − 4 + 1 = 9.
 - 9/24 = 3/8.
 **Para guardar:** desarranjos de 1 a 5: 0, 1, 2, 9 e 44.`,copiar:`D₄ = 24(1/2 − 1/6 + 1/24) = 9
@@ -1634,7 +1634,7 @@ log a = log(c/b) → ab = c`,figura:!0},{n:11,tema:"Equação matricial",topicos
 - Linhas (0, −i) e (−i, 0): quadrado i² I = −I. Serve. Com i no lugar de −i, também.
 - Diagonal (i, −i): quadrado −I. Serve.
 - (e): linhas (i − 1, 1) e (1, i − 1). O elemento 1,2 do quadrado é 2(i − 1) ≠ 0. Não serve.`,copiar:`(X − I)² = −I
-em (e): elemento 1,2 = 2(i − 1) ≠ 0 → não é raiz`},{n:12,tema:"Série geométrica complexa",topicos:["ita-11.3"],letra:"b",pede:"1 + i/2 − 1/4 − i/8 + 1/16 + … Quanto vale a soma?",md:`- Razão i/2, de módulo 1/2: converge.
+em (e): elemento 1,2 = 2(i − 1) ≠ 0 → não é raiz`},{n:12,tema:"Série geométrica complexa",topicos:["ita-11.3","ita-8.2"],letra:"b",pede:"1 + i/2 − 1/4 − i/8 + 1/16 + … Quanto vale a soma?",md:`- Razão i/2, de módulo 1/2: converge.
 - S = 1/(1 − i/2) = 2/(2 − i) = 2(2 + i)/5 = 4/5 + (2/5)i.`,copiar:`q = i/2, |q| < 1
 S = 2/(2 − i) = (4 + 2i)/5`},{n:13,tema:"Integral de radical infinito",topicos:["ita-15.2","ita-2.1"],letra:"b",pede:"Integral de 0 a 1 de ∛(x ∛(x ∛(x …))).",md:`- Chame o radical de y. Dentro dele aparece ele mesmo: y = ∛(x y).
 - y³ = xy, então y² = x e y = √x.
@@ -1768,7 +1768,7 @@ O outro pedaço, ABD, mede 84 e não aparece nas opções.`,copiar:`altura = √
 A primeira mais a terceira menos a segunda: 2f(−1) = −4 + 8 − 2 = 2, e f(−1) = 1.`,copiar:`ciclo: −1 → 1/2 → 2 → −1
 2f(−1) = −4 + 8 − 2 = 2
 f(−1) = 1`},{n:10,tema:"Equação com coeficientes complexos",topicos:["ita-11.2"],letra:"b",pede:"x² − (1 + i)x + i = 0. Que raízes tem?",md:`- Soma 1 + i e produto i: as raízes são 1 e i.
-Uma real e uma não real. As raízes só vêm em pares conjugados quando os coeficientes são reais, e aqui não são.`,copiar:"soma 1 + i, produto i → 1 e i"},{n:11,tema:"Série geométrica complexa",topicos:["ita-11.3"],letra:"b",pede:"Limite da soma 1 + i/2 − 1/4 − i/8 + …",md:`- Razão i/2, de módulo menor que 1.
+Uma real e uma não real. As raízes só vêm em pares conjugados quando os coeficientes são reais, e aqui não são.`,copiar:"soma 1 + i, produto i → 1 e i"},{n:11,tema:"Série geométrica complexa",topicos:["ita-11.3","ita-8.2"],letra:"b",pede:"Limite da soma 1 + i/2 − 1/4 − i/8 + …",md:`- Razão i/2, de módulo menor que 1.
 - S = 1/(1 − i/2) = 2/(2 − i) = 2(2 + i)/5 = 4/5 + (2/5)i.
 É a mesma série da prova de 2026-1.`,copiar:`q = i/2
 S = 2/(2 − i) = 4/5 + (2/5)i`},{n:12,tema:"Tangente e raio",topicos:["ita-6.2"],letra:"d",pede:"AB = 30 é tangente ao arco e BC = 6 vai de B até o arco. Qual o raio?",md:`Pela figura, BC é perpendicular a AB. Ponha A na origem, com o centro em (0, r):
