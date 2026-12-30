@@ -1,0 +1,683 @@
+const e={"ita-conjuntos-e-aritmetica/c1":`Este é o assunto que mais aparece na prova: quase toda edição traz de duas a quatro questões de taxas, porcentagem ou contagem de múltiplos. São as mais rápidas de ganhar, porque a conta é curta. O que decide é montar a equação certa.
+
+| A questão fala de… | Pense em… |
+| --- | --- |
+| "juntos fazem em…", bombas, torneiras | somar taxas, nunca tempos |
+| "sobe x% e depois cai y%" | multiplicar fatores |
+| velocidade média, trechos | espaço total sobre tempo total |
+| "quantos não são múltiplos de…" | inclusão e exclusão |
+| "algarismo das unidades", "resto" | ciclo das potências |
+| "I basta? II basta?" | testar cada uma sozinha antes de juntar |
+
+**Ordem de estudo:** leia um capítulo, faça os exercícios dele sem olhar a resolução e só depois siga. As questões de prova ficam no fim, para juntar tudo.`,"ita-conjuntos-e-aritmetica/c2":"**Pergunta que guia o capítulo:** como contar quem está em pelo menos um grupo sem contar ninguém duas vezes? Desenhe o diagrama e preencha sempre do centro para fora.","ita-conjuntos-e-aritmetica/c3":"**Pergunta que guia o capítulo:** a situação pede o maior pedaço que cabe (MDC) ou o primeiro encontro (MMC)? Fatorar os números responde as duas.","ita-conjuntos-e-aritmetica/c4":"**Pergunta que guia o capítulo:** quanto é feito em **uma** hora? Quem escreve essa linha antes de qualquer conta quase nunca erra.","ita-conjuntos-e-aritmetica/c5":"**Pergunta que guia o capítulo:** o que sobra na divisão? Restos se somam e se multiplicam, e isso troca números enormes por números pequenos.","ita-conjuntos-e-aritmetica/c6":"**Pergunta que guia o capítulo:** com isso, a resposta é **única**? Você não precisa calcular o valor, só saber se ele fica determinado.","ita-conjuntos-e-aritmetica/c7":`**Questão 1. Duas máquinas e uma parada.** A máquina X faz um lote em 10 h e a Y, em 15 h. Começam juntas, mas X para depois de 4 h. Em quanto tempo, ao todo, o lote fica pronto?
+- Taxas: X faz 1/10 e Y faz 1/15 por hora. Juntas: 3/30 + 2/30 = 1/6.
+- Em 4 h, fazem 4/6 = 2/3 do lote. Falta 1/3.
+- Y sozinha: (1/3) ÷ (1/15) = 5 h.
+- Total: 9 h.
+**O que a questão testa:** separar em etapas. Em cada etapa, taxa vezes tempo dá a parte feita.
+
+**Questão 2. Porcentagem com volta.** Um equipamento perdeu 20% do valor no primeiro ano. Quanto precisa subir no segundo para voltar ao preço inicial?
+- Suponha 100. Depois da queda, 80.
+- De 80 para 100 são 20 sobre 80: 25%.
+**Armadilha:** responder 20%. A base mudou de 100 para 80.
+
+**Questão 3. Múltiplos.** Quantos inteiros de 1 a 300 são múltiplos de 4 ou de 6, mas não dos dois?
+- Múltiplos de 4: 75. De 6: 50. Dos dois, isto é, de 12: 25.
+- Só de 4: 50. Só de 6: 25. Total: 75.
+**Armadilha:** usar 24 no lugar de 12. O MMC de 4 e 6 é 12.
+
+**Questão 4. Resto de potência.** Qual o resto de 7²⁰²⁶ na divisão por 10?
+- Últimos algarismos: 7, 9, 3, 1. O ciclo tem 4.
+- 2026 = 4 · 506 + 2: vale o segundo do ciclo.
+- Resto 9.
+
+**Questão 5. Suficiência.** Quanto custa um caderno? I: 3 cadernos e 2 canetas custam 34. II: 3 cadernos custam 24 a mais que uma caneta.
+- I sozinha: uma equação e duas incógnitas. Não basta.
+- II sozinha: também não.
+- Juntas: 3c + 2k = 34 e 3c − k = 24. São duas equações independentes: há resposta única. Pare aqui, a resposta é "as duas juntas".
+- Se quiser conferir: subtraindo, 3k = 10. O preço da caneta sai quebrado, 10/3, mas é único. É isso que importa.`,"ita-conjuntos-e-aritmetica/c8":`**Fórmulas**
+- |A ∪ B| = |A| + |B| − |A ∩ B|. Com três: soma os três, tira os pares e devolve o trio.
+- Subconjuntos: 2ⁿ. Divisores de p^a · q^b: (a + 1)(b + 1).
+- MDC · MMC = produto dos dois números.
+- Juntos: 1/t = 1/a + 1/b. Ralo entra com menos.
+- Sobe p% e cai p%: perde (p/100)².
+
+**Antes de marcar, confira**
+- Somei tempos em vez de taxas?
+- A porcentagem é sobre qual valor?
+- A média de velocidade foi feita com o tempo total?
+- Em "ou", tirei quem contei duas vezes?
+- Em suficiência, testei cada informação **sozinha**?`,"ita-algebra/c1":`A prova gosta de expressões feias que ficam curtas quando fatoradas. Antes de expandir qualquer coisa, procure um produto notável escondido.
+
+| A questão mostra… | Tente primeiro… |
+| --- | --- |
+| x + 1/x | elevar ao quadrado |
+| x² + y² e xy | (x + y)² e (x − y)² |
+| x³ + y³ | (x + y)(x² − xy + y²) |
+| √(a + 2√b) | dois números de soma a e produto b |
+| √ dos dois lados | condição de existência, elevar e conferir |
+| fração ≥ 0 | quadro de sinais, sem multiplicar em cruz |
+| x⁴ + 10x³ + 25x² + … = 0 | soma de quadrados igual a zero |
+
+**Ordem de estudo:** o primeiro capítulo é a base de todos os outros. Faça os produtos notáveis até saírem sem pensar.`,"ita-algebra/c2":"**Pergunta que guia o capítulo:** isso é o começo de um quadrado, de um cubo ou de uma diferença de quadrados?","ita-algebra/c3":"**Pergunta que guia o capítulo:** a passagem que fiz vale nos dois sentidos? Elevar ao quadrado não vale, e por isso pede conferência no fim.","ita-algebra/c4":"**Pergunta que guia o capítulo:** onde a expressão troca de sinal? Só nos zeros e onde o denominador some.","ita-algebra/c5":"**Pergunta que guia o capítulo:** o sistema muda se eu trocar x por y? Se não muda, use soma e produto.","ita-algebra/c6":`**Questão 1. Simetria.** x² + y² = 34 e x + y = 8. Quanto vale |x − y|?
+- (x + y)² = 34 + 2xy, então 64 = 34 + 2xy e xy = 15.
+- (x − y)² = 34 − 30 = 4, então |x − y| = 2.
+Os números são 5 e 3, mas a pergunta não pediu isso. Vá direto.
+
+**Questão 2. Raiz falsa.** Quantas soluções reais tem √(2x + 3) = x?
+- Existência: x ≥ 0, porque a raiz não é negativa.
+- 2x + 3 = x², então x² − 2x − 3 = 0 e x = 3 ou x = −1.
+- Só x = 3 respeita x ≥ 0. Uma solução.
+**Armadilha:** responder 2. O −1 é solução de −√(2x + 3) = x.
+
+**Questão 3. Radical duplo.** Simplifique √(7 + 4√3) + √(7 − 4√3).
+- 4√3 = 2√12. Soma 7 e produto 12: 4 e 3.
+- (2 + √3) + (2 − √3) = 4.
+**Outro jeito:** eleve tudo ao quadrado: 14 + 2√(49 − 48) = 16.
+
+**Questão 4. Mínimo sem derivada.** Menor valor de (x² + 9)/x para x > 0.
+- Separe: x + 9/x ≥ 2√9 = 6, com igualdade em x = 3.
+- Mínimo 6.
+
+**Questão 5. Soma de quadrados.** Quantos pares reais satisfazem x² + 4y² − 6x + 4y + 10 = 0?
+- (x − 3)² − 9 + (2y + 1)² − 1 + 10 = 0, isto é, (x − 3)² + (2y + 1)² = 0.
+- Os dois quadrados são zero: x = 3 e y = −1/2. Um par.
+
+**Questão 6. Inequação com fração.** Quantos inteiros satisfazem (2x + 1)/(x − 3) ≤ 1?
+- Passe o 1 para a esquerda: (2x + 1 − x + 3)/(x − 3) = (x + 4)/(x − 3) ≤ 0.
+- Zeros em −4 e 3, e o 3 não entra: −4 ≤ x < 3.
+- Inteiros: de −4 a 2, sete.
+**Armadilha:** multiplicar por x − 3 sem saber o sinal dele.`,"ita-algebra/c7":`**Fórmulas**
+- (a ± b)² = a² ± 2ab + b². a² − b² = (a − b)(a + b).
+- a³ ± b³ = (a ± b)(a² ∓ ab + b²).
+- x² + y² = (x + y)² − 2xy. x³ + y³ = (x + y)³ − 3xy(x + y).
+- Bhaskara: x = (−b ± √(b² − 4ac))/(2a). Soma −b/a e produto c/a.
+- Médias, com positivos: a + b ≥ 2√(ab).
+
+**Antes de marcar, confira**
+- Elevei ao quadrado? Então testei as raízes na equação original?
+- Dividi por uma expressão com x? Perdi a raiz em que ela é zero?
+- Multipliquei uma inequação por algo que pode ser negativo?
+- √(x²) virou |x|?`,"ita-exponenciais-e-logaritmos/c1":`Quase toda equação exponencial da prova vira uma do segundo grau. Quase todo logaritmo complicado some quando tudo passa para a mesma base.
+
+| A questão mostra… | Faça… |
+| --- | --- |
+| 4ˣ e 2ˣ juntos | y = 2ˣ, com y > 0 |
+| bases 9, 15 e 25 | divida por uma delas |
+| log com base raiz ou fração | mude tudo para uma base só |
+| "quantos algarismos" | parte inteira do log, mais 1 |
+| comparar logaritmos | escreva todos como múltiplos do mesmo L |
+| senh e cosh | troque por eˣ, ou use cosh² − senh² = 1 |`,"ita-exponenciais-e-logaritmos/c2":"**Pergunta que guia o capítulo:** consigo escrever tudo com a mesma base? Se não, o que posso chamar de y?","ita-exponenciais-e-logaritmos/c3":"**Pergunta que guia o capítulo:** para que valores de x o logaritmo existe? Escreva isso **antes** de mexer na equação.","ita-exponenciais-e-logaritmos/c4":"**Pergunta que guia o capítulo:** onde o sinal é diferente do da trigonometria comum? É nesse sinal que a prova coloca a alternativa errada.","ita-exponenciais-e-logaritmos/c5":`**Questão 1. Troca de variável.** Soma das soluções de 9ˣ − 12 · 3ˣ + 27 = 0.
+- y = 3ˣ: y² − 12y + 27 = 0, com y = 3 ou y = 9.
+- x = 1 e x = 2. Soma 3.
+**Atalho:** o produto dos y é 27 = 3^(x₁ + x₂), então a soma é 3 sem achar cada um.
+
+**Questão 2. Existência.** Resolva log₅(x − 1) + log₅(x + 3) = 1.
+- Existência: x > 1.
+- (x − 1)(x + 3) = 5, então x² + 2x − 8 = 0 e x = 2 ou x = −4.
+- Só x = 2.
+
+**Questão 3. Ordem.** Coloque em ordem a = log₂ 3, b = log₄ 8 e c = log₈ 30.
+- Base 2: b = 3/2. a = log₂ 3 e c = (log₂ 30)/3.
+- a e b: compare 3 com 2^(3/2) = √8 ≈ 2,83. Logo a > b.
+- c e a: compare 30 com 3³ = 27. Logo c > a.
+- b < a < c.
+**Ideia:** para comparar logaritmos, compare potências inteiras.
+
+**Questão 4. Algarismos.** Quantos algarismos tem 2¹⁰⁰? Use log 2 = 0,30103.
+- 100 · 0,30103 = 30,103.
+- 31 algarismos.
+
+**Questão 5. Hiperbólica.** Se tgh x = 1/2, quanto vale x?
+- (eˣ − e⁻ˣ)/(eˣ + e⁻ˣ) = 1/2. Com y = e²ˣ: (y − 1)/(y + 1) = 1/2.
+- 2y − 2 = y + 1, então y = 3 e x = (ln 3)/2.
+
+**Questão 6. Decaimento.** Uma amostra perde metade a cada 6 h. Depois de quanto tempo sobra 1/10? Use log 2 = 0,301.
+- (1/2)^(t/6) = 1/10, então (t/6) log 2 = 1.
+- t = 6/0,301 ≈ 19,9 h.`,"ita-exponenciais-e-logaritmos/c6":`**Fórmulas**
+- log(ab) = log a + log b. log(aⁿ) = n log a. log de b na base a = log b/log a.
+- Trocar base e número inverte: log na base a de b é 1 sobre log na base b de a.
+- Base elevada a k divide o log por k.
+- cosh²x − senh²x = 1. cosh 2x = cosh²x + senh²x. senh 2x = 2 senh x cosh x.
+- cosh(a + b) = cosh a cosh b **+** senh a senh b.
+- Derivadas: (senh x)′ = cosh x e (cosh x)′ = senh x, sem sinal de menos.
+
+**Antes de marcar, confira**
+- O y da troca é positivo?
+- Todos os logaritmos existem na raiz que achei?
+- Base entre 0 e 1 inverteu a desigualdade?
+- log(a + b) não é log a + log b.`,"ita-funcoes/c1":`As questões de função testam leitura: o que entra, o que sai e o que acontece quando se troca a letra.
+
+| A questão pede… | Caminho |
+| --- | --- |
+| domínio | liste as proibições: denominador, raiz par, log, arcsen |
+| "é bijetora?" | confira imagem e contradomínio, não só a fórmula |
+| f(x) + f(algo com x) = … | troque x pelo algo até voltar ao começo |
+| f(f(…f(x)…)) | calcule 3 ou 4 passos e procure ciclo |
+| maior receita, maior área | vértice da parábola |
+| soma de módulos | distâncias na reta |`,"ita-funcoes/c2":"**Pergunta que guia o capítulo:** o que não pode entrar nessa função?","ita-funcoes/c3":"**Pergunta que guia o capítulo:** dá para voltar da saída para a entrada sem dúvida?","ita-funcoes/c4":"**Pergunta que guia o capítulo:** para onde a parábola abre e onde está o vértice em relação ao intervalo?","ita-funcoes/c5":`**Questão 1. Equação funcional.** f(x) + 2f(1/x) = 3x para x ≠ 0. Quanto vale f(2)?
+- Com x = 2: f(2) + 2f(1/2) = 6.
+- Com x = 1/2: f(1/2) + 2f(2) = 3/2.
+- Dobre a segunda e subtraia a primeira: 3f(2) = 3 − 6 = −3, então f(2) = −1.
+**Ideia:** a troca x → 1/x feita duas vezes volta ao começo. Por isso bastam duas equações.
+
+**Questão 2. Domínio com arco.** Domínio de arccos((x − 1)/3).
+- −1 ≤ (x − 1)/3 ≤ 1, então −3 ≤ x − 1 ≤ 3.
+- −2 ≤ x ≤ 4.
+
+**Questão 3. Ciclo de composição.** f(x) = (x − 1)/(x + 1). Quanto vale f aplicada 2026 vezes em x = 2?
+- f(2) = 1/3, f(1/3) = −1/2, f(−1/2) = −3 e f(−3) = 2. O ciclo tem 4 passos.
+- 2026 = 4 · 506 + 2: vale o segundo, −1/2.
+
+**Questão 4. Parâmetro.** Para que valores de k a reta y = kx − 4 é tangente à parábola y = x²?
+- x² − kx + 4 = 0 com delta zero: k² = 16.
+- k = 4 ou k = −4.
+
+**Questão 5. Módulo.** Quantas soluções tem ||x| − 3| = 2?
+- |x| − 3 = 2 dá |x| = 5: duas soluções.
+- |x| − 3 = −2 dá |x| = 1: duas soluções.
+- Total: 4.
+
+**Questão 6. Extremos num intervalo.** Maior valor de f(x) = −x² + 8x − 7 para x de 0 a 3.
+- O vértice é x = 4, fora do intervalo.
+- Até lá a função cresce, então o maior valor está na ponta x = 3: −9 + 24 − 7 = 8.
+**Armadilha:** responder f(4) = 9.`,"ita-funcoes/c6":`**Fórmulas**
+- Par: f(−x) = f(x). Ímpar: f(−x) = −f(x).
+- Inversa: troque x com y e isole. Os gráficos são reflexos na reta y = x.
+- Vértice: x = −b/(2a) e y = −Δ/(4a).
+- |u| < a ⇔ −a < u < a. |u| > a ⇔ u > a ou u < −a.
+- |x − a| + |x − b| tem mínimo |a − b|, em todo o trecho entre a e b.
+
+**Antes de marcar, confira**
+- O vértice está dentro do intervalo pedido?
+- f(g(x)) começa pelo g?
+- Depois de simplificar, guardei as proibições da expressão original?`,"ita-trigonometria/c1":`A prova troca a cara da mesma identidade. Se você sabe cinco fórmulas de cor e consegue deduzir o resto, chega.
+
+| A questão mostra… | Use… |
+| --- | --- |
+| sen²x e cos x juntos | sen² = 1 − cos² e troca de variável |
+| cos 2x e sen x juntos | cos 2x = 1 − 2 sen²x |
+| a sen x + b cos x | amplitude √(a² + b²) |
+| 15°, 75°, 105° | 45° ± 30° e 60° + 45° |
+| dois lados e o ângulo entre eles | lei dos cossenos |
+| um lado e o ângulo oposto | lei dos senos |
+| arcsen, arccos, arctg | desenhe o triângulo e respeite a faixa |`,"ita-trigonometria/c2":"**Pergunta que guia o capítulo:** em que quadrante estou, e qual o sinal ali?","ita-trigonometria/c3":"**Pergunta que guia o capítulo:** quantas voltas o ângulo de dentro dá no intervalo?","ita-trigonometria/c4":"**Pergunta que guia o capítulo:** esse ângulo é soma, diferença ou dobro de um que eu conheço?","ita-trigonometria/c5":"**Pergunta que guia o capítulo:** quais três coisas do triângulo eu tenho?","ita-trigonometria/c6":"**Pergunta que guia o capítulo:** o ângulo que achei está na faixa que a função devolve?","ita-trigonometria/c7":`**Questão 1. Contar soluções.** Quantas soluções tem sen 3x = 1/2 em [0, 2π)?
+- Enquanto x dá uma volta, 3x dá três.
+- Em cada volta há 2 soluções. Total: 6.
+
+**Questão 2. Troca escondida.** Resolva 2cos²x + 3 sen x = 3 em [0, 2π).
+- 2(1 − s²) + 3s − 3 = 0, então 2s² − 3s + 1 = 0.
+- s = 1: π/2. s = 1/2: π/6 e 5π/6.
+Três soluções.
+
+**Questão 3. Produto em sequência.** Calcule cos 20° · cos 40° · cos 80°.
+- Multiplique e divida por 2 sen 20°: 2 sen 20° cos 20° = sen 40°.
+- Repita: sen 40° cos 40° = (sen 80°)/2 e sen 80° cos 80° = (sen 160°)/2.
+- Fica sen 160°/(8 sen 20°) = 1/8, porque sen 160° = sen 20°.
+
+**Questão 4. Triângulo.** Lados 3, 5 e 7. Qual o maior ângulo?
+- Ele fica oposto ao 7: cos θ = (9 + 25 − 49)/(2 · 3 · 5) = −15/30 = −1/2.
+- θ = 120°.
+
+**Questão 5. Inversa.** Calcule sen(2 arctg(1/2)).
+- Triângulo com catetos 1 e 2 e hipotenusa √5: seno 1/√5 e cosseno 2/√5.
+- sen 2θ = 2 · (1/√5)(2/√5) = 4/5.
+
+**Questão 6. Amplitude.** Menor valor de 3 sen x + 4 cos x + 2.
+- A parte trigonométrica vai de −5 a 5.
+- Mínimo: −3.`,"ita-trigonometria/c8":`**Fórmulas**
+- sen² + cos² = 1. 1 + tg² = sec². 1 + cotg² = cossec².
+- sen(a ± b) = sen a cos b ± sen b cos a. cos(a ± b) = cos a cos b ∓ sen a sen b.
+- sen 2x = 2 sen x cos x. cos 2x = 2cos²x − 1 = 1 − 2 sen²x.
+- a² = b² + c² − 2bc cos A. a/sen A = 2R. Área = (1/2) bc sen A.
+- arcsen: de −π/2 a π/2. arccos: de 0 a π. arctg: entre −π/2 e π/2.
+- arcsen x + arccos x = π/2.
+
+**Valores:** sen 15° = (√6 − √2)/4, cos 15° = (√6 + √2)/4, tg 15° = 2 − √3, cos 36° = (1 + √5)/4.
+
+**Antes de marcar, confira**
+- O sinal combina com o quadrante?
+- Dividi por seno ou cosseno e perdi soluções?
+- O 2π entra ou não no intervalo?
+- Na lei dos senos, o ângulo podia ser obtuso?`,"ita-geometria/c1":`Geometria é o assunto com mais peso visual. Refaça o desenho grande, marque os centros e os pontos de tangência, e procure um triângulo retângulo.
+
+| A figura tem… | Ligue… |
+| --- | --- |
+| dois círculos tangentes | os centros: a distância é a soma dos raios |
+| reta tangente | o centro ao ponto de tangência: ângulo reto |
+| triângulo e círculo inscrito | S = p · r |
+| cone, pirâmide ou tronco | o corte pelo eixo: vira semelhança |
+| poliedro para contar | V − A + F = 2 e "cada aresta é de duas faces" |
+| espelhos ou menor caminho | o desdobramento: o caminho vira reta |`,"ita-geometria/c2":"**Pergunta que guia o capítulo:** quais triângulos têm os mesmos ângulos? As áreas seguem o **quadrado** da razão.","ita-geometria/c3":"**Pergunta que guia o capítulo:** onde estão os ângulos retos que os raios criam?","ita-geometria/c4":"**Pergunta que guia o capítulo:** qual corte plano mostra tudo de que preciso?","ita-geometria/c5":"**Pergunta que guia o capítulo:** o que aparece, o que some e o que é contado duas vezes?","ita-geometria/c6":`**Questão 1. Círculo no canto.** Um círculo de raio r toca os dois lados de um quadrado de lado 1 e passa pelo vértice oposto. Quanto vale r?
+- O centro fica na diagonal, a r√2 do canto e a r do vértice oposto.
+- r√2 + r = √2, então r = √2/(√2 + 1) = 2 − √2 ≈ 0,59.
+
+**Questão 2. Tangente comum.** Dois círculos de raios 8 e 2 são tangentes por fora. Qual a área do trapézio formado pelos centros e pelos pontos da tangente comum externa?
+- Tangente: 2√(8 · 2) = 8. É a altura do trapézio.
+- Bases 8 e 2: área (8 + 2) · 8/2 = 40.
+
+**Questão 3. Cone e semelhança.** Um cone de altura 12 cheio de água até a altura 6 (vértice para baixo). Que fração do volume tem água?
+- A água forma um cone semelhante, com razão 1/2.
+- Volume segue o cubo: 1/8.
+**Armadilha:** responder 1/2 ou 1/4.
+
+**Questão 4. Euler.** Um poliedro convexo tem só faces triangulares e 9 vértices. Quantas faces?
+- Cada face tem 3 arestas, e cada aresta é de 2 faces: A = 3F/2.
+- 9 − 3F/2 + F = 2, então F/2 = 7 e F = 14.
+
+**Questão 5. Esfera e cubo.** Razão entre o volume da esfera circunscrita e o da inscrita num mesmo cubo.
+- Raios: a√3/2 e a/2. Razão dos raios √3.
+- Volumes: (√3)³ = 3√3.
+
+**Questão 6. Área por bases.** No triângulo ABC, D divide BC com BD = 2DC, e E é o meio de AD. Que fração da área de ABC tem o triângulo BDE?
+- ABD tem 2/3 da área, porque BD é 2/3 de BC.
+- E é o meio de AD: BDE tem metade de ABD.
+- 1/3.`,"ita-geometria/c7":`**Fórmulas**
+- S = p · r = abc/(4R) = √(p(p − a)(p − b)(p − c)).
+- Exinscrita oposta a A: S = r(p − a). Do vértice A até a tangência: p.
+- Tangente comum externa de círculos tangentes: 2√(Rr).
+- Equilátero: altura l√3/2 e área l²√3/4.
+- Cone: V = πr²h/3 e lateral πrg. Esfera: 4πr³/3 e 4πr². Tronco: (πh/3)(R² + Rr + r²).
+- Tetraedro regular: V = a³√2/12. Octaedro: a³√2/3.
+- Diagonais espaciais: C(V, 2) − A − diagonais das faces.
+
+**Antes de marcar, confira**
+- Área usa o quadrado da razão e volume, o cubo?
+- Usei raio onde deram diâmetro?
+- A figura está "fora de escala"? Então não confie no olho.`,"ita-geometria-analitica/c1":`Coordenadas transformam desenho em conta. Quando uma questão de geometria travar, escolha uma origem boa e calcule.
+
+| A questão pede… | Use… |
+| --- | --- |
+| distância até uma reta | equação geral e a fórmula |
+| reta tangente a círculo | distância do centro = raio |
+| x² e y² com termos soltos | completar quadrados |
+| área de triângulo com vértices | metade do determinante |
+| maior ou menor valor numa curva | parametrizar, ou delta zero |
+| ortocentro, circuncentro, baricentro | reta de Euler |`,"ita-geometria-analitica/c2":"**Pergunta que guia o capítulo:** qual forma da equação deixa a conta curta: y = mx + n, geral ou segmentária?","ita-geometria-analitica/c3":"**Pergunta que guia o capítulo:** onde está o centro? Quase tudo se resolve com a distância até ele.","ita-geometria-analitica/c4":"**Pergunta que guia o capítulo:** os sinais e os coeficientes de x² e y² dizem que curva é?","ita-geometria-analitica/c5":`**Questão 1. Reta e eixos.** Uma reta passa por (6, 0) e (0, 8). Qual o raio da circunferência com centro na origem e tangente a ela?
+- É a altura do triângulo 6-8-10: 48/10 = 4,8.
+
+**Questão 2. Lugar geométrico.** Pontos cuja distância a (4, 0) é o dobro da distância a (1, 0). Que curva é?
+- (x − 4)² + y² = 4[(x − 1)² + y²].
+- x² − 8x + 16 + y² = 4x² − 8x + 4 + 4y², então 3x² + 3y² = 12.
+- x² + y² = 4: circunferência de raio 2 na origem.
+
+**Questão 3. Quantas tangentes.** De (3, 1), quantas tangentes saem para x² + y² = 10?
+- 9 + 1 = 10: o ponto está **na** circunferência. Uma só: 3x + y = 10.
+
+**Questão 4. Máximo numa circunferência.** Maior valor de 3x + 4y com x² + y² = 4.
+- 3x + 4y = k é tangente quando |k|/5 = 2.
+- Máximo 10.
+
+**Questão 5. Reta de Euler.** Um triângulo tem circuncentro (0, 0) e vértices que somam (3, 6). Onde está o ortocentro?
+- Baricentro: (1, 2). Com circuncentro na origem, H = 3G.
+- H = (3, 6): a própria soma dos vértices.
+
+**Questão 6. Elipse.** Qual a excentricidade de 9x² + 25y² = 225?
+- Divida: x²/25 + y²/9 = 1, então a = 5, b = 3 e c = 4.
+- e = c/a = 4/5.`,"ita-geometria-analitica/c6":`**Fórmulas**
+- Distância de ponto a reta: |ax₀ + by₀ + c|/√(a² + b²).
+- Perpendiculares: m₁ · m₂ = −1. Segmentária: x/p + y/q = 1.
+- (x − a)² + (y − b)² = r². Tangente em (x₀, y₀) a x² + y² = r²: x x₀ + y y₀ = r².
+- Elipse: c² = a² − b². Hipérbole: c² = a² + b². Parábola x² = 4py: foco (0, p).
+- Eixos oblíquos com ângulo θ: distância² = x² + y² + 2xy cos θ.
+- Centro dos nove pontos: meio entre ortocentro e circuncentro.
+
+**Antes de marcar, confira**
+- Ao completar o quadrado, somei dos dois lados?
+- Reta vertical não tem inclinação: tratei à parte?
+- O r da equação é r²?`,"ita-sequencias-e-series/c1":`A primeira pergunta é sempre a mesma: a série converge? A prova já colocou "não existe limite" como resposta certa.
+
+| A questão mostra… | Pense em… |
+| --- | --- |
+| diferença constante | PA, soma = média das pontas vezes quantidade |
+| razão constante | PG, e só some infinito se o módulo da razão for menor que 1 |
+| 1/(n(n + 1)) | separar em duas frações: tudo cancela |
+| camadas de uma pilha | soma de quadrados |
+| raiz dentro de raiz | x = √(a + x) |
+| razão com i | PG complexa, módulo menor que 1 |`,"ita-sequencias-e-series/c2":"**Pergunta que guia o capítulo:** quantos passos há entre os termos? É sempre um a menos que a quantidade de termos.","ita-sequencias-e-series/c3":"**Pergunta que guia o capítulo:** o módulo da razão é menor que 1?","ita-sequencias-e-series/c4":"**Pergunta que guia o capítulo:** quem cresce mais rápido, o de cima ou o de baixo?","ita-sequencias-e-series/c5":`**Questão 1. Termos por soma.** A soma dos n primeiros termos é 3n² + 2n. Qual o décimo termo?
+- S₁₀ = 320 e S₉ = 243 + 18 = 261.
+- a₁₀ = 59.
+**Conferindo:** a₁ = 5 e razão 6: 5 + 54 = 59.
+
+**Questão 2. PA dentro de PG.** Três números em PG somam 26. Somando 1, 6 e 3 a eles, nessa ordem, ficam em PA. Quais são os números?
+- a, aq, aq² com soma 26. Nova PA: a + 1, aq + 6 e aq² + 3.
+- Na PA: 2(aq + 6) = a + aq² + 4. Como a + aq² = 26 − aq: 2aq + 12 = 30 − aq, então aq = 6.
+- a + 36/a = 20: a² − 20a + 36 = 0, a = 2 ou 18.
+- 2, 6 e 18, em ordem crescente ou decrescente.
+
+**Questão 3. Telescópica com salto.** Soma infinita de 1/(n(n + 2)).
+- 1/(n(n + 2)) = (1/2)[1/n − 1/(n + 2)].
+- Sobram os dois primeiros: (1/2)(1 + 1/2) = 3/4.
+
+**Questão 4. Bola que quica.** Cai de 10 m e sobe sempre 3/5 da altura anterior. Quanto percorre até parar?
+- Descidas: 10/(1 − 3/5) = 25. Subidas: as mesmas sem a primeira, 15.
+- Total: 40 m.
+
+**Questão 5. Série que não existe.** Quanto vale 1 − 2 + 4 − 8 + …?
+- A razão é −2, com módulo maior que 1. A soma não existe.
+**Armadilha:** 1/(1 + 2) = 1/3 aparece como opção. A fórmula não vale aqui.
+
+**Questão 6. Soma com índice.** Soma infinita de n/2ⁿ.
+- Σ n xⁿ = x/(1 − x)² com x = 1/2: (1/2)/(1/4) = 2.`,"ita-sequencias-e-series/c6":`**Fórmulas**
+- PA: aₙ = a₁ + (n − 1)r e Sₙ = n(a₁ + aₙ)/2.
+- PG: aₙ = a₁qⁿ⁻¹, Sₙ = a₁(qⁿ − 1)/(q − 1) e S = a₁/(1 − q) se |q| < 1.
+- Σk = n(n + 1)/2. Σk² = n(n + 1)(2n + 1)/6. Σk³ = [n(n + 1)/2]².
+- (1 + a/n)ⁿ → eᵃ. Σ 1/n^p converge só para p > 1.
+- eˣ = Σ xⁿ/n!.
+
+**Antes de marcar, confira**
+- Termos que não vão a zero: a série diverge.
+- Termos que vão a zero: ainda pode divergir, como 1/n.
+- Contei os termos ou os passos?`,"ita-combinatoria-e-probabilidade/c1":`É o assunto preferido desta prova. Pinturas de cubo, caminhos, filas com restrição e coeficientes do binômio voltam quase todo semestre.
+
+| A questão fala de… | Pense em… |
+| --- | --- |
+| "sem dois juntos" | coloque os outros e escolha espaços |
+| "iguais por rotação" | total sem rotação, dividido pelas rotações, ou Burnside |
+| "termo sem x", "coeficiente de" | termo geral e expoente |
+| "ninguém no próprio lugar" | desarranjo: 0, 1, 2, 9, 44 |
+| "sem levantar o lápis" | grau dos vértices |
+| "sabendo que" | encolha o total de casos |
+| caminhos em ruas de mão única | combinação, ou somar cruzamento a cruzamento |`,"ita-combinatoria-e-probabilidade/c2":"**Pergunta que guia o capítulo:** se eu trocar a ordem, é outro caso?","ita-combinatoria-e-probabilidade/c3":"**Pergunta que guia o capítulo:** de quantos jeitos esse expoente se forma?","ita-combinatoria-e-probabilidade/c4":"**Pergunta que guia o capítulo:** qual é o total de casos, e eles têm a mesma chance?","ita-combinatoria-e-probabilidade/c5":"**Pergunta que guia o capítulo:** quantas vezes contei a mesma coisa vista de outro lado?","ita-combinatoria-e-probabilidade/c6":`**Questão 1. Caminhos com bloqueio.** Num quadriculado 4 × 3, só se anda para a direita ou para baixo. Quantos caminhos vão de um canto ao outro sem passar pelo cruzamento a 2 passos à direita e 1 para baixo?
+- Todos: C(7, 3) = 35.
+- Que passam pelo ponto: C(3, 1) até ele e C(4, 2) depois, 3 · 6 = 18.
+- 35 − 18 = 17.
+
+**Questão 2. Pintura com rotação.** Um quadrado é dividido em 4 quadradinhos, cada um preto ou branco. Quantos desenhos diferentes, contando rotações como iguais?
+- Burnside com 4 rotações: 0° deixa 2⁴ = 16; 90° e 270° deixam 2 cada; 180° deixa 2² = 4.
+- (16 + 2 + 4 + 2)/4 = 6.
+
+**Questão 3. Expoente.** Coeficiente de x¹⁰ em (1 + x² + x³)⁵.
+- 2a + 3b = 10 com a + b ≤ 5: a = 5 e b = 0, ou a = 2 e b = 2.
+- Primeiro: 1. Segundo: 5!/(2! 2! 1!) = 30.
+- 31.
+
+**Questão 4. Condicional.** Uma família tem dois filhos, e pelo menos um é menina. Chance de as duas serem meninas?
+- Casos possíveis: MM, MH e HM. Favorável: um.
+- 1/3.
+**Armadilha:** 1/2 seria a resposta se dissessem "a mais velha é menina".
+
+**Questão 5. Pelo menos um.** Um sistema tem 3 sensores independentes, cada um com 10% de falha. Chance de pelo menos um funcionar?
+- Contrário: todos falham, 0,1³ = 0,001.
+- 0,999.
+
+**Questão 6. Separar em grupos.** De quantas formas 6 pessoas formam 3 duplas?
+- C(6, 2) · C(4, 2) · C(2, 2) = 15 · 6 · 1 = 90.
+- As duplas não têm nome: divida por 3! = 6. São 15.`,"ita-combinatoria-e-probabilidade/c7":`**Fórmulas**
+- C(n, p) = n!/(p!(n − p)!). Roda: (n − 1)!. Com repetidos: n!/(a! b! …).
+- Termo geral de (a + b)ⁿ: C(n, k) aⁿ⁻ᵏ bᵏ. Soma dos coeficientes: troque as letras por 1.
+- Σ C(n, k)² = C(2n, n).
+- Rotações: cubo 24, tetraedro 12, prisma de base com n lados 2n.
+- Regiões com n retas gerais: 1 + n + C(n, 2).
+- P(A | B) = P(A ∩ B)/P(B). Independentes: P(A ∩ B) = P(A) · P(B).
+- Caminho por todas as arestas sem repetir: 0 ou 2 vértices de grau ímpar.
+
+**Antes de marcar, confira**
+- A ordem importa mesmo?
+- Contei o mesmo grupo mais de uma vez?
+- Testei a ideia com números pequenos?`,"ita-matrizes-e-sistemas/c1":`A prova quase nunca pede conta grande com matriz. Pede enxergar o que ela faz.
+
+| A questão mostra… | Pense em… |
+| --- | --- |
+| potência alta de matriz | rotação, ciclo ou padrão |
+| (cos, −sen; sen, cos) | rotação: some ângulos |
+| matriz triangular | determinante = produto da diagonal |
+| sistema com letra | (algo) · y = (outro algo) e casos |
+| "não é autovetor" | multiplique e veja se é múltiplo |
+| X² − 2X + 2I = 0 | complete o quadrado com I |`,"ita-matrizes-e-sistemas/c2":"**Pergunta que guia o capítulo:** o que essa matriz faz com um vetor?","ita-matrizes-e-sistemas/c3":"**Pergunta que guia o capítulo:** que operação cria zeros sem mudar o valor?","ita-matrizes-e-sistemas/c4":"**Pergunta que guia o capítulo:** alguma equação é combinação das outras?","ita-matrizes-e-sistemas/c5":"**Pergunta que guia o capítulo:** que direções a matriz só estica?","ita-matrizes-e-sistemas/c6":`**Questão 1. Rotação.** A = [1/2 −√3/2; √3/2 1/2]. Qual o menor n com Aⁿ = I?
+- cos θ = 1/2 e sen θ = √3/2: rotação de 60°.
+- 360/60 = 6.
+
+**Questão 2. Parâmetro.** x + 2y = 3 e 2x + ky = m. Quando há infinitas soluções?
+- Dobre a primeira: 2x + 4y = 6. Precisa ser igual à segunda.
+- k = 4 e m = 6. Com k = 4 e m ≠ 6, é impossível.
+
+**Questão 3. Determinante com padrão.** Linhas (a, 1, 1), (1, a, 1) e (1, 1, a). Quando é zero?
+- Some tudo na primeira linha: (a + 2) vezes (1, 1, 1). Tire essa linha das outras: diagonal a − 1.
+- det = (a + 2)(a − 1)². Zero em a = −2 ou a = 1.
+
+**Questão 4. Autovalor de potência.** A tem autovalores 1 e 2. Quanto vale det(A³ + A)?
+- Os autovalores de A³ + A são 1 + 1 = 2 e 8 + 2 = 10.
+- O determinante é o produto: 20.
+
+**Questão 5. Inversa por equação.** A² − 3A + I = 0. Quem é A⁻¹?
+- A(3I − A) = 3A − A² = I.
+- A⁻¹ = 3I − A.
+
+**Questão 6. Combinação esperta.** x + 2y + 3z = 14 e 3x + 2y + z = 10. Quanto vale x + y + z?
+- Some: 4x + 4y + 4z = 24.
+- 6, sem precisar da terceira equação.`,"ita-matrizes-e-sistemas/c7":`**Fórmulas**
+- Inversa 2 × 2: troque a diagonal, mude o sinal dos outros e divida pelo determinante.
+- det(AB) = det A · det B. det(kA) = kⁿ det A. det(A⁻¹) = 1/det A.
+- Autovalores: soma = traço e produto = determinante.
+- 2 × 2: A² − (tr A) A + (det A) I = 0.
+- Homogêneo tem outra solução ⇔ determinante zero.
+- (AB)ᵗ = BᵗAᵗ e (AB)⁻¹ = B⁻¹A⁻¹.
+
+**Antes de marcar, confira**
+- AB não é BA: respeitei a ordem?
+- Determinante zero: separei infinitas de nenhuma?
+- det(2A) numa 3 × 3 é 8 det A, não 2.`,"ita-polinomios-e-complexos/c1":`Complexos caem em toda prova recente. Na maior parte das vezes, passar para módulo e ângulo resolve em duas linhas.
+
+| A questão mostra… | Use… |
+| --- | --- |
+| potência alta de complexo | forma polar e De Moivre |
+| \\|z − a\\| = r | círculo de centro a e raio r |
+| 1 + i/2 − 1/4 − … | PG de razão i/2 |
+| cúbica com coeficientes inteiros | teste os divisores do termo livre |
+| soma ou produto das raízes | Girard, sem achar as raízes |
+| resto por x − a | valor do polinômio em a |
+| coeficientes 1, 4, 6, 4, 1 | binômio à quarta |`,"ita-polinomios-e-complexos/c2":"**Pergunta que guia o capítulo:** o que o polinômio vale nos zeros do divisor?","ita-polinomios-e-complexos/c3":"**Pergunta que guia o capítulo:** preciso das raízes, ou só da soma e do produto delas?","ita-polinomios-e-complexos/c4":"**Pergunta que guia o capítulo:** que módulo e que ângulo tem esse número?","ita-polinomios-e-complexos/c5":"**Pergunta que guia o capítulo:** quantas voltas posso somar ao ângulo sem mudar o número?","ita-polinomios-e-complexos/c6":`**Questão 1. Potência.** Calcule (√3 + i)⁶.
+- Módulo 2 e ângulo 30°. Potência: 2⁶ e 180°.
+- −64.
+
+**Questão 2. Lugar geométrico.** Que pontos têm |z − 2| = |z + 2i|?
+- Mesma distância a 2 e a −2i: é a mediatriz.
+- Com z = x + yi: (x − 2)² + y² = x² + (y + 2)², então −4x = 4y e y = −x.
+
+**Questão 3. Raízes que somam.** As raízes de x³ − 4x² + kx − 2 = 0 são tais que uma delas é a soma das outras duas. Ache k.
+- Soma 4: a maior vale 2 e as outras duas somam 2.
+- Ponha x = 2: 8 − 16 + 2k − 2 = 0, então k = 5.
+- Confere: (x − 2)(x² − 2x + 1), com raízes 2, 1 e 1.
+
+**Questão 4. Soma de raízes da unidade.** Quanto vale 1 + w + w² + w³ + w⁴, se w⁵ = 1 e w ≠ 1?
+- É PG: (w⁵ − 1)/(w − 1) = 0.
+**No desenho:** são cinco vetores em volta do centro, em equilíbrio.
+
+**Questão 5. Resto.** Resto de x¹⁰⁰ + 2x + 3 por x² − 1.
+- Troque x² por 1: x¹⁰⁰ vira 1.
+- Resto 2x + 4.
+
+**Questão 6. Raiz quadrada de complexo.** Ache as raízes quadradas de 5 + 12i.
+- (a + bi)²: a² − b² = 5 e 2ab = 12. O módulo dá a² + b² = 13.
+- a² = 9 e b² = 4, com a e b de mesmo sinal: 3 + 2i e −3 − 2i.`,"ita-polinomios-e-complexos/c7":`**Fórmulas**
+- z = r(cos θ + i sen θ) = r e^(iθ). zⁿ = rⁿ e^(inθ). |zw| = |z||w|.
+- 1/z = conjugado de z sobre |z|².
+- Girard na cúbica x³ + ax² + bx + c: soma −a, pares b e produto −c.
+- Coeficientes reais: raízes complexas vêm em pares conjugados.
+- x³ + px + q: Δ = −4p³ − 27q². Positivo, três raízes reais. Negativo, uma.
+- (1 + i)² = 2i e (1 − i)² = −2i.
+
+**Antes de marcar, confira**
+- O ângulo está no quadrante certo?
+- Os coeficientes são reais mesmo? Senão, não há par conjugado garantido.
+- Testei 1 e −1 na cúbica antes de qualquer método?`,"ita-limites/c1":`Primeiro substitua. Se der número, acabou. Se der 0/0 ou ∞/∞, a tabela mostra a saída.
+
+| Forma | Saída |
+| --- | --- |
+| 0/0 com polinômios | fatorar e cortar |
+| 0/0 com raízes | multiplicar pelo conjugado |
+| 0/0 com seno ou tangente | sen u/u → 1 |
+| ∞/∞ | dividir pela maior potência |
+| ∞ − ∞ com raiz | conjugado |
+| 1 elevado a ∞ | e elevado ao limite de (base − 1) · expoente |
+| 0 · algo limitado | confronto: dá 0 |`,"ita-limites/c2":"**Pergunta que guia o capítulo:** qual fator está zerando em cima e embaixo ao mesmo tempo?","ita-limites/c3":"**Pergunta que guia o capítulo:** quem manda quando x fica enorme?","ita-limites/c4":`**Questão 1. Dois conjugados.** lim de (√(x + 7) − 3)/(√(x + 2) − 2) com x → 2.
+- Em cima: (x − 2)/(√(x + 7) + 3) → (x − 2)/6.
+- Embaixo: (x − 2)/(√(x + 2) + 2) → (x − 2)/4.
+- 4/6 = 2/3.
+
+**Questão 2. Trigonométrico.** lim de (tg x − sen x)/x³ com x → 0.
+- tg x − sen x = tg x (1 − cos x).
+- tg x/x → 1 e (1 − cos x)/x² → 1/2. Resposta 1/2.
+
+**Questão 3. Número e.** lim de (1 + 3/x)^(2x) com x → ∞.
+- (base − 1) · expoente = (3/x)(2x) = 6. Resposta e⁶.
+
+**Questão 4. Continuidade.** f(x) = (x² − 4)/(x − 2) para x ≠ 2 e f(2) = k. Que k deixa f contínua?
+- O limite em 2 é o de x + 2, que vale 4. Então k = 4.
+
+**Questão 5. Laterais.** Existe o limite de |x − 1|/(x − 1) em x → 1?
+- Pela direita vale 1 e pela esquerda, −1. Não existe.
+
+**Questão 6. Infinito com raiz.** lim de √(x² + 4x) − √(x² − 2x) com x → ∞.
+- Conjugado: 6x/(√(x² + 4x) + √(x² − 2x)) → 6/2 = 3.`,"ita-limites/c5":`**Fórmulas**
+- sen x/x → 1, (1 − cos x)/x² → 1/2, (eˣ − 1)/x → 1, ln(1 + x)/x → 1, todos com x → 0.
+- (1 + a/x)ˣ → eᵃ com x → ∞.
+- Ordem de crescimento: ln x, depois potências, depois eˣ, depois n!.
+- L'Hôpital só com 0/0 ou ∞/∞: derive em cima e embaixo **separados**.
+
+**Antes de marcar, confira**
+- Com x → −∞, √(x²) = −x.
+- Usei L'Hôpital numa forma que não era indeterminada?
+- Os dois limites laterais são iguais?`,"ita-derivadas/c1":`| A questão pede… | Faça… |
+| --- | --- |
+| reta tangente | ponto, inclinação e y − y₀ = m(x − x₀) |
+| maior ou menor | derivada zero, e confira as pontas |
+| "com que rapidez" | equação entre as grandezas e derivada no tempo |
+| derivada da inversa | 1 sobre a derivada no ponto certo |
+| curva com x e y misturados | derivação implícita |
+| x(t) e y(t), ou r(θ) | dy/dx = y′/x′ |
+| "ache a afirmação falsa" | derive uma vez e teste cada opção |`,"ita-derivadas/c2":"**Pergunta que guia o capítulo:** qual é a função de fora e qual é a de dentro?","ita-derivadas/c3":"**Pergunta que guia o capítulo:** consigo escrever o que quero otimizar com uma letra só?","ita-derivadas/c4":"**Pergunta que guia o capítulo:** quem é a variável e quem está parado?","ita-derivadas/c5":`**Questão 1. Tangente.** Reta tangente a y = x ln x em x = e.
+- Ponto (e, e). y′ = ln x + 1, que vale 2 em e.
+- y − e = 2(x − e), ou y = 2x − e.
+
+**Questão 2. Escada.** Uma escada de 5 m escorrega. O pé se afasta a 1 m/s. Com que rapidez o topo desce quando o pé está a 3 m?
+- x² + y² = 25: x x′ + y y′ = 0. Com x = 3, y = 4.
+- y′ = −3/4: desce a 0,75 m/s.
+
+**Questão 3. Lata.** Um cilindro sem tampa deve ter volume 27π. Que raio gasta menos material?
+- h = 27/r². Área: πr² + 2πr h = π(r² + 54/r).
+- Derivada: 2r − 54/r² = 0, então r³ = 27 e r = 3, com h = 3.
+
+**Questão 4. Inversa.** f(x) = x³ + x. Quanto vale (f⁻¹)′(10)?
+- f(2) = 10. f′(2) = 13. Resposta 1/13.
+
+**Questão 5. Paramétrica.** x = t², y = t³ − 3t. Em que pontos a tangente é horizontal?
+- y′ = 3t² − 3 = 0: t = ±1. Nesses t, x′ = 2t ≠ 0.
+- Pontos (1, −2) e (1, 2).
+
+**Questão 6. Derivada de ordem alta.** Qual a derivada de ordem 50 de sen x?
+- O ciclo tem 4: cos, −sen, −cos, sen. 50 = 4 · 12 + 2.
+- −sen x.`,"ita-derivadas/c6":`**Fórmulas**
+- (uv)′ = u′v + uv′. (u/v)′ = (u′v − uv′)/v². (f(g))′ = f′(g) g′.
+- (ln u)′ = u′/u. (aˣ)′ = aˣ ln a. (tg x)′ = sec²x.
+- (arcsen x)′ = 1/√(1 − x²). (arccos x)′ é a mesma com menos. (arctg x)′ = 1/(1 + x²).
+- (f⁻¹)′(b) = 1/f′(a), com f(a) = b.
+- Polar: x = r cos θ e y = r sen θ; derive os dois em θ.
+- f″ > 0: concavidade para cima, ponto crítico é mínimo.
+
+**Antes de marcar, confira**
+- Multipliquei pela derivada de dentro?
+- O sinal do segundo termo no quociente é menos?
+- O máximo pode estar na ponta do intervalo?`,"ita-integrais/c1":`Em quase toda integral da prova, a derivada de um pedaço está do lado dele. Procure isso antes de qualquer técnica.
+
+| A integral tem… | Técnica |
+| --- | --- |
+| uma função e a derivada dela | substituição |
+| x vezes eˣ, sen ou ln | por partes |
+| fração com grau de cima ≥ o de baixo | dividir primeiro |
+| denominador fatorável | frações parciais |
+| sen² ou cos² | arco duplo |
+| limites simétricos | paridade: ímpar dá zero |
+| ∞ ou ponto proibido | limite |
+| t nos limites | Leibniz |`,"ita-integrais/c2":"**Pergunta que guia o capítulo:** quem é u, para que u′ já esteja escrito ali?","ita-integrais/c3":"**Pergunta que guia o capítulo:** qual curva está por cima, e onde elas se cruzam?","ita-integrais/c4":"**Pergunta que guia o capítulo:** o pedaço infinito tem área finita?","ita-integrais/c5":`**Questão 1. Substituição.** ∫ de 0 a 1 de x³/(x⁴ + 1) dx.
+- u = x⁴ + 1, du = 4x³ dx. Limites 1 e 2.
+- (1/4) ln 2.
+
+**Questão 2. Dividir antes.** ∫ de 0 a 1 de x²/(x² + 1) dx.
+- x²/(x² + 1) = 1 − 1/(x² + 1).
+- 1 − arctg 1 = 1 − π/4.
+
+**Questão 3. Raiz dentro de raiz.** ∫ de 0 a 1 de √(x√x) dx.
+- x√x = x^(3/2), e a raiz dá x^(3/4).
+- ∫ x^(3/4) dx = 1/(7/4) = 4/7.
+**Ideia:** raiz infinita se resolve igual: chame de y e escreva a equação que ela satisfaz.
+
+**Questão 4. Limites variáveis.** G(x) = ∫ de 0 a x² de cos(t²) dt. Quanto vale G′(x)?
+- Ponha o limite na função e multiplique pela derivada dele: 2x cos(x⁴).
+
+**Questão 5. Área entre curvas.** Área entre y = 4 − x² e y = x + 2.
+- Encontro: x² + x − 2 = 0, x = −2 e x = 1. A parábola está por cima.
+- ∫ (2 − x − x²) dx = [2x − x²/2 − x³/3] de −2 a 1 = 7/6 + 10/3 = 9/2.
+**Atalho:** entre parábola e reta, a área é |a|(diferença das raízes)³/6 = 27/6.
+
+**Questão 6. Imprópria.** ∫ de 1 a ∞ de dx/(x² + x).
+- 1/x − 1/(x + 1): primitiva ln(x/(x + 1)).
+- No infinito, ln 1 = 0. Em 1, ln(1/2). Resposta ln 2.`,"ita-integrais/c6":`**Fórmulas**
+- ∫ u′/u = ln|u|. ∫ u dv = uv − ∫ v du.
+- ∫ dx/(x² + a²) = (1/a) arctg(x/a). ∫ dx/√(a² − x²) = arcsen(x/a).
+- ∫ ln x dx = x ln x − x.
+- Volume em torno do eixo x: π ∫ y² dx. Área polar: (1/2) ∫ r² dθ.
+- ∫ de 0 a ∞ de xⁿ e^(−x) dx = n!. ∫ de −∞ a ∞ de e^(−x²) dx = √π.
+- ∫ de 1 a ∞ de 1/x^p converge só para p > 1. De 0 a 1, só para p < 1.
+
+**Antes de marcar, confira**
+- Troquei os limites junto com a variável?
+- A área saiu negativa? A ordem das curvas está trocada.
+- Há ponto proibido no meio do intervalo?`,"ita-ingles-e-estrategia/c1":`A prova tem duas partes: 16 questões de matemática em 90 minutos, sem calculadora, e o inglês, com gramática e textos no estilo de revista científica. Os enunciados de matemática também vêm em inglês.
+
+| No enunciado | Quer dizer |
+| --- | --- |
+| mark the wrong option | marque a **errada** |
+| which cannot be said | qual **não** se pode afirmar |
+| at least, at most, exactly | pelo menos, no máximo, exatamente |
+| cevian, altitude, median | ceviana, altura, mediana |
+| hatched area | área hachurada |
+| concyclic, collinear | no mesmo círculo, na mesma reta |
+| non-null natural | natural diferente de zero |
+| pairwise distinct | todos diferentes entre si |`,"ita-ingles-e-estrategia/c2":"**Pergunta que guia o capítulo:** o que o texto diz, e o que a opção acrescentou por conta própria?","ita-ingles-e-estrategia/c3":"**Pergunta que guia o capítulo:** esta questão vale o tempo dela agora?","ita-ingles-e-estrategia/c4":`Este é o jeito indicado para as provas antigas. Ele funciona porque junta três coisas: ver um bom modelo, escrever com a mão e puxar da memória.
+
+**1. Tente antes.** Dê 5 minutos honestos à questão. Errar primeiro faz a resolução grudar melhor.
+
+**2. Leia a resolução.** Pare em cada linha e pergunte "por que isso?". Se não souber, volte ao capítulo do assunto.
+
+**3. Copie no papel.** Copie a versão curta, falando em voz alta o motivo de cada passo. Não copie no automático.
+
+**4. Esconda e refaça.** No mesmo dia, resolva sem olhar. Travou? Olhe só a linha em que travou, esconda e recomece do início.
+
+**5. Volte depois.** Refaça no dia seguinte, em 3 dias, em 7 e em 21. Se acertar com folga, espace mais. Se errar, recomece.
+
+**6. Troque os números.** Quando estiver fácil, mude um dado e resolva. É assim que se descobre se você gravou a ideia ou só a resposta.
+
+**Cuidado com a ilusão:** ler e achar que entendeu não é saber fazer. Só conta como aprendida a questão que você resolveu com a folha em branco.`,"ita-ingles-e-estrategia/c5":`- **0 a 5:** passe os olhos nas 16. Marque F (fácil), M (médio) e D (difícil).
+- **5 a 45:** todas as F e as M que saem em até 4 minutos.
+- **45 a 75:** as M restantes e as D em que você vê o caminho.
+- **75 a 85:** confira as que têm "wrong" ou "cannot" no enunciado. É ali que mais se marca ao contrário.
+- **85 a 90:** passe tudo para o formulário e chute as que sobraram.
+
+**Sem saber resolver, elimine**
+- Teste as opções em casos fáceis: x = 0, x = 1, n = 1.
+- Confira a unidade: área não pode dar comprimento.
+- Estime: a resposta passa de 1? É negativa?
+- Em "qual é a errada", quatro são verdadeiras. Provar três já ajuda muito.`,"ita-ingles-e-estrategia/c6":`**Questão 1. Tempo verbal.** "Since 2015, the team ___ (measure) the river every month."
+- "Since" liga passado e presente: present perfect. Como a ação continua, "has been measuring" ou "has measured".
+
+**Questão 2. Inversão.** "Not only ___ the model predict the trend, but it also explained it."
+- Com "not only" na frente, o auxiliar vem antes do sujeito. O resto da frase está no passado: "did".
+
+**Questão 3. Leitura.** Texto: "The treatment reduced symptoms in mice, although the effect faded after two weeks." Opção: "The treatment has a lasting effect on patients."
+- Dois erros: o efeito sumiu em duas semanas, e o estudo foi em ratos, não em pacientes. Opção falsa.
+
+**Questão 4. Conectivo.** "___ the high cost, the project was approved." Although ou Despite?
+- Depois vem um nome, "the high cost", e não uma frase com verbo: "Despite".
+
+**Questão 5. Teste rápido.** Qual destas é sen(a + b) + sen(a − b)? 2 sen a cos b, 2 cos a sen b ou 2 sen a sen b.
+- Ponha b = 0: a soma vale 2 sen a. Só a primeira dá isso.`,"ita-ingles-e-estrategia/c7":`**Leve pronto**
+- Documento, internet testada e o formulário aberto antes da hora.
+- Papel de rascunho dividido em 16 quadros, um por questão.
+
+**Lembre na hora**
+- Leia o comando duas vezes: certa ou errada?
+- Pulou? Anote o número.
+- Não troque uma resposta sem achar o erro na conta.
+- Durma. Uma noite bem dormida vale mais que uma lista a mais.`};export{e as default};

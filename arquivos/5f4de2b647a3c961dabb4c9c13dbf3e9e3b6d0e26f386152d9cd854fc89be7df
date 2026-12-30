@@ -1,0 +1,651 @@
+const a={"2022-1":{url:"https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2022-1oSem.pdf",urlIngles:"https://www.civil.ita.br/posgrad/Prova_Selecao_Ingles_PG-EIA_2022-1oSem.pdf",matematica:[{n:1,tema:"Recorrência que é rotação",topicos:["ita-10.1"],letra:"c",pede:"a e b mudam por uma matriz com 4/5 e 3/5. Qual afirmação é errada?",md:`A regra é uma rotação: cos θ = 4/5 e sen θ = 3/5. Começando em (1, 0), aᵢ = cos(iθ) e bᵢ = sen(iθ).
+- Os dois ficam entre −1 e 1: limitadas. Certa.
+- θ ≈ 36,87°, então de i = 5 em diante o ângulo passa de 180° e b fica negativo. Certa.
+- Voltar a (1, 0) pede iθ múltiplo de 360°. Com seno e cosseno racionais, isso só acontece para múltiplos de 90°. Então nunca volta: errada.
+- Dois passos: cos 2θ = 16/25 − 9/25 = 7/25 e sen 2θ = 24/25. Certa.
+- Voltar um passo troca o sinal do seno. Certa.
+**Outro jeito de ver:** 5ⁱ aᵢ é inteiro e nunca é múltiplo de 5, então aᵢ nunca vale 1.`,copiar:`aᵢ = cos(iθ), bᵢ = sen(iθ), com cos θ = 4/5
+voltar a (1, 0) pede iθ = 360° k, impossível aqui
+dois passos: 7/25 e 24/25`},{n:2,tema:"Área máxima de seção",topicos:["ita-14.2"],letra:"b",pede:"Meio cilindro de raio r cortado por um plano a 45°. Qual a maior área do retângulo cortado por um plano vertical paralelo à borda do corte?",md:`Chame x a distância do retângulo à borda.
+- A base do retângulo é uma corda do semicírculo: 2√(r² − x²).
+- O plano a 45° faz a altura igual à distância: x.
+- A = 2x√(r² − x²). Pela desigualdade das médias, 2 · x · √(r² − x²) ≤ x² + (r² − x²) = r².
+A máxima é r², com x = r/√2.
+**Com ângulo:** x = r sen t dá A = r² sen 2t, que no máximo vale r².`,copiar:`base 2√(r² − x²), altura x (45°)
+A = 2x√(r² − x²) ≤ x² + r² − x² = r²`,figura:!0},{n:3,tema:"Tabela de porcentagens",topicos:["ita-1.3"],letra:"d",pede:"Uma tabela mistura valores e porcentagens: A = 60, B = 50%, C = 45, D = 15%. Qual afirmação é errada?",md:`- B e D somam 65%, então A e C somam 35%.
+- A + C = 105, e 105 é 35% do total: total = 300. Certa.
+- A = 60/300 = 20%. Certa. B = 150. Certa.
+- C = 45/300 = 15%, e não 25%. Errada.
+- B + D = 150 + 45 = 195. Certa.`,copiar:`A + C = 105 = 35% → total 300
+C = 45/300 = 15%, e não 25%`},{n:4,tema:"Suficiência de dados",topicos:["ita-1.5"],letra:"c",pede:"Achar z com I: x + 1/y = 3 e II: y/(xy + 1) + 1/z = 5.",md:`Junte a I em uma fração: (xy + 1)/y = 3. O inverso é justamente o pedaço da II: y/(xy + 1) = 1/3.
+- I sozinha não fala de z. II sozinha deixa y/(xy + 1) livre.
+- Juntas: 1/z = 5 − 1/3 = 14/3, e z = 3/14.
+**Ideia para guardar:** em suficiência de dados, procure uma equação que apareça inteira dentro da outra.`,copiar:`x + 1/y = (xy + 1)/y = 3
+y/(xy + 1) = 1/3 → 1/z = 14/3 → z = 3/14
+as duas juntas`},{n:5,tema:"Secante da soma",topicos:["ita-5.3"],letra:"d",pede:"Fórmula correta de sec(a + b).",md:`- sec(a + b) = 1/(cos a cos b − sen a sen b).
+- Divida em cima e embaixo por cos a cos b: sec a sec b/(1 − tg a tg b).`,copiar:`1/(cos a cos b − sen a sen b)
+÷ cos a cos b → sec a sec b/(1 − tg a tg b)`},{n:8,tema:"Contagem de pares",topicos:["ita-9.1"],letra:"e",pede:"Quantos pares de inteiros (x, y) têm 0 ≤ x < y ≤ 9?",md:`São 10 números, de 0 a 9. Escolher 2 já define o par, porque a ordem fica obrigada pelo x < y: C(10, 2) = 45.
+**Armadilha:** com x ≤ y seriam 55, que está nas opções.`,copiar:"C(10, 2) = 45"},{n:9,tema:"Série geométrica na tangente da soma",topicos:["ita-5.3"],letra:"b",pede:"tg(a + b) escrita como (tg a + tg b) vezes uma série. Que restrição falta?",md:`- A série 1 + u + u² + … com u = tg a tg b vale 1/(1 − u) só quando |u| < 1.
+- Com a e b em [0, π/2), a condição é tg a tg b < 1.
+- Isso é sen a sen b < cos a cos b, ou cos(a + b) > 0, ou a + b < π/2.`,copiar:`converge se tg a tg b < 1
+sen a sen b < cos a cos b ⇔ cos(a + b) > 0
+a + b < π/2`},{n:10,tema:"Equação trigonométrica",topicos:["ita-5.2"],letra:"d",pede:"Quantas soluções tem cos 2θ + 3 sen θ − 2 = 0 em [0, π]?",md:`- cos 2θ = 1 − 2 sen²θ. Com s = sen θ: 2s² − 3s + 1 = 0, então s = 1 ou s = 1/2.
+- s = 1: θ = π/2. s = 1/2: θ = π/6 e 5π/6.
+Três soluções.`,copiar:`2s² − 3s + 1 = 0 → s = 1 ou 1/2
+π/2, π/6 e 5π/6 → 3`},{n:12,tema:"Ponto que minimiza a soma das distâncias",topicos:["ita-6.1"],letra:"d",pede:"Triângulo isósceles com 75° na base. P minimiza PA + PB + PC. Onde ele fica?",md:`Todos os ângulos são menores que 120°, então P é o ponto de Fermat, que vê cada lado sob 120°. Pela simetria, todos os centros ficam no eixo. Com BC = 2, meça a altura de cada um:
+- P: 1/tg 60° ≈ 0,577.
+- Ortocentro: 1/tg 75° ≈ 0,268.
+- Incentro: tg 37,5° ≈ 0,767.
+- Baricentro: tg 75°/3 ≈ 1,244.
+P fica entre o ortocentro (0,268) e o incentro (0,767).`,copiar:`BC = 2: P = 1/tg 60° ≈ 0,58
+ortocentro ≈ 0,27 e incentro ≈ 0,77
+P fica entre os dois`,figura:!0},{n:13,tema:"Esferas de Dandelin",topicos:["ita-7.3"],letra:"a",pede:"Cilindro de raio R e altura 2L, com duas esferas de raio R nas pontas. Um plano tangente às duas corta uma elipse. Qual a área?",md:`- O semieixo menor é o raio do cilindro: R.
+- Os centros das esferas ficam a 2L − 2R um do outro. O centro da elipse está no meio, a d = L − R de cada um.
+- A distância do centro da esfera ao plano é R = d sen φ, com φ o ângulo entre o plano e o eixo. O semieixo maior é R/sen φ = d = L − R.
+- Área: π · R · (L − R).`,copiar:`b = R; d = (2L − 2R)/2 = L − R
+sen φ = R/d e a = R/sen φ = L − R
+área = πR(L − R)`,figura:!0},{n:14,tema:"Combinação simples",topicos:["ita-9.1"],letra:"b",pede:"10 moedas empilhadas. Em quantas pilhas há exatamente 6 caras?",md:`Escolha quais 6 das 10 posições mostram cara: C(10, 6) = C(10, 4) = 210.
+**Armadilha:** 386 é "pelo menos 6" e 638 é "no máximo 5". Leia a palavra exactly.`,copiar:"C(10, 6) = C(10, 4) = 10 · 9 · 8 · 7/24 = 210"},{n:15,tema:"Triângulo órtico",topicos:["ita-6.1"],letra:"d",pede:"H é o ortocentro, e I, J e K são os pés das alturas. Qual afirmação é errada?",md:`- Em AJHK, os ângulos em J e em K são retos e somam 180°: é inscritível. O mesmo vale nos outros dois. Certa.
+- Nesse círculo, os ângulos KAH e KJH olham o mesmo arco KH: são iguais. Certa.
+- Fazendo o mesmo do outro lado, a altura divide o ângulo do triângulo IJK ao meio. Então as alturas são bissetrizes dele, e H é o **incentro** de IJK, não o circuncentro. A (d) é a errada.
+- O triângulo órtico é o de menor perímetro inscrito num acutângulo (problema de Fagnano). Certa.`,copiar:`alturas de ABC = bissetrizes do triângulo órtico
+H é o incentro de IJK, e não o circuncentro`,figura:!0},{n:16,tema:"Problema de idades",topicos:["ita-1.3"],letra:"b",pede:'"Tenho três vezes a idade que você tinha quando eu tinha o dobro da sua idade de hoje." Depois, as idades somam 69.',md:`Chame E a minha idade e V a sua. A diferença não muda.
+- Eu tinha 2V há E − 2V anos. Você tinha V − (E − 2V) = 3V − E.
+- E = 3(3V − E), então 4E = 9V. Logo E = 9k e V = 4k.
+- Quando você tiver E, eu terei E + (E − V) = 2E − V. A soma é 3E − V = 27k − 4k = 23k = 69, e k = 3.
+E = 27 e V = 12.
+**Conferindo:** eu tinha 24 há 3 anos, e você tinha 9. 27 = 3 · 9.`,copiar:`E = 3(3V − E) → 4E = 9V → E = 9k, V = 4k
+E + (2E − V) = 23k = 69 → k = 3
+E = 27`}],ingles:[]},"2022-2":{url:"https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2022-2oSem.pdf",urlIngles:"https://www.civil.ita.br/posgrad/Prova_Selecao_Ingles_PG-EIA_2022-2oSem.pdf",oficial:!0,matematica:[{n:1,tema:"Coeficiente em produto de binômios",topicos:["ita-9.2"],letra:"c",pede:"Coeficiente de x⁴ em (1 + x)(1 − x)ⁿ.",md:`O x⁴ sai de dois jeitos: 1 vezes o x⁴ de (1 − x)ⁿ, ou x vezes o x³.
+- x⁴ de (1 − x)ⁿ: C(n, 4). x³: −C(n, 3).
+- C(n, 4) − C(n, 3) = n(n − 1)(n − 2)/24 · [(n − 3) − 4] = n(n − 1)(n − 2)(n − 7)/24.`,copiar:`C(n, 4) − C(n, 3)
+n(n − 1)(n − 2)[(n − 3) − 4]/24
+n(n − 1)(n − 2)(n − 7)/24`},{n:2,tema:"Equilátero dentro de isósceles",topicos:["ita-6.1"],letra:"e",pede:"DEF equilátero dentro de ABC isósceles, com CA = CB. Qual relação liga os ângulos a, b e c?",md:`Com F na base AB, D em AC e E em BC, chame β os ângulos da base.
+- No triângulo AFD: ângulo ADF = 180° − β − c. No vértice D: a = 180° − 60° − ADF = β + c − 60°.
+- Em F: ângulo EFB = 180° − 60° − c = 120° − c. No triângulo FBE: b = 180° − β − (120° − c) = 60° + c − β.
+- Somando: a + b = 2c, então c = (a + b)/2.
+Nenhuma opção traz essa relação: resposta (e). As opções (c) e (d) trocam o mais por menos.`,copiar:`a = β + c − 60°
+b = 60° + c − β
+a + b = 2c → c = (a + b)/2, que não está nas opções`,figura:!0},{n:3,tema:"Reservatórios em etapas",topicos:["ita-1.3"],letra:"a",pede:"A e B escoam para C, que também escoa. C começa com 200 L e cabe 250 L. Qual afirmação é falsa?",md:`Monte a linha do tempo pelo que muda:
+- B seca em 100/2 = 50 s. A seca em 180/3 = 60 s.
+- De 0 a 50 s: C recebe 3 + 2 − 4 = +1 L/s e chega a 250 L, cheio na conta exata, sem derramar.
+- De 50 a 60 s: recebe 3 − 4 = −1 L/s e cai a 240 L.
+- Depois de 60 s: −4 L/s. Seca em mais 60 s, aos 120 s = 2 min.
+Em 1 min 40 s, C tem 240 − 160 = 80 L: não está cheio. A (a) é a falsa.`,copiar:`0–50 s: +1 L/s → 250 L
+50–60 s: −1 L/s → 240 L
+depois: −4 L/s → vazio em 120 s; aos 100 s tem 80 L`},{n:4,tema:"Raiz comum",topicos:["ita-2.2"],letra:"d",pede:"Qual equação tem uma raiz em comum com x² − 5x + 4 = 0?",md:`As raízes são 1 e 4. Teste os dois números em cada opção:
+- 3x² − 3 = 0 em x = 1: 3 − 3 = 0. Serve.
+- Em x² − x − 2, x² − 10x − 5 e x² − 2x − 3, nem 1 nem 4 zeram. x² + 1 não tem raiz real.`,copiar:`raízes 1 e 4
+3 · 1² − 3 = 0 → raiz comum 1`},{n:5,tema:"Sistema com potências",topicos:["ita-2.4"],letra:"c",pede:"Sistema com x, y² e z³. Quantas soluções reais?",md:`Trate y² e z³ como letras novas: Y = y² e Z = z³.
+- x − Y + Z = −2 e x + Y − Z = 8. Somando: 2x = 6 e x = 3. Então Y − Z = 5.
+- x − Y − Z = 0: Y + Z = 3.
+- Y = 4 e Z = −1. Então y = ±2 e z = −1.
+Duas soluções: (3, 2, −1) e (3, −2, −1).
+**Regra:** expoente par com valor positivo dobra as soluções; expoente ímpar dá uma só.`,copiar:`Y = y², Z = z³ → x = 3, Y = 4, Z = −1
+y = ±2, z = −1 → 2 soluções`},{n:8,tema:"Suficiência de dados com tabela",topicos:["ita-1.5"],letra:"a",pede:"Aluguel de carro com diária e teto semanal. Qual o tipo de carro? I: pagou 92 dólares. II: alugou por 10 dias.",md:`**II sozinha:** dez dias servem para qualquer carro. Não basta.
+**I sozinha:** veja quais tipos chegam a 92.
+- Econômico: 50 + 14k. Com k = 3, 92. Serve.
+- Compacto: 60 + 15k, com teto de mais 60: 75, 90, 105. Não.
+- Médio: 70 + 16k: 86, 102. Não.
+- Padrão: 80 + 17k: 97. Não.
+- Luxo: até 5 dias, 19,50 por dia: 78 e 97,50. Não.
+Dentro da primeira semana, 92 também passa do teto dos quatro primeiros. Só o econômico serve, então I basta.
+**Armadilha:** a palavra "só I basta" não pede o cálculo do prazo. Pede saber se a resposta é única.`,copiar:`II serve para todos os carros → não basta
+I: 92 = 50 + 3 · 14, só no econômico → basta`},{n:9,tema:"Derivadas das trigonométricas inversas",topicos:["ita-5.5"],letra:"e",pede:"Afirmações sobre arcsen, arccos e arctg. Alguma está errada?",md:`- arcsen x + arccos x = π/2, então as derivadas somam zero. Certa.
+- sen(arccos x) = √(1 − x²) = cos(arcsen x). Certa.
+- g′ = −f′, então a razão entre elas é −1. Certa.
+- 1/h′ = 1 + x² e 1/(f′ · g′) = −(1 − x²). A diferença é 1 + x² + 1 − x² = 2. Certa.
+Todas certas: (e).`,copiar:`f′ = 1/√(1 − x²), g′ = −f′, h′ = 1/(1 + x²)
+(1 + x²) + (1 − x²) = 2
+todas certas`},{n:10,tema:"Proporção direta",topicos:["ita-1.3"],letra:"b",pede:"5 vinhos X custam 64 e 7 vinhos Y custam 163,80. Quanto custam 3 X e 2 Y?",md:`- X: 64/5 = 12,80. Três: 38,40.
+- Y: 163,80/7 = 23,40. Dois: 46,80.
+- Total: 85,20.`,copiar:`X = 12,80; Y = 23,40
+3 · 12,80 + 2 · 23,40 = 38,40 + 46,80 = 85,20`},{n:11,tema:"Equação logarítmica",topicos:["ita-3.2"],letra:"d",pede:"Menos o log de x na base 1/√e é igual a ln(4x − 3). Quantas raízes?",md:`- Base e^(−1/2): log de x = ln x/(−1/2) = −2 ln x. Com o menos da frente: 2 ln x.
+- 2 ln x = ln(4x − 3), então x² = 4x − 3, x² − 4x + 3 = 0, e x = 1 ou x = 3.
+- Existência: x > 3/4. As duas servem.
+Duas raízes reais distintas.`,copiar:`−log na base e^(−1/2) de x = 2 ln x
+x² = 4x − 3 → x = 1 ou x = 3
+as duas passam de 3/4 → 2 raízes`},{n:12,tema:"Taxas de trabalho",topicos:["ita-1.3"],letra:"a",pede:"Alice faz sozinha em 18 h, e com Bob em 12 h. Quanto Bob leva sozinho?",md:`- 1/12 − 1/18 = 3/36 − 2/36 = 1/36.
+Bob leva 36 h.`,copiar:"1/B = 1/12 − 1/18 = 1/36 → 36 h"},{n:13,tema:"Ângulos de 15° e 105°",topicos:["ita-5.3"],letra:"e",pede:"Qual valor de seno, cosseno ou tangente está errado?",md:`- sen 15° = (√6 − √2)/4 = (√2/4)(√3 − 1). Certo. cos 15° = (√2/4)(√3 + 1). Certo.
+- tg 15° = (√3 − 1)/(√3 + 1) = 2 − √3. Certo.
+- cos 105° = −sen 15° = (√2/4)(1 − √3). Certo.
+- tg 105° = −tg 75° = −(2 + √3). A opção traz −(2 − √3), que é tg 165°. Errada.
+**Conferindo por tamanho:** 105° fica perto de 90°, então a tangente tem módulo grande, 3,73, e não 0,27.`,copiar:`tg 75° = 1/tg 15° = 2 + √3
+tg 105° = −(2 + √3)`},{n:14,tema:"Encontro com atraso",topicos:["ita-1.3"],letra:"a",pede:"Yasmim anda a 1,5 km/h num trecho de 22,5 km, e Julia sai do outro lado 1 h depois a 2 km/h. Quanto Julia anda até o encontro?",md:`- Na primeira hora, Yasmim faz 1,5 km. Restam 21 km.
+- Juntas, elas se aproximam a 3,5 km/h: 21/3,5 = 6 h.
+- Julia anda 2 · 6 = 12 km.`,copiar:`restam 22,5 − 1,5 = 21 km
+21/3,5 = 6 h
+Julia: 2 · 6 = 12 km`},{n:16,tema:"Área com faixa em volta",topicos:["ita-6.1"],letra:"e",pede:"Um tapete deixa livre uma faixa de largura c em cada borda de um piso a × b. Qual a área do tapete?",md:`A faixa tira c dos dois lados de cada medida: (a − 2c)(b − 2c).
+**Armadilha:** ab − 2c(a + b) desconta os quatro cantos duas vezes. Falta devolver 4c².`,copiar:"(a − 2c)(b − 2c) = ab − 2c(a + b) + 4c²"}],ingles:[]},"2023-1":{url:"https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2023-1oSem.pdf",urlIngles:"https://www.civil.ita.br/posgrad/Prova_Selecao_Ingles_PG-EIA_2023-1oSem.pdf",oficial:!0,matematica:[{n:1,tema:"Losangos de Penrose",topicos:["ita-5.4"],letra:"e",pede:"Ladrilhos de Penrose com dois losangos. Qual afirmação sobre ângulos e áreas é errada?",md:`O gabarito marcou (e) e depois **anulou a questão**, porque havia mais de uma resposta possível. Vale estudar a conta:
+- Os losangos de Penrose têm ângulos de 72° e 108° (o largo) e de 36° e 144° (o fino): 36, 72, 108 e 144 formam uma PA.
+- Com lado 1, a área é o seno do ângulo. A razão entre elas é sen 72°/sen 36° = 2 cos 36° = (1 + √5)/2, a razão áurea.
+- O ângulo interno do pentágono regular é 108°, e a ponta da estrela de cinco pontas mede 36°.
+- No fino, a diagonal menor mede 2 sen 18° = (√5 − 1)/2 vezes o lado, o inverso da razão áurea.`,copiar:`ângulos: 36°, 72°, 108°, 144° (PA de razão 36°)
+sen 72°/sen 36° = 2 cos 36° = (1 + √5)/2
+questão anulada`,figura:!0},{n:2,tema:"Permutação circular",topicos:["ita-9.1"],letra:"e",pede:"4 homens e 4 mulheres em roda, sem dois homens vizinhos. De quantas formas?",md:`Com 4 e 4, os lugares precisam alternar.
+- Sente as 4 mulheres em roda: (4 − 1)! = 6.
+- Sobram 4 lugares entre elas, agora diferentes: 4! = 24.
+- Total: 6 · 24 = 144.
+**Armadilha:** usar 3! outra vez para os homens dá 36, que está nas opções. A roda só desconta uma vez.`,copiar:`mulheres em roda: 3! = 6
+homens nos 4 vãos: 4! = 24
+6 · 24 = 144`},{n:4,tema:"Esfera na forma matricial",topicos:["ita-7.3"],letra:"e",pede:"Uma forma quadrática 4 × 4 igual a zero representa uma esfera de verdade. Qual condição está errada?",md:`Multiplicando tudo, a equação fica: a x² + b y² + c z² + 2(e xy + f xz + h yz) + 2(g x + i y + j z) + d = 0, com os nomes das entradas da prova.
+- Esfera não tem termos xy, xz e yz: e = f = h = 0.
+- Os quadrados têm o mesmo coeficiente: a = b = c.
+- O raio ao quadrado é (g² + i² + j²)/a² − d/a, e ele precisa ser positivo. Isso não obriga a · d > 0. No caso mais simples, x² + y² + z² − 1 = 0, a · d = −1.
+A condição a · d > 0 é a errada.`,copiar:`sem termos cruzados: e = f = h = 0; a = b = c
+x² + y² + z² − 1 = 0 é esfera e tem a · d = −1 < 0`},{n:5,tema:"Coeficiente em potência de trinômio",topicos:["ita-9.2"],letra:"d",pede:"Coeficiente de x¹⁷ em (1 + x⁵ + x⁷)²⁰.",md:`Cada um dos 20 fatores dá 1, x⁵ ou x⁷. Se m deles dão x⁵ e k dão x⁷:
+- 5m + 7k = 17. Só serve m = 2 e k = 1.
+- Escolha: C(20, 2) para os x⁵ e C(18, 1) para o x⁷.
+- 190 · 18 = 3420.`,copiar:`5m + 7k = 17 → m = 2, k = 1
+C(20, 2) · 18 = 190 · 18 = 3420`},{n:6,tema:"Taxas de trabalho",topicos:["ita-1.3"],letra:"e",pede:"Dois juntos varrem 280 m² em 4 h, e um deles sozinho leva 7 h. Em quanto tempo o outro varre 240 m²?",md:`- Juntos: 280/4 = 70 m² por hora.
+- Robert: 280/7 = 40 m² por hora.
+- Andy: 70 − 40 = 30 m² por hora.
+- 240/30 = 8 h.
+**Armadilha:** a área pedida mudou de 280 para 240.`,copiar:`70 − 40 = 30 m²/h
+240/30 = 8 h`},{n:7,tema:"Derivadas de cosh x · cos x",topicos:["ita-14.1"],letra:"e",pede:"f(x) = cosh x · cos x. Alguma das quatro derivadas dadas está errada?",md:`Derive passo a passo, lembrando que cosh não troca de sinal:
+- f′ = senh x cos x − cosh x sen x.
+- f″ = cosh x cos x − senh x sen x − senh x sen x − cosh x cos x = −2 senh x sen x.
+- f‴ = −2(cosh x sen x + senh x cos x).
+- f⁗ = −2(senh x sen x + cosh x cos x + cosh x cos x − senh x sen x) = −4 cosh x cos x = −4f.
+Com x/√2 no lugar de x, cada derivada ganha um fator 1/√2: a segunda ganha 1/2 e vira −senh sen, e a quarta ganha 1/4 e vira −f. Todas batem.`,copiar:`f″ = −2 senh x sen x
+f⁗ = −4 cosh x cos x
+com x/√2: fatores 1/2 e 1/4 → todas certas`},{n:8,tema:"Sistema 4 × 4",topicos:["ita-10.3"],letra:"c",pede:"Sistema com x = −2y e t = y/4. Qual a solução?",md:`Some as duas primeiras equações: 2x + 6z = 28, então x + 3z = 14.
+- Subtraia as duas: 6y + 2t = −26, então 3y + t = −13.
+- Com t = y/4: (13/4) y = −13 e y = −4. Logo t = −1 e x = 8.
+- z = (14 − 8)/3 = 2.
+**Atalho de prova:** x = −2y elimina na hora as opções em que x e y têm o mesmo sinal, e só sobra a (c).`,copiar:`somar: x + 3z = 14; subtrair: 3y + t = −13
+t = y/4 → y = −4, t = −1
+x = 8, z = 2`},{n:9,tema:"Validade das propriedades do logaritmo",topicos:["ita-3.2"],letra:"e",pede:"Qual expressão equivale a log na base a de √(a³b) para todos a, b > 0?",md:`- A conta normal: (1/2)(3 + log_a b) = (1/2)(3 + 1/log_b a). A opção parecida traz menos no lugar de mais.
+- ln 3 no lugar de 3 também não serve, e raiz do logaritmo não é logaritmo da raiz.
+Nenhuma vale, e o gabarito é (e).
+**Detalhe:** com a = 1 nem a expressão original existe. "Para todos a, b > 0" já pedia desconfiança.`,copiar:`log_a √(a³b) = (1/2)(3 + log_a b)
+log_a b = 1/log_b a, com sinal de mais → nenhuma opção bate`},{n:10,tema:"Soma de quadrados igual a zero",topicos:["ita-2.4"],letra:"b",pede:"x⁴ + 10x³ + 25x² + y² − 10y + 25 = 0. O que se pode dizer das soluções?",md:`Complete os quadrados:
+- x⁴ + 10x³ + 25x² = (x² + 5x)².
+- y² − 10y + 25 = (y − 5)².
+- Soma de quadrados reais igual a zero: os dois são zero. y = 5 e x(x + 5) = 0, então x = 0 ou x = −5.
+Duas soluções reais: (0, 5) e (−5, 5).`,copiar:`(x² + 5x)² + (y − 5)² = 0
+y = 5 e x = 0 ou x = −5 → duas soluções reais`},{n:11,tema:"Reta tangente ao arco cosseno",topicos:["ita-14.1"],letra:"c",pede:"Tangente a y = arccos x no ponto em que y = π/3.",md:`- y = π/3 dá x = cos(π/3) = 1/2.
+- Inclinação: −1/√(1 − x²) = −1/√(3/4) = −2/√3 = −2√3/3.
+- Reta: y = π/3 − (2√3/3)(x − 1/2) = (π + √3)/3 − (2√3/3) x.`,copiar:`x = 1/2
+y′ = −1/√(1 − 1/4) = −2√3/3
+y = (π + √3)/3 − (2√3/3) x`},{n:12,tema:"Rolamento sem deslizar",topicos:["ita-5.1"],letra:"e",pede:"Um círculo rola por fora de outro com o triplo do raio, por um quarto de volta. Quanto ele gira?",md:`- O centro do pequeno anda num arco de raio r₁ + r₂ = 4r₂ e ângulo π/2: comprimento 2πr₂.
+- Sem deslizar, o giro é o caminho do centro dividido pelo raio: 2πr₂/r₂ = 2π.
+Uma volta completa.
+**Armadilha:** usar só o arco de contato dá 3 · π/2 = 3π/2, que está nas opções. Falta somar o quarto de volta que a própria órbita acrescenta.`,copiar:`caminho do centro = (r₁ + r₂) · π/2 = 4r₂ · π/2 = 2πr₂
+giro = 2πr₂/r₂ = 2π`,figura:!0},{n:13,tema:"Planos equidistantes",topicos:["ita-6.4"],letra:"b",pede:"Quatro pontos não coplanares. Quantos planos ficam à mesma distância de todos?",md:`O plano separa os pontos em dois grupos.
+- 1 de um lado e 3 do outro: o plano é paralelo à face dos três, na metade da altura. São 4 escolhas.
+- 2 de cada lado: o plano é paralelo às duas arestas opostas, no meio delas. São C(4, 2)/2 = 3 escolhas.
+- 4 do mesmo lado não dá, porque eles seriam coplanares.
+Total: 7.`,copiar:`1 + 3: 4 planos
+2 + 2: 3 planos
+total: 7`},{n:14,tema:"Interseções de diagonais",topicos:["ita-9.1"],letra:"c",pede:"Quantos pontos de interseção têm as diagonais de um eneágono regular?",md:`- Cada 4 vértices formam um quadrilátero, e as diagonais dele se cruzam em um ponto. São C(9, 4) = 126.
+- Nenhum ponto se repete, porque num polígono regular com número ímpar de lados não há três diagonais no mesmo ponto interior.`,copiar:`4 vértices → 1 cruzamento
+C(9, 4) = 126`,figura:!0},{n:15,tema:"Série geométrica complexa",topicos:["ita-11.3"],letra:"b",pede:"Soma infinita de (−1)ᵏ((1 + i)/2)ᵏ.",md:`- É uma PG de razão q = −(1 + i)/2. O módulo é √2/2 < 1, então converge.
+- S = 1/(1 + (1 + i)/2) = 2/(3 + i).
+- Multiplicando pelo conjugado: 2(3 − i)/10 = 0,6 − 0,2i.`,copiar:`q = −(1 + i)/2, |q| = √2/2 < 1
+S = 2/(3 + i) = (3 − i)/5 = 0,6 − 0,2i`},{n:16,tema:"Fração composta",topicos:["ita-2.1"],letra:"c",pede:"Se 1/x é o número misto 2 2/5, quanto vale o quadrado de 1/(x + 1)?",md:`- 2 2/5 = 12/5, então x = 5/12.
+- x + 1 = 17/12, e o inverso é 12/17.
+- Ao quadrado: 144/289.
+**Armadilha:** ler 2 2/5 como 2 · 2/5. Em prova em inglês, número misto é soma: 2 + 2/5.`,copiar:`x = 5/12
+1/(x + 1) = 12/17
+(12/17)² = 144/289`}],ingles:[]},"2023-2":{url:"https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2023-2oSem.pdf",urlIngles:"https://www.civil.ita.br/posgrad/Prova_Selecao_Ingles_PG-EIA_2023-2oSem.pdf",matematica:[{n:1,tema:"Raiz quadrada de matriz",topicos:["ita-10.1"],letra:"d",pede:"A² é a matriz de linhas (4, 10) e (0, 9). Quantas matrizes A existem?",md:`A² tem autovalores 4 e 9, diferentes. Quem comuta com ela tem os mesmos autovetores, então A também é triangular superior: linhas (a, b) e (0, d).
+- A² tem linhas (a², b(a + d)) e (0, d²).
+- a = ±2 e d = ±3: 4 combinações.
+- Em todas, a + d ≠ 0, então b = 10/(a + d) existe e é único: 2, 10, −10 e −2.
+São 4 matrizes.
+**Regra:** uma matriz n × n com n autovalores positivos e diferentes tem 2ⁿ raízes quadradas.`,copiar:`A triangular: a² = 4, d² = 9, b(a + d) = 10
+a = ±2, d = ±3, e b fica determinado
+2 · 2 = 4 matrizes`},{n:2,tema:"Circunferência exinscrita",topicos:["ita-6.1"],letra:"e",pede:"Triângulos com ângulo de 60° em A e a mesma circunferência exinscrita de raio 3. Qual a maior área?",md:`- A distância de A ao ponto de tangência é o semiperímetro: p = r/tg 30° = 3√3. Ela é a mesma em todos os triângulos.
+- Então todos têm perímetro 6√3 e ângulo A de 60°. Com perímetro fixo, a maior área é a do equilátero.
+- Lado: 6√3/3 = 2√3. Área: (√3/4) · 12 = 3√3.
+**Conferindo:** pela exinscrita, S = r(p − a) = 3(3√3 − 2√3) = 3√3.`,copiar:`p = 3/tg 30° = 3√3 (fixo)
+área máxima no equilátero de lado 2√3
+S = (√3/4)(2√3)² = 3√3`,figura:!0},{n:3,tema:"Raízes de cúbicas",topicos:["ita-11.2"],letra:"d",pede:"Duas cúbicas, x³ − 6x − 9 = 0 e x³ − 6x + 9 = 0. Qual afirmação é falsa?",md:`Procure raízes entre os divisores de 9.
+- Primeira: 27 − 18 − 9 = 0, então 3 é raiz, e x³ − 6x − 9 = (x − 3)(x² + 3x + 3). O delta é 9 − 12 = −3: duas raízes complexas.
+- Segunda: é a primeira com x trocado por −x. Raiz −3 e fator x² − 3x + 3, também com duas complexas: (3 ± √3 i)/2.
+- Elas têm parte real 3/2, então não são imaginárias puras. A (d) é a falsa.`,copiar:`x³ − 6x + 9 = (x + 3)(x² − 3x + 3)
+x = (3 ± √3 i)/2: parte real 3/2 ≠ 0 → não são imaginárias puras`},{n:4,tema:"Combinação com restrição",topicos:["ita-9.1"],letra:"d",pede:"Uma fila com p sinais de mais e q de menos, sem dois menos juntos. Quantas filas?",md:`- Ponha os p sinais de mais em linha. Eles criam p + 1 espaços: p − 1 no meio e 2 nas pontas.
+- Cada espaço recebe no máximo um menos. Escolha q desses espaços: C(p + 1, q).
+**Conferindo:** p = 2 e q = 1 dá C(3, 1) = 3: −++, +−+ e ++−.`,copiar:`p sinais de mais criam p + 1 vagas
+escolher q vagas: C(p + 1, q)`},{n:5,tema:"Travessia dos casais",topicos:["ita-9.4"],letra:"d",pede:"Três casais, barco para dois, e nenhuma esposa com outro homem sem o marido. Mínimo de travessias?",md:`Chame os casais de Aa, Bb e Cc, com o marido em maiúscula. Uma solução em 11 viagens:
+- 1: vão a e b. 2: volta a.
+- 3: vão a e c. 4: volta a.
+- 5: vão B e C. 6: voltam B e b.
+- 7: vão A e B. 8: volta c.
+- 9: vão a e b. 10: volta a.
+- 11: vão a e c.
+Conferência das margens: depois da 5, do outro lado ficam Bb e Cc, e Aa deste lado. Depois da 7, do outro lado ficam A, B, C e c. Nunca há esposa com outro homem sem o dela.
+A resposta é ímpar, porque o barco termina do outro lado: sobram 9 e 11. É um problema clássico, e a busca por todas as situações possíveis confirma que 9 não basta.`,copiar:`o número é ímpar: sobram 9 ou 11
+ida de 2, volta de 1; na 6ª volta um casal
+mínimo: 11`},{n:6,tema:"Série geométrica divergente",topicos:["ita-8.2"],letra:"e",pede:"Limite da soma −1 + √2 − 2 + 2√2 − …",md:`É uma PG de primeiro termo −1 e razão −√2.
+- |−√2| > 1, então os termos crescem em módulo e não vão a zero: a série diverge.
+- As somas parciais trocam de sinal e crescem em módulo: S₁ = −1, S₂ ≈ 0,41, S₃ ≈ −1,59, S₄ ≈ 1,24. Não vão a +∞ nem a −∞.
+Não há limite definido.
+**Armadilha:** usar a₁/(1 − q) sem conferir |q| < 1 dá um número que não significa nada.`,copiar:`q = −√2, |q| > 1 → diverge
+as somas alternam de sinal → sem limite, nem infinito`},{n:7,tema:"Circunferência dos nove pontos",topicos:["ita-7.3"],letra:"e",pede:"Triângulo de lados 6, 8 e 10 com a hipotenusa no eixo x. Onde fica o centro da circunferência dos nove pontos?",md:`O triângulo é retângulo em A. Pela figura, B fica na origem e C em (10, 0).
+- A altura relativa à hipotenusa é 6 · 8/10 = 4,8, e o pé dela fica a 36/10 = 3,6 de B. Logo A = (3,6; 4,8).
+- O ortocentro do triângulo retângulo é o próprio A. O circuncentro é o meio da hipotenusa, (5, 0).
+- O centro dos nove pontos é o ponto médio entre os dois: (4,3; 2,4).`,copiar:`A = (3,6; 4,8), ortocentro
+circuncentro = (5, 0)
+centro = ((3,6 + 5)/2; 4,8/2) = (4,3; 2,4)`,figura:!0},{n:8,tema:"Divisibilidade",topicos:["ita-1.4"],letra:"e",pede:"Qual fórmula pode não dar inteiro para algum n natural?",md:`- n² − n = n(n − 1) e n² + n = n(n + 1): dois seguidos, sempre par. Dividir por 2 funciona.
+- n³ + 3n² + 2n = n(n + 1)(n + 2) e n³ − n = (n − 1)n(n + 1): três seguidos, sempre múltiplo de 6.
+- n³ + n com n = 1 dá 2, e 2/6 não é inteiro. É esta.
+**Atalho:** teste n = 1 antes de fatorar qualquer coisa.`,copiar:"n = 1: (1 + 1)/6 = 1/3 → não é inteiro"},{n:9,tema:"Integral imprópria",topicos:["ita-15.3"],letra:"c",pede:"Integral de 0 a infinito de x · e^(−x²).",md:`- u = x², du = 2x dx: a integral vira (1/2) ∫ e⁻ᵘ du de 0 a infinito.
+- ∫ e⁻ᵘ du = 1, então o valor é 1/2.`,copiar:`u = x², x dx = du/2
+(1/2) ∫₀^∞ e⁻ᵘ du = 1/2`},{n:10,tema:"Fatorial",topicos:["ita-9.1"],letra:"b",pede:"Simplifique n[n! + (n − 1)!] sobre [(n + 1)! − n!].",md:`Coloque o menor fatorial em evidência:
+- Em cima: n! + (n − 1)! = (n − 1)!(n + 1). Vezes n: n!(n + 1).
+- Embaixo: (n + 1)! − n! = n!(n + 1 − 1) = n! · n.
+- Razão: (n + 1)/n.
+**Conferindo:** com n = 1, dá 1 · (1 + 1)/(2 − 1) = 2, e (1 + 1)/1 = 2.`,copiar:`em cima: n!(n + 1)
+embaixo: n! · n
+(n + 1)/n`},{n:11,tema:"Sistema linear impossível",topicos:["ita-10.3"],letra:"a",pede:"x − y − z = 3, −x + y − z = 4 e x − y + z = 5. Quantas soluções reais?",md:`- Some a segunda e a terceira: 0 = 9. Impossível.
+O determinante é zero, porque a segunda linha é a terceira com sinal trocado, e os termos independentes não acompanham.
+**Atalho:** antes de escalonar, procure duas linhas opostas ou iguais.`,copiar:`(−x + y − z) + (x − y + z) = 0
+4 + 5 = 9 → 0 = 9, impossível`},{n:12,tema:"Equação com a derivada",topicos:["ita-14.1"],letra:"a",pede:"f(x) = √(1 − x²). Para que x real f′(x) = f(x)?",md:`- f′(x) = −x/√(1 − x²).
+- Igualando: −x = 1 − x², isto é, x² − x − 1 = 0 e x = (1 ± √5)/2.
+- O domínio é −1 < x < 1, e só (1 − √5)/2 ≈ −0,618 serve.
+**Conferindo o sinal:** f é positiva, então f′ também precisa ser, e isso pede x negativo.`,copiar:`f′ = −x/√(1 − x²) = √(1 − x²)
+x² − x − 1 = 0
+x = (1 − √5)/2, a única em (−1, 1)`},{n:13,tema:"Porcentagens seguidas",topicos:["ita-1.3"],letra:"d",pede:"R$ 150 sobe 20% e depois cai 20%. Qual o preço final?",md:`- 150 · 1,2 · 0,8 = 150 · 0,96 = 144.
+**Armadilha:** a queda é sobre o preço já aumentado, então 20% para cima e 20% para baixo não se anulam. A perda é sempre o quadrado da taxa: 0,2² = 4%.`,copiar:"150 · 1,2 · 0,8 = 150 · 0,96 = 144"},{n:14,tema:"Equação exponencial",topicos:["ita-3.1"],letra:"e",pede:"(7ˣ + 2√10)(7ˣ − 2√10) = 9. Que tipo de número é a raiz real?",md:`- Produto da soma pela diferença: 7²ˣ − 40 = 9.
+- 7²ˣ = 49 = 7², então x = 1.
+É inteiro, positivo e ímpar.`,copiar:`49ˣ − 40 = 9
+49ˣ = 49 → x = 1`},{n:15,tema:"Integral de fração",topicos:["ita-15.2"],letra:"c",pede:"Integral de 0 a e − 1 de (x + 2)/(x + 1).",md:`O grau de cima é igual ao de baixo, então divida antes: (x + 2)/(x + 1) = 1 + 1/(x + 1).
+- Primitiva: x + ln(x + 1).
+- Em e − 1: e − 1 + ln e = e. Em 0: 0.
+O valor é e.`,copiar:`(x + 2)/(x + 1) = 1 + 1/(x + 1)
+[x + ln(x + 1)] de 0 a e − 1 = e − 1 + 1 = e`},{n:16,tema:"Triângulo e círculo de mesma área",topicos:["ita-5.4"],letra:"c",pede:"Triângulo isósceles de altura h e círculo de raio r = h com a mesma área. Quantas das três afirmações são falsas?",md:`- Áreas iguais: BC · r/2 = πr², então BC = 2πr. A primeira é certa.
+- A altura corta BC ao meio: tg(α/2) = πr/r = π, então α = 2 arctg π. A segunda é certa.
+- AC é hipotenusa de catetos r e πr: AC = r√(π² + 1). A terceira, que traz um menos, é falsa.
+Uma só é falsa.
+**Atalho:** a hipotenusa é maior que o cateto πr, então a raiz precisa passar de π.`,copiar:`BC · r/2 = πr² → BC = 2πr
+tg(α/2) = π
+AC = r√(π² + 1), com mais → uma falsa`,figura:!0}],ingles:[]},"2024-1":{url:"https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2024-1oSem.pdf",urlIngles:"https://www.civil.ita.br/posgrad/Prova_Selecao_Ingles_PG-EIA_2024-1oSem.pdf",matematica:[{n:1,tema:"Colorações com simetria",topicos:["ita-9.4"],letra:"b",pede:"Sólido de 6 trapézios iguais e 2 triângulos. Pintam-se 3 trapézios de preto. Quantas pinturas diferentes, a menos de rotação?",md:`O sólido tem 3 trapézios em cima e 3 embaixo, com um triângulo em cada ponta. Ele tem 6 rotações. Use o lema de Burnside: a média do número de pinturas que cada rotação deixa igual.
+- Identidade: C(6, 3) = 20.
+- Duas rotações de 120° em torno do eixo dos triângulos: os trapézios andam em 2 grupos de 3. Com 3 pretos, um grupo inteiro é preto: 2 pinturas cada, 4 no total.
+- Três rotações de 180° que trocam cima com baixo: os trapézios trocam em pares, e 3 pretos não cabem em pares inteiros: 0.
+Total: (20 + 4 + 0)/6 = 4.
+**Conferindo na mão:** os 3 de cima, ou os 3 de baixo, contam como a mesma. Com 2 em cima e 1 embaixo, o de baixo tem 3 posições. 1 + 3 = 4.`,copiar:`rotações: 1 + 2 + 3 = 6
+pinturas fixas: 20 + 2 · 2 + 3 · 0 = 24
+24/6 = 4`,figura:!0},{n:2,tema:"Reflexão e desdobramento",topicos:["ita-6.1"],letra:"b",pede:"Uma sala quadrada de 4 m com paredes de espelho. O raio sai de um canto, bate em duas paredes e chega ao meio da terceira. Quanto ele anda?",md:`Em vez de dobrar o raio, desdobre a sala: a cada reflexão, copie o quadrado do outro lado da parede. O caminho vira um segmento reto.
+- Bater em uma parede vertical e voltar até a parede de origem soma 4 + 4 = 8 m na horizontal.
+- Bater em uma parede horizontal e parar no meio soma 4 + 2 = 6 m na vertical.
+- Comprimento: √(8² + 6²) = √100 = 10 m.
+**Atalho:** 6-8-10 é o triângulo 3-4-5 dobrado.`,copiar:`desdobrar: horizontal 4 + 4 = 8, vertical 4 + 2 = 6
+d = √(64 + 36) = 10 m`,figura:!0},{n:3,tema:"Potências de 2 e subconjuntos",topicos:["ita-1.1"],letra:"e",pede:"A = {1, 2, 4, 8, 16, 32}. Qual valor não é soma de elementos de um subconjunto?",md:`Escrever um número em base 2 é escolher quais potências de 2 somar. Com as potências de 1 a 32, saem todos os inteiros de 0 a 63, cada um de um jeito só.
+- 62 = 32 + 16 + 8 + 4 + 2.
+- 51 = 32 + 16 + 2 + 1.
+- 47 = 32 + 8 + 4 + 2 + 1.
+- 23 = 16 + 4 + 2 + 1.
+Todos são possíveis.`,copiar:`base 2 com 6 casas alcança de 0 a 63
+62, 51, 47 e 23 cabem → todos são possíveis`},{n:4,tema:"Circunferência em eixos oblíquos",topicos:["ita-7.2"],letra:"a",pede:"Equação da circunferência de raio r quando os eixos formam um ângulo θ.",md:`O ponto é a soma de dois vetores: um de tamanho x no primeiro eixo e um de tamanho y no segundo, com ângulo θ entre eles.
+- Distância à origem ao quadrado: |x u + y v|² = x² + y² + 2xy (u · v).
+- Como u e v são unitários, u · v = cos θ.
+- Equação: x² + y² + 2xy cos θ = r².
+**Conferindo:** com θ = 90° o cosseno zera e volta a equação comum.
+**Armadilha:** usar a lei dos cossenos com o ângulo θ dá o sinal trocado. No triângulo, o ângulo entre os lados é 180° − θ.`,copiar:`|x u + y v|² = x² + y² + 2xy cos θ
+x² + y² + 2xy cos θ = r²`,figura:!0},{n:6,tema:"Sistema simétrico",topicos:["ita-2.4"],letra:"e",pede:"Quantas soluções reais tem x² + y² = 25 com xy = 12?",md:`- (x + y)² = 25 + 24 = 49, então x + y = 7 ou −7.
+- (x − y)² = 25 − 24 = 1, então x − y = 1 ou −1.
+- Duas escolhas em cada: 4 combinações.
+As soluções são (4, 3), (3, 4), (−3, −4) e (−4, −3).
+**No desenho:** a hipérbole xy = 12 cruza a circunferência em 2 pontos de cada ramo.`,copiar:`(x + y)² = 49 e (x − y)² = 1
+2 · 2 = 4 soluções: ±(3, 4) e ±(4, 3)`},{n:7,tema:"Soma de coeficientes",topicos:["ita-9.2"],letra:"b",pede:"Soma dos coeficientes dos termos de grau 2 em (x − y + z − 1)³.",md:`Separe a parte com letras: S = x − y + z. Então (S − 1)³ = S³ − 3S² + 3S − 1.
+- Os termos de grau 2 são os de −3S².
+- A soma dos coeficientes sai trocando x, y e z por 1: S = 1 − 1 + 1 = 1.
+- −3 · 1² = −3.`,copiar:`(S − 1)³ = S³ − 3S² + 3S − 1, com S = x − y + z
+grau 2: −3S²; em (1, 1, 1), S = 1 → −3`},{n:9,tema:"Velocidade média",topicos:["ita-1.3"],letra:"c",pede:"3 h a 40 km/h e 2 h a uma velocidade constante, com média de 48 km/h. Qual a segunda velocidade?",md:`A média é o espaço total sobre o tempo total:
+- Espaço total: 48 · 5 = 240 km.
+- Primeiro trecho: 40 · 3 = 120 km.
+- Segundo trecho: 120 km em 2 h, isto é, 60 km/h.
+**Armadilha:** (40 + v)/2 = 48 daria 56, que está entre as opções. A média simples só vale com tempos iguais.`,copiar:`48 · 5 = 240 = 40 · 3 + 2v
+v = 60 km/h`},{n:10,tema:"Velocidade relativa",topicos:["ita-1.3"],letra:"b",pede:"Dois passageiros correm a 36 km/h dentro do trem, um para a frente e outro para trás. O segundo tem 3/5 da velocidade do primeiro em relação ao chão. Qual é ela?",md:`- Primeiro: V + 36. Segundo: V − 36.
+- V − 36 = (3/5)(V + 36), então 5V − 180 = 3V + 108 e V = 144.
+- Segundo passageiro: 144 − 36 = 108 km/h.
+**Armadilha:** 144 é a velocidade do trem, e 180 a do primeiro. As duas estão nas opções.`,copiar:`V − 36 = (3/5)(V + 36)
+2V = 288 → V = 144
+V − 36 = 108 km/h`},{n:11,tema:"Discussão de sistema linear",topicos:["ita-10.3"],letra:"e",pede:"x + ay = b e x + y = a. Qual afirmação sobre a e b é falsa?",md:`Subtraia as equações: (a − 1) y = b − a.
+- a ≠ 1: solução única.
+- a = 1 e b = 1: vira 0 = 0, com a reta x + y = 1 inteira de soluções.
+- a = 1 e b ≠ 1: impossível. Isso confirma as opções com b = 2 e b = 3.
+- A opção (e) diz que a + b = 1 sempre dá solução. Com a = 1 e b = 0, a soma é 1 e o sistema é impossível: x + y = 0 e x + y = 1. Ela é a falsa.`,copiar:`(a − 1) y = b − a
+a = 1, b = 0: a + b = 1, mas 0 · y = −1 → impossível`},{n:13,tema:"Taxa de variação do perímetro",topicos:["ita-14.2"],letra:"d",pede:"A(0, 0), C(0, 1) e B(1, t). Derivada do perímetro em t = 1.",md:`- AC = 1, fixo.
+- AB = √(1 + t²), com derivada t/√(1 + t²). Em t = 1: 1/√2 = √2/2.
+- BC = √(1 + (t − 1)²), com derivada (t − 1)/√(1 + (t − 1)²). Em t = 1: 0.
+dp/dt = √2/2.
+**No desenho:** em t = 1, BC é horizontal e B sobe na vertical. Naquele instante, a distância até C não muda.`,copiar:`p = 1 + √(1 + t²) + √(1 + (t − 1)²)
+p′ = t/√(1 + t²) + (t − 1)/√(1 + (t − 1)²)
+p′(1) = √2/2 + 0`,figura:!0},{n:14,tema:"Integral por substituição",topicos:["ita-15.2"],letra:"b",pede:"Integral de 0 a π/2 de e^(sen²x) · sen x · cos x.",md:`Faça u = sen²x. Então du = 2 sen x cos x dx, e sen x cos x dx = du/2.
+- Limites: x = 0 dá u = 0; x = π/2 dá u = 1.
+- (1/2) ∫ eᵘ du de 0 a 1 = (e − 1)/2.`,copiar:`u = sen²x, du = 2 sen x cos x dx
+(1/2) ∫₀¹ eᵘ du = (e − 1)/2`},{n:15,tema:"Matriz de rotação",topicos:["ita-10.1"],letra:"a",pede:"Qual matriz não dá a identidade quando elevada a 12?",md:`Cada opção é uma rotação. Elevar a 12 é girar 12 vezes, então 12 vezes o ângulo precisa ser múltiplo de 360°.
+- 45°: 540°, que equivale a 180°. A potência é −I: é esta.
+- 30°: 360°, serve.
+- 60° e −60°: 720°, serve.
+- 90°: 1080° = 3 voltas, serve.`,copiar:`Aⁿ gira n vezes o ângulo de A
+45° · 12 = 540° = 360° + 180° → A¹² = −I`},{n:16,tema:"Regiões do plano",topicos:["ita-9.1"],letra:"c",pede:"5 retas, sem paralelas e sem 3 num mesmo ponto. Em quantas regiões dividem o plano?",md:`A reta número n cruza as n − 1 anteriores e por isso atravessa n regiões, criando n novas:
+- 1 + 1 + 2 + 3 + 4 + 5 = 16.
+Fórmula: 1 + n + C(n, 2) = 1 + 5 + 10 = 16.
+**Armadilha:** 2⁵ = 32 é o que parece no começo (2, 4, …), mas já com 3 retas são 7, e não 8.`,copiar:`regiões = 1 + n + C(n, 2)
+1 + 5 + 10 = 16`}],ingles:[]},"2024-2":{url:"https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2024-2oSem.pdf",urlIngles:"https://www.civil.ita.br/posgrad/Prova_Selecao_Ingles_PG-EIA_2024-2oSem.pdf",matematica:[{n:1,tema:"Taxas de trabalho",topicos:["ita-1.3"],letra:"b",pede:"Um reservatório tem rio entrando e comportas saindo. Em quantos dias ele seca só com as comportas?",md:`Trabalhe com a fração do reservatório por dia, com volume total 1.
+- Só o rio enche em 12 dias: entrada de 1/12 por dia.
+- Rio e comportas juntos esvaziam em 24 dias: saída − entrada = 1/24.
+- Logo a saída das comportas é 1/24 + 1/12 = 3/24 = 1/8 por dia.
+Sem o rio, o reservatório cheio seca em 8 dias.
+**Armadilha:** 1/24 não é a vazão das comportas, é o saldo entre o que sai e o que entra.`,copiar:`entrada = 1/12
+saída − entrada = 1/24
+saída = 1/24 + 1/12 = 1/8
+tempo = 8 dias`},{n:2,tema:"Derivada e integral com logaritmo",topicos:["ita-14.2"],letra:"c",pede:"f(x) = x · ln(1/x) em (0, 1]. Qual afirmação é falsa?",md:`Reescreva antes de derivar: ln(1/x) = −ln x, então f(x) = −x ln x.
+- Derivada: f′(x) = −ln x − 1 = ln(1/x) − 1. A opção (c) traz +1 no lugar de −1: é ela a falsa.
+- Limite em 0: x ln x → 0, então a (a) vale. Em x = 1, ln 1 = 0, então a (b) vale.
+- Máximo: f′ = 0 dá ln x = −1, x = e⁻¹, e f′ passa de positiva a negativa. A (d) vale.
+- Integral por partes: ∫ −x ln x dx = −(x²/2) ln x + x²/4 = (x²/4)(1 − 2 ln x) + C. A (e) vale.`,copiar:`f(x) = −x ln x
+f′(x) = −ln x − 1 = ln(1/x) − 1
+a opção com 1 + ln(1/x) é a falsa`},{n:3,tema:"Derivada segunda constante",topicos:["ita-15.1"],letra:"c",pede:"f″ = a constante, f′(x₀) = b e f(x₀) = c. Duas fórmulas: quais estão certas?",md:`É o movimento uniformemente variado escrito com outras letras. Chame d = x − x₀.
+- Integrando uma vez: f′ = a d + b.
+- Integrando de novo: f = (a/2) d² + b d + c. A fórmula I esqueceu o 1/2: está errada.
+- Para a II, eleve f′ ao quadrado: (a d + b)² = b² + 2a (a d²/2 + b d) = b² + 2a [f(x) − f(x₀)]. É a equação de Torricelli: está certa.
+**Armadilha:** o fator 1/2 some fácil. Derive a fórmula I duas vezes: ela dá 2a, e não a.`,copiar:`f′ = a d + b
+f = (a/2) d² + b d + c → I errada
+(a d + b)² = b² + 2a (a d²/2 + b d) → II certa`},{n:5,tema:"Sistema simétrico",topicos:["ita-2.4"],letra:"c",pede:"Quantas soluções reais tem x² − xy + y² = 7 com x³ + y³ = 35?",md:`A soma de cubos se fatora com o próprio lado esquerdo da primeira equação:
+- x³ + y³ = (x + y)(x² − xy + y²), então 35 = 7(x + y) e x + y = 5.
+- x² − xy + y² = (x + y)² − 3xy, então 7 = 25 − 3xy e xy = 6.
+- Soma 5 e produto 6: os números são 2 e 3.
+Os pares são (2, 3) e (3, 2): exatamente 2 soluções.`,copiar:`x³ + y³ = (x + y)(x² − xy + y²)
+35 = 7(x + y) → x + y = 5
+7 = 25 − 3xy → xy = 6
+(2, 3) e (3, 2)`},{n:6,tema:"Autovetores",topicos:["ita-10.4"],letra:"e",pede:"M mistura x e y com −0,3 e multiplica z por 1,3. Qual vetor não é autovetor?",md:`Teste cada um: Mv precisa ser múltiplo de v.
+- (1, −1, 0) → (1,3; −1,3; 0): autovalor 1,3.
+- (0, 0, 1) → (0; 0; 1,3): autovalor 1,3.
+- (1, 1, 0) → (0,7; 0,7; 0): autovalor 0,7.
+- (1, −1, 1) → (1,3; −1,3; 1,3): autovalor 1,3. Serve, porque soma dois autovetores do mesmo autovalor.
+- (1, 1, 1) → (0,7; 0,7; 1,3): não é múltiplo de (1, 1, 1). Mistura autovalores diferentes.
+Os fatores √2/2 e √3/3 só ajustam o comprimento: pode ignorar.`,copiar:`M(1, 1, 1) = (0,7; 0,7; 1,3) → não é múltiplo
+autovetores do mesmo λ podem ser somados; de λ diferentes, não`},{n:7,tema:"Soma de quadrados",topicos:["ita-8.1"],letra:"d",pede:"Quantas esferas há numa pilha de base quadrada com 6 por lado?",md:`Cada camada é um quadrado com um a menos por lado:
+- 36 + 25 + 16 + 9 + 4 + 1 = 91.
+Pela fórmula: n(n + 1)(2n + 1)/6 = 6 · 7 · 13/6 = 91.`,copiar:"1² + 2² + … + 6² = 6 · 7 · 13/6 = 91"},{n:8,tema:"Potência complexa",topicos:["ita-11.4"],letra:"c",pede:"Quanto vale i elevado a i?",md:`Escreva a base na forma exponencial, com todas as voltas:
+- i = e^(i(π/2 + 2kπ)), com k inteiro.
+- iⁱ = e^(i · i(π/2 + 2kπ)) = e^(−π/2 − 2kπ).
+Como k percorre todos os inteiros, trocar k por −k dá e^(−π/2 + 2kπ). O resultado é sempre real e positivo. O valor principal é e^(−π/2) ≈ 0,208.
+**Armadilha:** procurar um valor único entre as opções. A potência complexa tem infinitos valores.`,copiar:`i = e^(i(π/2 + 2kπ))
+iⁱ = e^(−π/2 + 2kπ), k inteiro`},{n:9,tema:"Funções hiperbólicas",topicos:["ita-3.3"],letra:"d",pede:"Quatro identidades de senh e cosh. Quantas são verdadeiras?",md:`- senh(a + b) = senh a cosh b + senh b cosh a: certa.
+- cosh(a + b) = cosh a cosh b + senh a senh b. A prova escreveu menos: errada. O menos é do cosseno comum.
+- senh 3a = senh(2a + a) = 2 senh a cosh²a + (cosh²a + senh²a) senh a = 3 senh a cosh²a + senh³a: certa.
+- cosh 3a = (cosh²a + senh²a) cosh a + 2 senh²a cosh a = cosh³a + 3 senh²a cosh a: certa.
+Só uma é falsa.
+Teste rápido da segunda: com a = b, cosh 2a seria cosh²a − senh²a = 1 para todo a, o que é absurdo.`,copiar:`cosh(a + b) = cosh a cosh b + senh a senh b (com mais)
+as outras três valem → uma falsa`},{n:10,tema:"Complexos na forma polar",topicos:["ita-11.3"],letra:"b",pede:"Aₙ é a diferença das potências de dois complexos conjugados, dividida por √3 i. Que números aparecem?",md:`- (1 ± √3 i)/2 = cos 60° ± i sen 60°.
+- Por De Moivre, a diferença das potências é 2i sen(n · 60°).
+- Aₙ = 2 sen(60° n)/√3.
+Os valores de n = 0 em diante: 0, 1, 1, 0, −1, −1, e se repetem de 6 em 6. São inteiros, e alguns são negativos.
+Outro jeito: os dois números são raízes de x² − x + 1 = 0, então Aₙ₊₂ = Aₙ₊₁ − Aₙ, com início 0, 1.`,copiar:`(1 ± √3 i)/2 = cos 60° ± i sen 60°
+Aₙ = 2 sen(60° n)/√3
+0, 1, 1, 0, −1, −1, … inteiros, alguns negativos`},{n:11,tema:"Mudança de base",topicos:["ita-3.2"],letra:"e",pede:"Coloque em ordem p = log₃ 2, q = log de 4 na base √3 e r = log de √2 na base 1/3.",md:`Passe tudo para a base 3 e chame L = log₃ 2, que é positivo:
+- p = L.
+- q = log₃ 4 ÷ log₃ √3 = 2L ÷ (1/2) = 4L.
+- r = log₃ √2 ÷ log₃ (1/3) = (L/2) ÷ (−1) = −L/2.
+Como L > 0: r < p < q.`,copiar:`p = L, q = 2L/(1/2) = 4L, r = (L/2)/(−1) = −L/2
+r < p < q`},{n:12,tema:"Simplificação trigonométrica",topicos:["ita-5.3"],letra:"e",pede:"Simplifique (cos²x − cotg x)/(sen²x − tg x).",md:`Coloque cotg x e tg x em evidência:
+- cos²x − cotg x = cotg x (sen x cos x − 1), porque cotg x · sen x cos x = cos²x.
+- sen²x − tg x = tg x (sen x cos x − 1), porque tg x · sen x cos x = sen²x.
+- O parêntese é igual em cima e embaixo, e nunca zera, pois sen x cos x ≤ 1/2.
+Sobra cotg x/tg x = cotg²x.`,copiar:`cos²x − cotg x = cotg x (sen x cos x − 1)
+sen²x − tg x = tg x (sen x cos x − 1)
+razão = cotg x/tg x = cotg²x`},{n:14,tema:"Fatorial",topicos:["ita-9.1"],letra:"a",pede:"Uma razão entre produtos de fatoriais vale 4. Que tipo de número é n?",md:`- (n + 2)!/(n + 1)! = n + 2.
+- (n − 2)!/(n − 1)! = 1/(n − 1).
+- (n + 2)/(n − 1) = 4, então n + 2 = 4n − 4 e n = 2.
+Confere a existência: (n − 2)! = 0! = 1. O número 2 é par.`,copiar:`(n + 2)!/(n + 1)! = n + 2
+(n − 2)!/(n − 1)! = 1/(n − 1)
+n + 2 = 4(n − 1) → n = 2, par`},{n:15,tema:"Distância de ponto a reta",topicos:["ita-7.1"],letra:"c",pede:"Distância da origem à reta que passa por (3, 0) e (0, 4).",md:`A reta e os eixos formam um triângulo retângulo de catetos 3 e 4 e hipotenusa 5. A distância pedida é a altura relativa à hipotenusa:
+- h = 3 · 4/5 = 12/5.
+Pela fórmula: a reta é 4x + 3y − 12 = 0, e |−12|/√(16 + 9) = 12/5.`,copiar:`4x + 3y − 12 = 0
+d = 12/√(4² + 3²) = 12/5`},{n:16,tema:"Semicírculos tangentes",topicos:["ita-6.2"],letra:"d",pede:"Dois semicírculos de diâmetros 9 e 4 se tocam em B. BD e MN são tangentes comuns. Qual afirmação é falsa?",md:`Os raios são R = 9/2 e r = 2.
+- A tangente comum externa mede MN = 2√(R r) = 2√9 = 6. A opção que diz 6,5 é a falsa.
+- D fica em MN e as tangentes saindo dele são iguais: DM = DB = DN = 3. Então BD é mediana de MBN e, como ela vale metade de MN, o ângulo em B é reto.
+- DO e DO′ são bissetrizes de ângulos que somam 180°, então ODO′ é reto em D, e BD é a altura dele: BD² = R r = 9, que confere.
+- Os dois triângulos são retângulos e têm ângulos iguais: são semelhantes.
+**Armadilha:** 6,5 é a distância entre os centros, R + r, e não a tangente.`,copiar:`R = 9/2, r = 2
+MN = 2√(R r) = 2√9 = 6, e não 6,5
+DM = DB = DN = 3 → ângulo MBN reto`,figura:!0}],ingles:[]},"2025-1":{url:"https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2025-1oSem.pdf",urlIngles:"https://www.civil.ita.br/posgrad/Prova_Selecao_Ingles_PG-EIA_2025-1oSem.pdf",trava:!0,matematica:[{n:1,tema:"Regiões do plano",topicos:["ita-9.1"],letra:"a",pede:"6 retas tangentes a uma circunferência, sem paralelas. Quantas regiões elas formam?",md:`De um ponto só saem duas tangentes a um círculo, então nunca há 3 dessas retas no mesmo ponto. É o caso geral:
+- 1 + n + C(n, 2) = 1 + 6 + 15 = 22.
+A pergunta conta só as regiões separadas pelas retas. A circunferência não divide nada.`,copiar:`3 tangentes nunca passam pelo mesmo ponto
+1 + 6 + C(6, 2) = 22`},{n:2,tema:"Sistema triangular",topicos:["ita-10.3"],letra:"c",pede:"Sistema já escalonado, com três equações. Qual produto decide se a solução é única?",md:`A matriz é triangular, e o determinante é o produto da diagonal: a · d · f. Se ele não for zero, a solução é única.
+Os termos g, h e i não entram: eles só decidem entre infinitas e nenhuma quando o determinante zera.`,copiar:`det da triangular = a · d · f
+única ⇔ adf ≠ 0`},{n:3,tema:"Termo independente",topicos:["ita-9.2"],letra:"c",pede:"Quando (x + 1/x²)ⁿ tem termo sem x?",md:`- Termo geral: C(n, k) x^(n − k) · x^(−2k) = C(n, k) x^(n − 3k).
+- Sem x: n = 3k. Então n precisa ser múltiplo de 3.`,copiar:`expoente: n − 3k = 0
+n múltiplo de 3`},{n:4,tema:"Anagramas com bloco",topicos:["ita-9.1"],letra:"e",pede:"Anagramas de VESTIBULAR com V, E e S juntas em qualquer ordem.",md:`- As 10 letras são todas diferentes. O bloco VES conta como uma peça: 7 letras + 1 bloco = 8 peças, 8! = 40.320.
+- Dentro do bloco: 3! = 6.
+- Total: 241.920.`,copiar:"8! · 3! = 40.320 · 6 = 241.920"},{n:6,tema:"Determinante com logaritmos",topicos:["ita-10.2"],letra:"e",pede:"Determinante 3 × 3 com ln 2, ln 4, ln 8 e ln 16.",md:`Chame a = ln 2: ln 4 = 2a, ln 8 = 3a e ln 16 = 4a. As linhas viram (1, a, 2a), (−1, 2a, 3a) e (1, 3a, 4a).
+- Some a primeira na segunda e tire a primeira da terceira: (0, 3a, 5a) e (0, 2a, 2a).
+- Determinante: 3a · 2a − 5a · 2a = −4a² = −4 (ln 2)².
+**Armadilha:** (ln 2)² não é ln 4. O quadrado fica fora do logaritmo.`,copiar:`a = ln 2; linhas (1, a, 2a), (0, 3a, 5a), (0, 2a, 2a)
+6a² − 10a² = −4(ln 2)²`},{n:7,tema:"Raízes de cúbica",topicos:["ita-11.2"],letra:"b",pede:"x³ + x − 10 = 0. Que tipo de raízes reais tem?",md:`- 2 é raiz: 8 + 2 − 10 = 0.
+- Divisão: (x − 2)(x² + 2x + 5), com delta 4 − 20 < 0.
+Uma só raiz real, e ela é racional.
+**Atalho:** a derivada 3x² + 1 é sempre positiva, então a raiz real é única.`,copiar:`x³ + x − 10 = (x − 2)(x² + 2x + 5)
+delta = −16 → só x = 2 é real`},{n:8,tema:"Média com extremos conhecidos",topicos:["ita-1.3"],letra:"a",pede:"4 máquinas, a mais rápida leva 7 h e a mais lenta 8 h. Qual valor não pode ser a média dos tempos?",md:`As duas do meio ficam entre 7 e 8.
+- Menor média: (7 + 7 + 7 + 8)/4 = 7,25.
+- Maior média: (7 + 8 + 8 + 8)/4 = 7,75.
+O 7,2 fica fora.
+**Armadilha:** achar que qualquer valor entre 7 e 8 serve. A mais lenta está na conta e puxa a média.`,copiar:`mínimo (7 · 3 + 8)/4 = 7,25
+máximo (7 + 8 · 3)/4 = 7,75
+7,2 fica fora`},{n:9,tema:"Sistema com condição de existência",topicos:["ita-2.4"],letra:"b",pede:"Uma equação com 1/(1 − x) e 1/(1 − 1/x), e outra x + y = 1. Quantas soluções?",md:`- Igualando os denominadores: 1 − x = 1 − 1/x, então x² = 1 e x = 1 ou x = −1.
+- x = 1 zera os denominadores: não serve.
+- x = −1 dá y = 2. Confere: 1/2 = 1/2.
+Uma solução. A segunda equação só serve para achar y.`,copiar:`x = 1/x → x = ±1
+x = 1 zera o denominador → só (−1, 2)`},{n:10,tema:"Poliedro cortado",topicos:["ita-6.4"],letra:"b",pede:"Um cubo perde um cubinho de aresta l/3 em cada canto. Qual contagem está errada?",md:`- Faces: as 6 do cubo mais 3 em cada um dos 8 cantos: 6 + 24 = 30.
+- Vértices: cada canto troca 1 vértice por 7: 8 · 7 = 56. A opção diz 54: errada.
+- Arestas: as 12 que sobram mais 9 novas em cada canto: 12 + 72 = 84.
+- Área: tirar um cubinho do canto tira 3 quadrados e põe 3. Continua 6l².
+- Volume: l³ − 8 · l³/27 = 19l³/27.
+**Conferindo com Euler:** V − A + F = 56 − 84 + 30 = 2.`,copiar:`F = 6 + 24 = 30; A = 12 + 72 = 84
+V = 8 · 7 = 56, e não 54
+Euler: 56 − 84 + 30 = 2`,figura:!0},{n:12,tema:"Colorações do cubo",topicos:["ita-9.4"],letra:"c",pede:"6 cores, uma em cada face do cubo. Quantas pinturas, a menos de rotação?",md:`- Sem rotação: 6! = 720.
+- O cubo tem 24 rotações (6 faces para baixo e 4 giros em cada). Com todas as cores diferentes, cada pintura aparece 24 vezes.
+- 720/24 = 30.`,copiar:"6!/24 = 720/24 = 30"},{n:13,tema:"Volume de revolução",topicos:["ita-15.2"],letra:"b",pede:"A reta por (1, 0, 0) e (0, 1, 1) gira em torno do eixo z. Volume entre z = 0 e z = 1.",md:`- Ponto da reta na altura z: (1 − z, z, z).
+- Raio ao quadrado: (1 − z)² + z² = 1 − 2z + 2z².
+- Volume: π ∫₀¹ (1 − 2z + 2z²) dz = π(1 − 1 + 2/3) = 2π/3.
+**Armadilha:** tratar como cone ou cilindro. A reta não cruza o eixo, e a superfície é um hiperboloide.`,copiar:`r² = (1 − z)² + z²
+V = π ∫₀¹ (1 − 2z + 2z²) dz = 2π/3`},{n:14,tema:"Radical cúbico duplo",topicos:["ita-2.4"],letra:"e",pede:"Qual opção é igual à raiz cúbica de 5√2 − 7?",md:`Tente (√2 − 1)³:
+- (√2)³ − 3 · 2 · 1 + 3 · √2 − 1 = 2√2 − 6 + 3√2 − 1 = 5√2 − 7.
+- A raiz cúbica é √2 − 1, que é igual a 1/(√2 + 1), porque (√2 − 1)(√2 + 1) = 1.
+**Atalho:** 5√2 − 7 ≈ 0,071, e a raiz cúbica é cerca de 0,414. Teste as opções por tamanho.`,copiar:`(√2 − 1)³ = 5√2 − 7
+√2 − 1 = 1/(√2 + 1)`},{n:16,tema:"Retas tangentes ao cosseno",topicos:["ita-14.2"],letra:"d",pede:"Duas retas e a curva y = cos x. Qual afirmação é errada?",md:`- Reta 1: y = π/2 − x. Em x = π/2, vale 0 = cos(π/2), com inclinação −1 = −sen(π/2). É tangente. Trocando u = π/2 − x, encontrar a curva vira sen u = u, que só tem u = 0. Um ponto só.
+- Reta 2: inclinação −1/2. Em x = π/6, vale √3/2 = cos(π/6), e −sen(π/6) = −1/2. É tangente.
+- Ela ainda cruza a curva em outro lugar: em x = π vale ≈ −0,44, acima de cos π = −1; em x = 2π vale ≈ −2,01, abaixo de cos 2π = 1. No meio há um cruzamento. A (d) é a errada.`,copiar:`reta 2 toca em x = π/6: valor √3/2 e inclinação −1/2
+em π está acima do cosseno, em 2π está abaixo → cruza de novo`}],ingles:[]},"2025-2":{url:"https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2025-2oSem.pdf",urlIngles:"https://www.civil.ita.br/posgrad/Prova_Selecao_Ingles_PG-EIA_2025-2oSem.pdf",oficial:!0,trava:!0,matematica:[{n:1,tema:"Limite com radicais",topicos:["ita-13.1"],letra:"d",pede:"Limite em x → 2 de (√(3x − 2) − 2)/(√(4x + 1) − 3).",md:`Dá 0/0. Multiplique pelos dois conjugados:
+- Em cima: (3x − 6)/(√(3x − 2) + 2) → 3(x − 2)/4.
+- Embaixo: (4x − 8)/(√(4x + 1) + 3) → 4(x − 2)/6.
+- Razão: (3/4)/(4/6) = 9/8.
+Por L'Hôpital dá igual: as derivadas em 2 são 3/4 e 2/3.`,copiar:`em cima ≈ 3(x − 2)/4; embaixo ≈ 4(x − 2)/6
+(3/4) ÷ (2/3) = 9/8`},{n:2,tema:"Radical duplo",topicos:["ita-2.4"],letra:"d",pede:"√(19 + 6√10) − √(19 − 6√10).",md:`- 6√10 = 2√90. Procure dois números de soma 19 e produto 90: 10 e 9.
+- √(19 + 6√10) = √10 + 3 e √(19 − 6√10) = √10 − 3.
+- A diferença é 6.
+**Outro jeito:** eleve ao quadrado: 38 − 2√(361 − 360) = 36.`,copiar:`soma 19, produto 90 → 10 e 9
+(√10 + 3) − (√10 − 3) = 6`},{n:3,tema:"Polinômio com raízes duplas",topicos:["ita-11.1"],letra:"c",pede:"f é o quadrado de (x − x₁)(x − x₂), com as raízes ligadas à razão áurea. Qual afirmação é errada?",md:`- x₁ + x₂ = 1 e x₁x₂ = −1, então f = (x² − x − 1)².
+- Expandindo: x⁴ − 2x³ − x² + 2x + 1. Certa.
+- (x + 2)(x + 1)x(x − 1) + 1: junte (x + 2)(x − 1) = x² + x − 2 e x(x + 1) = x² + x. Com t = x² + x, dá t² − 2t + 1 = (x² + x − 1)². O sinal do x é outro: errada. O certo seria (x + 1)x(x − 1)(x − 2) + 1.
+- f′ = 2(x² − x − 1)(2x − 1): zera em x₁, x₂ e 1/2. Certas.
+**Atalho:** teste x = 1. f(1) = 1, e a opção (c) dá 0 + 1 = 1, não decide. Teste x = 2: f(2) = 1 e a (c) dá 4 · 3 · 2 · 1 + 1 = 25.`,copiar:`f = (x² − x − 1)²
+em x = 2: f = 1, e a opção (c) dá 25 → errada`},{n:5,tema:"Diagonais espaciais",topicos:["ita-6.4"],letra:"c",pede:"Quantas diagonais espaciais tem o dodecaedro regular?",md:`- 20 vértices: C(20, 2) = 190 segmentos.
+- Tire as 30 arestas e as diagonais das faces: 12 pentágonos com 5 cada, 60.
+- 190 − 30 − 60 = 100.
+**Conferindo por vértice:** cada um tem 19 outros, menos 3 por aresta e 6 por diagonal de face: 10. E 20 · 10/2 = 100.`,copiar:"C(20, 2) − 30 − 12 · 5 = 190 − 90 = 100",figura:!0},{n:6,tema:"Suficiência de dados com frações",topicos:["ita-1.5"],letra:"c",pede:"Com I: xy/(x − y) = 5 e II: xy/(x + y) = 1, dá para achar uma expressão em x e y?",md:`Troque por u = 1/x e v = 1/y. Invertendo as equações:
+- I: (x − y)/(xy) = v − u = 1/5.
+- II: (x + y)/(xy) = v + u = 1.
+- A expressão é (v² − u²) + 2uv.
+Cada uma sozinha deixa a expressão livre. As duas juntas dão v = 3/5 e u = 2/5, e o valor é 1/5 + 12/25 = 17/25.`,copiar:`u = 1/x, v = 1/y: v − u = 1/5, v + u = 1
+v = 3/5, u = 2/5
+(v² − u²) + 2uv = 1/5 + 12/25 = 17/25 → precisa das duas`},{n:7,tema:"Equação com bases diferentes",topicos:["ita-3.2"],letra:"b",pede:"Equação com log₃ x, log de x na base x + 2 e o inverso dele. Em que intervalo está x?",md:`Chame L = log₃ x e m = log de (x + 2) na base x. O log de x na base x + 2 é 1/m.
+- (2 + L) m − m/(1 + L) = m. Como m ≠ 0, divida: 2 + L − 1/(1 + L) = 1.
+- (1 + L)² = 1, então L = 0 ou L = −2.
+- L = 0 dá x = 1, que é proibido. L = −2 dá x = 1/9.
+1/9 fica entre 1/81 e 1/3.`,copiar:`m = log na base x de (x + 2); divide tudo por m
+1 + L = 1/(1 + L) → L = −2
+x = 3⁻² = 1/9`},{n:9,tema:"Produtividade",topicos:["ita-1.3"],letra:"c",pede:"3 profissionais fazem 24 peças em 2 h e 4 aprendizes fazem 16 em 3 h. Quanto 2 profissionais e 3 aprendizes levam para 48?",md:`- Profissional: 24/(3 · 2) = 4 peças por hora.
+- Aprendiz: 16/(4 · 3) = 4/3 por hora.
+- Juntos: 2 · 4 + 3 · 4/3 = 12 por hora. 48/12 = 4 h.`,copiar:`profissional: 4/h; aprendiz: 4/3 por h
+8 + 4 = 12/h → 48/12 = 4 h`},{n:10,tema:"Determinante de matriz triangular",topicos:["ita-10.2"],letra:"d",pede:"Matriz 4 × 4 triangular com diagonal a, a, b, b. Que condição garante determinante positivo?",md:`- Determinante: a · a · b · b = a²b².
+- É sempre ≥ 0 e só zera se a = 0 ou b = 0. Então basta ab ≠ 0.
+As letras c, d e e não influenciam. a² + b² > 0 não basta: a = 0 e b = 1 dá determinante 0.`,copiar:`det = a²b²
+positivo ⇔ ab ≠ 0`},{n:12,tema:"Algarismos invertidos",topicos:["ita-1.4"],letra:"d",pede:"Quantos números de dois algarismos aumentam 9 quando invertidos?",md:`- (10b + a) − (10a + b) = 9(b − a) = 9, então b = a + 1.
+- a vai de 1 a 8: 12, 23, 34, 45, 56, 67, 78 e 89.
+São 8. O a = 9 pediria b = 10.`,copiar:`9(b − a) = 9 → b = a + 1
+a de 1 a 8 → 8 números`},{n:14,tema:"Mais e menos em frações",topicos:["ita-1.3"],letra:"c",pede:"A teve 1/3 a mais que B, e B teve 1/4 a menos que C, que teve 12.000. Quantos votos teve A?",md:`- B = 12.000 · 3/4 = 9.000.
+- A = 9.000 · 4/3 = 12.000.
+**Para guardar:** cair 1/4 e subir 1/3 se anulam: 3/4 · 4/3 = 1.`,copiar:`B = 12.000 · 3/4 = 9.000
+A = 9.000 · 4/3 = 12.000`},{n:15,tema:"Equação literal",topicos:["ita-2.2"],letra:"a",pede:"Isole m em (m + a)/(m + b) = 3a/b.",md:`- Multiplique em cruz: b(m + a) = 3a(m + b), isto é, bm + ab = 3am + 3ab.
+- m(b − 3a) = 2ab, então m = 2ab/(b − 3a).
+**Conferindo:** a = 1, b = 4 dá m = 8, e 9/12 = 3/4.`,copiar:`bm + ab = 3am + 3ab
+m = 2ab/(b − 3a)`},{n:16,tema:"Desarranjos",topicos:["ita-9.3"],letra:"e",pede:"4 casais formam pares ao acaso. Chance de ninguém dançar com o próprio par?",md:`- Formas de juntar 4 homens com 4 mulheres: 4! = 24.
+- Sem ninguém no lugar certo (desarranjo): 4!(1 − 1 + 1/2 − 1/6 + 1/24) = 12 − 4 + 1 = 9.
+- 9/24 = 3/8.
+**Para guardar:** desarranjos de 1 a 5: 0, 1, 2, 9 e 44.`,copiar:`D₄ = 24(1/2 − 1/6 + 1/24) = 9
+9/24 = 3/8`}],ingles:[]},"2026-1":{url:"https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2026-1oSem.pdf",urlIngles:"https://www.civil.ita.br/posgrad/Prova_Selecao_Ingles_PG-EIA_2026-1oSem.pdf",oficial:!0,trava:!0,matematica:[{n:1,tema:"Sistema com infinitas soluções",topicos:["ita-10.3"],letra:"d",pede:"x + y = 0 junto com y/x = −1. Quantas soluções reais?",md:"A segunda diz y = −x com x ≠ 0: é a mesma reta da primeira, sem a origem. Todo par (t, −t) com t ≠ 0 serve: infinitas.",copiar:`y = −x, com x ≠ 0
+(t, −t) para todo t ≠ 0 → infinitas`},{n:2,tema:"Taxas de trabalho",topicos:["ita-1.3"],letra:"c",pede:"Três bombas enchem sozinhas em 1 h, 1,5 h e 3 h. Quantos minutos levam juntas?",md:`- Por hora: 1 + 2/3 + 1/3 = 2 reservatórios.
+- Tempo: 1/2 h = 30 min.`,copiar:`1 + 2/3 + 1/3 = 2 por hora
+1/2 h = 30 min`},{n:3,tema:"Semicírculo dentro do quadrante",topicos:["ita-6.2"],letra:"b",pede:"Um semicírculo encosta nos dois lados de um quarto de círculo, com o diâmetro CD sendo corda do arco. Razão das áreas?",md:`Chame R o raio do quadrante, r o do semicírculo e M o meio de CD.
+- Tangente aos dois lados: M fica à distância r de cada um, então OM = r√2.
+- OM é perpendicular à corda CD: OM² + MD² = OD², ou 2r² + r² = R². Então R² = 3r².
+- Áreas: πR²/4 = 3πr²/4 e πr²/2. A razão é 3/2.`,copiar:`OM = r√2, MD = r, OD = R
+R² = 3r²
+(3πr²/4) ÷ (πr²/2) = 3 : 2`,figura:!0},{n:4,tema:"Equação exponencial",topicos:["ita-3.1"],letra:"c",pede:"4ˣ − 2ˣ⁺² + 3 = 0. Quantas soluções reais?",md:`- y = 2ˣ > 0: y² − 4y + 3 = 0, então y = 1 ou y = 3.
+- As duas são positivas: x = 0 e x = log₂ 3.
+Duas soluções.`,copiar:`y² − 4y + 3 = 0 → y = 1 ou 3
+x = 0 e x = log₂ 3`},{n:5,tema:"Colorações do cubo",topicos:["ita-9.4"],letra:"a",pede:"Duas faces vermelhas e as outras quatro com quatro cores diferentes. Quantas pinturas, a menos de rotação?",md:`- Sem rotação: as quatro cores diferentes escolhem suas faces em 6 · 5 · 4 · 3 = 360 formas, e o resto é vermelho.
+- Com 4 cores que aparecem uma vez só, nenhuma rotação além da identidade deixa a pintura igual. Divida pelas 24 rotações: 15.
+**Conferindo:** vermelhas opostas: as outras 4 ficam em roda e o cubo pode virar, 3!/2 = 3. Vermelhas vizinhas: sobra 1 rotação que troca as duas, 4!/2 = 12. Total 15.`,copiar:`6!/2! = 360
+360/24 = 15`},{n:7,tema:"Binômio disfarçado",topicos:["ita-9.2"],letra:"d",pede:"Uma soma de potências de 1 + √3 com coeficientes 4, −6, 4 e −1. Quanto vale?",md:`Os números lembram a linha 1, 4, 6, 4, 1. Com u = 1 + √3:
+- (1 − u)⁴ = 1 − 4u + 6u² − 4u³ + u⁴.
+- A expressão é 4u − 6u² + 4u³ − u⁴ = 1 − (1 − u)⁴.
+- 1 − u = −√3, e (−√3)⁴ = 9. Logo 1 − 9 = −8.`,copiar:`4u − 6u² + 4u³ − u⁴ = 1 − (1 − u)⁴
+1 − u = −√3 → 1 − 9 = −8`},{n:8,tema:"Curva polar",topicos:["ita-14.3"],letra:"c",pede:"Espiral r = θ. Fórmula de dy/dx e condição de tangente vertical.",md:`- x = θ cos θ e y = θ sen θ.
+- dx/dθ = cos θ − θ sen θ e dy/dθ = sen θ + θ cos θ.
+- dy/dx = (sen θ + θ cos θ)/(cos θ − θ sen θ). A afirmação I trouxe a fração invertida: falsa.
+- Tangente vertical: dx/dθ = 0, então cos θ = θ sen θ e θ tg θ = 1. A II é certa. Nesse ponto dy/dθ = sen θ + θ cos θ não zera.`,copiar:`x′ = cos θ − θ sen θ, y′ = sen θ + θ cos θ
+dy/dx = y′/x′ → I invertida
+x′ = 0 ⇔ θ tg θ = 1 → II certa`},{n:9,tema:"Cubo de um complexo",topicos:["ita-11.3"],letra:"b",pede:"Uma soma com cubos de cos 60° e sen 60° e fatores de i. Quanto vale?",md:`É a expansão de (c − i s)³ com c = cos 60° e s = sen 60°: c³ − 3i c²s − 3cs² + i s³.
+- c − i s = e^(−iπ/3). Ao cubo: e^(−iπ) = −1.
+- Em forma polar: cos(−π) + i sen(−π).`,copiar:`c³ − 3i c²s − 3cs² + i s³ = (c − i s)³
+(e^(−iπ/3))³ = e^(−iπ) = −1`},{n:11,tema:"Equação matricial",topicos:["ita-10.1"],letra:"e",pede:"X² − 2X + 2I = 0. Qual opção não é raiz?",md:`Complete o quadrado: (X − I)² = −I. Tire a identidade de cada opção e eleve ao quadrado.
+- Linhas (0, −1) e (1, 0): quadrado −I. Serve.
+- Linhas (0, −i) e (−i, 0): quadrado i² I = −I. Serve. Com i no lugar de −i, também.
+- Diagonal (i, −i): quadrado −I. Serve.
+- (e): linhas (i − 1, 1) e (1, i − 1). O elemento 1,2 do quadrado é 2(i − 1) ≠ 0. Não serve.`,copiar:`(X − I)² = −I
+em (e): elemento 1,2 = 2(i − 1) ≠ 0 → não é raiz`},{n:12,tema:"Série geométrica complexa",topicos:["ita-11.3"],letra:"b",pede:"1 + i/2 − 1/4 − i/8 + 1/16 + … Quanto vale a soma?",md:`- Razão i/2, de módulo 1/2: converge.
+- S = 1/(1 − i/2) = 2/(2 − i) = 2(2 + i)/5 = 4/5 + (2/5)i.`,copiar:`q = i/2, |q| < 1
+S = 2/(2 − i) = (4 + 2i)/5`},{n:14,tema:"Soma de inteiros",topicos:["ita-8.1"],letra:"b",pede:"1 + 2 + … + n = 105. Quanto vale n?",md:`- n(n + 1)/2 = 105, então n(n + 1) = 210 = 14 · 15.
+n = 14.`,copiar:"n(n + 1) = 210 = 14 · 15 → n = 14"},{n:15,tema:"Tetraedro no cubo",topicos:["ita-6.3"],letra:"b",pede:"Um tetraedro com vértices em 4 cantos alternados do cubo. Que fração do volume ele ocupa?",md:`- O tetraedro sobra quando se cortam 4 cantos do cubo.
+- Cada canto é uma pirâmide de base a²/2 e altura a: volume a³/6.
+- Sobra a³ − 4a³/6 = a³/3.`,copiar:`4 cantos de a³/6
+1 − 4/6 = 1/3`,figura:!0},{n:16,tema:"Três círculos no triângulo",topicos:["ita-6.2"],letra:"a",pede:"Três círculos iguais dentro de um triângulo equilátero de lado 2, tangentes entre si e aos lados. Qual o raio?",md:`Olhe um lado do triângulo. Ele se divide em três pedaços:
+- Do canto ao ponto de tangência: R/tg 30° = R√3.
+- Entre os dois pontos de tangência: 2R.
+- Do outro ponto ao outro canto: R√3.
+2R + 2R√3 = 2, então R = 1/(1 + √3).`,copiar:`lado = R√3 + 2R + R√3 = 2
+R = 1/(1 + √3)`,figura:!0}],ingles:[]},"2026-2":{url:"https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2026-2oSem.pdf",urlIngles:"https://www.civil.ita.br/posgrad/Prova_Selecao_Ingles_PG-EIA_2026-2oSem.pdf",oficial:!0,trava:!0,matematica:[{n:2,tema:"Equação trigonométrica",topicos:["ita-5.2"],letra:"a",pede:"Soma das soluções de sen 2x = cos x de 0 a 2π.",md:`- 2 sen x cos x − cos x = 0, então cos x (2 sen x − 1) = 0.
+- cos x = 0: π/2 e 3π/2. sen x = 1/2: π/6 e 5π/6.
+- Soma: 2π + π = 3π.
+**Armadilha:** dividir por cos x perde duas soluções.`,copiar:`cos x (2 sen x − 1) = 0
+π/2 + 3π/2 + π/6 + 5π/6 = 3π`},{n:3,tema:"Progressão aritmética",topicos:["ita-8.1"],letra:"b",pede:"(−8, a, 22, b, 52) é PA. Quanto vale a · b?",md:`- De −8 a 52 há 4 passos: r = 60/4 = 15.
+- a = 7 e b = 37. Produto: 259.`,copiar:`r = (52 + 8)/4 = 15
+7 · 37 = 259`},{n:4,tema:"Contagem na torre de Hanói",topicos:["ita-9.1"],letra:"c",pede:"8 discos em 3 pinos, com as regras do jogo. Quantas arrumações existem?",md:`Cada disco escolhe um dos 3 pinos. Escolhidos os discos de cada pino, a ordem é obrigatória, do maior embaixo ao menor em cima. São 3⁸.
+**Armadilha:** contar ordens (8!) onde a regra só permite uma.`,copiar:`cada disco: 3 escolhas; a ordem é obrigada
+3⁸`,figura:!0},{n:5,tema:"Recorrência da torre de Hanói",topicos:["ita-9.4"],letra:"d",pede:"Mínimo de movimentos para 8 discos.",md:`Para mover n discos: tire os n − 1 de cima, mova o maior e volte com os n − 1.
+- T(n) = 2T(n − 1) + 1 e T(1) = 1: 1, 3, 7, 15, 31, 63, 127, 255.
+- Fórmula: 2ⁿ − 1. Com n = 8, 255.`,copiar:`T(n) = 2T(n − 1) + 1
+T(n) = 2ⁿ − 1 → 255`},{n:6,tema:"Máximo por derivada",topicos:["ita-14.2"],letra:"b",pede:"F(x) = x(x² + r²)^(−3/2). Em que x a força é máxima?",md:`- F′ = (x² + r²)^(−3/2) − 3x²(x² + r²)^(−5/2).
+- Coloque (x² + r²)^(−5/2) em evidência: sobra x² + r² − 3x² = r² − 2x².
+- Zera em x = r/√2, e passa de positiva a negativa: é máximo.`,copiar:`F′ ∝ (x² + r²) − 3x² = r² − 2x²
+x = r/√2`},{n:7,tema:"Raízes quadradas de complexos",topicos:["ita-11.3"],letra:"c",pede:"x² = 3 + 4i e y² = 3 − 4i. Que valores x + y pode ter?",md:`- (2 + i)² = 4 + 4i − 1 = 3 + 4i, então x = ±(2 + i). Do mesmo jeito, y = ±(2 − i).
+- Somas: 4, −4, 2i e −2i.
+Dois reais e dois imaginários puros, todos com partes inteiras.
+**Outro jeito:** (x + y)² = 6 + 2xy, com xy = ±5: 16 ou −4.`,copiar:`x = ±(2 + i), y = ±(2 − i)
+x + y = ±4 ou ±2i`},{n:8,tema:"Série telescópica",topicos:["ita-8.3"],letra:"c",pede:"Soma infinita de 1/(j(j + 1)).",md:`- 1/(j(j + 1)) = 1/j − 1/(j + 1).
+- A soma até n é 1 − 1/(n + 1), que vai a 1.`,copiar:`1/j − 1/(j + 1)
+Sₙ = 1 − 1/(n + 1) → 1`},{n:9,tema:"Fatoração e quadrados perfeitos",topicos:["ita-2.1"],letra:"b",pede:"Duas raízes com a² + b² e a² − b². Quais são sempre inteiras?",md:`- x² = (a² + b²)² − (a² − b²)² = (2a²)(2b²) = 4a²b², então x = 2ab. Sempre inteiro.
+- y² = (a² − b²)² − 4a²b². Com a = 4 e b = 1: 225 − 64 = 161, que não é quadrado perfeito.
+x é sempre inteiro e y não precisa ser.
+**Detalhe:** com a = 2 e b = 1, y² = 9 − 16 é negativo. Escolha o exemplo com cuidado.`,copiar:`x² = 4a²b² → x = 2ab
+a = 4, b = 1: y² = 161 → y não inteiro`},{n:10,tema:"Velocidade média",topicos:["ita-1.3"],letra:"d",pede:"20 km de terra e 40 km de rodovia a 120 km/h, com média de 60 km/h. Qual a velocidade na terra?",md:`- Total: 60 km a 60 km/h, 1 h.
+- Rodovia: 40/120 h = 20 min.
+- Terra: 40 min para 20 km, então 30 km/h.`,copiar:`tempo total 1 h; rodovia 1/3 h
+terra: 20 km em 2/3 h = 30 km/h`},{n:11,tema:"Família de quadráticas",topicos:["ita-4.3"],letra:"e",pede:"f(x) = a(4 − x²) + (1 − a)(6 − 4x + x²). Qual afirmação não se pode fazer?",md:`- f(1) = 3a + 3(1 − a) = 3. Certa.
+- f′(x) = −2ax + (1 − a)(2x − 4), e f′(1) = −2a − 2(1 − a) = −2. A tangente em x = 1 é y = 5 − 2x para todo a. Certa.
+- a = 1/2: o x² some e f = 5 − 2x, com uma raiz. Certa.
+- a = 1/3: f = (4 − x² + 12 − 8x + 2x²)/3 = (x − 4)²/3, raiz dupla. Certa.
+- a = 0: x² − 4x + 6 tem delta 16 − 24 < 0, sem raiz real. A (e) é falsa.
+**Atalho:** "para qualquer valor de a" cai com um contraexemplo. Teste a = 0 e a = 1 primeiro.`,copiar:`a = 0: x² − 4x + 6, delta = −8
+sem raiz real → "sempre tem raiz" é falsa`},{n:12,tema:"Integral por substituição",topicos:["ita-15.1"],letra:"c",pede:"Integral de 1 a 2 de (ln x)²/x.",md:`- u = ln x, du = dx/x. Limites: 0 e ln 2.
+- ∫ u² du = u³/3, então (ln 2)³/3.`,copiar:`u = ln x, du = dx/x
+[u³/3] de 0 a ln 2 = (ln 2)³/3`},{n:13,tema:"Interseção de superfícies",topicos:["ita-7.3"],letra:"e",pede:"Uma esfera, um cone e uma terceira superfície. Quantos pontos em comum?",md:`- Esfera: x² − 2x + y² + z² = 0.
+- Cone: x² + y² = z².
+- Coloque o cone na esfera: 2z² − 2x = 0, ou x = z². É exatamente a terceira equação: ela não traz nada novo.
+Sobram duas superfícies que se cortam em uma curva: y² = z² − z⁴, com |z| ≤ 1. Infinitos pontos.`,copiar:`esfera + cone → x = z², igual à terceira
+y² = z² − z⁴, |z| ≤ 1 → infinitas`},{n:14,tema:"Pontos notáveis por mínimo",topicos:["ita-7.3"],letra:"a",pede:"H minimiza a soma das distâncias aos vértices, e I minimiza a raiz da soma dos quadrados. Quem são eles?",md:`- A soma das distâncias é mínima no ponto de Fermat, que vê os lados sob 120°: H = F.
+- A raiz é crescente, então basta minimizar IA² + IB² + IC². O gradiente zera quando I é a média dos vértices, o baricentro: I = G.`,copiar:`soma das distâncias → ponto de Fermat
+soma dos quadrados → média dos vértices = baricentro`,figura:!0},{n:15,tema:"Cone com cilindro inscrito",topicos:["ita-6.3"],letra:"d",pede:"A que distância x do vértice a área lateral do cone de cima iguala a do cilindro?",md:`Seja R o raio do cone e x a altura do conezinho de cima. O raio dele é Rx/h e a geratriz é lx/h.
+- Lateral do conezinho: π (Rx/h)(lx/h).
+- Lateral do cilindro: 2π (Rx/h)(h − x).
+- Igualando e cortando π Rx/h: lx/h = 2(h − x), então x(l + 2h) = 2h².
+- x = 2h²/(l + 2h).
+**Conferindo a unidade:** comprimento ao quadrado sobre comprimento.`,copiar:`r = Rx/h, geratriz = lx/h
+lx/h = 2(h − x)
+x = 2h²/(l + 2h)`,figura:!0},{n:16,tema:"Inclusão e exclusão",topicos:["ita-1.1"],letra:"e",pede:"De 1 a 100, quantos não são múltiplos de 3, 5 nem 7?",md:`- Múltiplos: 33, 20 e 14, soma 67.
+- Dos pares: 15 → 6, 21 → 4, 35 → 2, soma 12. Dos três: 105 → 0.
+- União: 67 − 12 = 55. Fora dela: 45.`,copiar:`33 + 20 + 14 − (6 + 4 + 2) + 0 = 55
+100 − 55 = 45`}],ingles:[]},"2027-1":{url:"https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2027-1oSem.pdf",urlIngles:"https://www.civil.ita.br/posgrad/Prova_Selecao_Ingles_PG-EIA_2027-1oSem.pdf",oficial:!0,trava:!0,matematica:[{n:1,tema:"Circunferências equidistantes",topicos:["ita-6.2"],letra:"d",pede:"4 pontos que não estão numa reta nem num círculo. Quantos círculos (ou retas) ficam à mesma distância dos quatro?",md:`O círculo procurado separa os pontos em dentro e fora. Se todos estivessem do mesmo lado, à mesma distância do centro, eles estariam num círculo, o que é proibido.
+- 3 de um lado e 1 do outro: o centro é o circuncentro dos três, e o raio é a média entre a distância a eles e a distância ao quarto. São 4.
+- 2 e 2: o centro fica no encontro das duas mediatrizes. São 3 formas de separar. Se as mediatrizes forem paralelas, sai uma reta, e por isso o enunciado aceita retas.
+Total: 7.
+**Ligação:** é a versão no plano da questão dos planos equidistantes de 4 pontos, da prova de 2023-1.`,copiar:`separação 3 + 1: 4 círculos
+separação 2 + 2: 3 círculos
+total 7`},{n:2,tema:"Termos do binômio",topicos:["ita-9.2"],letra:"e",pede:"Em (x + 1/x)ᵐ, produto do terceiro termo pelo antepenúltimo.",md:`- Terceiro: C(m, 2) x^(m − 2) · x⁻² = C(m, 2) x^(m − 4).
+- Antepenúltimo: C(m, m − 2) x² · x^(−(m − 2)) = C(m, 2) x^(4 − m).
+- Produto: C(m, 2)², sem x.
+Nenhuma opção traz isso.`,copiar:`T₃ = C(m, 2) x^(m − 4)
+antepenúltimo = C(m, 2) x^(4 − m)
+produto = C(m, 2)² → nenhuma das opções`},{n:3,tema:"Mínimo com x + 1/x",topicos:["ita-2.3"],letra:"e",pede:"Fração com potências 6 e 3 de x + 1/x. Qual o mínimo para x > 0?",md:`Chame A = (x + 1/x)³ e B = x³ + 1/x³.
+- B² = x⁶ + 2 + 1/x⁶, então o numerador é A² − B².
+- A fração vira (A² − B²)/(A + B) = A − B.
+- A = B + 3(x + 1/x), então a fração vale 3(x + 1/x).
+- Como x + 1/x ≥ 2, o mínimo é 6, em x = 1.`,copiar:`numerador = A² − B²; fração = A − B
+A − B = 3(x + 1/x) ≥ 6`},{n:4,tema:"Triângulo retângulo por perímetro e ângulo",topicos:["ita-5.4"],letra:"e",pede:"Dados o perímetro 2p e o ângulo B de um triângulo retângulo, qual fórmula está errada?",md:`- b = a sen B e c = a cos B, então a(1 + cos B + sen B) = 2p. A (a) é certa.
+- 1 + cos B = 2cos²(B/2) e sen B = 2 sen(B/2) cos(B/2). Então a = p/[cos(B/2)(cos(B/2) + sen(B/2))]. A (b) é certa.
+- b = a sen B = 2p sen(B/2)/(cos(B/2) + sen(B/2)). A (c) é certa.
+- c = a cos B dá a (d). Certa.
+O problema tem solução, então a (e), que diz o contrário, é a errada.`,copiar:`a(1 + cos B + sen B) = 2p
+b = a sen B, c = a cos B → tem solução`},{n:5,tema:"Distância em complexos",topicos:["ita-11.3"],letra:"d",pede:"|z| = 2,5. Mínimo e máximo de |z + 4 − 3i|.",md:`|z − (−4 + 3i)| é a distância de z ao ponto −4 + 3i, que está a 5 da origem.
+- z anda no círculo de raio 2,5 em torno da origem.
+- Mínimo: 5 − 2,5 = 2,5. Máximo: 5 + 2,5 = 7,5.
+**Armadilha:** mínimo 0 só se o ponto estivesse em cima do círculo.`,copiar:`distância de z a −4 + 3i, que está a 5 da origem
+5 − 2,5 = 2,5 e 5 + 2,5 = 7,5`},{n:6,tema:"Cubo dentro do dodecaedro",topicos:["ita-6.4"],letra:"a",pede:"Dodecaedro de aresta 1 com um cubo que usa 8 dos vértices. Área da face do cubo?",md:`- A aresta do cubo é a diagonal de uma face do dodecaedro.
+- A diagonal do pentágono regular de lado 1 é 2 cos 36° = (1 + √5)/2.
+- Área: ((1 + √5)/2)² = (6 + 2√5)/4 = (3 + √5)/2.`,copiar:`aresta do cubo = diagonal do pentágono = (1 + √5)/2
+área = (3 + √5)/2`,figura:!0},{n:7,tema:"Matrizes que comutam",topicos:["ita-10.1"],letra:"c",pede:"A tem A² = I? E P = A M₁ A e Q = A M₂ A só comutam se M₁ = M₂?",md:`- Multiplicando as linhas (1, 0, 0), (1, −1, 0) e (1, −2, 1) por elas mesmas: linha 2: (1 − 1, 1, 0); linha 3: (1 − 2 + 1, 2 − 2, 1). Dá a identidade: I é certa.
+- PQ = A M₁ (A A) M₂ A = A M₁ M₂ A. Matrizes diagonais comutam, então QP dá o mesmo, para quaisquer M₁ e M₂. A II é falsa.`,copiar:`A² = I
+PQ = A M₁ M₂ A = A M₂ M₁ A = QP sempre`},{n:8,tema:"Ceviana em triângulo isósceles",topicos:["ita-6.1"],letra:"a",pede:"Triângulo com AB = AC, AD = 13, BD = 14 e DC = 4. Qual a área hachurada?",md:`- A base mede 18, e a altura cai no meio, a 9 de C. D fica a 9 − 4 = 5 do meio.
+- Altura: √(13² − 5²) = 12.
+- Triângulo ADC: 4 · 12/2 = 24.
+O outro pedaço, ABD, mede 84 e não aparece nas opções.`,copiar:`altura = √(13² − 5²) = 12
+área de ADC = 4 · 12/2 = 24`,figura:!0},{n:9,tema:"Equação funcional",topicos:["ita-4.2"],letra:"a",pede:"f(x) + f(1/(1 − x)) = 4x. Quanto vale f(−1)?",md:`Aplique a troca x → 1/(1 − x) até voltar: −1 → 1/2 → 2 → −1. Três equações:
+- f(−1) + f(1/2) = −4.
+- f(1/2) + f(2) = 2.
+- f(2) + f(−1) = 8.
+A primeira mais a terceira menos a segunda: 2f(−1) = −4 + 8 − 2 = 2, e f(−1) = 1.`,copiar:`ciclo: −1 → 1/2 → 2 → −1
+2f(−1) = −4 + 8 − 2 = 2
+f(−1) = 1`},{n:10,tema:"Equação com coeficientes complexos",topicos:["ita-11.2"],letra:"b",pede:"x² − (1 + i)x + i = 0. Que raízes tem?",md:`- Soma 1 + i e produto i: as raízes são 1 e i.
+Uma real e uma não real. As raízes só vêm em pares conjugados quando os coeficientes são reais, e aqui não são.`,copiar:"soma 1 + i, produto i → 1 e i"},{n:11,tema:"Série geométrica complexa",topicos:["ita-11.3"],letra:"b",pede:"Limite da soma 1 + i/2 − 1/4 − i/8 + …",md:`- Razão i/2, de módulo menor que 1.
+- S = 1/(1 − i/2) = 2/(2 − i) = 2(2 + i)/5 = 4/5 + (2/5)i.
+É a mesma série da prova de 2026-1.`,copiar:`q = i/2
+S = 2/(2 − i) = 4/5 + (2/5)i`},{n:12,tema:"Tangente e raio",topicos:["ita-6.2"],letra:"d",pede:"AB = 30 é tangente ao arco e BC = 6 vai de B até o arco. Qual o raio?",md:`Pela figura, BC é perpendicular a AB. Ponha A na origem, com o centro em (0, r):
+- C fica em (30, 6), sobre a circunferência: 30² + (r − 6)² = r².
+- 900 + 36 − 12r = 0, então r = 78.
+**Ideia:** é a flecha do arco, a mesma conta de quem mede o raio de uma curva.`,copiar:`30² + (r − 6)² = r²
+12r = 936 → r = 78`,figura:!0},{n:13,tema:"Quantidade de algarismos",topicos:["ita-3.2"],letra:"e",pede:"Quantos algarismos tem 25²⁵, com log 5 = 0,69897?",md:`- log 25²⁵ = 50 · log 5 = 34,9485.
+- Um número com log entre 34 e 35 tem 35 algarismos.
+**Armadilha:** a quantidade é a parte inteira mais 1.`,copiar:`50 · 0,69897 = 34,9485
+parte inteira 34, mais 1 = 35`},{n:14,tema:"Derivada de integral com limites variáveis",topicos:["ita-15.2"],letra:"e",pede:"I(t) é a integral de x entre 4 − t e 4 + t. Quanto vale I′(0)?",md:`- Leibniz: I′(t) = (4 + t) · 1 − (4 − t) · (−1) = 8.
+Direto: I(t) = [(4 + t)² − (4 − t)²]/2 = 8t.`,copiar:"I(t) = 8t → I′ = 8"},{n:15,tema:"Soma de PA",topicos:["ita-8.1"],letra:"c",pede:"Um muro triangular com um tijolo a menos por fileira, tijolos de 10 cm e altura de 5 m. Quantos na primeira fileira e no total?",md:`- Fileiras: 500/10 = 50. A última tem 1, então a primeira tem 50.
+- Total: 50 · 51/2 = 1275.`,copiar:`500/10 = 50 fileiras
+50 · 51/2 = 1275`},{n:16,tema:"Equação de acertos e erros",topicos:["ita-2.2"],letra:"c",pede:"Cada acerto vale +10 e cada erro −5. Em 20 arremessos, saldo de 50. Quantos acertos?",md:"- 10h − 5(20 − h) = 50, então 15h = 150 e h = 10.",copiar:`10h − 5(20 − h) = 50
+15h = 150 → h = 10`}],ingles:[]}};export{a as default};
