@@ -28,7 +28,7 @@ export interface DiaCiclo { fluxo?: number; sinais?: string[]; nota?: string }
 export interface Evento { id: string; nome: string; data: string; ini?: string; fim?: string; onde?: string }
 export interface Simulado { id: string; prova: string; data: string; min: number; comecou: string; fim?: string; /** letra marcada em cada questão */ marcou: string[]; gabarito: string[] }
 /** trecho marcado numa aula, apostila ou resolução; "onde" é o endereço da tela */
-export interface Grifo { id: string; onde: string; texto: string; data: string }
+export interface Grifo { id: string; onde: string; texto: string; data: string; /** o mesmo trecho sem expoentes nem frações, como está na página: serve para achar onde pintar */ bruto?: string }
 export interface Duvida { id: string; texto: string; data: string; onde?: string; foto?: string; resolvida?: string; resposta?: string }
 /** uma rodada de questões de um tema só */
 export interface PraticaAberta { id: string; nome: string; tema: string; qs: string[]; marcou: Record<string, string>; comecou: string; /** minutos combinados; sem isto, sem relógio */ min?: number }

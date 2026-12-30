@@ -14,25 +14,37 @@ function acharTrecho(el: Node, texto: string): Range | undefined {
   const lugar = (p: number, fim: boolean) => nos.find(([t, c]) => fim ? p > c && p <= c + t.length : p >= c && p < c + t.length), a = lugar(i, false), b = lugar(i + texto.length, true); if (!a || !b) return
   const r = document.createRange(); r.setStart(a[0], i - a[1]); r.setEnd(b[0], i + texto.length - b[1]); return r
 }
+const ALTO = Object.fromEntries([...'0123456789+−-=()nixyabcdekmt'].map((c, i) => [c, [...'⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻⁼⁽⁾ⁿⁱˣʸᵃᵇᶜᵈᵉᵏᵐᵗ'][i]]))
+/** o trecho por escrito: expoente, fração e raiz continuam com sentido fora da página */
+export function escrever(n: Node): string {
+  if (n.nodeType === 3) return n.textContent ?? ''
+  const el = n as HTMLElement, dentro = () => [...n.childNodes].map(escrever).join(''), par = (s: string) => /^[\p{L}\d.,]+$/u.test(s) ? s : `(${s})`
+  if (el.classList?.contains('so-leitor')) return ''
+  if (el.classList?.contains('fracao')) { const [a, b] = [...el.children].filter(x => !x.classList.contains('so-leitor')).map(escrever); return b === undefined ? a ?? '' : `${par(a)}/${par(b)}` }
+  if (el.classList?.contains('raiz-q')) return `√${par(dentro().replace(/^√/, ''))}`
+  if (el.tagName === 'SUP') { const s = dentro(); return [...s].every(c => ALTO[c]) ? [...s].map(c => ALTO[c]).join('') : `^${par(s)}` }
+  if (el.tagName === 'SUB') return `_${par(dentro())}`
+  return dentro() + (/^(P|LI|TD|TH|H\d|DIV|BR|TR)$/.test(el.tagName ?? '') ? ' ' : '')
+}
 type Marcas = { set(k: string, h: unknown): void; delete(k: string): void }
 const MAIOR = 700
 /** Selecionar um texto aqui dentro oferece grifar, virar dúvida ou virar cartão. */
 export function Grifavel({ onde, cartao, children }: { onde: string; /** o tópico que recebe o cartão feito do trecho */ cartao?: string; children: ReactNode }) {
-  const e = useEstado(), r = useRef<HTMLDivElement>(null), [sel, setS] = useState(''), [duvida, setD] = useState(''), [novo, setN] = useState(''), meus = e.grifos.filter(g => g.onde === onde), igual = meus.find(g => g.texto.includes(sel) || sel.includes(g.texto))
+  const e = useEstado(), r = useRef<HTMLDivElement>(null), [sel, setS] = useState(''), bruto = useRef(''), [duvida, setD] = useState(''), [novo, setN] = useState(''), meus = e.grifos.filter(g => g.onde === onde), igual = sel ? meus.find(g => g.texto.includes(sel) || sel.includes(g.texto)) : undefined
   useEffect(() => {
     let t: ReturnType<typeof setTimeout>
-    const f = () => { clearTimeout(t); t = setTimeout(() => { const s = getSelection(), x = s && s.rangeCount && !s.isCollapsed ? s.getRangeAt(0) : undefined; setS(x && r.current?.contains(x.commonAncestorContainer) ? x.toString().trim().slice(0, MAIOR) : '') }, 280) }
+    const f = () => { clearTimeout(t); t = setTimeout(() => { const s = getSelection(), x = s && s.rangeCount && !s.isCollapsed ? s.getRangeAt(0) : undefined; if (!x || !r.current?.contains(x.commonAncestorContainer)) return setS(''); bruto.current = x.toString().trim().slice(0, MAIOR); setS(escrever(x.cloneContents()).replace(/\s+/g, ' ').trim().slice(0, MAIOR)) }, 280) }
     document.addEventListener('selectionchange', f); return () => { clearTimeout(t); document.removeEventListener('selectionchange', f) }
   }, [])
   useEffect(() => {
     const H = (globalThis as unknown as { Highlight?: new (...r: Range[]) => unknown }).Highlight, m = (CSS as unknown as { highlights?: Marcas }).highlights, el = r.current; if (!H || !m || !el) return
-    const pinta = () => { const xs = meus.flatMap(g => acharTrecho(el, g.texto) ?? []); if (xs.length) m.set('grifo', new H(...xs)); else m.delete('grifo') }; pinta()
+    const pinta = () => { const xs = meus.flatMap(g => acharTrecho(el, g.bruto ?? g.texto) ?? []); if (xs.length) m.set('grifo', new H(...xs)); else m.delete('grifo') }; pinta()
     // o texto chega depois, quando o arquivo da aula termina de abrir
     const o = new MutationObserver(pinta); o.observe(el, { childList: true, subtree: true }); return () => { o.disconnect(); m.delete('grifo') }
   }, [e.grifos, onde]) // eslint-disable-line react-hooks/exhaustive-deps
   const limpa = () => { getSelection()?.removeAllRanges(); setS('') }
   const grifar = () => {
-    if (igual) { mudar(x => { x.grifos = x.grifos.filter(g => g.id !== igual.id) }); avisar('Grifo tirado.', () => mudar(x => { x.grifos.push(igual) })) } else { mudar(x => { x.grifos.push({ id: novoId(), onde, texto: sel, data: hoje() }) }); avisar('Grifado. Está também no seu caderno.') }
+    if (igual) { mudar(x => { x.grifos = x.grifos.filter(g => g.id !== igual.id) }); avisar('Grifo tirado.', () => mudar(x => { x.grifos.push(igual) })) } else { mudar(x => { x.grifos.push({ id: novoId(), onde, texto: sel, data: hoje(), ...(bruto.current === sel ? {} : { bruto: bruto.current }) }) }); avisar('Grifado. Está também no seu caderno.') }
     limpa()
   }
   return <><div ref={r} className="grifavel">{children}</div>
