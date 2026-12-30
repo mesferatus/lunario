@@ -1,4 +1,3781 @@
 {
+ "2011-1": {
+  "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2011-1oSem.pdf",
+  "oficial": true,
+  "matematica": [
+   {
+    "n": 1,
+    "tema": "Raízes inteiras e divisores",
+    "topicos": [
+     "ita-2.2",
+     "ita-1.2"
+    ],
+    "letra": "d",
+    "pede": "Quantos valores de m deixam x² + mx + 12 = 0 com raízes inteiras?",
+    "md": "As raízes têm produto 12 e soma −m.\n- Pares positivos: 1 e 12, 2 e 6, 3 e 4. Somas 13, 8 e 7.\n- Pares negativos: somas −13, −8 e −7.\nSão 6 valores de m.\n**Armadilha:** esquecer os pares negativos e responder três.",
+    "copiar": "produto 12: (1, 12), (2, 6), (3, 4) e os negativos\nm = ±13, ±8, ±7 → 6 valores"
+   },
+   {
+    "n": 2,
+    "tema": "Média com um valor alterado",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "b",
+    "pede": "A média de três números é 72. Um deles aumenta 36. Qual a nova média?",
+    "md": "- A soma era 3 · 72 = 216 e passa a 252.\n- 252/3 = 84.\n**Atalho:** o aumento se divide entre os três: 72 + 36/3 = 84.",
+    "copiar": "72 + 36/3 = 84"
+   },
+   {
+    "n": 4,
+    "tema": "Sistema linear",
+    "topicos": [
+     "ita-10.3"
+    ],
+    "letra": "c",
+    "pede": "Que tipo de solução tem x + y = 8 e x + 3y = 6?",
+    "md": "- Subtraia a primeira da segunda: 2y = −2, então y = −1.\n- x = 8 + 1 = 9.\nInteiras, uma delas negativa.",
+    "copiar": "2y = −2 → y = −1, x = 9"
+   },
+   {
+    "n": 5,
+    "tema": "Círculo tangente a uma reta",
+    "topicos": [
+     "ita-6.2"
+    ],
+    "letra": "e",
+    "pede": "Um ponto está de um lado da reta e um círculo está do outro. Existe um círculo tangente aos dois, à reta e ao círculo, que passe pelo ponto?",
+    "md": "- Um círculo tangente a uma reta fica inteiro de um lado dela.\n- Se passa pelo ponto, fica do lado do ponto.\n- O círculo dado está do outro lado e não toca a reta. Não há como encostar nele.\nNão há solução.",
+    "copiar": "tangente à reta → fica todo de um lado só\no outro círculo está do outro lado → sem solução"
+   },
+   {
+    "n": 6,
+    "tema": "Torneira e ralo",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "c",
+    "pede": "A torneira enche em 30 min e o ralo esvazia em 10 min. Com a banheira cheia e os dois abertos, em quanto tempo ela esvazia?",
+    "md": "- Por minuto sai 1/10 e entra 1/30: saldo de 1/10 − 1/30 = 2/30 = 1/15.\n- Uma banheira inteira: 15 minutos.",
+    "copiar": "1/10 − 1/30 = 1/15 por minuto\n15 min"
+   },
+   {
+    "n": 7,
+    "tema": "Contagem com restrição",
+    "topicos": [
+     "ita-9.1"
+    ],
+    "letra": "b",
+    "pede": "São 5 tipos de resíduo, juntados de 2 em 2 ou de 3 em 3, e há três pares proibidos. Quantas misturas são possíveis?",
+    "md": "Chame os tipos de Am (aminas), Az (azo), Ca (carbamatos), Cs (cáusticos) e Cn (cianetos). Proibidos: Ca–Az, Ca–Cs e Cn–Az.\n- Pares: C(5, 2) = 10, menos 3 proibidos: 7.\n- Sem Am, sobram os pares Az–Cs, Ca–Cn e Cs–Cn. Cada um aceita Am: 3 trios.\n- Trios sem Am: todo trio entre Az, Ca, Cs e Cn tem algum par proibido.\nTotal: 7 + 3 = 10.",
+    "copiar": "pares: 10 − 3 = 7\ntrios: Am + (Az–Cs, Ca–Cn ou Cs–Cn) = 3\n7 + 3 = 10"
+   },
+   {
+    "n": 8,
+    "tema": "Lançamento vertical",
+    "topicos": [
+     "ita-4.3",
+     "ita-14.2"
+    ],
+    "letra": "d",
+    "pede": "Uma bala sobe a 100 m/s, com g = 10. A que altura está 5 s depois do ponto mais alto?",
+    "md": "- Altura máxima: v²/(2g) = 10.000/20 = 500 m.\n- Em 5 s de queda: g t²/2 = 5 · 25 = 125 m.\n- 500 − 125 = 375 m.\n**Armadilha:** a opção 125 m é o quanto caiu, não a altura.",
+    "copiar": "hmáx = 100²/20 = 500\nqueda em 5 s: 125\n500 − 125 = 375 m"
+   },
+   {
+    "n": 9,
+    "tema": "Octaedro dentro do cubo",
+    "topicos": [
+     "ita-6.4",
+     "ita-6.3"
+    ],
+    "letra": "b",
+    "pede": "O octaedro com vértices nos centros das faces de um cubo de aresta 1 tem que volume?",
+    "md": "- Corte ao meio: são duas pirâmides de base quadrada.\n- A base é um quadrado de diagonal 1: área 1²/2 = 1/2.\n- Cada pirâmide tem altura 1/2: (1/3)(1/2)(1/2) = 1/12. Duas: 1/6.",
+    "copiar": "base: quadrado de diagonal 1 → 1/2\n2 · (1/3)(1/2)(1/2) = 1/6 cm³",
+    "figura": true
+   },
+   {
+    "n": 10,
+    "tema": "Logaritmo por fatoração",
+    "topicos": [
+     "ita-3.2"
+    ],
+    "letra": "d",
+    "pede": "Se log 1600 = 3,20412, quanto vale log 2?",
+    "md": "- 1600 = 16 · 100 = 2⁴ · 10².\n- 4 log 2 + 2 = 3,20412, então log 2 = 1,20412/4 = 0,30103.",
+    "copiar": "1600 = 2⁴ · 10²\nlog 2 = (3,20412 − 2)/4 = 0,30103"
+   },
+   {
+    "n": 11,
+    "tema": "Mínimo múltiplo comum",
+    "topicos": [
+     "ita-1.2"
+    ],
+    "letra": "a",
+    "pede": "Qual o MMC de 7, 11, 13 e 91?",
+    "md": "- 91 = 7 · 13, que já está nos outros.\n- MMC = 7 · 11 · 13 = 1001.\n**Vale guardar:** 7 · 11 · 13 = 1001 aparece muito nestas provas.",
+    "copiar": "91 = 7 · 13\nMMC = 7 · 11 · 13 = 1001"
+   },
+   {
+    "n": 12,
+    "tema": "Raízes em comum",
+    "topicos": [
+     "ita-11.1",
+     "ita-11.2"
+    ],
+    "letra": "d",
+    "pede": "Qual opção tem mais raízes em comum com x³ + 2x² − x − 2?",
+    "md": "- Agrupe: x²(x + 2) − (x + 2) = (x + 2)(x² − 1). Raízes −2, −1 e 1.\n- x² − 1 tem duas em comum: 1 e −1. As outras têm no máximo uma.",
+    "copiar": "(x + 2)(x − 1)(x + 1)\nx² − 1 divide o polinômio: 2 raízes em comum"
+   },
+   {
+    "n": 13,
+    "tema": "MMC com tempos",
+    "topicos": [
+     "ita-1.2"
+    ],
+    "letra": "c",
+    "pede": "Quatro temas de 16, 21, 24 e 28 s começam juntos e se repetem. Quando terminam juntos?",
+    "md": "- 16 = 2⁴; 21 = 3 · 7; 24 = 2³ · 3; 28 = 2² · 7.\n- MMC = 2⁴ · 3 · 7 = 336 s = 5 min 36 s.",
+    "copiar": "MMC(16, 21, 24, 28) = 2⁴ · 3 · 7 = 336 s\n5 min 36 s"
+   },
+   {
+    "n": 14,
+    "tema": "Inequação com fração",
+    "topicos": [
+     "ita-2.3"
+    ],
+    "letra": "c",
+    "pede": "Para quais x vale 1/(x³ + 3x²) ≥ 0?",
+    "md": "- Denominador: x²(x + 3). A fração nunca é zero; basta o denominador ser positivo.\n- x² é positivo, menos em x = 0, que fica de fora.\n- x + 3 > 0: x > −3.\nResposta: ]−3, 0[ ∪ ]0, +∞[.\n**Armadilha:** esquecer de tirar o zero.",
+    "copiar": "x²(x + 3) > 0\nx > −3 e x ≠ 0"
+   },
+   {
+    "n": 15,
+    "tema": "Construção de triângulos",
+    "topicos": [
+     "ita-6.1"
+    ],
+    "letra": "d",
+    "pede": "Quais dados não determinam um número finito de triângulos?",
+    "md": "- Três lados: um triângulo só.\n- Um lado e dois ângulos: um só, conforme a posição do lado.\n- Dois lados e um ângulo: um ou dois.\n- Três ângulos: infinitos, todos semelhantes. Falta o tamanho.",
+    "copiar": "só ângulos → infinitos triângulos semelhantes"
+   }
+  ],
+  "ingles": []
+ },
+ "2011-2": {
+  "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2011-2oSem.pdf",
+  "matematica": [
+   {
+    "n": 1,
+    "tema": "Equação exponencial",
+    "topicos": [
+     "ita-3.1",
+     "ita-3.2"
+    ],
+    "letra": "c",
+    "pede": "Quantas raízes reais tem eˣ = π?",
+    "md": "- eˣ é sempre crescente e passa por todos os valores positivos uma única vez.\n- Como π > 0, há uma única raiz: x = ln π ≈ 1,14.",
+    "copiar": "eˣ crescente e π > 0 → uma raiz: x = ln π"
+   },
+   {
+    "n": 2,
+    "tema": "Semicírculos no triângulo retângulo",
+    "topicos": [
+     "ita-6.1",
+     "ita-6.2"
+    ],
+    "letra": "b",
+    "pede": "Num triângulo retângulo de catetos 7 e 24, qual afirmação é correta?",
+    "md": "- Hipotenusa: √(49 + 576) = √625 = 25.\n- (a) O quadrado sobre ela tem perímetro 100, que não é menor que 100. Falsa. (c) 25 é racional. Falsa.\n- (d) Os senos são 7/25 = 0,28 e 24/25 = 0,96, decimais exatos. Falsa.\n- (b) A área do semicírculo é πd²/8. Com 7² + 24² = 25², as áreas dos catetos somam a da hipotenusa. Verdadeira.\n**Regra:** Pitágoras vale para qualquer figura semelhante apoiada nos três lados.",
+    "copiar": "hipotenusa 25\nπd²/8: 7² + 24² = 25² → as áreas somam"
+   },
+   {
+    "n": 3,
+    "tema": "Problema de idades",
+    "topicos": [
+     "ita-2.2"
+    ],
+    "letra": "b",
+    "pede": "O pai tem 50 anos e os filhos, 3, 5 e 6. Em quantos anos a idade do pai será a soma das idades deles?",
+    "md": "- Os filhos somam 14 hoje, e a soma cresce 3 por ano.\n- 50 + t = 14 + 3t, então 2t = 36 e t = 18.\nConferindo: 68 = 21 + 23 + 24.",
+    "copiar": "50 + t = 14 + 3t\nt = 18"
+   },
+   {
+    "n": 4,
+    "tema": "Mistura de soluções",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "d",
+    "pede": "O frasco tem 180 ml a 20 mg/l e deve terminar com 270 ml a 40 mg/l. Há outra solução de 70 mg/l. O que fazer?",
+    "md": "- Se o frasco final tiver x ml da forte e 270 − x da fraca: 70x + 20(270 − x) = 40 · 270.\n- 50x = 5.400, então x = 108 ml da forte e 162 ml da fraca.\n- Já há 180 ml da fraca: retire 18 ml e complete com 108 ml da forte.\n**Armadilha:** só completar com 90 ml da forte daria (3,6 + 6,3)/0,27 ≈ 36,7 mg/l, abaixo do pedido.",
+    "copiar": "70x + 20(270 − x) = 10.800 → x = 108\nfraca: 162 ml → tirar 18 dos 180"
+   },
+   {
+    "n": 5,
+    "tema": "Tetraedro cortado pela metade da altura",
+    "topicos": [
+     "ita-6.4"
+    ],
+    "letra": "e",
+    "pede": "Um tetraedro é cortado por quatro planos, cada um paralelo a uma face, na metade da altura. Qual afirmação é errada?",
+    "md": "- Cada corte separa, junto a um vértice, um tetraedro com metade das medidas: volume 1/8 do original. São 4 iguais: 4/8.\n- Sobra no centro metade do volume. As faces dessa peça são 4 triângulos dos cortes e 4 pedaços centrais das faces: 8 triângulos.\n- A peça central é um octaedro, e não um tetraedro. A (e) é a errada.\n- São sempre 4 + 1 = 5 peças.",
+    "copiar": "4 tetraedros de 1/8 → sobra 1/2 no centro\ncentro com 8 faces: octaedro"
+   },
+   {
+    "n": 6,
+    "tema": "Exponencial que vira quadrática",
+    "topicos": [
+     "ita-3.1"
+    ],
+    "letra": "a",
+    "pede": "Resolva 4ˣ + 2 = 3 · 2ˣ.",
+    "md": "- Com y = 2ˣ: y² − 3y + 2 = 0, então y = 1 ou y = 2.\n- 2ˣ = 1 dá x = 0; 2ˣ = 2 dá x = 1.",
+    "copiar": "y = 2ˣ: y² − 3y + 2 = 0\ny = 1, 2 → x = 0, 1"
+   },
+   {
+    "n": 7,
+    "tema": "Cilindro deitado",
+    "topicos": [
+     "ita-6.2",
+     "ita-6.3"
+    ],
+    "letra": "d",
+    "pede": "Um copo cilíndrico fechado, deitado, tem água até 3/4 da altura. De pé, a que fração da altura a água chega?",
+    "md": "Deitado, a água ocupa uma fração do círculo. De pé, essa mesma fração vira altura.\n- A parte vazia é o segmento circular acima de 3/4 do diâmetro, que fica a r/2 do centro.\n- cos θ = 1/2: metade do ângulo central é 60°, e o ângulo todo é 120°.\n- Área vazia: πr²/3 − (1/2)r² sen 120° = πr²/3 − (√3/4)r².\n- Fração vazia: 1/3 − √3/(4π). Fração com água: 2/3 + √3/(4π) ≈ 0,80.",
+    "copiar": "corda a r/2 do centro → ângulo 120°\nvazio/πr² = 1/3 − √3/(4π)\nágua: 2/3 + √3/(4π)"
+   },
+   {
+    "n": 8,
+    "tema": "Lógica com caso desconhecido",
+    "topicos": [
+     "ita-1.5"
+    ],
+    "letra": "c",
+    "pede": "Jack olha para Anne, que olha para George, que olha para Nathalia. Jack é casado e George não. O que é certo?",
+    "md": "Não se sabe se Anne é casada. Teste os dois casos.\n- Anne casada: ela, casada, olha para George, solteiro.\n- Anne solteira: Jack, casado, olha para ela, solteira.\nNos dois casos, uma pessoa casada olha para uma solteira. As outras afirmações falham em algum caso.\n**Método:** o que falta saber vira dois casos; procure o que vale em ambos.",
+    "copiar": "Anne casada → olha para George (solteiro)\nAnne solteira → Jack (casado) olha para ela\nvale nos dois casos"
+   },
+   {
+    "n": 9,
+    "tema": "Diferença entre caixas",
+    "topicos": [
+     "ita-2.2"
+    ],
+    "letra": "a",
+    "pede": "Três bolas passam da primeira caixa para a segunda, que fica com 16 a mais. Qual era a diferença antes?",
+    "md": "- Mover 3 bolas muda a diferença em 6: uma perde 3 e a outra ganha 3.\n- Antes: 16 − 6 = 10 a mais na segunda.",
+    "copiar": "mover 3 muda a diferença em 6\n16 − 6 = 10"
+   },
+   {
+    "n": 10,
+    "tema": "Termo que forma PG",
+    "topicos": [
+     "ita-8.2"
+    ],
+    "letra": "c",
+    "pede": "Que número, somado a 0, 2 e 5, forma uma progressão geométrica?",
+    "md": "- O do meio ao quadrado é o produto dos outros: (2 + k)² = k(5 + k).\n- 4 + 4k + k² = 5k + k², então k = 4.\nConferindo: 4, 6, 9, com razão 3/2.",
+    "copiar": "(2 + k)² = k(5 + k)\nk = 4 → 4, 6, 9"
+   },
+   {
+    "n": 11,
+    "tema": "MDC de polinômios",
+    "topicos": [
+     "ita-11.1"
+    ],
+    "letra": "e",
+    "pede": "Qual o máximo divisor comum de x⁴ − x³ + x − 1 e x⁴ − 1?",
+    "md": "- Primeiro: x³(x − 1) + (x − 1) = (x − 1)(x³ + 1) = (x − 1)(x + 1)(x² − x + 1).\n- Segundo: (x − 1)(x + 1)(x² + 1).\n- Em comum: (x − 1)(x + 1) = x² − 1.",
+    "copiar": "(x − 1)(x + 1)(x² − x + 1)\n(x − 1)(x + 1)(x² + 1)\nMDC = x² − 1"
+   },
+   {
+    "n": 12,
+    "tema": "Sistema com determinante nulo",
+    "topicos": [
+     "ita-10.3"
+    ],
+    "letra": "e",
+    "pede": "O que se pode dizer do sistema 3x − y = a e −x + y/3 = b?",
+    "md": "- Determinante: 3 · (1/3) − (−1)(−1) = 0. Nunca há solução única.\n- Multiplique a segunda por −3: 3x − y = −3b.\n- Se a = −3b, há infinitas soluções. Se não, nenhuma.\nTudo depende da razão entre a e b. A (d) é falsa: com a = b = 0 há infinitas, e não só a nula.",
+    "copiar": "det = 0\na = −3b → infinitas; senão, nenhuma\ndepende de a : b"
+   },
+   {
+    "n": 13,
+    "tema": "Cartas e a regra \"se… então\"",
+    "topicos": [
+     "ita-1.5"
+    ],
+    "letra": "e",
+    "pede": "Cartas E, B, 6 e 1. Regra: se há vogal de um lado, há número par do outro. Quais virar para testar?",
+    "md": "Só interessa quem pode desmentir a regra: vogal com ímpar.\n- E é vogal: atrás pode haver um ímpar. Vire.\n- 1 é ímpar: atrás pode haver uma vogal. Vire.\n- B não é vogal: a regra não fala dele. 6 é par: qualquer letra serve.\nA resposta exata é \"E e 1\".\n**Atenção:** essa combinação não aparece nas opções, e não achei gabarito publicado desta prova. Marquei \"todas\", a única que inclui E e 1, mas o que vale decorar é o raciocínio.",
+    "copiar": "P → Q só falha com P e não Q\nvirar a vogal (E) e o ímpar (1)",
+    "figura": true
+   },
+   {
+    "n": 14,
+    "tema": "Comparar proporções",
+    "topicos": [
+     "ita-1.3",
+     "ita-9.3"
+    ],
+    "letra": "d",
+    "pede": "Com tratamento, 400 melhoraram e 150 não. Sem tratamento, 100 melhoraram e 30 não. O tratamento funcionou?",
+    "md": "Compare a proporção de melhora em cada grupo.\n- Com tratamento: 400/550 ≈ 73%.\n- Sem tratamento: 100/130 ≈ 77%.\nQuem não tomou melhorou mais: o tratamento não se mostrou eficaz.\n**Atenção:** a opção (d) chega a essa conclusão, mas chama de probabilidade a razão entre melhorar e não melhorar (400/150 ≈ 2,7 contra 100/30 ≈ 3,3). A ordem é a mesma. Não achei gabarito publicado desta prova.",
+    "copiar": "com: 400/550 ≈ 73%; sem: 100/130 ≈ 77%\nsem tratamento melhorou mais → não funcionou"
+   },
+   {
+    "n": 15,
+    "tema": "Primos e divisores",
+    "topicos": [
+     "ita-1.2"
+    ],
+    "letra": "e",
+    "pede": "Sobre 2, 61, 91 e 1001, qual afirmação é errada?",
+    "md": "- 91 = 7 · 13 e 1001 = 7 · 11 · 13. Há múltiplos de 7, de 11 e de 13.\n- MDC(91, 1001) = 91, maior que 13.\n- Só 2 e 61 são primos. Dizer que todos são é errado.",
+    "copiar": "91 = 7 · 13; 1001 = 7 · 11 · 13\nnão são primos"
+   },
+   {
+    "n": 16,
+    "tema": "Pontos na circunferência",
+    "topicos": [
+     "ita-9.1"
+    ],
+    "letra": "b",
+    "pede": "Sete pontos numa circunferência. Qual afirmação é correta?",
+    "md": "- Quadriláteros: C(7, 4) = 35, e não 210.\n- Ângulos: escolha 3 pontos, C(7, 3) = 35, e qual deles é o vértice, 3 modos: 105. Certa.\n- Soma dos ângulos do heptágono: 5 · 180° = 900°, e não 1260°.\n- Áreas e perímetros variam com a posição dos pontos.",
+    "copiar": "C(7, 3) · 3 = 35 · 3 = 105"
+   }
+  ],
+  "ingles": []
+ },
+ "2012-1": {
+  "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2012-1oSem.pdf",
+  "oficial": true,
+  "matematica": [
+   {
+    "n": 1,
+    "tema": "Sinal de quociente com raiz",
+    "topicos": [
+     "ita-2.3"
+    ],
+    "letra": "a",
+    "pede": "Quando √(x² + 4x)/(x² − 4) é positiva?",
+    "md": "- A raiz pede x² + 4x > 0 (zero não serve): x < −4 ou x > 0.\n- O denominador positivo: x < −2 ou x > 2.\n- Juntos: x < −4 ou x > 2.",
+    "copiar": "x(x + 4) > 0 → x < −4 ou x > 0\nx² > 4 → x < −2 ou x > 2\nx < −4 ou x > 2"
+   },
+   {
+    "n": 2,
+    "tema": "Diagonais do paralelepípedo",
+    "topicos": [
+     "ita-6.3"
+    ],
+    "letra": "c",
+    "pede": "Numa caixa de 3 × 4 × 12, quantas diagonais têm comprimento inteiro e quantas irracional?",
+    "md": "- Faces 3 × 4: diagonal 5. São 2 faces com 2 diagonais: 4 inteiras.\n- Faces 3 × 12: √153. Faces 4 × 12: √160. São 8 irracionais.\n- Internas: √(9 + 16 + 144) = 13. São 4 inteiras.\nTotal: 8 inteiras e 8 irracionais.",
+    "copiar": "faces: 5 (×4), √153 (×4), √160 (×4)\ninternas: 13 (×4)\n8 inteiras e 8 irracionais"
+   },
+   {
+    "n": 3,
+    "tema": "Discriminante nulo",
+    "topicos": [
+     "ita-2.2"
+    ],
+    "letra": "a",
+    "pede": "Como são as raízes de √2 x² + 4xy³ + √8 y⁶ = 0, com y real?",
+    "md": "- Delta: (4y³)² − 4 · √2 · √8 · y⁶ = 16y⁶ − 4 · 4 · y⁶ = 0.\n- As duas raízes são sempre iguais: x = −4y³/(2√2) = −√2 y³.",
+    "copiar": "√2 · √8 = 4\nΔ = 16y⁶ − 16y⁶ = 0 → raízes iguais"
+   },
+   {
+    "n": 4,
+    "tema": "Pentágono de triângulos retângulos",
+    "topicos": [
+     "ita-6.1",
+     "ita-5.1"
+    ],
+    "letra": "b",
+    "pede": "Um pentágono formado por três triângulos retângulos em fila, com AB = AE = ED = BC = 1. Qual afirmação é errada?",
+    "md": "- BE = √(1 + 1) = √2. BD = √(2 + 1) = √3. CD = √(3 + 1) = 2.\n- (a) Perímetro: 1 + 1 + 2 + 1 + 1 = 6, par. Certa.\n- (b) DB = 3? É √3. Errada.\n- No triângulo DBC: tg do ângulo em D = 1/√3, então 30°, que é π/6, e o ângulo em C é 60°. Certas a (c) e a (e).\n- (d) BE² = 2 = (2/3) · 3. Certa.",
+    "copiar": "BE = √2, BD = √3, CD = 2\nDB = √3, e não 3",
+    "figura": true
+   },
+   {
+    "n": 5,
+    "tema": "Caminhos na malha",
+    "topicos": [
+     "ita-9.1"
+    ],
+    "letra": "c",
+    "pede": "Ruas de mão única formam 3 × 3 quadras. Quantos caminhos de um canto ao oposto?",
+    "md": "- São 3 quadras para o lado e 3 para baixo, em qualquer ordem.\n- C(6, 3) = 20.",
+    "copiar": "C(6, 3) = 20",
+    "figura": true
+   },
+   {
+    "n": 6,
+    "tema": "Proporção composta",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "c",
+    "pede": "A jornada passa de 8 h por 7 dias para 7 h por 6 dias, e a peça, de 1,20 m para 0,90 m. O que fazer com o número de trabalhadores para manter as peças por semana?",
+    "md": "- Horas: de 56 para 42, ou 3/4.\n- Metros por peça: de 1,20 para 0,90, ou 3/4.\n- Peças = metros/tamanho: (3/4)/(3/4) = 1. Nada muda.",
+    "copiar": "horas: 42/56 = 3/4\ntamanho: 0,9/1,2 = 3/4\nmesma quantidade → mesmo efetivo"
+   },
+   {
+    "n": 7,
+    "tema": "Ângulos suplementares",
+    "topicos": [
+     "ita-6.1",
+     "ita-1.3"
+    ],
+    "letra": "e",
+    "pede": "Dois ângulos x e y formam um ângulo raso, e y/(x + y) = 3/8. Quanto vale x?",
+    "md": "- x + y = 180°, então y = 3/8 · 180° = 67,5°.\n- x = 180° − 67,5° = 112,5°.\n**Armadilha:** 67,5° também está nas opções, mas é o y.",
+    "copiar": "x = 5/8 · 180° = 112,5°",
+    "figura": true
+   },
+   {
+    "n": 8,
+    "tema": "Encaixe de comprimentos",
+    "topicos": [
+     "ita-1.1"
+    ],
+    "letra": "d",
+    "pede": "Amostras de 16,6; 25; 33,3; 33,3; 50; 66,6 e 75 cm vão em canaletas de 1 m. Quantas são necessárias?",
+    "md": "- Total: 299,8 cm. São pelo menos três canaletas.\n- 75 + 25 = 100; 66,6 + 33,3 = 99,9; 50 + 33,3 + 16,6 = 99,9.\nCabem em três, e uma fica vazia.",
+    "copiar": "total 299,8 cm → no mínimo 3\n75 + 25; 66,6 + 33,3; 50 + 33,3 + 16,6",
+    "figura": true
+   },
+   {
+    "n": 9,
+    "tema": "Média e desvio padrão",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "b",
+    "pede": "As medidas 24,3; a; b; 25,7 têm média 25 e desvio padrão 0,5. Quanto valem a e b?",
+    "md": "- Soma 100: a + b = 50. Escreva a = 25 − d e b = 25 + d.\n- Variância 0,25 = (0,7² + 0,7² + 2d²)/4, então 1 = 0,98 + 2d².\n- d² = 0,01 e d = 0,1: 24,9 e 25,1.",
+    "copiar": "a, b = 25 ∓ d\n4 · 0,25 = 0,98 + 2d² → d = 0,1"
+   },
+   {
+    "n": 10,
+    "tema": "Sistemas com a mesma solução",
+    "topicos": [
+     "ita-10.3"
+    ],
+    "letra": "e",
+    "pede": "O sistema x + 4y = a, x + y = 8 tem a mesma solução de x + 2y = 12, x − y = 0. Quanto vale a?",
+    "md": "- Do segundo: x = y e 3x = 12, então x = y = 4. Confere com x + y = 8.\n- a = 4 + 16 = 20.",
+    "copiar": "x = y = 4\na = 4 + 4 · 4 = 20"
+   },
+   {
+    "n": 11,
+    "tema": "Média algébrica",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "e",
+    "pede": "A média de três números é 3x + 2 e um deles é x. Qual a soma dos outros dois?",
+    "md": "- Soma dos três: 9x + 6.\n- Menos x: 8x + 6.",
+    "copiar": "3(3x + 2) − x = 8x + 6"
+   },
+   {
+    "n": 12,
+    "tema": "Suficiência com triângulo isósceles",
+    "topicos": [
+     "ita-1.5",
+     "ita-6.1"
+    ],
+    "letra": "e",
+    "pede": "No triângulo ABC, sabe-se que os ângulos B e C são iguais e que AB = AC = 5. Dá para achar BC?",
+    "md": "- As duas informações dizem quase a mesma coisa: o triângulo é isósceles.\n- Com lados 5 e 5, BC pode ser qualquer valor entre 0 e 10. Falta um ângulo.\nNem juntas bastam.",
+    "copiar": "as duas só dizem: isósceles de lados 5 e 5\n0 < BC < 10: não determina"
+   },
+   {
+    "n": 13,
+    "tema": "Consumo em dois trechos",
+    "topicos": [
+     "ita-2.2",
+     "ita-1.3"
+    ],
+    "letra": "c",
+    "pede": "A 90 km/h o carro faz 9 km/l; a 110 km/h, 7 km/l. Em 1000 km gastou 120 l. Quantos km a 110 km/h?",
+    "md": "- Com x km a 110: x/7 + (1000 − x)/9 = 120.\n- Vezes 63: 9x + 7000 − 7x = 7560, então x = 280.\nConferindo: 280/7 = 40 e 720/9 = 80. Total 120.",
+    "copiar": "x/7 + (1000 − x)/9 = 120\n2x = 560 → x = 280"
+   },
+   {
+    "n": 14,
+    "tema": "Fração do tanque",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "b",
+    "pede": "Com 9 litros, o tanque vai de 3/4 a 9/10. Qual a capacidade?",
+    "md": "- 9/10 − 3/4 = 18/20 − 15/20 = 3/20.\n- 3/20 da capacidade são 9 litros: 60 litros.",
+    "copiar": "9/10 − 3/4 = 3/20\n9 · 20/3 = 60 litros"
+   },
+   {
+    "n": 15,
+    "tema": "Cilindro até o equador da esfera",
+    "topicos": [
+     "ita-6.3"
+    ],
+    "letra": "b",
+    "pede": "Um cilindro de raio r vai do equador de uma esfera de raio r até o ponto mais baixo dela. Qual a relação entre os volumes?",
+    "md": "- A altura do cilindro é r, e não 2r: ele cobre só a metade de baixo.\n- Vcil = πr² · r = πr³. Vesf = (4/3)πr³.\n- Vcil = (3/4) Vesf.\n**Armadilha:** o caso famoso, com o cilindro em volta da esfera toda, dá 3/2. Olhe a figura.",
+    "copiar": "Vcil = πr³ (altura r)\nVesf = 4πr³/3\nVcil = (3/4) Vesf",
+    "figura": true
+   },
+   {
+    "n": 16,
+    "tema": "Inteiros entre quadrados",
+    "topicos": [
+     "ita-1.2"
+    ],
+    "letra": "c",
+    "pede": "Com n natural, qual afirmação é errada?",
+    "md": "\"Entre\" exclui as pontas: de p a q há q − p − 1 inteiros.\n- (a) Entre n² e (n + 1)² há 2n inteiros seguidos, metade ímpares: n. Certa.\n- (b) Entre 2n e (n + 1)²: n² + 2n + 1 − 2n − 1 = n². Certa.\n- (c) Entre (n − 1)² e (n + 1)²: 4n − 1, sempre ímpar. Errada.\n- (d) n² + n = n(n + 1), produto de seguidos: par. Certa.\n- (e) Entre n³ e (n + 1)³: 3n² + 3n, múltiplo de 3. Certa.",
+    "copiar": "entre p e q: q − p − 1\n(n + 1)² − (n − 1)² − 1 = 4n − 1: ímpar"
+   }
+  ],
+  "ingles": []
+ },
+ "2012-2": {
+  "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2012-2oSem.pdf",
+  "oficial": true,
+  "matematica": [
+   {
+    "n": 1,
+    "tema": "Equação com raiz quadrada",
+    "topicos": [
+     "ita-2.4",
+     "ita-2.1"
+    ],
+    "letra": "a",
+    "pede": "Se x = √(6xy − 9y²), quanto vale x em função de y?",
+    "md": "- Ao quadrado: x² − 6xy + 9y² = 0, ou (x − 3y)² = 0.\n- x = 3y.\nConferindo: √(18y² − 9y²) = √(9y²) = 3y, com y > 0.",
+    "copiar": "x² = 6xy − 9y² → (x − 3y)² = 0\nx = 3y"
+   },
+   {
+    "n": 2,
+    "tema": "Duas máquinas em sequência",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "d",
+    "pede": "A máquina de encher faz 300 garrafas por hora e a de tampar, 400. São 4500, e a de tampar começa 2,5 h depois. Quanto tempo ela fica ligada?",
+    "md": "- Encher tudo leva 4500/300 = 15 h.\n- A de tampar é mais rápida e alcança a outra: 300t = 400(t − 2,5) em t = 10 h. Daí em diante, espera cada garrafa.\n- Ela termina junto com a de encher, em 15 h. Ligada por 15 − 2,5 = 12,5 h.\n**Armadilha:** 4500/400 = 11,25 h supõe que nunca falta garrafa.",
+    "copiar": "encher: 4500/300 = 15 h\na de tampar alcança em 10 h e passa a esperar\n15 − 2,5 = 12,5 h"
+   },
+   {
+    "n": 3,
+    "tema": "Inequação racional",
+    "topicos": [
+     "ita-2.3"
+    ],
+    "letra": "a",
+    "pede": "Resolva x − 2 ≤ 2/(x − 3).",
+    "md": "- Passe tudo para um lado: ((x − 2)(x − 3) − 2)/(x − 3) ≤ 0.\n- Numerador: x² − 5x + 4 = (x − 1)(x − 4).\n- Sinais em volta de 1, 3 e 4: negativo antes de 1; positivo de 1 a 3; negativo de 3 a 4; positivo depois.\n- Solução: x ≤ 1 ou 3 < x ≤ 4.\n**Armadilha:** multiplicar por x − 3 sem saber o sinal.",
+    "copiar": "(x − 1)(x − 4)/(x − 3) ≤ 0\nx ≤ 1 ou 3 < x ≤ 4"
+   },
+   {
+    "n": 4,
+    "tema": "Triângulos isósceles encaixados",
+    "topicos": [
+     "ita-6.1"
+    ],
+    "letra": "c",
+    "pede": "No triângulo de vértice C e ângulo α, com D em CB, CD = DA = AB e CA = CB. Quanto vale α?",
+    "md": "- CD = DA: o ângulo DAC também é α.\n- ADB é externo ao triângulo CDA: 2α. Como DA = AB, o ângulo B também é 2α.\n- CA = CB: o ângulo A inteiro é igual a B, 2α.\n- α + 2α + 2α = 180°, então α = 36°.",
+    "copiar": "ADB = 2α (externo) = B = A\n5α = 180° → α = 36°",
+    "figura": true
+   },
+   {
+    "n": 5,
+    "tema": "Sistema com duas parábolas",
+    "topicos": [
+     "ita-2.4"
+    ],
+    "letra": "b",
+    "pede": "Quantas soluções reais tem y = (3x² − 7x + 4)/2, y = (3x² − 5x + 2)/2, t = 2 − x?",
+    "md": "- Iguale as duas: −7x + 4 = −5x + 2, então x = 1.\n- y = 0 e t = 1. Uma solução.\n**Ideia:** os termos em x² se cancelam, por isso sobra uma equação do primeiro grau.",
+    "copiar": "−7x + 4 = −5x + 2 → x = 1\ny = 0, t = 1: única"
+   },
+   {
+    "n": 6,
+    "tema": "Razão e total",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "d",
+    "pede": "Meninos e meninas estão na razão 9 : 11, num total de 480. Quantas crianças ficam sem par?",
+    "md": "- 20 partes de 24: a diferença é de 2 partes, ou 48.\nConferindo: 216 meninos e 264 meninas.",
+    "copiar": "480/20 = 24\n(11 − 9) · 24 = 48"
+   },
+   {
+    "n": 7,
+    "tema": "Tempo de ida e volta",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "b",
+    "pede": "150 km a 75 km/h na ida e a 90 km/h na volta. Qual a diferença de tempo?",
+    "md": "- Ida: 2 h = 120 min.\n- Volta: 150/90 = 5/3 h = 100 min.\n- Diferença: 20 min.",
+    "copiar": "120 min − 100 min = 20 min"
+   },
+   {
+    "n": 8,
+    "tema": "Raízes de x⁴ = 16",
+    "topicos": [
+     "ita-11.3",
+     "ita-2.1"
+    ],
+    "letra": "c",
+    "pede": "Quantas raízes reais tem x⁴ − 16 = 0?",
+    "md": "- (x² − 4)(x² + 4) = 0.\n- x² = 4 dá 2 e −2. x² = −4 dá ±2i, que não são reais.",
+    "copiar": "(x² − 4)(x² + 4) = 0\nreais: 2 e −2"
+   },
+   {
+    "n": 9,
+    "tema": "Perímetros no quadrado",
+    "topicos": [
+     "ita-6.1"
+    ],
+    "letra": "d",
+    "pede": "Um quadrado de área 9 é dividido em quatro triângulos pelas diagonais. Qual a soma dos perímetros?",
+    "md": "- Lado 3, diagonal 3√2.\n- Cada lado do quadrado conta uma vez: 12.\n- As diagonais são borda dos dois lados, então contam duas vezes: 2 · 2 · 3√2 = 12√2.\n- Total: 12 + 12√2.",
+    "copiar": "lados: 12\ndiagonais em dobro: 2 · 6√2 = 12√2\n12 + 12√2",
+    "figura": true
+   },
+   {
+    "n": 10,
+    "tema": "Suficiência no semicírculo",
+    "topicos": [
+     "ita-1.5",
+     "ita-6.2"
+    ],
+    "letra": "d",
+    "pede": "Num semicírculo de diâmetro PR, a altura vale 6 e divide PR em a e b. Basta saber a = 9 ou basta saber b = 4 para achar PR?",
+    "md": "- O ângulo inscrito em semicírculo é reto. Vale h² = ab: ab = 36.\n- a = 9 dá b = 4, e PR = 13. b = 4 dá a = 9, e PR = 13.\nCada uma, sozinha, basta.",
+    "copiar": "ângulo reto → h² = ab = 36\na = 9 ⇔ b = 4 → PR = 13",
+    "figura": true
+   },
+   {
+    "n": 11,
+    "tema": "Paridade e divisão",
+    "topicos": [
+     "ita-1.2"
+    ],
+    "letra": "e",
+    "pede": "Qual destes nunca dá um inteiro quando dividido por 34?",
+    "md": "- Todo múltiplo de 34 é par. Um ímpar nunca é.\n- Os outros podem: 33 + 1 = 34; 0 é menor que 34; 2 · 17 = 34; 33 + 34 + 35 = 102 = 3 · 34.",
+    "copiar": "múltiplo de 34 é par\nímpar/34 nunca é inteiro"
+   },
+   {
+    "n": 12,
+    "tema": "Subconjuntos",
+    "topicos": [
+     "ita-9.1"
+    ],
+    "letra": "c",
+    "pede": "Quantos subconjuntos de dois elementos de {1, 2, 3, 4, 5} não têm o 2 nem o 4?",
+    "md": "- Sobram 1, 3 e 5: C(3, 2) = 3.",
+    "copiar": "C(3, 2) = 3"
+   },
+   {
+    "n": 13,
+    "tema": "Soma e produto",
+    "topicos": [
+     "ita-2.1",
+     "ita-2.2"
+    ],
+    "letra": "a",
+    "pede": "O produto de dois números é 1/30 e a soma dos inversos é 11. Qual o módulo da diferença?",
+    "md": "- 1/x + 1/y = (x + y)/(xy) = 11, então x + y = 11/30.\n- (x − y)² = (x + y)² − 4xy = 121/900 − 120/900 = 1/900.\n- Diferença: 1/30. Os números são 1/5 e 1/6.\n**Atenção:** a tabela oficial traz (c), 11/30, que é a soma dos números, e não a diferença. Com 1/5 e 1/6 dá para conferir na hora: a diferença é 1/30.",
+    "copiar": "x + y = 11 · 1/30 = 11/30\n(x − y)² = 121/900 − 4/30 = 1/900\n|x − y| = 1/30"
+   },
+   {
+    "n": 14,
+    "tema": "Esfera com cavidades",
+    "topicos": [
+     "ita-6.3"
+    ],
+    "letra": "d",
+    "pede": "Uma esfera de raio r tem duas cavidades esféricas de raio r/2. Que fração do volume é maciça?",
+    "md": "- Metade do raio dá (1/2)³ = 1/8 do volume.\n- Duas cavidades: 2/8 = 1/4. Sobra 3/4.\n**Atenção:** a tabela oficial traz (c), 5/6, mas a conta dá 3/4, que é a (d).",
+    "copiar": "cada cavidade: (1/2)³ = 1/8\n1 − 2/8 = 3/4"
+   },
+   {
+    "n": 15,
+    "tema": "Faces opostas do dado",
+    "topicos": [
+     "ita-1.1"
+    ],
+    "letra": "e",
+    "pede": "Num dado em que faces opostas somam 7, a figura mostra 1, 3 e 5. Quantos pontos estão escondidos?",
+    "md": "- Total do dado: 21.\n- À vista: 1 + 3 + 5 = 9. Escondidos: 12.",
+    "copiar": "21 − 9 = 12",
+    "figura": true
+   },
+   {
+    "n": 16,
+    "tema": "Dado apoiado em duas faces",
+    "topicos": [
+     "ita-9.1",
+     "ita-9.4"
+    ],
+    "letra": "c",
+    "pede": "De quantos modos um dado pode encostar uma face no chão e outra na parede?",
+    "md": "- Chão: 6 escolhas.\n- Parede: uma das 4 faces vizinhas à do chão. A oposta está em cima e não serve.\n- 6 · 4 = 24.\n**Curiosidade:** é o número de posições de um cubo.",
+    "copiar": "6 · 4 = 24",
+    "figura": true
+   }
+  ],
+  "ingles": []
+ },
+ "2013-1": {
+  "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2013-1oSem.pdf",
+  "oficial": true,
+  "matematica": [
+   {
+    "n": 1,
+    "tema": "Valores possíveis da soma",
+    "topicos": [
+     "ita-9.1"
+    ],
+    "letra": "b",
+    "pede": "Numa sala, 7 alunos têm 12 anos e 3 têm 13. Escolhendo 5, quantos valores a soma das idades pode ter?",
+    "md": "- A soma só depende de quantos têm 13 anos: 0, 1, 2 ou 3.\n- Somas: 60, 61, 62 e 63. São 4.",
+    "copiar": "nº de alunos de 13 anos: 0 a 3\n4 valores"
+   },
+   {
+    "n": 2,
+    "tema": "Taxas que se somam",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "d",
+    "pede": "Um elevador leva 21 s só com o motor 1 e 12 s com os dois. Quanto leva só com o motor 2?",
+    "md": "- As velocidades se somam: 1/21 + 1/x = 1/12.\n- 1/x = 7/84 − 4/84 = 3/84 = 1/28.\n- 28 s.",
+    "copiar": "1/x = 1/12 − 1/21 = 3/84\nx = 28 s",
+    "figura": true
+   },
+   {
+    "n": 3,
+    "tema": "Contagem de saques",
+    "topicos": [
+     "ita-9.1",
+     "ita-1.4"
+    ],
+    "letra": "d",
+    "pede": "De quantas formas se saca R$ 30 com notas de 2, 5, 10 e 20?",
+    "md": "Organize da nota maior para a menor. Com 5 e 2, o número de notas de 5 tem de ser par.\n- Uma de 20, faltam 10: 10; 5 + 5; cinco de 2. São 3.\n- Sem 20 e três de 10: 1.\n- Sem 20 e duas de 10, faltam 10: zero ou duas de 5. São 2.\n- Sem 20 e uma de 10, faltam 20: zero, duas ou quatro de 5. São 3.\n- Só 5 e 2, faltam 30: zero, duas, quatro ou seis de 5. São 4.\nTotal: 3 + 1 + 2 + 3 + 4 = 13.",
+    "copiar": "com 20: 3\nsem 20: 1 + 2 + 3 + 4 = 10\n13"
+   },
+   {
+    "n": 4,
+    "tema": "Concentração de mistura",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "b",
+    "pede": "Dois litros a 100 g/l devem virar 3 litros a 80 g/l. Qual a concentração do litro acrescentado?",
+    "md": "- Sal final: 3 · 80 = 240 g. Já há 200 g.\n- Faltam 40 g em 1 litro: 40 g/l.",
+    "copiar": "3 · 80 − 2 · 100 = 40 g/l"
+   },
+   {
+    "n": 5,
+    "tema": "Ângulo externo",
+    "topicos": [
+     "ita-6.1"
+    ],
+    "letra": "b",
+    "pede": "Num triângulo, x é interno, y é o externo ao lado dele, y = 2x e y = 4z. Quanto vale z?",
+    "md": "- x + y = 180°, então 3x = 180°, x = 60° e y = 120°.\n- z = 120°/4 = 30°.",
+    "copiar": "x + 2x = 180° → y = 120°\nz = y/4 = 30°",
+    "figura": true
+   },
+   {
+    "n": 6,
+    "tema": "Soma de dois dados",
+    "topicos": [
+     "ita-9.3"
+    ],
+    "letra": "d",
+    "pede": "Qual a chance de dois lançamentos de um dado somarem 3?",
+    "md": "- Casos: (1, 2) e (2, 1). 2 de 36.\n- 1/18.",
+    "copiar": "2/36 = 1/18"
+   },
+   {
+    "n": 7,
+    "tema": "Juros compostos",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "c",
+    "pede": "Uma dívida cresce 10% ao mês por quatro meses. Quanto são os juros acumulados?",
+    "md": "- 1,1² = 1,21 e 1,21² = 1,4641.\n- Juros: 46,41%.\n**Atalho:** os números 1, 4, 6, 4, 1 são os do binômio (1 + 0,1)⁴.",
+    "copiar": "1,1⁴ = 1,4641 → 46,41%"
+   },
+   {
+    "n": 8,
+    "tema": "Equação da reta",
+    "topicos": [
+     "ita-7.1"
+    ],
+    "letra": "d",
+    "pede": "Qual a reta que corta o eixo y em 1 e o eixo x em −2?",
+    "md": "- Inclinação: 1/2, pois sobe 1 enquanto anda 2.\n- y = 1 + x/2.",
+    "copiar": "m = 1/2, n = 1\ny = 1 + x/2",
+    "figura": true
+   },
+   {
+    "n": 9,
+    "tema": "Unidades de área",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "a",
+    "pede": "Uma polegada quadrada vale quantos pés quadrados, se 12 polegadas são 1 pé?",
+    "md": "- 1 polegada = 1/12 pé. Ao quadrado: 1/144.\n- 1/144 = 0,006944…\n**Armadilha:** 0,08333 é 1/12, que é comprimento.",
+    "copiar": "(1/12)² = 1/144 ≈ 0,00694"
+   },
+   {
+    "n": 10,
+    "tema": "Soma e produto",
+    "topicos": [
+     "ita-2.2"
+    ],
+    "letra": "c",
+    "pede": "Três números têm produto 72 e soma 13, e um deles é 6. Quais são os outros?",
+    "md": "- Produto 12 e soma 7: 3 e 4.",
+    "copiar": "72/6 = 12 e 13 − 6 = 7\n3 e 4"
+   },
+   {
+    "n": 11,
+    "tema": "Equação modular",
+    "topicos": [
+     "ita-4.3"
+    ],
+    "letra": "d",
+    "pede": "Quais são todas as raízes de |x² − 4| − x = 2?",
+    "md": "- |x − 2| · |x + 2| = x + 2. O lado direito não pode ser negativo: x ≥ −2.\n- x = −2 serve: 0 = 0.\n- Se x > −2, divida por x + 2: |x − 2| = 1, então x = 1 ou x = 3.\nRaízes: −2, 1 e 3.\n**Armadilha:** dividir por x + 2 e perder o −2.",
+    "copiar": "|x − 2||x + 2| = x + 2\nx = −2 ou |x − 2| = 1 → −2, 1, 3"
+   },
+   {
+    "n": 12,
+    "tema": "Suficiência em trapézio",
+    "topicos": [
+     "ita-1.5",
+     "ita-6.1"
+    ],
+    "letra": "d",
+    "pede": "Num trapézio, α e β são os ângulos do mesmo lado inclinado. Dá para achar α + β? As informações dadas são β = 45° e três medidas.",
+    "md": "- As bases são paralelas, então α e β são colaterais internos: α + β = 180° sempre.\n- Nenhuma das informações é necessária.",
+    "copiar": "bases paralelas → α + β = 180°\nnenhuma informação é necessária",
+    "figura": true
+   },
+   {
+    "n": 13,
+    "tema": "Fração algébrica",
+    "topicos": [
+     "ita-2.1"
+    ],
+    "letra": "b",
+    "pede": "Simplifique (z − y)/(xy − zx).",
+    "md": "- Denominador: x(y − z) = −x(z − y).\n- Resultado: −1/x.",
+    "copiar": "(z − y)/(−x(z − y)) = −1/x"
+   },
+   {
+    "n": 14,
+    "tema": "Progressão geométrica",
+    "topicos": [
+     "ita-8.2"
+    ],
+    "letra": "b",
+    "pede": "O lucro triplica a cada ano. Em 4 anos somou 80 milhões. Quanto foi no primeiro?",
+    "md": "- p + 3p + 9p + 27p = 40p = 80, então p = 2 milhões.",
+    "copiar": "p(1 + 3 + 9 + 27) = 40p = 80\np = 2 milhões"
+   },
+   {
+    "n": 15,
+    "tema": "Soma de quadrados nos dados",
+    "topicos": [
+     "ita-9.3"
+    ],
+    "letra": "c",
+    "pede": "Qual a chance de a soma dos quadrados de dois dados ser no máximo 10?",
+    "md": "- Quadrados: 1, 4, 9… Um 4 já dá 16: não serve.\n- Servem (1, 1) = 2; (1, 2) e (2, 1) = 5; (2, 2) = 8; (1, 3) e (3, 1) = 10. São 6.\n- 6/36 = 1/6.\n**Atenção:** a tabela oficial traz (a), 1/12, que seriam só 3 pares. A lista acima tem 6, então a conta dá 1/6, a (c).",
+    "copiar": "(1,1) (1,2) (2,1) (2,2) (1,3) (3,1): 6 pares\n6/36 = 1/6"
+   },
+   {
+    "n": 16,
+    "tema": "Suficiência com desigualdade",
+    "topicos": [
+     "ita-1.5",
+     "ita-2.3"
+    ],
+    "letra": "a",
+    "pede": "x é positivo? Informações: x < x/2; x − 2 é negativo.",
+    "md": "- Primeira: x/2 < 0, então x < 0. A resposta é não, com certeza. Basta.\n- Segunda: x < 2, que pode ser positivo ou negativo. Não basta.\n**Regra:** um \"não\" certo também responde à pergunta.",
+    "copiar": "x < x/2 → x < 0: responde \"não\"\nx < 2: não decide"
+   }
+  ],
+  "ingles": []
+ },
+ "2014-1": {
+  "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2014-1oSem.pdf",
+  "oficial": true,
+  "matematica": [
+   {
+    "n": 1,
+    "tema": "Permutação com repetição",
+    "topicos": [
+     "ita-9.1"
+    ],
+    "letra": "d",
+    "pede": "Três bolas vermelhas, duas verdes e uma azul entram em fila num tubo. Quantas ordens?",
+    "md": "- 6!/(3! · 2! · 1!) = 720/12 = 60.\n**Repare:** o tubo não é virado; se valesse olhar pelos dois lados, a conta mudaria.",
+    "copiar": "6!/(3! 2!) = 60"
+   },
+   {
+    "n": 2,
+    "tema": "Raízes de x⁵ − x",
+    "topicos": [
+     "ita-11.2",
+     "ita-11.3"
+    ],
+    "letra": "c",
+    "pede": "O que se pode dizer das raízes de x⁵ − x = 0?",
+    "md": "- x(x⁴ − 1) = x(x − 1)(x + 1)(x² + 1).\n- Raízes 0, 1, −1, i e −i: cinco diferentes.",
+    "copiar": "x(x − 1)(x + 1)(x² + 1)\n0, ±1, ±i: cinco distintas"
+   },
+   {
+    "n": 3,
+    "tema": "Proporção com o quadrado",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "b",
+    "pede": "A potência é proporcional ao quadrado da tensão. Com 12 V, precisa crescer 56,25%. Qual a nova tensão?",
+    "md": "- (V/12)² = 1,5625 = 1,25².\n- V = 12 · 1,25 = 15 V.\n**Atalho:** 1,5625 = 25/16, quadrado de 5/4.",
+    "copiar": "(V/12)² = 25/16\nV = 12 · 5/4 = 15 V"
+   },
+   {
+    "n": 4,
+    "tema": "Ortocentro e seu reflexo",
+    "topicos": [
+     "ita-7.3",
+     "ita-6.2"
+    ],
+    "letra": "c",
+    "pede": "O é o ortocentro de ABC e O′ é o reflexo de O no lado AC. Qual afirmação é errada?",
+    "md": "- (a) O reflexo do ortocentro cai sempre na circunferência circunscrita: ABCO′ é inscritível. Certa.\n- (b) OO′A é o ângulo BO′A, que vê o mesmo arco AB que o ângulo ACB. Iguais. Certa.\n- (d) BAO e BCO valem os dois 90° − B, pelas alturas. Certa.\n- (e) O′BA = 90° − A, que é complementar de BAC. Certa.\n- (c) COO′ = 90° − OCA. Como OCA = 90° − A, sai COO′ = A. Eles são iguais, e não complementares. Errada.",
+    "copiar": "OCA = 90° − A (altura por C)\nCOO′ = 90° − OCA = A\niguais, não complementares",
+    "figura": true
+   },
+   {
+    "n": 5,
+    "tema": "Suficiência com inequação",
+    "topicos": [
+     "ita-1.5",
+     "ita-2.3"
+    ],
+    "letra": "a",
+    "pede": "x é positivo? Informações: x² − 3x + 2 ≤ 0; x² + 1 > 0.",
+    "md": "- Primeira: (x − 1)(x − 2) ≤ 0, então 1 ≤ x ≤ 2. Positivo. Basta.\n- Segunda: vale para qualquer x real. Não diz nada.",
+    "copiar": "1 ≤ x ≤ 2 → positivo\nx² + 1 > 0 sempre: não informa"
+   },
+   {
+    "n": 6,
+    "tema": "MMC com caixas",
+    "topicos": [
+     "ita-1.2"
+    ],
+    "letra": "d",
+    "pede": "Um bolo leva 3 ovos e 1,2 kg de farinha. Há caixas de 24 ovos e de 2 kg. Qual o mínimo de caixas sem sobrar nada?",
+    "md": "- Ovos: 3n múltiplo de 24, então n é múltiplo de 8.\n- Farinha: 1,2n múltiplo de 2, então 3n múltiplo de 5, e n é múltiplo de 5.\n- n = 40: 120 ovos são 5 caixas; 48 kg são 24 caixas. Total 29.",
+    "copiar": "n múltiplo de 8 e de 5 → 40 bolos\n120/24 = 5; 48/2 = 24\n29 caixas"
+   },
+   {
+    "n": 7,
+    "tema": "Soma dos inversos dos quadrados",
+    "topicos": [
+     "ita-2.1"
+    ],
+    "letra": "a",
+    "pede": "Se x + y = 3 e xy = 4, quanto vale 1/x² + 1/y²?",
+    "md": "- (x² + y²)/(xy)² = ((x + y)² − 2xy)/(xy)².\n- (9 − 8)/16 = 1/16.\n**Curiosidade:** x e y não são reais (delta 9 − 16 < 0), mas a conta vale do mesmo jeito.",
+    "copiar": "(x + y)² − 2xy = 1\n1/16"
+   },
+   {
+    "n": 8,
+    "tema": "Desigualdade dupla",
+    "topicos": [
+     "ita-2.3"
+    ],
+    "letra": "d",
+    "pede": "0,5 está entre 3/n e 4/n. Que valores n pode ter?",
+    "md": "- 3/n < 1/2 dá n > 6. 1/2 < 4/n dá n < 8.\n- 6 < n < 8.",
+    "copiar": "3/n < 1/2 < 4/n\n6 < n < 8"
+   },
+   {
+    "n": 9,
+    "tema": "Arestas do poliedro",
+    "topicos": [
+     "ita-6.4"
+    ],
+    "letra": "d",
+    "pede": "Um poliedro tem 6 faces quadradas, 8 hexagonais e 24 vértices. Quantas arestas?",
+    "md": "- Somando os lados das faces: 6 · 4 + 8 · 6 = 72. Cada aresta foi contada duas vezes: 36.\nConferindo com Euler: 24 − 36 + 14 = 2.",
+    "copiar": "(6 · 4 + 8 · 6)/2 = 36\nEuler: 24 − 36 + 14 = 2 ✓",
+    "figura": true
+   },
+   {
+    "n": 10,
+    "tema": "Sistema com equação a mais",
+    "topicos": [
+     "ita-10.3"
+    ],
+    "letra": "a",
+    "pede": "Quantas soluções tem x + y = 1, x + 3y = 4, 4x − y = 3?",
+    "md": "- Das duas primeiras: 2y = 3, y = 3/2 e x = −1/2.\n- Na terceira: −2 − 3/2 = −7/2, e não 3. O sistema não tem solução.\n**Atenção:** as opções (a), \"não tem solução\", e (b), \"é impossível resolver\", dizem o mesmo. O gabarito oficial aceita as duas.",
+    "copiar": "x = −1/2, y = 3/2\n4x − y = −7/2 ≠ 3 → sem solução"
+   },
+   {
+    "n": 11,
+    "tema": "Triângulos semelhantes",
+    "topicos": [
+     "ita-6.1"
+    ],
+    "letra": "c",
+    "pede": "Dois triângulos isósceles semelhantes de lados iguais 8 e 12 têm bases 6 + x e x + 13. Quanto vale x?",
+    "md": "- (6 + x)/(x + 13) = 8/12 = 2/3.\n- 18 + 3x = 2x + 26, então x = 8.\nConferindo: 14/21 = 2/3.",
+    "copiar": "(6 + x)/(x + 13) = 2/3\nx = 8",
+    "figura": true
+   },
+   {
+    "n": 12,
+    "tema": "Probabilidade de quociente inteiro",
+    "topicos": [
+     "ita-9.3"
+    ],
+    "letra": "d",
+    "pede": "x sai de {9, 10, 12, 16} e y, de {2, 3, 4, 5}. Qual a chance de x/y ser inteiro?",
+    "md": "- 9: só 3. 10: 2 e 5. 12: 2, 3 e 4. 16: 2 e 4. Total 8.\n- 8/16 = 1/2.",
+    "copiar": "1 + 2 + 3 + 2 = 8 de 16\n1/2"
+   },
+   {
+    "n": 13,
+    "tema": "Radical que é quadrado perfeito",
+    "topicos": [
+     "ita-2.1",
+     "ita-1.2"
+    ],
+    "letra": "c",
+    "pede": "Com x natural maior que 1, que tipo de número é √(1 + 4x/(1 − x)²)?",
+    "md": "- (1 − x)² + 4x = (1 + x)². Então y = (x + 1)/(x − 1).\n- Sempre racional. x = 2 dá 3 e x = 3 dá 2, mas x = 4 dá 5/3.\nRacional, mas nem sempre inteiro.",
+    "copiar": "(1 − x)² + 4x = (1 + x)²\ny = (x + 1)/(x − 1): racional\nx = 4 → 5/3, não inteiro"
+   },
+   {
+    "n": 15,
+    "tema": "Suficiência com triângulo inscrito",
+    "topicos": [
+     "ita-1.5",
+     "ita-6.2"
+    ],
+    "letra": "a",
+    "pede": "O triângulo ABC inscrito é retângulo? Informações: BC é diâmetro; BC = 5 e AB = 4.",
+    "md": "- Primeira: ângulo inscrito que vê o diâmetro é reto. Basta.\n- Segunda: AC pode ser 3, mas também outro valor. Não basta.",
+    "copiar": "BC diâmetro → ângulo A = 90°\ndois lados não fixam o terceiro"
+   },
+   {
+    "n": 16,
+    "tema": "Média por hora com hora extra",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "c",
+    "pede": "Quem ganha X por hora recebe o dobro depois da oitava. Em 12 horas, qual a média por hora?",
+    "md": "- 8X + 4 · 2X = 16X.\n- 16X/12 = (4/3)X.\n**Atenção:** a tabela oficial traz (a), (2/3)X, mas a média não pode ser menor que X, já que nenhuma hora paga menos. A conta dá (4/3)X, a (c).",
+    "copiar": "8X + 4 · 2X = 16X\n16X/12 = 4X/3"
+   }
+  ],
+  "ingles": []
+ },
+ "2014-2": {
+  "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2014-2oSem.pdf",
+  "matematica": [
+   {
+    "n": 1,
+    "tema": "Arranjo no pódio",
+    "topicos": [
+     "ita-9.1"
+    ],
+    "letra": "c",
+    "pede": "Sete times disputam um torneio. Quantas classificações diferentes há para os três primeiros?",
+    "md": "- A ordem importa: 7 · 6 · 5 = 210.",
+    "copiar": "7 · 6 · 5 = 210"
+   },
+   {
+    "n": 2,
+    "tema": "Desarranjo de casais",
+    "topicos": [
+     "ita-9.1",
+     "ita-9.4"
+    ],
+    "letra": "a",
+    "pede": "Quatro casais formam quatro duplas de homem com mulher, sem marido com a própria esposa. De quantos modos?",
+    "md": "É uma permutação em que ninguém fica no seu lugar: um desarranjo.\n- D₄ = 4!(1 − 1 + 1/2 − 1/6 + 1/24) = 12 − 4 + 1 = 9.\n**Vale decorar:** desarranjos de 2, 3, 4 e 5 são 1, 2, 9 e 44.",
+    "copiar": "D₄ = 4!(1/2! − 1/3! + 1/4!) = 12 − 4 + 1 = 9"
+   },
+   {
+    "n": 3,
+    "tema": "Porcentagens em grupos",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "a",
+    "pede": "60% do pessoal são homens; 80% são empregados e o resto, horistas; todo horista é homem. Metade do pessoal tem carro, metade dos homens empregados tem carro e 25% das mulheres têm. Que parte dos horistas não tem carro?",
+    "md": "Suponha 100 pessoas.\n- 60 homens e 40 mulheres. 20 horistas, todos homens. Homens empregados: 40.\n- Carros: 50 no total. Homens empregados: 20. Mulheres: 10. Sobram 20 para os horistas.\n- São 20 horistas com 20 carros: 0% sem carro.\n**Método:** com porcentagens, suponha 100.",
+    "copiar": "100 pessoas: 40 homens empregados, 20 horistas, 40 mulheres\ncarros: 50 − 20 − 10 = 20 para os horistas\nsem carro: 0%"
+   },
+   {
+    "n": 4,
+    "tema": "Círculos sem deslizar",
+    "topicos": [
+     "ita-5.1",
+     "ita-14.2"
+    ],
+    "letra": "e",
+    "pede": "Um círculo de raio r gira no lugar com velocidade φ. Outro, de raio 3r, encosta nele e translada em volta sem girar, com o centro a uma velocidade angular ω. Qual a relação?",
+    "md": "Sem deslizar, os dois têm a mesma velocidade no ponto de contato.\n- No menor, a borda anda a φ r.\n- O maior não gira, então todos os pontos dele andam como o centro. O centro está a r + 3r = 4r do eixo: velocidade ω · 4r.\n- φ r = 4ω r, então φ = 4ω.\n**Armadilha:** responder 3 pela razão dos raios. O que conta é a distância entre os centros.",
+    "copiar": "borda do menor: φ r\nmaior só translada: 4r ω\nφ = 4ω",
+    "figura": true
+   },
+   {
+    "n": 5,
+    "tema": "Lugar do incentro e do exincentro",
+    "topicos": [
+     "ita-6.1",
+     "ita-6.2"
+    ],
+    "letra": "d",
+    "pede": "AB é fixo e C anda num arco. Sobre o centro I do círculo inscrito e o centro I′ do exinscrito, qual afirmação é falsa?",
+    "md": "Como C está num arco, o ângulo C é constante.\n- AIB = 90° + C/2 e AI′B = 90° − C/2: constantes. Certas a (a) e a (b).\n- As bissetrizes interna e externa em B são perpendiculares: IBI′ = 90°. Certa a (c).\n- Como IAI′ e IBI′ são retos, A, I, B e I′ estão num mesmo círculo, de centro no meio do arco AB. Certa a (e).\n- Então I′ percorre um arco de círculo, e não uma reta paralela a AB. A (d) é falsa.",
+    "copiar": "C constante → AI′B = 90° − C/2 constante\nI′ vê AB sob ângulo fixo → anda em arco, não em reta",
+    "figura": true
+   },
+   {
+    "n": 6,
+    "tema": "Arranjos de peças num quadrado",
+    "topicos": [
+     "ita-9.4"
+    ],
+    "letra": "c",
+    "pede": "Dois quadrados de tamanhos diferentes e dois retângulos iguais, com letras gregas, formam um quadrado maior. As letras podem ficar giradas. Quantos modos de montar?",
+    "md": "Conte primeiro as posições e depois os giros das letras.\n- Divida em duas colunas: um quadrado e um retângulo em cada. Qual retângulo vai com cada quadrado: 2. Ordem das colunas: 2. Ordem dentro de cada coluna: 2 · 2. São 16.\n- O mesmo em duas linhas: 16.\n- As montagens alinhadas, com os quadrados em cantos opostos, aparecem nas duas contas: são 4 · 2 = 8.\n- Posições: 16 + 16 − 8 = 24.\n- Giros: cada quadrado encaixa de 4 modos e cada retângulo, de 2: 4 · 4 · 2 · 2 = 64.\n- 24 · 64 = 1536.",
+    "copiar": "posições: 16 + 16 − 8 = 24\ngiros: 4 · 4 · 2 · 2 = 64\n24 · 64 = 1536",
+    "figura": true
+   },
+   {
+    "n": 7,
+    "tema": "Polígono pelos pontos médios",
+    "topicos": [
+     "ita-7.1",
+     "ita-10.3"
+    ],
+    "letra": "b",
+    "pede": "Conhecendo só os pontos médios dos lados, qual polígono não pode ser reconstruído?",
+    "md": "Os vértices saem de um sistema: V₁ + V₂ = 2M₁, V₂ + V₃ = 2M₂, e assim por diante.\n- Com n ímpar, a soma alternada isola V₁: solução única. Triângulo e pentágono dão certo.\n- Com n par, a soma alternada cancela tudo: ou não há solução ou há infinitas. No quadrilátero, os pontos médios formam sempre um paralelogramo, e muitos quadriláteros têm o mesmo.",
+    "copiar": "Vᵢ + Vᵢ₊₁ = 2Mᵢ\nn ímpar: solução única; n par: infinitas\nquadrilátero não dá"
+   },
+   {
+    "n": 8,
+    "tema": "Frações do total",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "e",
+    "pede": "Uma mistura tem 1/3 de areia, 3/5 de água e 24 kg de cimento. Qual o peso total?",
+    "md": "- 1/3 + 3/5 = 14/15. O cimento é 1/15.\n- 24 · 15 = 360 kg.",
+    "copiar": "1 − 14/15 = 1/15 = 24 kg\n360 kg"
+   },
+   {
+    "n": 9,
+    "tema": "Divisibilidade de n² − n",
+    "topicos": [
+     "ita-1.2"
+    ],
+    "letra": "c",
+    "pede": "n é inteiro positivo. n² − n é sempre não negativo? Sempre divisível por 2? Sempre por 3?",
+    "md": "- n² − n = n(n − 1). Com n ≥ 1, não é negativo. Verdadeira.\n- Dois números seguidos: um é par. Verdadeira.\n- n = 2 dá 2, que não é múltiplo de 3. Falsa.\nDuas verdadeiras.",
+    "copiar": "n(n − 1) ≥ 0 e par\nn = 2 → 2, não múltiplo de 3"
+   },
+   {
+    "n": 10,
+    "tema": "Sistema com cubos",
+    "topicos": [
+     "ita-2.4"
+    ],
+    "letra": "b",
+    "pede": "Quantas soluções reais tem x³ + y³ = 9, x³ − y³ = 7?",
+    "md": "- Some: 2x³ = 16, x³ = 8. Subtraia: y³ = 1.\n- Nos reais, a raiz cúbica é única: x = 2 e y = 1. Uma solução.",
+    "copiar": "x³ = 8, y³ = 1 → (2, 1)"
+   },
+   {
+    "n": 11,
+    "tema": "Crescimento que triplica",
+    "topicos": [
+     "ita-3.1",
+     "ita-8.2"
+    ],
+    "letra": "c",
+    "pede": "Daqui a 3 horas haverá 8,1 · 10⁵ bactérias, e o número triplica a cada 3 horas. E daqui a 9 horas?",
+    "md": "- De 3 h até 9 h passam 6 h: triplica duas vezes.\n- 8,1 · 10⁵ · 9 = 72,9 · 10⁵ = 7,29 · 10⁶.",
+    "copiar": "6 h = 2 vezes ×3\n8,1 · 10⁵ · 9 = 7,29 · 10⁶"
+   },
+   {
+    "n": 12,
+    "tema": "Suficiência com bônus",
+    "topicos": [
+     "ita-1.5"
+    ],
+    "letra": "d",
+    "pede": "Executivos ganham 250 e os outros, 150. Há 200 não executivos. Quantos são os executivos? Informações: há 240 empregados; o total pago foi 40.000.",
+    "md": "- Primeira: 240 − 200 = 40. Basta.\n- Segunda: 40.000 − 200 · 150 = 10.000, e 10.000/250 = 40. Basta.",
+    "copiar": "I: 240 − 200 = 40\nII: (40.000 − 30.000)/250 = 40"
+   },
+   {
+    "n": 13,
+    "tema": "Sistema com dois pesos",
+    "topicos": [
+     "ita-2.2"
+    ],
+    "letra": "c",
+    "pede": "Dois levantamentos somam 300 kg. O dobro do primeiro é 150 kg a mais que o segundo. Qual foi o primeiro?",
+    "md": "- 2p = s + 150 e s = 300 − p.\n- 3p = 450, então p = 150 kg.",
+    "copiar": "2p = 300 − p + 150 → p = 150"
+   },
+   {
+    "n": 14,
+    "tema": "Consumo em dois trechos",
+    "topicos": [
+     "ita-2.2",
+     "ita-1.3"
+    ],
+    "letra": "e",
+    "pede": "A 110 km/h o carro faz 9 km por galão; a 120 km/h, 7. Em 1000 km gastou 120 galões. Quantos km a 110 km/h?",
+    "md": "- x/9 + (1000 − x)/7 = 120. Vezes 63: 7x + 9000 − 9x = 7560.\n- x = 720 km.\nConferindo: 80 + 40 = 120.",
+    "copiar": "x/9 + (1000 − x)/7 = 120\nx = 720"
+   },
+   {
+    "n": 15,
+    "tema": "Suficiência com semicírculo",
+    "topicos": [
+     "ita-1.5",
+     "ita-6.2"
+    ],
+    "letra": "c",
+    "pede": "O semicírculo QRO tem diâmetro OQ, perpendicular ao raio OP. Para achar a área do círculo de centro O, basta a área do triângulo QPO (20) ou o comprimento de QRO (5π)?",
+    "md": "- Só a área: OQ · OP/2 = 20 dá o produto, não OP.\n- Só o arco: π · OQ/2 = 5π dá OQ = 10, mas nada sobre OP.\n- Juntas: OP = 40/10 = 4, e a área é 16π.\n**Repare:** com esses números OQ sairia maior que OP, ao contrário do desenho. Para a suficiência, o que conta é que as duas informações fecham a conta.",
+    "copiar": "I: OQ · OP = 40\nII: OQ = 10\njuntas: OP = 4",
+    "figura": true
+   },
+   {
+    "n": 16,
+    "tema": "Probabilidade sem reposição",
+    "topicos": [
+     "ita-9.3"
+    ],
+    "letra": "e",
+    "pede": "Entre 4 mulheres e 3 homens, duas pessoas são sorteadas. Qual a chance de serem duas mulheres?",
+    "md": "- (4/7)(3/6) = 12/42 = 2/7.",
+    "copiar": "(4/7)(3/6) = 2/7"
+   }
+  ],
+  "ingles": []
+ },
+ "2015-1": {
+  "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2015-1oSem.pdf",
+  "matematica": [
+   {
+    "n": 1,
+    "tema": "Desigualdade com cubo",
+    "topicos": [
+     "ita-2.3"
+    ],
+    "letra": "a",
+    "pede": "Quantos naturais n deixam n³/12² entre 0 e 1?",
+    "md": "- 0 < n³ < 144.\n- 5³ = 125 serve; 6³ = 216 não. O zero não serve, por causa do 0 <.\n- n = 1, 2, 3, 4 e 5.",
+    "copiar": "0 < n³ < 144\nn = 1 a 5 → 5 valores"
+   },
+   {
+    "n": 2,
+    "tema": "Ponto médio e perpendiculares",
+    "topicos": [
+     "ita-6.1"
+    ],
+    "letra": "d",
+    "pede": "F é o ponto médio de BC e está na reta que passa por A. D e E são os pés das perpendiculares de B e de C a essa reta. O que é verdade?",
+    "md": "- Os triângulos BDF e CEF têm um ângulo reto, ângulos opostos pelo vértice em F e BF = CF.\n- São congruentes: BD = EC.\n- Os ângulos em A e as outras relações dependem da posição de A.",
+    "copiar": "BDF ≅ CEF (reto, opostos, BF = CF)\nBD = EC",
+    "figura": true
+   },
+   {
+    "n": 3,
+    "tema": "Contas em círculo",
+    "topicos": [
+     "ita-9.4",
+     "ita-9.1"
+    ],
+    "letra": "c",
+    "pede": "Contas de 1 a 8 em círculo, com números opostos somando 9. Quantas disposições diferentes?",
+    "md": "- Pares opostos: 1–8, 2–7, 3–6 e 4–5. Fixe o 1 num lugar; o 8 fica em frente.\n- Os outros três pares vão para três eixos: 3! ordens, e cada um pode ser invertido: 2³. São 48.\n- Num colar, virar o conjunto também é uma rotação no espaço, e cada disposição coincide com a sua imagem no espelho: 48/2 = 24.\n**Atenção:** contando só giros no plano, seriam 48, que não está nas opções. O 24 aparece quando se aceita virar o colar. Não achei gabarito publicado desta prova.",
+    "copiar": "fixa o 1: 3! · 2³ = 48\ncolar pode virar: 48/2 = 24",
+    "figura": true
+   },
+   {
+    "n": 4,
+    "tema": "Estimativa com raiz",
+    "topicos": [
+     "ita-2.1"
+    ],
+    "letra": "b",
+    "pede": "Qual o melhor valor aproximado de √(5,92 · 602,1/15,7)?",
+    "md": "- Arredonde: 6 · 600/16 = 225.\n- √225 = 15.\n**Armadilha:** 225 também está nas opções.",
+    "copiar": "6 · 600/16 = 225\n√225 = 15"
+   },
+   {
+    "n": 5,
+    "tema": "Poliedro com dois furos",
+    "topicos": [
+     "ita-6.4"
+    ],
+    "letra": "e",
+    "pede": "Uma placa retangular é atravessada por dois furos triangulares. Confira F = 12, V = 20, A = 30 e V + F − A = 2.",
+    "md": "- Vértices: 8 da placa e 6 de cada furo: 20.\n- Arestas: 12 da placa e 9 de cada furo: 30.\n- Faces: 6 da placa e 3 de cada furo: 12.\n- 20 + 12 − 30 = 2. Todas as afirmações numéricas conferem.\n**Cuidado:** a conta dá 2 por sorte da contagem. Cada furo soma 6 − 9 + 3 = 0. A fórmula de Euler só é garantida para poliedros sem furo e com faces inteiras, e aqui duas faces são furadas.",
+    "copiar": "V = 8 + 6 + 6 = 20; A = 12 + 9 + 9 = 30; F = 6 + 3 + 3 = 12\n20 + 12 − 30 = 2 → todas conferem",
+    "figura": true
+   },
+   {
+    "n": 6,
+    "tema": "Raiz dentro de raiz",
+    "topicos": [
+     "ita-2.1"
+    ],
+    "letra": "b",
+    "pede": "Quanto vale √√(1 − 17/81)?",
+    "md": "- 1 − 17/81 = 64/81. Primeira raiz: 8/9.\n- Segunda: √8/3 = 2√2/3.",
+    "copiar": "√(64/81) = 8/9\n√(8/9) = 2√2/3"
+   },
+   {
+    "n": 7,
+    "tema": "Raízes de equação do quarto grau",
+    "topicos": [
+     "ita-11.2"
+    ],
+    "letra": "c",
+    "pede": "Com n = 2, quantas raízes reais tem x⁴ − (n³/2)x³ + 6x − 2n x + 1 = 0?",
+    "md": "- Fica x⁴ − 4x³ + 2x + 1 = 0.\n- x = 1 é raiz: 1 − 4 + 2 + 1 = 0. Dividindo: (x − 1)(x³ − 3x² − 3x − 1).\n- A cúbica tem uma raiz real só, perto de 3,85: seus dois extremos são negativos.\n- Duas raízes reais diferentes.\n**Atenção:** o PDF traz 6x. Se fosse 6x², a equação seria (x − 1)⁴ = 0, com quatro raízes iguais, que é a opção (b). Pode ter sido erro de digitação, e não achei gabarito publicado. Aqui vale o que está impresso.",
+    "copiar": "x⁴ − 4x³ + 2x + 1 = (x − 1)(x³ − 3x² − 3x − 1)\ncúbica com 1 raiz real → 2 reais distintas"
+   },
+   {
+    "n": 8,
+    "tema": "Cordas e distância",
+    "topicos": [
+     "ita-6.2",
+     "ita-7.1"
+    ],
+    "letra": "a",
+    "pede": "AB = 10 é diâmetro, e a corda CD o corta em ângulo reto em O, com AO = 2 e OB = 8. Um círculo de raio 3 é tangente a CD em C. Qual a distância dele até O?",
+    "md": "- Potência do ponto: OC² = 2 · 8 = 16, então OC = 4.\n- O centro do círculo menor está a 3 de C, na perpendicular a CD. A distância até O é √(3² + 4²) = 5.\n- Da borda até O: 5 − 3 = 2.\n**Armadilha:** 5 é a distância até o centro, não até o círculo.",
+    "copiar": "OC² = 2 · 8 → OC = 4\ncentro a √(3² + 4²) = 5\n5 − 3 = 2",
+    "figura": true
+   },
+   {
+    "n": 9,
+    "tema": "Conjuntos e porcentagem",
+    "topicos": [
+     "ita-1.1",
+     "ita-1.3"
+    ],
+    "letra": "c",
+    "pede": "Choveu na segunda em 65% dos lugares, na terça em 60%, e em 25% não choveu em nenhum dia. Em quantos choveu nos dois?",
+    "md": "- Em algum dia: 75%.\n- 65 + 60 − 75 = 50%.",
+    "copiar": "100 − 25 = 75\n65 + 60 − 75 = 50%"
+   },
+   {
+    "n": 10,
+    "tema": "Reta tangente à parábola",
+    "topicos": [
+     "ita-4.3",
+     "ita-2.2"
+    ],
+    "letra": "d",
+    "pede": "Para quais a a reta y = ax é tangente a y = x² − x + 1?",
+    "md": "- x² − (1 + a)x + 1 = 0 com raiz dupla: (1 + a)² = 4.\n- 1 + a = ±2: a = 1 ou a = −3.",
+    "copiar": "Δ = (1 + a)² − 4 = 0\na = 1 ou a = −3"
+   },
+   {
+    "n": 11,
+    "tema": "Círculo e quadrado inscrito",
+    "topicos": [
+     "ita-6.2"
+    ],
+    "letra": "e",
+    "pede": "Qual a razão entre a área do círculo e a do quadrado inscrito?",
+    "md": "- Quadrado de lado s: diagonal s√2, raio s√2/2.\n- Círculo: π s²/2. Razão: π/2.",
+    "copiar": "r² = s²/2\nπ r²/s² = π/2",
+    "figura": true
+   },
+   {
+    "n": 12,
+    "tema": "Trabalho em conjunto",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "c",
+    "pede": "Sam faz o serviço em 3 h e Mark, em 12 h. Trabalham juntos 2 h e Mark sai. Quantos minutos Sam leva para terminar?",
+    "md": "- Por hora: 1/3 + 1/12 = 5/12. Em 2 h: 5/6.\n- Falta 1/6: Sam leva (1/6) · 3 h = 30 min.",
+    "copiar": "2(1/3 + 1/12) = 5/6\n(1/6) · 3 h = 30 min"
+   },
+   {
+    "n": 13,
+    "tema": "Maior número de fatores primos",
+    "topicos": [
+     "ita-1.2"
+    ],
+    "letra": "b",
+    "pede": "Qual o maior número de fatores primos, com repetição, de um inteiro menor que 1000?",
+    "md": "- Use sempre o menor primo: 2⁹ = 512 e 2¹⁰ = 1024.\n- 9 fatores.",
+    "copiar": "2⁹ = 512 < 1000 < 2¹⁰\n9"
+   },
+   {
+    "n": 14,
+    "tema": "Contagem de restos",
+    "topicos": [
+     "ita-1.2"
+    ],
+    "letra": "b",
+    "pede": "De 10 a 30, contando as pontas, quantos inteiros deixam resto 1 ou 2 por 3?",
+    "md": "- São 21 inteiros. Múltiplos de 3: 12, 15, …, 30: são 7.\n- 21 − 7 = 14.",
+    "copiar": "21 − 7 = 14"
+   },
+   {
+    "n": 15,
+    "tema": "Equações iguais",
+    "topicos": [
+     "ita-10.3"
+    ],
+    "letra": "e",
+    "pede": "Quantas soluções tem x − 2y = 3, x/2 = y + 1,5?",
+    "md": "- Multiplique a segunda por 2: x = 2y + 3, que é a primeira.\n- Só há uma equação de verdade: infinitas soluções.",
+    "copiar": "2ª · 2 = 1ª → infinitas"
+   },
+   {
+    "n": 16,
+    "tema": "Suficiência com conjuntos",
+    "topicos": [
+     "ita-1.5",
+     "ita-1.1"
+    ],
+    "letra": "a",
+    "pede": "Dos 40 tecidos, quantos são mistura de algodão e lã? Informações: 36 têm lã e 28 têm algodão; 12 são só lã.",
+    "md": "- Primeira: 36 + 28 − 40 = 24. Basta.\n- Segunda: não diz quantos são só algodão. Não basta.",
+    "copiar": "36 + 28 − 40 = 24\nsó lã = 12 não separa o resto"
+   }
+  ],
+  "ingles": []
+ },
+ "2015-2": {
+  "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2015-2oSem.pdf",
+  "matematica": [
+   {
+    "n": 1,
+    "tema": "Coeficientes de polinômio",
+    "topicos": [
+     "ita-9.1"
+    ],
+    "letra": "c",
+    "pede": "Um polinômio de grau 5 em x, y e z: quantos coeficientes tem o homogêneo e quantos tem o completo?",
+    "md": "- Homogêneo: soluções de a + b + c = 5: C(7, 2) = 21.\n- Completo, grau até 5: ponha uma quarta parcela para a folga, a + b + c + d = 5: C(8, 3) = 56.",
+    "copiar": "a + b + c = 5 → C(7, 2) = 21\na + b + c + folga = 5 → C(8, 3) = 56"
+   },
+   {
+    "n": 2,
+    "tema": "Potências de 2",
+    "topicos": [
+     "ita-1.2",
+     "ita-1.4"
+    ],
+    "letra": "a",
+    "pede": "Com fichas de valor 1, 2, 4, …, 1024, qual o menor número para pagar 123?",
+    "md": "- Escreva em binário: 123 = 64 + 32 + 16 + 8 + 2 + 1.\n- 6 fichas.",
+    "copiar": "123 = 1111011 em base 2\nseis algarismos 1 → 6 fichas"
+   },
+   {
+    "n": 3,
+    "tema": "Ângulo no polígono estrelado",
+    "topicos": [
+     "ita-6.2"
+    ],
+    "letra": "d",
+    "pede": "Vinte pontos igualmente espaçados numa circunferência, de A a T. Qual o ângulo entre as retas TG e CJ?",
+    "md": "- Cada arco vale 360°/20 = 18°.\n- De T a G são 7 passos; de C a J também 7. CJ é TG girada de 3 passos: 3 · 18° = 54°.\n- As retas formam 54° e o suplemento, 126°. Entre as opções está 126°.",
+    "copiar": "passo = 18°\ngiro de 3 passos = 54°\nsuplemento: 126°",
+    "figura": true
+   },
+   {
+    "n": 4,
+    "tema": "Exponencial que vira quadrática",
+    "topicos": [
+     "ita-3.1"
+    ],
+    "letra": "b",
+    "pede": "Quantas raízes reais tem 8ˣ − 4ˣ − 2ˣ = 0?",
+    "md": "- Com y = 2ˣ > 0: y³ − y² − y = 0, então y² − y − 1 = 0.\n- y = (1 ± √5)/2. Só a positiva serve: uma raiz.",
+    "copiar": "y = 2ˣ > 0: y² − y − 1 = 0\nsó y = (1 + √5)/2 → 1 raiz"
+   },
+   {
+    "n": 5,
+    "tema": "Sistema indeterminado",
+    "topicos": [
+     "ita-10.3"
+    ],
+    "letra": "a",
+    "pede": "O sistema 3x − 4y + 2z = 2, x + 2y − z = 4, x − y + z/2 = 1 é indeterminado? x = 2 faz parte da solução?",
+    "md": "- Primeira mais duas vezes a segunda: 5x = 10, então x = 2.\n- Com x = 2, as três viram 2y − z = 2. Sobra uma equação em duas incógnitas: infinitas soluções.\nAs duas afirmações são corretas.",
+    "copiar": "5x = 10 → x = 2\nsobra só 2y − z = 2 → infinitas"
+   },
+   {
+    "n": 7,
+    "tema": "Área com arcos",
+    "topicos": [
+     "ita-6.2",
+     "ita-6.1"
+    ],
+    "letra": "c",
+    "pede": "Triângulo ABC, reto em B, com 30° em A. Arcos de centros A e C se encontram em F, na hipotenusa, com AF = 2FC. Qual a área hachurada?",
+    "md": "A área é a do triângulo, menos o setor de centro A, mais o setor de centro C que sai do triângulo.\n- Seja FC = r. Então AF = 2r e AC = 3r.\n- Setor em A, 30° e raio 2r: (1/12)π · 4r² = πr²/3.\n- Setor em C, por fora, 180° − 60° = 120° e raio r: πr²/3.\n- Os dois se cancelam: a área é a do triângulo, BA · BC/2.\n**Atenção:** com BC = 1, como está impresso, o triângulo tem AB = √3 e área √3/2, que não está nas opções. A (c), √3/6, é a área quando AB = 1. É o único valor sem π, que é o que a questão quer mostrar. Não achei gabarito publicado desta prova.",
+    "copiar": "setor A: π(2r)²/12 = πr²/3\nsetor C: πr²/3 → cancelam\nsobra a área do triângulo, sem π",
+    "figura": true
+   },
+   {
+    "n": 8,
+    "tema": "Soma múltipla de 5",
+    "topicos": [
+     "ita-9.3"
+    ],
+    "letra": "b",
+    "pede": "Qual a chance de a soma de dois dados ser múltipla de 5?",
+    "md": "- Soma 5: 4 casos. Soma 10: 3 casos.\n- 7/36.",
+    "copiar": "4 + 3 = 7 → 7/36"
+   },
+   {
+    "n": 9,
+    "tema": "Trinômio quadrado perfeito",
+    "topicos": [
+     "ita-2.2",
+     "ita-2.1"
+    ],
+    "letra": "b",
+    "pede": "Com a < 0, o que se pode dizer de x² + 26ax + 169a² = 0?",
+    "md": "- É (x + 13a)² = 0, com raiz dupla x = −13a.\n- Como a < 0, −13a > 0: as duas raízes, iguais, são positivas.",
+    "copiar": "(x + 13a)² = 0 → x = −13a > 0"
+   },
+   {
+    "n": 10,
+    "tema": "Velocidade média por intervalos",
+    "topicos": [
+     "ita-1.3",
+     "ita-8.1"
+    ],
+    "letra": "d",
+    "pede": "A velocidade começa em 20 mi/h e sobe 5 a cada 10 minutos. Quanto o carro anda no terceiro intervalo?",
+    "md": "- Terceiro intervalo: 30 mi/h.\n- Em 1/6 de hora: 5 milhas.",
+    "copiar": "20 + 2 · 5 = 30\n30/6 = 5 milhas"
+   },
+   {
+    "n": 11,
+    "tema": "Média com relação dada",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "b",
+    "pede": "Se a + b = 8c, qual a média de a, b e c?",
+    "md": "- (8c + c)/3 = 3c.",
+    "copiar": "9c/3 = 3c"
+   },
+   {
+    "n": 12,
+    "tema": "Interseção de círculos",
+    "topicos": [
+     "ita-6.2",
+     "ita-1.1"
+    ],
+    "letra": "c",
+    "pede": "Dois círculos de raio 8 cobrem juntos 112π. Qual a área comum?",
+    "md": "- Soma das áreas: 2 · 64π = 128π.\n- Comum: 128π − 112π = 16π.",
+    "copiar": "128π − 112π = 16π",
+    "figura": true
+   },
+   {
+    "n": 13,
+    "tema": "Porcentagem de ações",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "c",
+    "pede": "A tem 40%, B tem 3000 ações e C tem o resto, 25% a mais que A. Quantas ações tem A?",
+    "md": "- C = 1,25 · 40% = 50%. B = 10% = 3000.\n- Total 30.000; A tem 12.000.",
+    "copiar": "C = 50% → B = 10% = 3000\nA = 4 · 3000 = 12.000"
+   },
+   {
+    "n": 14,
+    "tema": "Estimativa de área",
+    "topicos": [
+     "ita-2.1"
+    ],
+    "letra": "c",
+    "pede": "Um retângulo de 201,1 por 29,84 tem 15 vezes a área de um quadrado. Qual o lado aproximado do quadrado?",
+    "md": "- 200 · 30 = 6000. Dividido por 15: 400.\n- √400 = 20.",
+    "copiar": "200 · 30/15 = 400\n√400 = 20"
+   },
+   {
+    "n": 15,
+    "tema": "Suficiência e número de divisores",
+    "topicos": [
+     "ita-1.5",
+     "ita-1.2"
+    ],
+    "letra": "c",
+    "pede": "n é primo? Informações: 2n tem exatamente quatro divisores; n é par.",
+    "md": "- Primeira: 4 divisores significa produto de dois primos diferentes ou cubo de primo. 2n = 2p com p ímpar dá n primo. Mas 2n = 8 = 2³ dá n = 4, que não é. Não basta.\n- Segunda: 2 é primo e 4 não é. Não basta.\n- Juntas: se n fosse primo ímpar, não seria par. Só sobra n = 4: não é primo. Bastam.\n**Armadilha:** esquecer o cubo de primo e marcar (a).",
+    "copiar": "4 divisores: p·q ou p³\n2n = 2p (n primo) ou 2n = 8 (n = 4)\ncom n par: n = 4 → \"não\", e basta"
+   }
+  ],
+  "ingles": []
+ },
+ "2016-1": {
+  "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2016-1oSem.pdf",
+  "matematica": [
+   {
+    "n": 1,
+    "tema": "Superfície com módulos",
+    "topicos": [
+     "ita-7.3",
+     "ita-6.4"
+    ],
+    "letra": "d",
+    "pede": "O que é |x| + |y| + |z| = 1 no espaço?",
+    "md": "- Em cada um dos 8 octantes, é um pedaço de plano: 8 faces.\n- Os vértices estão nos eixos: (±1, 0, 0), (0, ±1, 0) e (0, 0, ±1). São 6.\n- 8 faces triangulares e 6 vértices: um octaedro.\n**No plano:** |x| + |y| = 1 é um quadrado apoiado na ponta.",
+    "copiar": "8 octantes → 8 faces; 6 vértices nos eixos\noctaedro"
+   },
+   {
+    "n": 2,
+    "tema": "Problema das três portas",
+    "topicos": [
+     "ita-9.3"
+    ],
+    "letra": "d",
+    "pede": "Escolhida uma de três portas, o organizador abre outra, vazia, e oferece a troca. Trocar muda a chance em quanto?",
+    "md": "- Sem trocar: acerta se a primeira escolha estava certa: 1/3.\n- Trocando: acerta sempre que a primeira estava errada: 2/3.\n- De 1/3 para 2/3: dobrou, aumento de 100%.\n**Por quê:** o organizador sabe onde está o prêmio, e a porta que ele abre não é ao acaso.",
+    "copiar": "ficar: 1/3; trocar: 2/3\ndobrou → +100%"
+   },
+   {
+    "n": 3,
+    "tema": "Relações de Girard com letras",
+    "topicos": [
+     "ita-2.2",
+     "ita-11.2"
+    ],
+    "letra": "b",
+    "pede": "Em −ab x² + (a − b)x − 1 = 0, com ab ≠ 0, quais afirmações valem: soma 1/a − 1/b; Bhaskara sempre se aplica; raízes sempre reais; produto −1/(ab)?",
+    "md": "- Soma: (a − b)/(ab) = 1/b − 1/a. O sinal está trocado. Falsa.\n- Bhaskara: vale para qualquer equação do segundo grau. Verdadeira.\n- Delta: (a − b)² − 4ab. Com a = b = 1 dá −4. Falsa.\n- Produto: (−1)/(−ab) = 1/(ab). Falsa.\nSó uma é verdadeira.",
+    "copiar": "soma = 1/b − 1/a; produto = 1/(ab)\na = b = 1 → Δ = −4\nsó a II"
+   },
+   {
+    "n": 4,
+    "tema": "Altura pelo perímetro",
+    "topicos": [
+     "ita-6.1"
+    ],
+    "letra": "d",
+    "pede": "Qual a altura de um triângulo equilátero de perímetro P?",
+    "md": "- Lado P/3. Altura: (P/3)(√3/2) = √3 P/6.",
+    "copiar": "(P/3)(√3/2) = √3 P/6"
+   },
+   {
+    "n": 5,
+    "tema": "Valores possíveis da soma",
+    "topicos": [
+     "ita-9.1",
+     "ita-8.1"
+    ],
+    "letra": "a",
+    "pede": "Quantos valores diferentes tem a soma de três números distintos de 1 a 15?",
+    "md": "- Menor: 1 + 2 + 3 = 6. Maior: 13 + 14 + 15 = 42.\n- Dá para subir de um em um, trocando um número pelo seguinte. Todos aparecem.\n- 42 − 6 + 1 = 37.",
+    "copiar": "de 6 a 42, sem falhas\n37"
+   },
+   {
+    "n": 6,
+    "tema": "Combinação inversa",
+    "topicos": [
+     "ita-9.1"
+    ],
+    "letra": "b",
+    "pede": "De n objetos se escolhem 4 de 15 modos. Qual é n?",
+    "md": "- C(n, 4) = 15. C(5, 4) = 5 e C(6, 4) = 15.",
+    "copiar": "C(6, 4) = 15 → n = 6"
+   },
+   {
+    "n": 7,
+    "tema": "Bissetrizes e divisão harmônica",
+    "topicos": [
+     "ita-6.1"
+    ],
+    "letra": "e",
+    "pede": "AE passa pelo centro do círculo inscrito e AE′ pelo do exinscrito, com E e E′ na reta BC. Confira quatro afirmações.",
+    "md": "- AE é a bissetriz interna: BAE = EAC. Verdadeira.\n- AE′ é a bissetriz externa: BE′/BA = CE′/CA. Verdadeira.\n- As duas razões são iguais a AB/AC, uma por dentro e outra por fora: E e E′ são conjugados harmônicos de B e C. Verdadeira.\n- As bissetrizes interna e externa são perpendiculares: 90°. Verdadeira.",
+    "copiar": "AE: bissetriz interna; AE′: externa\nBE/EC = BE′/E′C = AB/AC\nperpendiculares → todas verdadeiras",
+    "figura": true
+   },
+   {
+    "n": 8,
+    "tema": "Custo em função de letras",
+    "topicos": [
+     "ita-4.1"
+    ],
+    "letra": "d",
+    "pede": "A entrega custa r reais mais c centavos por prato. Na semana, a média foi de x pedidos de um prato por dia. Qual o custo?",
+    "md": "- Em 7 dias: 7x entregas, cada uma com um prato.\n- Cada entrega custa r + c/100 reais.\n- Total: 7x(r + c/100) = 7rx + 7cx/100.",
+    "copiar": "7x entregas de 1 prato\n7x(r + c/100) = 7rx + 7cx/100"
+   },
+   {
+    "n": 9,
+    "tema": "Teorema de Menelau",
+    "topicos": [
+     "ita-6.1",
+     "ita-7.3"
+    ],
+    "letra": "b",
+    "pede": "Uma reta corta os lados CA em E e BC em D e o prolongamento de AB em F. Como se escreve o teorema de Menelau com vetores?",
+    "md": "- Dê a volta no triângulo: A → F → B, B → D → C, C → E → A.\n- Cada fração é \"do vértice ao ponto\" sobre \"do ponto ao vértice seguinte\": (AF/FB)(BD/DC)(CE/EA) = −1.\n- O sinal é negativo porque um dos pontos, F, fica fora do lado.\n**Memória:** no teorema de Ceva, com cevianas que se encontram, o produto é +1.",
+    "copiar": "(AF/FB)(BD/DC)(CE/EA) = −1\nvolta no triângulo: A→B→C→A",
+    "figura": true
+   },
+   {
+    "n": 10,
+    "tema": "Média de uma PG",
+    "topicos": [
+     "ita-8.2"
+    ],
+    "letra": "d",
+    "pede": "Qual a média dos cinco primeiros termos da PG com a₀ = 1 e q = 3?",
+    "md": "- 1 + 3 + 9 + 27 + 81 = 121.\n- 121/5 = 24,2.",
+    "copiar": "(3⁵ − 1)/2 = 121\n121/5 = 24,2"
+   },
+   {
+    "n": 11,
+    "tema": "Sistema em cadeia",
+    "topicos": [
+     "ita-10.3",
+     "ita-8.2"
+    ],
+    "letra": "c",
+    "pede": "x₁ = 1 e 2xₖ − xₖ₊₁ = 0 até x₁₀. Quanto vale x₁₀?",
+    "md": "- Cada um é o dobro do anterior: xₖ = 2^(k − 1).\n- x₁₀ = 2⁹ = 512.",
+    "copiar": "xₖ₊₁ = 2xₖ\nx₁₀ = 2⁹ = 512"
+   },
+   {
+    "n": 12,
+    "tema": "Coeficiente do multinômio",
+    "topicos": [
+     "ita-9.2",
+     "ita-9.1"
+    ],
+    "letra": "c",
+    "pede": "Qual o coeficiente de xyz em (x + y + z)³?",
+    "md": "- Um x, um y e um z, cada um de um fator: 3! = 6 modos.",
+    "copiar": "3!/(1! 1! 1!) = 6"
+   },
+   {
+    "n": 13,
+    "tema": "Trabalho em conjunto",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "c",
+    "pede": "Alice faz a tarefa em 6 h, Bob em 3 h e Clark em 2 h. Juntos, em quanto tempo?",
+    "md": "- 1/6 + 1/3 + 1/2 = 1. Uma hora: 60 min.",
+    "copiar": "1/6 + 2/6 + 3/6 = 1 → 60 min"
+   },
+   {
+    "n": 14,
+    "tema": "Paridade de expressões",
+    "topicos": [
+     "ita-1.2"
+    ],
+    "letra": "e",
+    "pede": "n é inteiro positivo. Qual expressão é sempre ímpar?",
+    "md": "- (n + 4)(n + 3) é produto de números seguidos: par. Menos 1: ímpar.\n- As outras mudam: com n = 1, (a) dá 4 e (d) dá 6; com n = 2, (b) dá 24; (c) é sempre par.",
+    "copiar": "(n + 3)(n + 4) par → menos 1 é ímpar"
+   },
+   {
+    "n": 15,
+    "tema": "Suficiência com inteiros",
+    "topicos": [
+     "ita-1.5"
+    ],
+    "letra": "e",
+    "pede": "a e b são inteiros positivos? Informações: a + b é inteiro positivo; ab é inteiro positivo.",
+    "md": "- Podem ser: a = b = 1.\n- Podem não ser: a + b = 3 e ab = 1 dão (3 ± √5)/2.\nNem juntas bastam.",
+    "copiar": "a = b = 1: sim\nsoma 3, produto 1: (3 ± √5)/2: não\nnem juntas"
+   },
+   {
+    "n": 16,
+    "tema": "Ângulos do paralelogramo",
+    "topicos": [
+     "ita-6.1"
+    ],
+    "letra": "d",
+    "pede": "Num paralelogramo, ângulos vizinhos a e b têm 3a = b. Quanto vale b − a?",
+    "md": "- a + b = 180°: 4a = 180°, a = 45°, b = 135°.\n- b − a = 90°.",
+    "copiar": "4a = 180° → 45° e 135°\n90°",
+    "figura": true
+   }
+  ],
+  "ingles": []
+ },
+ "2016-2": {
+  "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2016-2oSem.pdf",
+  "matematica": [
+   {
+    "n": 1,
+    "tema": "Cores nas faces do cubo",
+    "topicos": [
+     "ita-9.4"
+    ],
+    "letra": "b",
+    "pede": "De quantos modos se pintam as 6 faces de um cubo com 6 cores diferentes, sem distinguir cubos que coincidem por rotação?",
+    "md": "- Com o cubo fixo: 6! = 720.\n- O cubo tem 6 · 4 = 24 rotações, e cada pintura aparece 24 vezes.\n- 720/24 = 30.",
+    "copiar": "6!/24 = 30"
+   },
+   {
+    "n": 2,
+    "tema": "Número de Armstrong",
+    "topicos": [
+     "ita-1.2"
+    ],
+    "letra": "d",
+    "pede": "Um número de n dígitos é igual à soma das n-ésimas potências deles. Qual o dígito k em 94k4?",
+    "md": "- 9⁴ + 4⁴ + 4⁴ = 6561 + 256 + 256 = 7073.\n- 7073 + k⁴ = 9404 + 10k, então k⁴ − 10k = 2331.\n- 7⁴ = 2401 e 2401 − 70 = 2331. k = 7.\n**Atalho:** só k⁴ perto de 2331 serve: 6⁴ = 1296 e 8⁴ = 4096 estão longe.",
+    "copiar": "k⁴ − 10k = 2331\n7⁴ − 70 = 2331 → k = 7"
+   },
+   {
+    "n": 3,
+    "tema": "Tangentes comuns a duas circunferências",
+    "topicos": [
+     "ita-7.2",
+     "ita-6.2"
+    ],
+    "letra": "d",
+    "pede": "Quantos pontos diferentes do eixo y são cortados pelas tangentes comuns às circunferências de centros (2, 3) e (4, 6) e raios 1 e 2?",
+    "md": "- Distância entre os centros: √13 ≈ 3,6, maior que 1 + 2. São externas: 4 tangentes comuns.\n- As duas externas se cruzam no ponto que divide os centros por fora na razão 1 : 2. É (0, 0), porque (4, 6) = 2 · (2, 3). Esse ponto está no eixo y: as duas dão um intercepto só.\n- As duas internas se cruzam em (8/3, 4), fora do eixo, e o cortam em pontos diferentes.\n- 1 + 2 = 3 pontos.\n**Armadilha:** responder 4 sem ver que duas passam pela origem.",
+    "copiar": "d = √13 > 3 → 4 tangentes\nexternas passam por (0, 0): 1 ponto\ninternas: 2 pontos → 3"
+   },
+   {
+    "n": 4,
+    "tema": "Suficiência com porcentagens",
+    "topicos": [
+     "ita-1.5",
+     "ita-1.1"
+    ],
+    "letra": "e",
+    "pede": "De 100 crianças, 60% têm cabelo castanho e 40 são garotos. Dá para saber quantos garotos têm cabelo castanho?",
+    "md": "- Podem ser todos os 40 ou nenhum (as 60 de cabelo castanho seriam as garotas).\n- Nem juntas bastam: falta a interseção.",
+    "copiar": "de 0 a 40: não determina"
+   },
+   {
+    "n": 5,
+    "tema": "Bissetriz e circunferência",
+    "topicos": [
+     "ita-6.2",
+     "ita-6.1"
+    ],
+    "letra": "e",
+    "pede": "D é o ponto médio do arco BC, e AD corta BC em E. Confira as afirmações.",
+    "md": "- Arcos iguais, ângulos inscritos iguais: BAE = EAC. Certa.\n- AE é bissetriz: AC/CE = AB/BE. Certa.\n- Potência do ponto E: AE · ED = BE · EC, então AE/BE = EC/ED. Certa.\n- A bissetriz passa pelo centro do círculo inscrito. Certa.\nTodas corretas.",
+    "copiar": "arcos iguais → AE bissetriz\nAE · ED = BE · EC\ntodas corretas",
+    "figura": true
+   },
+   {
+    "n": 6,
+    "tema": "Encontros dos ponteiros",
+    "topicos": [
+     "ita-1.4",
+     "ita-1.2"
+    ],
+    "letra": "b",
+    "pede": "Os ponteiros partem juntos ao meio-dia. Entre 12:00:01 e 11:59:59, quantas vezes o dos segundos passa pelo dos minutos?",
+    "md": "- Por hora, o dos segundos dá 60 voltas e o dos minutos, 1: alcança 59 vezes.\n- Em 12 horas: 59 · 12 = 708, contando só uma das pontas.\n- O encontro exato das 12:00:00 fica fora do intervalo: 707.",
+    "copiar": "60 − 1 = 59 por hora\n59 · 12 = 708; tira a ponta → 707"
+   },
+   {
+    "n": 7,
+    "tema": "Duas pedras de dominó na caixa",
+    "topicos": [
+     "ita-9.1"
+    ],
+    "letra": "e",
+    "pede": "De quantos modos duas pedras de dominó cabem, com os números para cima, numa caixa quadrada em que podem ficar paralelas ou perpendiculares às dobradiças?",
+    "md": "- Direção das duas: 2.\n- Qual fica de cada lado: 2.\n- Cada pedra pode ser girada meia volta: 2 · 2.\n- 2 · 2 · 4 = 16.",
+    "copiar": "direção 2 · ordem 2 · giros 2 · 2 = 16",
+    "figura": true
+   },
+   {
+    "n": 8,
+    "tema": "Diâmetros conjugados da elipse",
+    "topicos": [
+     "ita-7.3"
+    ],
+    "letra": "d",
+    "pede": "Elipse de centro J, com as cordas paralelas AB, CD e EG, HK passando pelos pontos médios de AB e CD, e KL perpendicular a CD. Qual afirmação é errada?",
+    "md": "- Pontos médios de cordas paralelas ficam numa mesma reta, que passa pelo centro: certas a (a) e a (e).\n- Na ponta K dessa reta, a tangente é paralela às cordas: certa a (c).\n- KL é então a normal à elipse em K, e a normal divide ao meio o ângulo entre as retas dos focos: FKL = LKF′.\n- (d) HB · EK = HA · KG exigiria que as cordas AB e EG estivessem à mesma distância do centro. Em geral é falsa.\n**Atenção:** a (b) está impressa como FKL = KLF′, com a ordem das letras trocada. Ao pé da letra também seria falsa, mas a propriedade que ela quer citar é verdadeira. Não achei gabarito publicado desta prova.",
+    "copiar": "pontos médios de cordas paralelas: reta pelo centro\ntangente em K ∥ CD; normal bissecta FKF′\n(d) não vale em geral",
+    "figura": true
+   },
+   {
+    "n": 9,
+    "tema": "Tarifa por trecho",
+    "topicos": [
+     "ita-4.1"
+    ],
+    "letra": "b",
+    "pede": "O primeiro quarto de milha custa x e cada quarto seguinte, x/3. Quanto custa uma viagem de y milhas?",
+    "md": "- São 4y quartos: 1 inicial e 4y − 1 seguintes.\n- x + (4y − 1)x/3 = (3x + 4xy − x)/3 = (2x + 4xy)/3.\nConferindo com y = 1: x + 3 · x/3 = 2x, e (2x + 4x)/3 = 2x.",
+    "copiar": "x + (4y − 1)x/3\n(2x + 4xy)/3"
+   },
+   {
+    "n": 10,
+    "tema": "Restos e paridade",
+    "topicos": [
+     "ita-1.4"
+    ],
+    "letra": "b",
+    "pede": "x é par e deixa resto 5 por 7. Que número, somado a x, dá um múltiplo de 14?",
+    "md": "- x = 7q + 5 é par, então 7q é ímpar e q também. x = 7(2k + 1) + 5 = 14k + 12.\n- Faltam 2 para o próximo múltiplo de 14.",
+    "copiar": "x = 14k + 12\n+ 2"
+   },
+   {
+    "n": 11,
+    "tema": "Sistema simétrico",
+    "topicos": [
+     "ita-11.2",
+     "ita-2.4"
+    ],
+    "letra": "b",
+    "pede": "Quantas soluções tem x + y + z = 6, xy + xz + yz = 12, xyz = 8?",
+    "md": "- Pelas relações de Girard, x, y e z são as raízes de t³ − 6t² + 12t − 8 = 0.\n- Isso é (t − 2)³ = 0: todas iguais a 2. Uma solução.",
+    "copiar": "t³ − 6t² + 12t − 8 = (t − 2)³\nx = y = z = 2"
+   },
+   {
+    "n": 12,
+    "tema": "Base do trapézio",
+    "topicos": [
+     "ita-6.1"
+    ],
+    "letra": "d",
+    "pede": "Trapézio isósceles de base menor 18, lados 20 e altura 16. Qual a base maior?",
+    "md": "- De cada lado sobra √(20² − 16²) = 12.\n- 18 + 24 = 42.",
+    "copiar": "√(400 − 256) = 12\n18 + 2 · 12 = 42",
+    "figura": true
+   },
+   {
+    "n": 13,
+    "tema": "Três cartas premiadas",
+    "topicos": [
+     "ita-9.3"
+    ],
+    "letra": "a",
+    "pede": "De 6 cartas, 3 premiadas, tiram-se 3. Qual a chance de serem as premiadas?",
+    "md": "- 1/C(6, 3) = 1/20.",
+    "copiar": "(3/6)(2/5)(1/4) = 1/20"
+   },
+   {
+    "n": 14,
+    "tema": "Pelo menos uma coroa",
+    "topicos": [
+     "ita-9.3"
+    ],
+    "letra": "e",
+    "pede": "Em quatro lançamentos de moeda, qual a chance de pelo menos uma coroa?",
+    "md": "- O contrário é só caras: (1/2)⁴ = 1/16.\n- 1 − 1/16 = 15/16.",
+    "copiar": "1 − (1/2)⁴ = 15/16"
+   },
+   {
+    "n": 15,
+    "tema": "Suficiência com triângulos isósceles",
+    "topicos": [
+     "ita-1.5",
+     "ita-6.1"
+    ],
+    "letra": "c",
+    "pede": "No triângulo PRT, S está em RT, Q em PR e U em PT, com QSU = 60°. Para achar o ângulo x em P: basta QR = RS, basta ST = TU, ou precisa das duas?",
+    "md": "- QR = RS: ângulo QSR = (180° − R)/2. ST = TU: ângulo UST = (180° − T)/2.\n- Em S: QSR + 60° + UST = 180°, então 360° − (R + T) = 240° e R + T = 120°.\n- x = 180° − 120° = 60°. Sem uma das informações, a conta não fecha.",
+    "copiar": "(180 − R)/2 + 60 + (180 − T)/2 = 180\nR + T = 120° → x = 60°\nprecisa das duas",
+    "figura": true
+   },
+   {
+    "n": 16,
+    "tema": "Divisão por fatoração",
+    "topicos": [
+     "ita-2.1",
+     "ita-11.1"
+    ],
+    "letra": "b",
+    "pede": "Simplifique (6x² − 11x − 7)/(2x + 1).",
+    "md": "- (2x + 1)(3x − 7) = 6x² − 14x + 3x − 7 = 6x² − 11x − 7.\n- Resultado: 3x − 7.",
+    "copiar": "6x² − 11x − 7 = (2x + 1)(3x − 7)\n3x − 7"
+   }
+  ],
+  "ingles": []
+ },
+ "2017-1": {
+  "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2017-1oSem.pdf",
+  "matematica": [
+   {
+    "n": 1,
+    "tema": "Balança em equilíbrio",
+    "topicos": [
+     "ita-9.1",
+     "ita-8.1"
+    ],
+    "letra": "c",
+    "pede": "Pesos de 1 a 7 kg vão todos para uma balança de dois pratos. De quantos modos ela equilibra?",
+    "md": "- Total 28: cada prato fica com 14.\n- Veja com quem fica o 7. Faltam 7 nesse prato, com pesos de 1 a 6: 1 + 6, 2 + 5, 3 + 4 e 1 + 2 + 4. São 4 divisões.\n- O prato do 7 pode ser o da esquerda ou o da direita: 4 · 2 = 8.",
+    "copiar": "14 em cada prato\ncom o 7: 1+6, 2+5, 3+4, 1+2+4 → 4\n2 pratos → 8"
+   },
+   {
+    "n": 2,
+    "tema": "Princípio de Cavalieri",
+    "topicos": [
+     "ita-6.3"
+    ],
+    "letra": "a",
+    "pede": "A anticlepsidra é o cilindro menos um cone de mesma base e altura. Comparada à semiesfera de mesma base e altura, as seções à mesma altura têm a mesma área? As porções abaixo do corte têm o mesmo volume?",
+    "md": "- Semiesfera de raio r, à altura h: raio² = r² − h². Área π(r² − h²).\n- Cilindro menos cone, com o vértice embaixo: na altura h o cone tem raio h. Área πr² − πh².\n- São iguais em toda altura. Pelo princípio de Cavalieri, os volumes abaixo do corte também são.\n**É assim que se prova** o volume da esfera: πr³ − πr³/3 = 2πr³/3 para a metade.",
+    "copiar": "semiesfera: π(r² − h²)\ncilindro − cone: πr² − πh²\nseções iguais → volumes iguais",
+    "figura": true
+   },
+   {
+    "n": 3,
+    "tema": "Interceptos de uma cônica",
+    "topicos": [
+     "ita-7.3",
+     "ita-2.2"
+    ],
+    "letra": "b",
+    "pede": "Em ax² + bxy + cy² + dx + ey + f = 0, que discriminante diz quantas vezes a curva corta o eixo x?",
+    "md": "- No eixo x, y = 0: sobra ax² + dx + f = 0.\n- Delta: d² − 4af.\n**Armadilha:** b² − 4ac diz o tipo da cônica, e não os interceptos.",
+    "copiar": "y = 0 → ax² + dx + f = 0\nΔ = d² − 4af",
+    "figura": true
+   },
+   {
+    "n": 4,
+    "tema": "Bolas de cores diferentes",
+    "topicos": [
+     "ita-9.3"
+    ],
+    "letra": "e",
+    "pede": "Uma urna tem 2 bolas de cada uma de 3 cores. Três são sorteadas. Qual a chance de saírem três cores?",
+    "md": "- Total: C(6, 3) = 20. Favoráveis: 2 · 2 · 2 = 8.\n- 8/20 = 2/5.",
+    "copiar": "2³/C(6, 3) = 8/20 = 2/5"
+   },
+   {
+    "n": 5,
+    "tema": "Vento a favor e contra",
+    "topicos": [
+     "ita-1.3",
+     "ita-2.2"
+    ],
+    "letra": "e",
+    "pede": "Sem vento o avião leva 18 h; com vento a favor, 12 h. E contra o vento?",
+    "md": "- Em distância D: v = D/18 e v + w = D/12, então w = D/36.\n- v − w = D/18 − D/36 = D/36: 36 horas.",
+    "copiar": "w = D/12 − D/18 = D/36\nv − w = D/36 → 36 h"
+   },
+   {
+    "n": 6,
+    "tema": "Aproximação do cosseno",
+    "topicos": [
+     "ita-5.2",
+     "ita-14.2"
+    ],
+    "letra": "c",
+    "pede": "Usando cos θ ≈ 1 − θ²/2, o que se diz da equação cos θ = θ?",
+    "md": "- 1 − θ²/2 = θ, então θ² + 2θ − 2 = 0 e θ = −1 ± √3.\n- √3 − 1 ≈ 0,732 rad, cerca de 42°. O valor exato é 0,739: ótima aproximação.\n- A outra, −2,73, está longe da faixa em que a fórmula vale, e lá não há solução de verdade.",
+    "copiar": "θ² + 2θ − 2 = 0\nθ = √3 − 1 ≈ 0,73 rad"
+   },
+   {
+    "n": 7,
+    "tema": "Quatro quadrados coloridos",
+    "topicos": [
+     "ita-9.4"
+    ],
+    "letra": "a",
+    "pede": "Quatro quadrados de cores diferentes formam um quadrado 2 × 2. Quantos modos, se rotações e reflexões contam como iguais?",
+    "md": "- 4! = 24 posições. O quadrado tem 4 rotações e 4 reflexões: 8.\n- 24/8 = 3.\n**Outro jeito:** só importa qual cor fica na diagonal da primeira: 3 escolhas.",
+    "copiar": "4!/8 = 3"
+   },
+   {
+    "n": 8,
+    "tema": "Círculos tangentes nos vértices",
+    "topicos": [
+     "ita-6.2",
+     "ita-6.1"
+    ],
+    "letra": "b",
+    "pede": "Três círculos com centros nos vértices de um triângulo são tangentes entre si em D, E e F. De um ponto O saem segmentos tangentes a eles nesses pontos. Qual afirmação é errada?",
+    "md": "- As tangentes tiradas de O são iguais: OD = OE = OF. Certa a (a).\n- Esses segmentos são perpendiculares aos lados do triângulo nos pontos D, E e F. O fica à mesma distância dos três lados: é o centro do círculo inscrito. Certa a (c) e errada a (b).\n- O está à mesma distância de D, E e F: encontro das mediatrizes de DEF. Certa a (d). E CO é bissetriz: certa a (e).",
+    "copiar": "OD = OE = OF, perpendiculares aos lados\nO é o incentro de ABC (e circuncentro de DEF)",
+    "figura": true
+   },
+   {
+    "n": 9,
+    "tema": "Sistema com logaritmos",
+    "topicos": [
+     "ita-3.2",
+     "ita-2.4"
+    ],
+    "letra": "b",
+    "pede": "Quantas soluções tem ln(xy) = −6, ln(y^(ln x)) = 9?",
+    "md": "- Com p = ln x e q = ln y: p + q = −6 e pq = 9.\n- t² + 6t + 9 = (t + 3)² = 0: p = q = −3.\n- x = y = e⁻³. Uma solução.",
+    "copiar": "p + q = −6, pq = 9\n(t + 3)² = 0 → x = y = e⁻³"
+   },
+   {
+    "n": 10,
+    "tema": "Sistema com parâmetro",
+    "topicos": [
+     "ita-10.3"
+    ],
+    "letra": "d",
+    "pede": "Em a²x + y = a, x − y = 1, há algum a real sem solução? Há algum com infinitas?",
+    "md": "- Some: (a² + 1)x = a + 1.\n- a² + 1 nunca é zero nos reais: sempre há uma solução só. As duas afirmações são falsas.",
+    "copiar": "(a² + 1)x = a + 1\na² + 1 ≥ 1 → sempre solução única"
+   },
+   {
+    "n": 11,
+    "tema": "Ângulo formado por cordas",
+    "topicos": [
+     "ita-6.2"
+    ],
+    "letra": "b",
+    "pede": "No círculo de raio 1,5, os arcos AB e CD medem 4 e 1. As cordas AC e BD se cruzam no centro do círculo maior, de raio 2,5. Quanto mede o arco EF?",
+    "md": "- O ângulo entre duas cordas é a média dos arcos, em radianos: (4/1,5 + 1/1,5)/2 = 5/3.\n- No círculo maior, esse ângulo é central: EF = 2,5 · 5/3 = 25/6.",
+    "copiar": "ângulo = (4 + 1)/(2 · 1,5) = 5/3 rad\nEF = 2,5 · 5/3 = 25/6",
+    "figura": true
+   },
+   {
+    "n": 12,
+    "tema": "Fórmula de Euler",
+    "topicos": [
+     "ita-6.4"
+    ],
+    "letra": "d",
+    "pede": "Um poliedro convexo tem 30 faces e 60 arestas. Quantos vértices?",
+    "md": "- V = A − F + 2 = 60 − 30 + 2 = 32.",
+    "copiar": "V = 60 − 30 + 2 = 32",
+    "figura": true
+   },
+   {
+    "n": 13,
+    "tema": "Divisibilidade por 3",
+    "topicos": [
+     "ita-1.2"
+    ],
+    "letra": "a",
+    "pede": "Com n inteiro, qual expressão pode não ser divisível por 3?",
+    "md": "- n³ − n = (n − 1)n(n + 1): três seguidos. Sempre.\n- n³ − 4n = (n³ − n) − 3n. Sempre. n³ + 3n² + 2n = n(n + 1)(n + 2). Sempre. n⁴ − n² = n(n³ − n). Sempre.\n- n³ + n com n = 1 dá 2: não é.",
+    "copiar": "n³ − n = produto de 3 seguidos\nn³ + n: n = 1 → 2"
+   },
+   {
+    "n": 14,
+    "tema": "Sequência recursiva",
+    "topicos": [
+     "ita-8.1",
+     "ita-8.2"
+    ],
+    "letra": "e",
+    "pede": "aₙ₊₁ = 2aₙ + 1 com a₀ = 1. Qual afirmação é errada?",
+    "md": "- Os termos são 1, 3, 7, 15, 31, …: aₙ = 2ⁿ⁺¹ − 1.\n- Todos ímpares: certa a (a). a₁ = 3, a₃ = 15, …: múltiplos de 3 com n ímpar: certa a (b). 7, 63, 511, …: infinitos múltiplos de 7: certa a (c).\n- (e) aₙ₋₁ − aₙ = −2ⁿ: −2, −4, −8. É uma progressão geométrica, e não aritmética. Errada.\n**Atenção:** a (d), aₙ < 2ⁿ, também falha como está impressa, porque a₁ = 3 > 2. O certo seria aₙ < 2ⁿ⁺¹. Não achei gabarito publicado; marquei a (e), que é errada em qualquer leitura.",
+    "copiar": "aₙ = 2ⁿ⁺¹ − 1: 1, 3, 7, 15, 31\ndiferenças −2, −4, −8: PG, não PA"
+   },
+   {
+    "n": 15,
+    "tema": "Desconto por volume",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "b",
+    "pede": "Há 20% de desconto no que passa de 20 galões. João compra 50 e Paulo, 40. O desconto por galão de Paulo é que porcentagem do de João?",
+    "md": "- João: 30 de 50 com desconto: 20% · 0,6 = 12% por galão.\n- Paulo: 20 de 40: 20% · 0,5 = 10%.\n- 10/12 ≈ 83,3%.",
+    "copiar": "João: 0,2 · 30/50 = 12%\nPaulo: 0,2 · 20/40 = 10%\n10/12 = 83,3%"
+   },
+   {
+    "n": 16,
+    "tema": "Propriedades das combinações",
+    "topicos": [
+     "ita-9.2"
+    ],
+    "letra": "e",
+    "pede": "C(n, j) = C(n, n − j) sempre? C(n, j) é divisível por C(n, j − 1)?",
+    "md": "- A primeira é sempre verdadeira.\n- A segunda às vezes vale: C(4, 1) = 4 é divisível por C(4, 0) = 1. Às vezes não: C(4, 2) = 6 não é divisível por C(4, 1) = 4.\n- Ela não é \"sempre verdadeira\" nem \"sempre falsa\": nenhuma das opções.",
+    "copiar": "I: sempre verdadeira\nII: 4/1 sim, 6/4 não → nem sempre, nem nunca"
+   }
+  ],
+  "ingles": []
+ },
+ "2017-2": {
+  "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2017-2oSem.pdf",
+  "oficial": true,
+  "matematica": [
+   {
+    "n": 1,
+    "tema": "Combinação com repetição",
+    "topicos": [
+     "ita-9.1"
+    ],
+    "letra": "c",
+    "pede": "Dois dados são lançados sem que a ordem importe. Quantos resultados diferentes?",
+    "md": "- Números diferentes: C(6, 2) = 15. Iguais: 6. Total 21.",
+    "copiar": "15 + 6 = 21"
+   },
+   {
+    "n": 2,
+    "tema": "Triângulo no espaço",
+    "topicos": [
+     "ita-7.3",
+     "ita-7.1"
+    ],
+    "letra": "c",
+    "pede": "A(1, −4, 0), B(0, 3, 0) e C(−3, −1, 5). O triângulo é escaleno? É equilátero? O pé da altura de A é (0, 1, 5/2)? O baricentro é (−2/3, −2/3, 5/3)?",
+    "md": "- AB² = 1 + 49 = 50; AC² = 16 + 9 + 25 = 50; BC² = 9 + 16 + 25 = 50. Equilátero: a primeira é falsa e a segunda, verdadeira.\n- No equilátero, o pé da altura é o ponto médio de BC: (−3/2, 1, 5/2). A terceira é falsa.\n- Baricentro: média das coordenadas: (−2/3, −2/3, 5/3). Verdadeira.\nDuas falsas.",
+    "copiar": "lados² = 50, 50, 50: equilátero\npé da altura = médio de BC = (−3/2, 1, 5/2)\nfalsas: I e III"
+   },
+   {
+    "n": 3,
+    "tema": "Tetraedro dentro do cubo",
+    "topicos": [
+     "ita-6.4",
+     "ita-9.4"
+    ],
+    "letra": "d",
+    "pede": "Um tetraedro regular de faces coloridas tem os vértices em vértices de um cubo. Em quantas posições ele cabe?",
+    "md": "- Há 2 jogos de vértices alternados do cubo.\n- Em cada um, o tetraedro pode ser girado de 12 modos.\n- 2 · 12 = 24.",
+    "copiar": "2 posições · 12 rotações = 24"
+   },
+   {
+    "n": 4,
+    "tema": "Trabalho em pares",
+    "topicos": [
+     "ita-1.3",
+     "ita-2.2"
+    ],
+    "letra": "d",
+    "pede": "Alice e Bob levam 24 h; Alice e Carlos, 24 h; Bob e Carlos, 20 h. E os três juntos?",
+    "md": "- Some os três pares: 2(a + b + c) = 1/24 + 1/24 + 1/20 = 16/120 = 2/15.\n- a + b + c = 1/15: 15 horas.",
+    "copiar": "2(a + b + c) = 1/24 + 1/24 + 1/20 = 2/15\n15 h"
+   },
+   {
+    "n": 5,
+    "tema": "Ângulos entre paralelas",
+    "topicos": [
+     "ita-6.1"
+    ],
+    "letra": "a",
+    "pede": "Uma linha quebrada liga duas retas paralelas, com ângulos de 120°, 145° e 240° à direita e x no alto. Quanto vale x?",
+    "md": "Siga a direção de cada pedaço, medida a partir da horizontal para a direita.\n- Primeiro pedaço: 120°.\n- No canto de 145°: o novo pedaço sobe na direção 120° − 180° + 145° = 85°.\n- No canto de 240°: 85° − 180° + 240° = 145°.\n- No alto, o ângulo entre a paralela (para a direita) e o pedaço que desce é 180° − 145° = 35°.\n**Outro jeito:** trace paralelas pelos cantos e some os alternos internos.",
+    "copiar": "120 → 85 → 145 (direções)\nx = 180 − 145 = 35°",
+    "figura": true
+   },
+   {
+    "n": 6,
+    "tema": "Caminhos evitando um ponto",
+    "topicos": [
+     "ita-9.1"
+    ],
+    "letra": "b",
+    "pede": "Num bairro de 3 × 3 quadras, quantos caminhos vão de A a C sem passar por B?",
+    "md": "- Todos: C(6, 3) = 20.\n- Até B são 3 passos, um deles diferente dos outros dois: 3 caminhos. De B a C, também 3.\n- 20 − 3 · 3 = 11.",
+    "copiar": "total C(6, 3) = 20\npor B: 3 · 3 = 9\n11",
+    "figura": true
+   },
+   {
+    "n": 7,
+    "tema": "Contagem de transições",
+    "topicos": [
+     "ita-9.1"
+    ],
+    "letra": "b",
+    "pede": "Na camada n há subcamadas de l = 0 a n − 1. Transições ligam camadas diferentes com variação de l igual a 1. Com 4 camadas são 14. E com 5?",
+    "md": "- Entre a camada n e uma maior: sobe um em l de n modos e desce um de n − 1 modos: 2n − 1.\n- A camada 5 se liga às camadas 1, 2, 3 e 4: 1 + 3 + 5 + 7 = 16.\n- 14 + 16 = 30.\nConferindo as 14: 3 · 1 + 2 · 3 + 1 · 5 = 14.",
+    "copiar": "entre n e uma maior: 2n − 1\ncamada 5: 1 + 3 + 5 + 7 = 16\n14 + 16 = 30",
+    "figura": true
+   },
+   {
+    "n": 8,
+    "tema": "Transformação em produto",
+    "topicos": [
+     "ita-5.3"
+    ],
+    "letra": "d",
+    "pede": "Simplifique (sen a − sen b)/(cos a − cos b).",
+    "md": "- sen a − sen b = 2 sen((a − b)/2) cos((a + b)/2).\n- cos a − cos b = −2 sen((a + b)/2) sen((a − b)/2).\n- A razão é −cotg((a + b)/2).\n**Conferindo:** a = 90°, b = 0: 1/(−1) = −1, e −cotg 45° = −1.",
+    "copiar": "numerador: 2 sen((a−b)/2) cos((a+b)/2)\ndenominador: −2 sen((a+b)/2) sen((a−b)/2)\n−cotg((a + b)/2)"
+   },
+   {
+    "n": 9,
+    "tema": "Raízes de cúbica",
+    "topicos": [
+     "ita-11.2"
+    ],
+    "letra": "e",
+    "pede": "Sobre x³ − x² + 2 = 0, qual afirmação é falsa?",
+    "md": "- x = −1: −1 − 1 + 2 = 0. É raiz.\n- (x + 1)(x² − 2x + 2): o segundo fator dá 1 ± i. Uma raiz real e duas complexas, em comum com x² − 2x + 2.\n- Falso é dizer que não pode ser resolvida.",
+    "copiar": "(x + 1)(x² − 2x + 2)\n−1, 1 + i, 1 − i"
+   },
+   {
+    "n": 10,
+    "tema": "Produto telescópico",
+    "topicos": [
+     "ita-8.3"
+    ],
+    "letra": "b",
+    "pede": "Quanto vale o produto de (1 − 1/i²) para i de 3 ao infinito?",
+    "md": "- 1 − 1/i² = (i − 1)(i + 1)/i².\n- (2 · 4/3²)(3 · 5/4²)(4 · 6/5²)…: quase tudo se cancela.\n- Até n sobra (2/3) · (n + 1)/n. No limite: 2/3.",
+    "copiar": "(i − 1)(i + 1)/i²\nPₙ = (2/3)(n + 1)/n → 2/3"
+   },
+   {
+    "n": 11,
+    "tema": "Sistema simétrico",
+    "topicos": [
+     "ita-2.4",
+     "ita-2.2"
+    ],
+    "letra": "e",
+    "pede": "Quantas soluções tem xy + x + y = 20, xy − x − y = 4?",
+    "md": "- Some: xy = 12. Subtraia: x + y = 8.\n- t² − 8t + 12 = 0: 2 e 6. Soluções (2, 6) e (6, 2): mais de uma.",
+    "copiar": "xy = 12, x + y = 8\n(2, 6) e (6, 2)"
+   },
+   {
+    "n": 12,
+    "tema": "Cubo de uma diferença",
+    "topicos": [
+     "ita-2.1",
+     "ita-5.5"
+    ],
+    "letra": "b",
+    "pede": "Quantas raízes reais tem e³ˣ − 3e²ˣ arccos x + 3eˣ arccos² x − arccos³ x = 0?",
+    "md": "- É (eˣ − arccos x)³ = 0, então eˣ = arccos x.\n- eˣ cresce e arccos x decresce: no máximo um encontro.\n- Em x = −1: 0,37 < 3,14. Em x = 1: 2,72 > 0. Eles se cruzam uma vez.",
+    "copiar": "(eˣ − arccos x)³ = 0\ncrescente × decrescente, com troca de sinal → 1 raiz"
+   },
+   {
+    "n": 13,
+    "tema": "Equação logarítmica",
+    "topicos": [
+     "ita-3.2"
+    ],
+    "letra": "e",
+    "pede": "Resolva 5 log(x/8) + 2 log(x/5) = 4 log x − log 25.",
+    "md": "- 5 log x − 15 log 2 + 2 log x − 2 log 5 = 4 log x − 2 log 5.\n- 3 log x = 15 log 2, então log x = 5 log 2 e x = 32.",
+    "copiar": "7 log x − 15 log 2 = 4 log x\nx = 2⁵ = 32"
+   },
+   {
+    "n": 14,
+    "tema": "Tetraedro no octaedro",
+    "topicos": [
+     "ita-6.4",
+     "ita-6.3"
+    ],
+    "letra": "c",
+    "pede": "No octaedro regular, qual a razão entre o volume dele e o do tetraedro BDEF?",
+    "md": "- O octaedro é cortado em 4 tetraedros iguais por um eixo e os quatro lados do quadrado em volta dele.\n- BDEF tem um par de vértices opostos do octaedro e mais dois vizinhos: é um desses quatro.\n- O tetraedro é 1/4 do octaedro.\n**Atenção:** a opção certa está escrita como 1 : 4, na ordem tetraedro para octaedro, ao contrário do enunciado.",
+    "copiar": "octaedro = 4 tetraedros em volta de um eixo\nrazão 1 : 4",
+    "figura": true
+   },
+   {
+    "n": 15,
+    "tema": "Áreas de triângulos semelhantes",
+    "topicos": [
+     "ita-6.1"
+    ],
+    "letra": "d",
+    "pede": "No triângulo retângulo de catetos AB = 3 e BC = 4, BD é a altura até a hipotenusa e DE é perpendicular a BC. Qual a razão entre as áreas de ABD e BDE?",
+    "md": "- Os dois são semelhantes ao triângulo 3-4-5.\n- A hipotenusa de ABD é AB = 3. A de BDE é BD = 3 · 4/5 = 12/5.\n- Razão dos lados: 3/(12/5) = 5/4. Das áreas: 25/16.",
+    "copiar": "hipotenusas: 3 e 12/5\n(5/4)² = 25 : 16",
+    "figura": true
+   },
+   {
+    "n": 16,
+    "tema": "Média algébrica",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "d",
+    "pede": "A média de quatro números é 4x + 6 e um deles é x. Qual a média dos outros três?",
+    "md": "- Soma: 16x + 24. Sem x: 15x + 24.\n- Dividindo por 3: 5x + 8.",
+    "copiar": "(16x + 24 − x)/3 = 5x + 8"
+   }
+  ],
+  "ingles": []
+ },
+ "2018-1": {
+  "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2018-1oSem.pdf",
+  "oficial": true,
+  "matematica": [
+   {
+    "n": 1,
+    "tema": "Conjuntos em progressão geométrica",
+    "topicos": [
+     "ita-1.1",
+     "ita-8.2"
+    ],
+    "letra": "c",
+    "pede": "A − B tem 27 elementos, A ∪ B tem 39, e A − B, A ∩ B e B − A têm números em PG. Quantos tem A ∩ B?",
+    "md": "- x + y = 12 e x² = 27y.\n- x² + 27x − 324 = 0: x = 9 (a outra é −36). y = 3.\nConferindo: 27, 9, 3.",
+    "copiar": "x² = 27(12 − x)\nx = 9"
+   },
+   {
+    "n": 2,
+    "tema": "Bissetriz interna em coordenadas",
+    "topicos": [
+     "ita-7.1",
+     "ita-6.1"
+    ],
+    "letra": "a",
+    "pede": "A(7, 4), B(0, 3) e C(4, 0). Onde a bissetriz de A corta BC?",
+    "md": "- AB = √(49 + 1) = 5√2. AC = √(9 + 16) = 5. Então BM : MC = √2 : 1.\n- M = (B + √2 C)/(1 + √2) = (4√2, 3)/(1 + √2).\n- 1/(1 + √2) = √2 − 1: M = (8 − 4√2, 3√2 − 3).",
+    "copiar": "BM/MC = AB/AC = √2\nM = (4√2, 3)(√2 − 1)\n(8 − 4√2, 3√2 − 3)"
+   },
+   {
+    "n": 3,
+    "tema": "Cartas e a regra \"se… então\"",
+    "topicos": [
+     "ita-1.5"
+    ],
+    "letra": "c",
+    "pede": "Cartas 7, triângulo, círculo, quadrado e 2. Regra: quem tem número par tem triângulo do outro lado. Quantas virar para testar?",
+    "md": "- Só desmente a regra um par sem triângulo.\n- 2: vire, para ver se há triângulo. Círculo e quadrado: vire, pois pode haver um par.\n- 7 é ímpar e o triângulo aceita qualquer número: não precisa.\n- 3 cartas.",
+    "copiar": "P → Q: testar P (o 2) e não Q (círculo e quadrado)\n3 cartas",
+    "figura": true
+   },
+   {
+    "n": 4,
+    "tema": "Teorema do resto",
+    "topicos": [
+     "ita-11.1"
+    ],
+    "letra": "e",
+    "pede": "P(x) dividido por x² − x dá quociente 6x² + 5x + 3 e resto −7x. Qual o resto da divisão por 2x + 1?",
+    "md": "- O resto é P(−1/2).\n- x² − x = 1/4 + 1/2 = 3/4. Quociente: 6/4 − 5/2 + 3 = 2. −7x = 7/2.\n- (3/4) · 2 + 7/2 = 5.",
+    "copiar": "P(x) = (x² − x)(6x² + 5x + 3) − 7x\nP(−1/2) = (3/4) · 2 + 7/2 = 5"
+   },
+   {
+    "n": 5,
+    "tema": "Velocidade relativa",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "d",
+    "pede": "Roberto sai 120 m à frente, a 3 m/s; Alice corre a 5 m/s. Em quanto tempo ela o alcança?",
+    "md": "- A distância diminui 2 m por segundo: 120/2 = 60 s.",
+    "copiar": "120/(5 − 3) = 60 s"
+   },
+   {
+    "n": 6,
+    "tema": "Triângulo entre paralelas",
+    "topicos": [
+     "ita-6.1",
+     "ita-5.1"
+    ],
+    "letra": "a",
+    "pede": "ABC é retângulo isósceles em A, com BC sobre uma reta e A na paralela. D está nessa paralela e CD = BC. Quanto vale o ângulo β em D?",
+    "md": "- A altura de A até BC é metade de BC, e essa é a distância entre as paralelas.\n- O ângulo de CD com as paralelas tem seno (BC/2)/CD = 1/2: 30°.\n- β, entre a paralela e DC, é alterno interno: 30°.",
+    "copiar": "distância entre as retas = BC/2\nsen β = (BC/2)/BC = 1/2 → 30°",
+    "figura": true
+   },
+   {
+    "n": 7,
+    "tema": "Amplitude e período",
+    "topicos": [
+     "ita-5.3",
+     "ita-5.1"
+    ],
+    "letra": "e",
+    "pede": "Qual a amplitude e o período de √3 sen x + cos x?",
+    "md": "- Amplitude: √(3 + 1) = 2. A função é 2 sen(x + π/6).\n- Somar com a mesma frequência não muda o período: 2π.",
+    "copiar": "√3 sen x + cos x = 2 sen(x + π/6)\namplitude 2, período 2π"
+   },
+   {
+    "n": 8,
+    "tema": "Comparação de logaritmos",
+    "topicos": [
+     "ita-3.2"
+    ],
+    "letra": "b",
+    "pede": "Qual destas desigualdades é errada?",
+    "md": "- (a) x² − 2x + 2 = (x − 1)² + 1 ≥ 1, então o ln é ≥ 0. Certa.\n- (b) 3 ln 2 = ln 8 e 2 ln 3 = ln 9: 8 não é maior que 9. Errada.\n- (c) O logaritmo na base π é ln 10/ln π, e ln π > 1: é menor que ln 10. Certa.\n- (d) π² ≈ 9,87 < 10. Certa.",
+    "copiar": "3 ln 2 = ln 8 < ln 9 = 2 ln 3"
+   },
+   {
+    "n": 9,
+    "tema": "Ângulos interno e externo no círculo",
+    "topicos": [
+     "ita-6.2"
+    ],
+    "letra": "c",
+    "pede": "Dois arcos medem x e 2y. O ângulo entre as cordas é 60° e o ângulo externo, 30°. Quanto valem x e y?",
+    "md": "- Interno: metade da soma, (2y + x)/2 = 60°.\n- Externo: metade da diferença, (2y − x)/2 = 30°.\n- Some: 2y = 90°, y = 45°. x = 30°.",
+    "copiar": "2y + x = 120 e 2y − x = 60\ny = 45°, x = 30°",
+    "figura": true
+   },
+   {
+    "n": 10,
+    "tema": "Pilha de cilindros",
+    "topicos": [
+     "ita-9.1"
+    ],
+    "letra": "d",
+    "pede": "Há 4 cilindros vermelhos e 4 amarelos de 5 cm, 2 azuis e 2 pretos de 10 cm. De quantos modos se monta uma pilha de 20 cm?",
+    "md": "- Quatro de 5: 2⁴ = 16.\n- Dois de 5 e um de 10: 3 posições para o de 10, 2 cores para ele e 2² para os outros: 24.\n- Dois de 10: 2² = 4.\n- 16 + 24 + 4 = 44. O estoque dá para todos os casos.",
+    "copiar": "2⁴ + 3 · 2 · 2² + 2² = 16 + 24 + 4 = 44"
+   },
+   {
+    "n": 11,
+    "tema": "Cores nas faces do cubo",
+    "topicos": [
+     "ita-9.4"
+    ],
+    "letra": "d",
+    "pede": "De quantos modos se pintam as faces de um cubo com seis cores, sem contar rotações?",
+    "md": "- 6!/24 = 30.",
+    "copiar": "6!/24 = 30"
+   },
+   {
+    "n": 12,
+    "tema": "Bissetriz no círculo",
+    "topicos": [
+     "ita-6.2",
+     "ita-6.1"
+    ],
+    "letra": "d",
+    "pede": "AD é bissetriz de BAC no triângulo inscrito, e corta BC em M. Qual afirmação é falsa?",
+    "md": "- Ângulos iguais em A: arcos iguais, BD = DC e BOD = DOC. Certas.\n- Teorema da bissetriz: BM/BA = CM/CA. A opção traz CA/CM, invertida. Falsa.",
+    "copiar": "bissetriz: BM/BA = CM/CA\na fração do segundo lado está invertida",
+    "figura": true
+   },
+   {
+    "n": 13,
+    "tema": "O que pode ser verdade",
+    "topicos": [
+     "ita-2.3"
+    ],
+    "letra": "e",
+    "pede": "Se 2 < p < 4, quais podem ser verdade: p² < 3p, p² = 3p, p² > 3p?",
+    "md": "- p é positivo: divida por p e compare p com 3.\n- 2,5 dá a primeira; 3, a segunda; 3,5, a terceira. Todas podem.",
+    "copiar": "comparar p com 3\np = 2,5; 3; 3,5 → as três podem"
+   },
+   {
+    "n": 14,
+    "tema": "Função composta",
+    "topicos": [
+     "ita-4.2"
+    ],
+    "letra": "b",
+    "pede": "f(x) = π/x. Quanto vale f(f(−π))?",
+    "md": "- f(−π) = −1. f(−1) = −π.\n**Ideia:** essa função é a inversa dela mesma.",
+    "copiar": "f(−π) = −1 → f(−1) = −π"
+   },
+   {
+    "n": 15,
+    "tema": "Velocidade e tempo",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "b",
+    "pede": "Harvey faz 30 km a 4 km/h. Clyde leva 90 minutos a menos. Qual a velocidade de Clyde?",
+    "md": "- 30/4 = 7,5 h. Clyde: 6 h.\n- 30/6 = 5 km/h.",
+    "copiar": "7,5 − 1,5 = 6 h\n30/6 = 5 km/h"
+   },
+   {
+    "n": 16,
+    "tema": "Regra de três inversa",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "b",
+    "pede": "Seis máquinas levam 12 dias. Quantas a mais são precisas para levar 3 dias a menos?",
+    "md": "- 6 · 12 = 72 dias de máquina. Em 9 dias: 8 máquinas.\n- 2 a mais.",
+    "copiar": "72/9 = 8 → 8 − 6 = 2"
+   }
+  ],
+  "ingles": []
+ },
+ "2019-1": {
+  "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2019-1oSem.pdf",
+  "oficial": true,
+  "matematica": [
+   {
+    "n": 1,
+    "tema": "Distância de ponto a reta",
+    "topicos": [
+     "ita-7.1"
+    ],
+    "letra": "e",
+    "pede": "A reta tem x = (λ + 1)/4 e y = (λ + 7)/3. Qual a distância de (3, 2) a ela?",
+    "md": "- Isole λ: 4x − 1 = 3y − 7, então 4x − 3y + 6 = 0.\n- |12 − 6 + 6|/√(16 + 9) = 12/5.",
+    "copiar": "4x − 3y + 6 = 0\nd = |4 · 3 − 3 · 2 + 6|/5 = 12/5"
+   },
+   {
+    "n": 2,
+    "tema": "Área máxima",
+    "topicos": [
+     "ita-14.2",
+     "ita-4.3"
+    ],
+    "letra": "d",
+    "pede": "P está na diagonal BD de um retângulo de lados l e L, a uma distância x do lado AB. Para qual x é máxima a soma das áreas de AQPR e PSCD?",
+    "md": "- Por semelhança, QB = l x/L. Então AQPR = l(1 − x/L)x.\n- PSCD é um trapézio de bases l e l x/L e altura L − x: área l(L + x)(L − x)/(2L).\n- Soma: l(x − x²/L + L/2 − x²/(2L)). Derivada: 1 − 3x/L = 0, então x = L/3.",
+    "copiar": "S = l(L/2 + x − 3x²/(2L))\nS′ = 0 → x = L/3",
+    "figura": true
+   },
+   {
+    "n": 3,
+    "tema": "Sistema com seno e cosseno",
+    "topicos": [
+     "ita-10.3",
+     "ita-5.3"
+    ],
+    "letra": "e",
+    "pede": "Resolva sen α x − cos α y = cos β, cos α x + sen α y = sen β.",
+    "md": "- Determinante: sen² α + cos² α = 1.\n- x = cos β sen α + sen β cos α = sen(α + β).\n- y = sen α sen β − cos α cos β = −cos(α + β).",
+    "copiar": "det = 1\nx = sen(α + β), y = −cos(α + β)"
+   },
+   {
+    "n": 4,
+    "tema": "Conjuntos com três idiomas",
+    "topicos": [
+     "ita-1.1"
+    ],
+    "letra": "c",
+    "pede": "262 não fazem espanhol, 100 fazem francês, 231 fazem francês ou espanhol e 9 fazem os dois. Quantos alunos há ao todo?",
+    "md": "- Espanhol: 231 − 100 + 9 = 140.\n- Todos fazem algum curso: total = espanhol + não espanhol = 140 + 262 = 402.\n**Repare:** os outros números do enunciado sobram. Procure o caminho curto antes de montar o diagrama inteiro.",
+    "copiar": "E = 231 − 100 + 9 = 140\n140 + 262 = 402"
+   },
+   {
+    "n": 5,
+    "tema": "Propriedades do logaritmo",
+    "topicos": [
+     "ita-3.2"
+    ],
+    "letra": "a",
+    "pede": "Se log x = m e log y = n na mesma base, quanto vale o log de ∛(x² y³)?",
+    "md": "- (1/3)(2 log x + 3 log y) = (2m + 3n)/3.",
+    "copiar": "(2m + 3n)/3"
+   },
+   {
+    "n": 6,
+    "tema": "Medianas e baricentro",
+    "topicos": [
+     "ita-6.1"
+    ],
+    "letra": "b",
+    "pede": "BN e CM são medianas e se cruzam em G. Qual a área do triângulo MNG, se ABC tem área S?",
+    "md": "- MN é paralelo a BC e mede metade. MNG é semelhante a CBG na razão 1/2.\n- CBG tem área S/3. MNG: (1/4)(S/3) = S/12.",
+    "copiar": "GBC = S/3\nrazão 1/2 → área 1/4 → S/12",
+    "figura": true
+   },
+   {
+    "n": 7,
+    "tema": "Pilha sem cores vizinhas iguais",
+    "topicos": [
+     "ita-9.1"
+    ],
+    "letra": "e",
+    "pede": "Há 4 blocos de cada uma de 6 cores. De quantos modos se empilham 4 sem cores iguais em sequência?",
+    "md": "- Primeiro: 6. Cada um dos seguintes: 5.\n- 6 · 5³ = 750. Os blocos de cada cor sempre bastam.",
+    "copiar": "6 · 5 · 5 · 5 = 750"
+   },
+   {
+    "n": 8,
+    "tema": "Suficiência com imposto",
+    "topicos": [
+     "ita-1.5",
+     "ita-1.3"
+    ],
+    "letra": "d",
+    "pede": "Até 30.000 a taxa é 15% e o excedente paga 27%. Toda a renda do senhor Silva foi taxada em 15%? Informações: ele pagou 3.750; com o dobro da renda pagaria 9.900.",
+    "md": "- No limite, o imposto é 4.500.\n- Primeira: 3.750 < 4.500: renda de 25.000. Basta.\n- Segunda: 9.900 = 4.500 + 27% de 20.000: o dobro é 50.000, e a renda, 25.000. Basta.",
+    "copiar": "limite: 15% · 30.000 = 4.500\nI: 3.750 → 25.000; II: dobro 50.000 → 25.000\ncada uma basta"
+   },
+   {
+    "n": 9,
+    "tema": "Discriminante com parâmetros",
+    "topicos": [
+     "ita-2.2"
+    ],
+    "letra": "e",
+    "pede": "Como são as raízes de ax² + 2√(ab) x + 2b = 0, com a e b positivos?",
+    "md": "- Delta: 4ab − 8ab = −4ab < 0. Não são reais.",
+    "copiar": "Δ = 4ab − 8ab < 0"
+   },
+   {
+    "n": 10,
+    "tema": "Equação diofantina",
+    "topicos": [
+     "ita-1.4"
+    ],
+    "letra": "b",
+    "pede": "(a + 2)x + ay = 2a + 2, com a, x e y naturais positivos. Quantas soluções?",
+    "md": "- x = 1 e y = 1 dão a + 2 + a = 2a + 2. Serve.\n- Aumentar x ou y só aumenta o lado esquerdo. Não há outra.",
+    "copiar": "x = y = 1 funciona\nqualquer outra passa de 2a + 2 → única"
+   },
+   {
+    "n": 11,
+    "tema": "Círculo inscrito no setor",
+    "topicos": [
+     "ita-6.2",
+     "ita-5.1"
+    ],
+    "letra": "a",
+    "pede": "Um círculo de raio r encosta nos lados e no arco de um setor de 60° e raio R. O que se diz de R/r?",
+    "md": "- O centro fica na bissetriz, a r/sen 30° = 2r do vértice.\n- R = 2r + r = 3r. Razão 3, um inteiro.",
+    "copiar": "distância do centro ao vértice: r/sen 30° = 2r\nR = 3r",
+    "figura": true
+   },
+   {
+    "n": 12,
+    "tema": "Suficiência com algarismo",
+    "topicos": [
+     "ita-1.5",
+     "ita-1.2"
+    ],
+    "letra": "a",
+    "pede": "n = 5 · 10² + 4 · 10ᵏ + 5, com k inteiro não negativo. Para saber o algarismo das dezenas, basta k ≥ 3? Basta n ≤ 1000?",
+    "md": "- k ≥ 3: a parcela 4 · 10ᵏ não mexe nas dezenas. O algarismo é 0. Basta.\n- n ≤ 1000: k pode ser 0 (n = 509), 1 (n = 545) ou 2 (n = 905). As dezenas são 0, 4 e 0. Não basta.\n**Atenção:** a tabela oficial traz (d), cada uma basta, mas 509 e 545 mostram que a segunda não decide. A conta dá (a).",
+    "copiar": "I: k ≥ 3 → dezena 0\nII: 509, 545, 905 → 0 ou 4"
+   },
+   {
+    "n": 13,
+    "tema": "Porcentagem após redução",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "a",
+    "pede": "Um terço de 3600 empregados é administrativo, e esse grupo cai em 1/4. Que porcentagem do total restante ele passa a ser?",
+    "md": "- Administrativos: 1200 − 300 = 900. Total: 3300.\n- 900/3300 = 3/11 ≈ 27,27%.\n**Armadilha:** dividir por 3600 e achar 25%.",
+    "copiar": "900/3300 = 27,27%"
+   },
+   {
+    "n": 14,
+    "tema": "Segmento máximo entre círculos",
+    "topicos": [
+     "ita-6.2"
+    ],
+    "letra": "d",
+    "pede": "A, B e C estão alinhados, com B na interseção de dois círculos, A em um e C no outro. Quando AC é máximo?",
+    "md": "- As perpendiculares de O e O′ a AC caem no meio de AB e de BC. A distância entre esses pés é AC/2.\n- Essa distância é a projeção de OO′ sobre a reta: no máximo OO′, quando são paralelas. Então AC = 2 · OO′.",
+    "copiar": "AC/2 = projeção de OO′ sobre AC\nmáxima quando AC ∥ OO′",
+    "figura": true
+   },
+   {
+    "n": 15,
+    "tema": "Potências de 3",
+    "topicos": [
+     "ita-1.2"
+    ],
+    "letra": "b",
+    "pede": "Se k + 1 = 3ⁿ, qual valor k não pode ter?",
+    "md": "- k = 3ⁿ − 1: 2, 8, 26, 80, … O 5 não aparece, porque 6 não é potência de 3.",
+    "copiar": "k + 1 = 3, 9, 27, 81\n5 + 1 = 6 → não"
+   },
+   {
+    "n": 16,
+    "tema": "Aumento percentual",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "d",
+    "pede": "Em 2005, 45% de 120 clientes eram bancos; em 2017, 25% de 288. Qual o aumento percentual?",
+    "md": "- 54 e 72. Aumento 18/54 = 1/3 = 33 1/3%.",
+    "copiar": "54 → 72\n18/54 = 33 1/3%"
+   }
+  ],
+  "ingles": []
+ },
+ "2019-2": {
+  "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2019-2oSem.pdf",
+  "matematica": [
+   {
+    "n": 1,
+    "tema": "Interseção de retas",
+    "topicos": [
+     "ita-7.1"
+    ],
+    "letra": "b",
+    "pede": "Uma reta passa por (2, 0) e (0, 2); outra, por (0; 2,5) e (5, 0). Onde se cruzam?",
+    "md": "- Forma segmentária: x + y = 2 e x/5 + y/2,5 = 1, ou x + 2y = 5.\n- Subtraia: y = 3 e x = −1.",
+    "copiar": "x + y = 2; x + 2y = 5\n(−1, 3)"
+   },
+   {
+    "n": 2,
+    "tema": "Trincas com cartas repetidas",
+    "topicos": [
+     "ita-9.1"
+    ],
+    "letra": "c",
+    "pede": "Com dois baralhos juntos, em que cartas iguais não se distinguem, quantas trincas de mesmo valor existem?",
+    "md": "- Para cada valor, escolha 3 naipes com repetição, mas no máximo 2 de cada.\n- Com repetição: C(6, 3) = 20. Tire as 4 com três naipes iguais: 16.\n- 13 valores: 13 · 16 = 208.\nConferindo: naipes todos diferentes, 4; dois iguais e um diferente, 4 · 3 = 12. Total 16.",
+    "copiar": "4 + 4 · 3 = 16 por valor\n13 · 16 = 208"
+   },
+   {
+    "n": 3,
+    "tema": "Fluxo de carga",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "c",
+    "pede": "Dois caminhões fazem 200 km a 40 km/h com 10 t; barcos fazem 30 km a 24 km/h com 1 t. Quantos barcos dão conta, sem parar?",
+    "md": "- Caminhão: ida e volta em 10 h, 10 t. São 1 t/h cada, 2 t/h os dois.\n- Barco: ida e volta em 60/24 = 2,5 h, 1 t: 0,4 t/h.\n- 2/0,4 = 5 barcos.",
+    "copiar": "caminhões: 2 · 10 t/10 h = 2 t/h\nbarco: 1 t/2,5 h = 0,4 t/h\n5 barcos"
+   },
+   {
+    "n": 4,
+    "tema": "Quadrados adjacentes",
+    "topicos": [
+     "ita-6.1",
+     "ita-5.3"
+    ],
+    "letra": "e",
+    "pede": "Três quadrados iguais lado a lado e dois inclinados. Qual afirmação é falsa?",
+    "md": "Use lado 1 e H = (0, 0), G = (1, 0), F = (2, 0), E = (3, 0), B = (1, 1), D = (3, 1).\n- (a) HB e JD são paralelas, e HD corta as duas: ângulos alternos iguais. Certa.\n- (b) BHD tem lados √2, 2 e √10; FGD tem 1, √2 e √5. Razão √2 em todos: semelhantes. Certa.\n- (c) Tangentes 1/3 e 1/2: (1/3 + 1/2)/(1 − 1/6) = 1. Somam 45°. Certa.\n- (e) As tangentes são 1/3, 1/2 e 1. As diferenças, 1/6 e 1/2, não são iguais: não é progressão aritmética. Falsa. Os inversos, 3, 2 e 1, é que são.\n**Atenção:** a (d) está impressa como BF · GF = DF², que daria √2 = 2, também falsa. Com BD no lugar de BF ela vale: 2 · 1 = (√2)². Deve ser erro de digitação, e não achei gabarito publicado.",
+    "copiar": "tangentes 1/3, 1/2, 1\n1/6 ≠ 1/2 → não é PA",
+    "figura": true
+   },
+   {
+    "n": 5,
+    "tema": "Ângulos inscritos e quadrilátero",
+    "topicos": [
+     "ita-6.2"
+    ],
+    "letra": "e",
+    "pede": "A é o ponto médio do arco DE, e AB e AC cortam a corda DE em G e F. Qual afirmação é falsa?",
+    "md": "- α é ângulo de cordas: metade da soma dos arcos. Certa a (a). β é inscrito: metade do arco AB. Certa a (b).\n- Potência do ponto G: AG · GB = DG · GE. Certa a (c).\n- α + β dá metade da volta, 180°: GFCB é inscritível. Certa a (d).\n- Para ter um círculo dentro, as somas dos lados opostos teriam de ser iguais, o que em geral não acontece. A (e) é falsa.",
+    "copiar": "α + β = 180° → sempre inscritível\ncircunscritível exige somas de lados opostos iguais: nem sempre",
+    "figura": true
+   },
+   {
+    "n": 6,
+    "tema": "Sistema de logaritmos",
+    "topicos": [
+     "ita-3.2",
+     "ita-2.4"
+    ],
+    "letra": "d",
+    "pede": "Se ln(x⁴/y) = 5 e ln(xy²) = 8, qual α dá y = x^α?",
+    "md": "- Com X = ln x e Y = ln y: 4X − Y = 5 e X + 2Y = 8.\n- 9X = 18: X = 2 e Y = 3. α = Y/X = 1,5.",
+    "copiar": "4X − Y = 5; X + 2Y = 8\nX = 2, Y = 3 → α = 1,5"
+   },
+   {
+    "n": 7,
+    "tema": "Termo independente",
+    "topicos": [
+     "ita-9.2"
+    ],
+    "letra": "d",
+    "pede": "Qual o termo independente de x em (x² − 1/x³)⁵?",
+    "md": "- Termo geral: C(5, k) x^(2(5 − k)) (−1)ᵏ x^(−3k). Expoente 10 − 5k = 0: k = 2.\n- C(5, 2) · (+1) = 10.",
+    "copiar": "10 − 5k = 0 → k = 2\nC(5, 2) = 10"
+   },
+   {
+    "n": 8,
+    "tema": "Estimativa com frações",
+    "topicos": [
+     "ita-2.1"
+    ],
+    "letra": "d",
+    "pede": "Aproxime (0,2222 · 0,6666 · 0,375)/(0,1666 · 0,8333 · 0,3333).",
+    "md": "- Em frações: (2/9 · 2/3 · 3/8)/(1/6 · 5/6 · 1/3).\n- Numerador 1/18, denominador 5/108: 108/90 = 1,2.",
+    "copiar": "(1/18)/(5/108) = 6/5 = 1,2"
+   },
+   {
+    "n": 9,
+    "tema": "Raio pela área",
+    "topicos": [
+     "ita-6.2"
+    ],
+    "letra": "b",
+    "pede": "Um círculo deve ocupar 1/4 de um quadrado de lado 2. Qual o raio?",
+    "md": "- Área: 4/4 = 1. πr² = 1, r = √(1/π).",
+    "copiar": "πr² = 1 → r = √(1/π)"
+   },
+   {
+    "n": 10,
+    "tema": "Produto e diferença",
+    "topicos": [
+     "ita-2.2",
+     "ita-2.4"
+    ],
+    "letra": "c",
+    "pede": "xy = 7 e x − y = 6. Quantos pares reais?",
+    "md": "- y(y + 6) = 7: y² + 6y − 7 = 0: y = 1 ou y = −7.\n- (7, 1) e (−1, −7): dois pares.",
+    "copiar": "y² + 6y − 7 = 0\n(7, 1) e (−1, −7)"
+   },
+   {
+    "n": 11,
+    "tema": "Frações encadeadas",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "c",
+    "pede": "A teve 1/4 a mais que B, e B, 1/5 a menos que C. C teve 30.000. Quantos votos teve A?",
+    "md": "- B = 0,8 · 30.000 = 24.000. A = 1,25 · 24.000 = 30.000.",
+    "copiar": "30.000 · 4/5 · 5/4 = 30.000"
+   },
+   {
+    "n": 12,
+    "tema": "Suficiência com mistura",
+    "topicos": [
+     "ita-1.5",
+     "ita-2.2"
+    ],
+    "letra": "d",
+    "pede": "7 kg de mistura dos alimentos X e Y, com calorias e proteínas por quilo conhecidas. Para achar os quilos de X, basta o total de calorias? Basta o total de proteínas?",
+    "md": "- Cada total dá uma equação do primeiro grau em x, já que y = 7 − x.\n- Proteínas: 450x + 270(7 − x) = 2430, então x = 3.\n- Calorias: 4000x + 450(7 − x) = 24.000 também tem uma solução só.\nCada uma basta.\n**Repare:** com os números impressos, as calorias dariam x ≈ 5,9, e não 3: há um erro na tabela. Para a suficiência, isso não importa.",
+    "copiar": "y = 7 − x: uma equação em x para cada informação\ncada uma basta"
+   },
+   {
+    "n": 13,
+    "tema": "Cubos de soma e diferença",
+    "topicos": [
+     "ita-2.1"
+    ],
+    "letra": "e",
+    "pede": "Qual a média de (x + 2)³ e (x − 2)³?",
+    "md": "- (x + 2)³ = x³ + 6x² + 12x + 8 e (x − 2)³ = x³ − 6x² + 12x − 8.\n- Média: x³ + 12x.",
+    "copiar": "somam-se só os termos de sinal igual\nx³ + 12x"
+   },
+   {
+    "n": 14,
+    "tema": "Fração e inteiros",
+    "topicos": [
+     "ita-1.2",
+     "ita-1.3"
+    ],
+    "letra": "b",
+    "pede": "Se 1/2 − 1/3 + 1/4 = 5/x, quais são inteiros: x/8, x/12, x/24?",
+    "md": "- 6/12 − 4/12 + 3/12 = 5/12. x = 12.\n- Só x/12 = 1 é inteiro.",
+    "copiar": "5/12 = 5/x → x = 12\nsó x/12"
+   },
+   {
+    "n": 15,
+    "tema": "Distribuição mínima",
+    "topicos": [
+     "ita-1.2",
+     "ita-9.4"
+    ],
+    "letra": "d",
+    "pede": "8 bolsos com pelo menos uma moeda cada. No máximo 3 podem ter quantidades iguais, e os outros são todos diferentes. Qual o mínimo de moedas?",
+    "md": "- Três bolsos com 1. Os outros cinco com 2, 3, 4, 5 e 6.\n- 3 + 20 = 23.",
+    "copiar": "1 + 1 + 1 + 2 + 3 + 4 + 5 + 6 = 23"
+   },
+   {
+    "n": 16,
+    "tema": "Fila alternada",
+    "topicos": [
+     "ita-9.1"
+    ],
+    "letra": "e",
+    "pede": "4 meninos e 4 meninas em 8 lugares, com meninos no 1º, 3º, 5º e 7º. Quantos modos?",
+    "md": "- Meninos: 4!. Meninas: 4!. 24 · 24 = 576.",
+    "copiar": "4! · 4! = 576"
+   }
+  ],
+  "ingles": []
+ },
+ "2020-1": {
+  "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2020-1oSem.pdf",
+  "urlIngles": "https://www.civil.ita.br/posgrad/Prova_Selecao_Ingles_PG-EIA_2020-1oSem.pdf",
+  "oficial": true,
+  "matematica": [
+   {
+    "n": 1,
+    "tema": "Distância entre cone e esfera",
+    "topicos": [
+     "ita-7.3",
+     "ita-6.3"
+    ],
+    "letra": "b",
+    "pede": "Qual a menor distância entre o cone z² = x² + y² e a esfera (x − 2)² + y² + z² = 1?",
+    "md": "- O cone faz 45° com o eixo. No plano y = 0, a borda é a reta z = −x.\n- Distância do centro (2, 0, 0) a essa reta: 2/√2 = √2.\n- Menos o raio: √2 − 1.",
+    "copiar": "centro ao cone: 2 sen 45° = √2\n√2 − 1",
+    "figura": true
+   },
+   {
+    "n": 2,
+    "tema": "Palíndromos de quatro dígitos",
+    "topicos": [
+     "ita-1.2",
+     "ita-9.1"
+    ],
+    "letra": "d",
+    "pede": "Sobre números palíndromos de quatro dígitos, qual afirmação é falsa?",
+    "md": "- abba = 1001a + 110b = 11(91a + 10b): sempre múltiplo de 11.\n- Quantidade: 9 · 10 = 90. Certa. Nenhum é primo. Certa.\n- Quadrado perfeito: teria de ser múltiplo de 121. Os múltiplos de 11² que são quadrados, de 33² a 99², não dão palíndromo. Certa.\n- Cubo perfeito: 11³ = 1331 é palíndromo. Dizer que não existe é falso.",
+    "copiar": "abba = 11(91a + 10b)\n11³ = 1331 → existe cubo"
+   },
+   {
+    "n": 3,
+    "tema": "Distâncias e ângulo no plano",
+    "topicos": [
+     "ita-7.1",
+     "ita-5.4"
+    ],
+    "letra": "c",
+    "pede": "l₁ liga (0, 20) a (12, 15) e l₂ liga (12, 15) a (20, 0). Qual afirmação é falsa?",
+    "md": "- l₁ = √(144 + 25) = 13. l₂ = √(64 + 225) = 17. Racionais: certa a (a).\n- 13 + 17 = 30 > 20√2 ≈ 28,3: certa a (b).\n- 13 − 17 = −4, que não é natural: falsa a (c).\n- Cosseno: vetores (−12, 5) e (8, −15): (−96 − 75)/(13 · 17) = −171/221: certa a (d).",
+    "copiar": "l₁ = 13, l₂ = 17\nl₁ − l₂ = −4: não é natural"
+   },
+   {
+    "n": 4,
+    "tema": "Combinação com repetição",
+    "topicos": [
+     "ita-9.1"
+    ],
+    "letra": "b",
+    "pede": "Com 5 tipos de quark, quantos trios diferentes, podendo repetir e sem ordem?",
+    "md": "- C(5 + 3 − 1, 3) = C(7, 3) = 35.\nConferindo: todos diferentes 10; dois iguais 20; três iguais 5.",
+    "copiar": "C(7, 3) = 35"
+   },
+   {
+    "n": 5,
+    "tema": "Produtividade",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "d",
+    "pede": "Cíntia atende 2 clientes por hora; com Renata, 10 em 2 horas. Renata atende 20 sozinha a partir das 8:00. Até que horas?",
+    "md": "- Juntas: 5 por hora. Renata: 3 por hora.\n- 20/3 h = 6 h 40 min: até 14:40.",
+    "copiar": "Renata: 5 − 2 = 3 por hora\n20/3 h = 6 h 40 → 14:40"
+   },
+   {
+    "n": 6,
+    "tema": "Suficiência com discriminante",
+    "topicos": [
+     "ita-1.5",
+     "ita-3.1"
+    ],
+    "letra": "b",
+    "pede": "2ᵃx² + 2ᵇx + 2ᶜ = 0 tem duas raízes reais e distintas? Informações: a, b e c positivos; b > 1 + (a + c)/2.",
+    "md": "- Delta: 2²ᵇ − 4 · 2ᵃ⁺ᶜ > 0 equivale a 2b > 2 + a + c, ou b > 1 + (a + c)/2.\n- A segunda é exatamente essa condição: basta. A primeira não diz nada sobre isso.",
+    "copiar": "Δ > 0 ⇔ 2b > a + c + 2\né a informação II"
+   },
+   {
+    "n": 7,
+    "tema": "Sistema com três equações",
+    "topicos": [
+     "ita-10.3"
+    ],
+    "letra": "e",
+    "pede": "2x − y = 1, −x + y = 1, x + y = a. Para qual a há solução?",
+    "md": "- Some as duas primeiras: x = 2 e y = 3.\n- A terceira pede a = 5. Aí a solução é única; com outro a, não há nenhuma.",
+    "copiar": "x = 2, y = 3\na = 5"
+   },
+   {
+    "n": 8,
+    "tema": "Moedas viciadas",
+    "topicos": [
+     "ita-9.3",
+     "ita-2.2"
+    ],
+    "letra": "a",
+    "pede": "Duas moedas iguais, com chance p < 1/2 de cara. A chance de sair uma cara e uma coroa é 8/25. Qual é p?",
+    "md": "- 2p(1 − p) = 8/25, então p(1 − p) = 4/25.\n- p = 1/5 ou 4/5. Como p < 1/2: 1/5.",
+    "copiar": "p(1 − p) = 4/25\np = 1/5"
+   },
+   {
+    "n": 9,
+    "tema": "Suficiência com quadrado perfeito",
+    "topicos": [
+     "ita-1.5",
+     "ita-2.1"
+    ],
+    "letra": "a",
+    "pede": "Para achar x² + y² + z² − 2xy − 2xz + 2yz, basta x − y − z = 3? Basta x + 2z = √2?",
+    "md": "- A expressão é (x − y − z)². Com a primeira, vale 9.\n- A segunda não dá x − y − z.",
+    "copiar": "(x − y − z)² = 9"
+   },
+   {
+    "n": 10,
+    "tema": "Evaporação",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "e",
+    "pede": "Quantos litros evaporar de 40 litros a 3% de açúcar para chegar a 10%?",
+    "md": "- Açúcar: 1,2. Para ser 10%, o total é 12 litros.\n- 40 − 12 = 28.",
+    "copiar": "0,03 · 40 = 1,2 = 0,1 · 12\n40 − 12 = 28"
+   },
+   {
+    "n": 11,
+    "tema": "Média entre extremos",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "e",
+    "pede": "De 5 máquinas, a mais rápida leva 7 h e a mais lenta, 9 h. Qual média não é possível?",
+    "md": "- Mínima: as outras três quase com 7: (4 · 7 + 9)/5 = 7,4.\n- Máxima: (7 + 4 · 9)/5 = 8,6.\n- 8,8 passa do limite.",
+    "copiar": "entre 7,4 e 8,6\n8,8 não pode"
+   },
+   {
+    "n": 12,
+    "tema": "Razões que mudam",
+    "topicos": [
+     "ita-1.3",
+     "ita-2.2"
+    ],
+    "letra": "b",
+    "pede": "Homens e mulheres estavam em 1 : 4. Com mais 70 homens, ficou 2 : 3. Quantos são agora?",
+    "md": "- m + 70 = (2/3) · 4m: 3m + 210 = 8m, m = 42.\n- Homens 112, mulheres 168: 280.",
+    "copiar": "(m + 70)/(4m) = 2/3 → m = 42\n112 + 168 = 280"
+   },
+   {
+    "n": 13,
+    "tema": "Altura do triângulo retângulo",
+    "topicos": [
+     "ita-6.1"
+    ],
+    "letra": "b",
+    "pede": "Catetos 5 e 12. Qual a altura até a hipotenusa?",
+    "md": "- Hipotenusa 13. Área em dois jeitos: 5 · 12 = 13h.\n- h = 60/13.",
+    "copiar": "13h = 5 · 12 → 60/13",
+    "figura": true
+   },
+   {
+    "n": 14,
+    "tema": "Probabilidade com letras",
+    "topicos": [
+     "ita-9.3"
+    ],
+    "letra": "e",
+    "pede": "A um grupo de w mulheres e m homens juntam-se 2 mulheres e 3 homens. Qual a chance de sortear uma mulher?",
+    "md": "- Mulheres: w + 2. Total: w + m + 5.",
+    "copiar": "(w + 2)/(w + m + 5)"
+   },
+   {
+    "n": 15,
+    "tema": "Três cartas premiadas",
+    "topicos": [
+     "ita-9.3"
+    ],
+    "letra": "b",
+    "pede": "De 6 cartas, 3 premiadas, tiram-se 3. Qual a chance de serem as premiadas?",
+    "md": "- 1/C(6, 3) = 1/20.",
+    "copiar": "(3/6)(2/5)(1/4) = 1/20"
+   },
+   {
+    "n": 16,
+    "tema": "Ângulo externo do quadrilátero",
+    "topicos": [
+     "ita-6.1"
+    ],
+    "letra": "b",
+    "pede": "Um quadrilátero tem ângulos de 50°, 120° e 80°. Qual o ângulo externo no quarto vértice?",
+    "md": "- Quarto ângulo: 360° − 250° = 110°. Externo: 70°.",
+    "copiar": "360 − 250 = 110 → 180 − 110 = 70°",
+    "figura": true
+   }
+  ],
+  "ingles": []
+ },
+ "2020-2": {
+  "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2020-2oSem.pdf",
+  "matematica": [
+   {
+    "n": 1,
+    "tema": "Princípio da casa dos pombos",
+    "topicos": [
+     "ita-9.4"
+    ],
+    "letra": "c",
+    "pede": "Há 1.000.000 de sacos, nenhum vazio e nenhum com mais de 999.999 grãos. O que é certo?",
+    "md": "- Só há 999.999 quantidades possíveis, de 1 a 999.999, para um milhão de sacos.\n- Pelo menos dois têm a mesma quantidade.\n- O resto pode falhar: todos os sacos poderiam ter 5 grãos.",
+    "copiar": "1.000.000 sacos > 999.999 quantidades\nhá sacos com quantidades iguais"
+   },
+   {
+    "n": 2,
+    "tema": "Exponencial com bases inversas",
+    "topicos": [
+     "ita-3.1"
+    ],
+    "letra": "d",
+    "pede": "Qual a soma das raízes de 2ˣ⁺¹/5ˣ⁻² + 5ˣ⁺¹/2ˣ⁻² = 133?",
+    "md": "- Primeiro termo: 2 · 25 · (2/5)ˣ. Segundo: 5 · 4 · (5/2)ˣ.\n- Com t = (5/2)ˣ: 50/t + 20t = 133, ou 20t² − 133t + 50 = 0.\n- Produto das raízes em t: 50/20 = 5/2 = (5/2)^(x₁ + x₂). A soma é 1.\nConferindo: t = 25/4 e 2/5, x = 2 e x = −1.",
+    "copiar": "t = (5/2)ˣ: 20t² − 133t + 50 = 0\nt₁t₂ = 5/2 → x₁ + x₂ = 1"
+   },
+   {
+    "n": 3,
+    "tema": "Ângulo inscrito no octógono",
+    "topicos": [
+     "ita-6.2",
+     "ita-5.3"
+    ],
+    "letra": "a",
+    "pede": "Num octógono regular, qual a tangente do ângulo entre as diagonais AC e AD?",
+    "md": "- O ângulo é inscrito e vê o lado CD, um arco de 45°: vale 22,5°.\n- tg 22,5° = (1 − cos 45°)/sen 45° = √2 − 1.",
+    "copiar": "β = 45°/2 = 22,5°\ntg β = √2 − 1",
+    "figura": true
+   },
+   {
+    "n": 4,
+    "tema": "Razão de áreas",
+    "topicos": [
+     "ita-6.1"
+    ],
+    "letra": "a",
+    "pede": "No triângulo ABC de área S, BM = 2AM, N é o meio de BC e P é o meio de AN. Qual a área de BMPN?",
+    "md": "- ABN tem S/2.\n- AMP: AM = AB/3 e AP = AN/2, então (1/3)(1/2)(S/2) = S/12.\n- BMPN = S/2 − S/12 = 5S/12.",
+    "copiar": "ABN = S/2; AMP = (1/3)(1/2)(S/2) = S/12\n5S/12",
+    "figura": true
+   },
+   {
+    "n": 5,
+    "tema": "Mudança de base",
+    "topicos": [
+     "ita-3.2"
+    ],
+    "letra": "b",
+    "pede": "Com log 2 = a e log 3 = b, quanto vale log₃ 2 + log₂ 3?",
+    "md": "- a/b + b/a = (a² + b²)/(ab).",
+    "copiar": "a/b + b/a = (a² + b²)/(ab)"
+   },
+   {
+    "n": 6,
+    "tema": "Coeficiente do binômio",
+    "topicos": [
+     "ita-9.2",
+     "ita-11.1"
+    ],
+    "letra": "e",
+    "pede": "P(x) tem grau 8, coeficiente líder 1 e é divisível por (x − 2)⁸. Qual o coeficiente de x⁵?",
+    "md": "- P(x) = (x − 2)⁸.\n- C(8, 3)(−2)³ = 56 · (−8) = −448.",
+    "copiar": "P = (x − 2)⁸\nC(8, 3)(−2)³ = −448"
+   },
+   {
+    "n": 7,
+    "tema": "Volume deslocado",
+    "topicos": [
+     "ita-6.3"
+    ],
+    "letra": "a",
+    "pede": "Uma esfera de raio r faz a água de um cilindro de raio R subir 2R/3. Qual é R/r?",
+    "md": "- πR² · 2R/3 = 4πr³/3, então R³ = 2r³.\n- R/r = ∛2.",
+    "copiar": "2πR³/3 = 4πr³/3\nR/r = ∛2"
+   },
+   {
+    "n": 8,
+    "tema": "Rolamento dentro de cavidade",
+    "topicos": [
+     "ita-5.1",
+     "ita-6.2"
+    ],
+    "letra": "c",
+    "pede": "Um cilindro rola dentro de uma cavidade, com 2/3 do raio dela, girando no sentido anti-horário. O ponto P está a 120° do contato inicial, do lado direito. Em que ângulo ele toca a cavidade?",
+    "md": "- Girando no sentido anti-horário e apoiado por dentro, o contato anda para a esquerda.\n- P está à direita: até ele encostar, o cilindro precisa rolar 360° − 120° = 240° da própria borda.\n- O arco é o mesmo na cavidade, que é maior: 240° · 2/3 = 160°.\n**Armadilha:** usar 120° e achar 80°, que é o caso do rolamento para o outro lado.",
+    "copiar": "arco no cilindro: 240° · (2R/3)\nna cavidade: 240 · 2/3 = 160°",
+    "figura": true
+   },
+   {
+    "n": 9,
+    "tema": "Lucro sobre a compra",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "b",
+    "pede": "Vendeu por 30.000 com lucro de 25% sobre a compra. Quanto pagou?",
+    "md": "- 1,25c = 30.000: c = 24.000.\n**Armadilha:** tirar 25% de 30.000 dá 22.500, que está nas opções.",
+    "copiar": "30.000/1,25 = 24.000"
+   },
+   {
+    "n": 10,
+    "tema": "Fatoração de a⁴ + a² + 1",
+    "topicos": [
+     "ita-2.1"
+    ],
+    "letra": "c",
+    "pede": "Fatore a⁴ + a² + 1.",
+    "md": "- Some e subtraia a²: (a² + 1)² − a² = (a² + a + 1)(a² − a + 1).",
+    "copiar": "(a² + 1)² − a²\n(a² + a + 1)(a² − a + 1)"
+   },
+   {
+    "n": 11,
+    "tema": "Assentos na janela",
+    "topicos": [
+     "ita-9.3"
+    ],
+    "letra": "d",
+    "pede": "De 40 fileiras, 5 têm a vista da janela tapada pela asa. Dado um assento na janela, qual a chance de vista livre?",
+    "md": "- 35/40 = 7/8. Há duas janelas por fileira, e isso não muda a razão.",
+    "copiar": "35/40 = 7/8"
+   },
+   {
+    "n": 12,
+    "tema": "Sistema indeterminado",
+    "topicos": [
+     "ita-10.3"
+    ],
+    "letra": "d",
+    "pede": "Para qual k o sistema kx + (k − 2)y = k, (k + 2)x + 3y = 1 tem infinitas soluções?",
+    "md": "- Determinante: 3k − (k² − 4) = 0: k² − 3k − 4 = 0, k = 4 ou k = −1.\n- k = 4: 4x + 2y = 4 e 6x + 3y = 1, ou 2x + y = 2 e 2x + y = 1/3: impossível.\n- k = −1: −x − 3y = −1 e x + 3y = 1: a mesma equação. Serve.\n**Regra:** determinante zero só diz que não há solução única. Confira o resto.",
+    "copiar": "k² − 3k − 4 = 0 → 4 ou −1\nk = 4: impossível; k = −1: indeterminado"
+   },
+   {
+    "n": 13,
+    "tema": "Racionalização com raízes diferentes",
+    "topicos": [
+     "ita-2.1"
+    ],
+    "letra": "b",
+    "pede": "Racionalize 1/(∛3 − √2).",
+    "md": "- Com a = ∛3 e b = √2: a⁶ = 9 e b⁶ = 8, então a⁶ − b⁶ = 1.\n- a⁶ − b⁶ = (a − b)(a⁵ + a⁴b + a³b² + a²b³ + ab⁴ + b⁵).\n- Logo 1/(a − b) = 3∛9 + 3∛3 √2 + 6 + 2√2 ∛9 + 4∛3 + 4√2.",
+    "copiar": "a⁶ − b⁶ = 9 − 8 = 1\n1/(a − b) = a⁵ + a⁴b + a³b² + a²b³ + ab⁴ + b⁵"
+   },
+   {
+    "n": 14,
+    "tema": "Sistema com dois pesos",
+    "topicos": [
+     "ita-2.2"
+    ],
+    "letra": "d",
+    "pede": "Dois levantamentos somam 375 kg. O dobro do primeiro é 150 a mais que o segundo. Qual o primeiro?",
+    "md": "- 3p = 375 + 150 = 525: p = 175 kg.",
+    "copiar": "2p = (375 − p) + 150 → p = 175"
+   },
+   {
+    "n": 15,
+    "tema": "Suficiência com moedas",
+    "topicos": [
+     "ita-1.5"
+    ],
+    "letra": "a",
+    "pede": "Há 120 moedas de prata. Para achar as de cobre, basta saber que com mais 60 de cobre elas seriam 5 vezes as de prata? Basta saber que, com c a mais de cada, seriam o dobro?",
+    "md": "- Primeira: x + 60 = 600: x = 540. Basta.\n- Segunda: x + c = 2(120 + c) dá x = 240 + c, com c desconhecido. Não basta.",
+    "copiar": "I: x = 540\nII: x = 240 + c, falta c"
+   },
+   {
+    "n": 16,
+    "tema": "Número de termos",
+    "topicos": [
+     "ita-9.1",
+     "ita-9.2"
+    ],
+    "letra": "c",
+    "pede": "Quantos termos tem o desenvolvimento de (1 + x + y)⁵?",
+    "md": "- São os pares de expoentes com soma até 5: C(7, 2) = 21.",
+    "copiar": "C(5 + 2, 2) = 21"
+   }
+  ],
+  "ingles": []
+ },
+ "2021-1": {
+  "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2021-1oSem.pdf",
+  "matematica": [
+   {
+    "n": 1,
+    "tema": "Meias de cores diferentes",
+    "topicos": [
+     "ita-9.1"
+    ],
+    "letra": "d",
+    "pede": "Com quatro pares de meias de cores diferentes, de quantos modos se usa uma cor em cada pé?",
+    "md": "- Pé esquerdo: 4. Pé direito: 3. Total 12.\n**Repare:** trocar os pés conta como outro modo.",
+    "copiar": "4 · 3 = 12"
+   },
+   {
+    "n": 2,
+    "tema": "Livros em ordem",
+    "topicos": [
+     "ita-9.1"
+    ],
+    "letra": "b",
+    "pede": "De dez livros numerados, oito vão para a estante, em ordem de número. De quantos modos?",
+    "md": "- A ordem é fixa: só se escolhe quais. C(10, 8) = C(10, 2) = 45.",
+    "copiar": "C(10, 2) = 45"
+   },
+   {
+    "n": 3,
+    "tema": "Racionalização e aproximação",
+    "topicos": [
+     "ita-2.1"
+    ],
+    "letra": "d",
+    "pede": "Qual a melhor aproximação de 1/(√3 − √2)?",
+    "md": "- Racionalize: √3 + √2 ≈ 1,732 + 1,414 = 3,146.\n- π = 3,1416 é o mais perto.",
+    "copiar": "√3 + √2 ≈ 3,146 ≈ π"
+   },
+   {
+    "n": 4,
+    "tema": "Equação exponencial com logaritmo",
+    "topicos": [
+     "ita-3.2",
+     "ita-3.1"
+    ],
+    "letra": "a",
+    "pede": "Resolva 1/x^(ln x + 2) = e.",
+    "md": "- Aplique ln: −(ln x + 2) ln x = 1.\n- Com t = ln x: t² + 2t + 1 = 0, t = −1. x = 1/e.",
+    "copiar": "t = ln x: (t + 1)² = 0\nx = e⁻¹ = 1/e"
+   },
+   {
+    "n": 5,
+    "tema": "Tangente e triângulos semelhantes",
+    "topicos": [
+     "ita-6.2",
+     "ita-6.1"
+    ],
+    "letra": "d",
+    "pede": "AC = 12 é tangente ao círculo em A, D está no círculo e em BC, CD = 8 e AD = 9. Quanto mede AB?",
+    "md": "- O ângulo entre a tangente e a corda AD é igual ao ângulo em B. Os triângulos CAD e CBA são semelhantes.\n- AB/AD = CA/CD: AB = 9 · 12/8 = 13,5.\n**Vale guardar:** isso não depende de AB ser diâmetro.",
+    "copiar": "CAD ~ CBA\nAB = 9 · 12/8 = 13,5",
+    "figura": true
+   },
+   {
+    "n": 6,
+    "tema": "Série geométrica alternada",
+    "topicos": [
+     "ita-8.2"
+    ],
+    "letra": "a",
+    "pede": "Quanto vale 4 − 1 + 1/4 − 1/16 + …?",
+    "md": "- Razão −1/4: 4/(1 + 1/4) = 16/5.",
+    "copiar": "4/(1 + 1/4) = 16/5"
+   },
+   {
+    "n": 7,
+    "tema": "Suficiência com sinal",
+    "topicos": [
+     "ita-1.5"
+    ],
+    "letra": "c",
+    "pede": "r é positivo? Informações: rt = 18; r + t = 11.",
+    "md": "- Primeira: r e t têm o mesmo sinal, mas podem ser negativos. Não basta.\n- Segunda: r pode ser qualquer um. Não basta.\n- Juntas: 2 e 9, os dois positivos. Bastam.",
+    "copiar": "I: mesmo sinal; II: soma positiva\njuntas: r = 2 ou 9 → positivo"
+   },
+   {
+    "n": 8,
+    "tema": "Equação irracional",
+    "topicos": [
+     "ita-2.4"
+    ],
+    "letra": "e",
+    "pede": "Se √(3 − x) = √x + 1, a que x² é igual?",
+    "md": "- Ao quadrado: 3 − x = x + 2√x + 1, então 1 − x = √x.\n- De novo: 1 − 2x + x² = x, então x² = 3x − 1.",
+    "copiar": "1 − x = √x\nx² = 3x − 1"
+   },
+   {
+    "n": 9,
+    "tema": "Comissão por faixas",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "e",
+    "pede": "15% sobre os primeiros 800 e 20% sobre o resto deram 320 de comissão. Qual a venda?",
+    "md": "- Primeira faixa: 120. Faltam 200, que são 20% de 1000.\n- Total: 1800.",
+    "copiar": "120 + 0,2 · 1000 = 320\n800 + 1000 = 1800"
+   },
+   {
+    "n": 10,
+    "tema": "Planos paralelos",
+    "topicos": [
+     "ita-10.3",
+     "ita-7.3"
+    ],
+    "letra": "a",
+    "pede": "Três planos cortam os eixos em (1,5; 4,5; 3), (3; 9; 6) e (6; 6; 7). Quantas soluções tem o sistema das três equações?",
+    "md": "- Os interceptos do segundo são o dobro dos do primeiro: os dois planos são paralelos e diferentes.\n- Não há ponto comum: nenhuma solução.",
+    "copiar": "interceptos (1,5; 4,5; 3) e (3; 9; 6): razão 2\nplanos paralelos → sem solução",
+    "figura": true
+   },
+   {
+    "n": 11,
+    "tema": "Pinturas a menos de rotação",
+    "topicos": [
+     "ita-9.4"
+    ],
+    "letra": "b",
+    "pede": "Um bloco 2 × 2 tem cada quadrado preto ou branco. Quantas pinturas diferentes, sem contar rotações?",
+    "md": "- Nenhum preto: 1. Um: 1. Dois: vizinhos ou em diagonal, 2. Três: 1. Quatro: 1.\n- Total 6.\nConferindo por Burnside: (16 + 2 + 4 + 2)/4 = 6.",
+    "copiar": "1 + 1 + 2 + 1 + 1 = 6",
+    "figura": true
+   },
+   {
+    "n": 12,
+    "tema": "Ângulos entre retas",
+    "topicos": [
+     "ita-6.1"
+    ],
+    "letra": "c",
+    "pede": "Na figura há ângulos de 149°, 151° e 90°. Quanto vale x?",
+    "md": "- No triângulo de cima, dois ângulos internos são os suplementos: 180° − 149° = 31° e 180° − 151° = 29°.\n- O terceiro ângulo é 180° − 31° − 29° = 120°, e o seu suplemento, 60°, fica no triângulo pequeno.\n- O pequeno tem 90° e 60°: o que falta é 30°. x é o suplemento: 150°.",
+    "copiar": "31 + 29 + 120 = 180\ntriângulo pequeno: 60 + 90 + 30\nx = 180 − 30 = 150°",
+    "figura": true
+   },
+   {
+    "n": 13,
+    "tema": "Computadores em paralelo",
+    "topicos": [
+     "ita-1.3"
+    ],
+    "letra": "c",
+    "pede": "Três computadores fazem a tarefa em 48, 24 e 16 horas. Juntos, em quanto tempo?",
+    "md": "- 1/48 + 2/48 + 3/48 = 6/48 = 1/8: 8 horas.\n- Dos 96 processos, em 8 h fazem 16, 32 e 48. São números inteiros: dá certo.",
+    "copiar": "1/48 + 1/24 + 1/16 = 1/8 → 8 h"
+   },
+   {
+    "n": 14,
+    "tema": "Círculo e hexágono de mesma área",
+    "topicos": [
+     "ita-6.1",
+     "ita-6.2"
+    ],
+    "letra": "b",
+    "pede": "Um círculo de raio r tem a área de um hexágono regular de lado l. Quanto vale r/l?",
+    "md": "- Hexágono: 6 · √3 l²/4 = 3√3 l²/2 = √27 l²/2.\n- r²/l² = √27/(2π), então r/l = ⁴√27/√(2π).",
+    "copiar": "πr² = √27 l²/2\nr/l = ⁴√27/√(2π)"
+   },
+   {
+    "n": 15,
+    "tema": "Raiz em comum",
+    "topicos": [
+     "ita-2.2",
+     "ita-11.1"
+    ],
+    "letra": "d",
+    "pede": "Qual polinômio tem uma raiz em comum com x² − 5x + 6?",
+    "md": "- Raízes 2 e 3.\n- x² − 7x + 12 tem 3 e 4: o 3 é comum. Os outros têm −1 e −2; 0 e 1; −2 e −3; 4 e 5.",
+    "copiar": "x² − 5x + 6: 2 e 3\nx² − 7x + 12: 3 e 4"
+   },
+   {
+    "n": 16,
+    "tema": "Reconhecer um primo",
+    "topicos": [
+     "ita-1.2"
+    ],
+    "letra": "c",
+    "pede": "Qual é primo: 51, 91, 181, 289 ou 1001?",
+    "md": "- 51 = 3 · 17; 91 = 7 · 13; 289 = 17²; 1001 = 7 · 11 · 13.\n- 181: √181 < 14, e ele não é divisível por 2, 3, 5, 7, 11 nem 13. É primo.",
+    "copiar": "181: testar até 13 → primo"
+   }
+  ],
+  "ingles": []
+ },
+ "2021-2": {
+  "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2021-2oSem.pdf",
+  "urlIngles": "https://www.civil.ita.br/posgrad/Prova_Selecao_Ingles_PG-EIA_2021-2oSem.pdf",
+  "matematica": [
+   {
+    "n": 1,
+    "tema": "Divisão ótima de equipe",
+    "topicos": [
+     "ita-14.2",
+     "ita-1.3"
+    ],
+    "letra": "d",
+    "pede": "Um trabalhador monta um carro em 4 semanas ou pinta em 1. São seis, cada um em uma tarefa só, e as tarefas são em sequência. Qual divisão leva menos tempo?",
+    "md": "- Com a na montagem: tempo 4/a + 1/(6 − a).\n- a = 3: 1,33 + 0,33 = 1,67. a = 4: 1 + 0,5 = 1,5. a = 5: 0,8 + 1 = 1,8.\n- Melhor: 4 na montagem e 2 na pintura.\n**Por cálculo:** a derivada zera quando a/(6 − a) = √4 = 2.",
+    "copiar": "T = 4/a + 1/(6 − a)\na = 4: T = 1,5 (mínimo)"
+   },
+   {
+    "n": 2,
+    "tema": "Termo pela diferença das somas",
+    "topicos": [
+     "ita-8.2",
+     "ita-10.3"
+    ],
+    "letra": "c",
+    "pede": "x₁ + … + xₙ = 2ⁿ − 1 para todo n. Quanto vale x₁₀?",
+    "md": "- x₁₀ = S₁₀ − S₉ = 2¹⁰ − 2⁹ = 512.",
+    "copiar": "x₁₀ = (2¹⁰ − 1) − (2⁹ − 1) = 2⁹ = 512"
+   },
+   {
+    "n": 3,
+    "tema": "Equação logarítmica",
+    "topicos": [
+     "ita-3.2"
+    ],
+    "letra": "c",
+    "pede": "Como são as raízes de ln x + ln(4 − x) = 1?",
+    "md": "- x(4 − x) = e: x² − 4x + e = 0. x = 2 ± √(4 − e).\n- 4 − e ≈ 1,28: raízes 3,13 e 0,87, dentro de (0, 4). São reais e irracionais.",
+    "copiar": "x² − 4x + e = 0\nx = 2 ± √(4 − e)"
+   },
+   {
+    "n": 4,
+    "tema": "Suficiência com somas de inversos",
+    "topicos": [
+     "ita-1.5",
+     "ita-2.1"
+    ],
+    "letra": "c",
+    "pede": "Dados 1/x + 1/y + 1/z = 3 e 1/(xy) + 1/(yz) + 1/(xz) = 5, o que basta para achar (x + y + z)/(xy + yz + xz)?",
+    "md": "- Primeira: (xy + yz + xz)/(xyz) = 3. Segunda: (x + y + z)/(xyz) = 5.\n- A razão das duas é 5/3. Precisa das duas.",
+    "copiar": "I: (xy + yz + xz)/xyz = 3\nII: (x + y + z)/xyz = 5\njuntas: 5/3"
+   },
+   {
+    "n": 5,
+    "tema": "Triângulos com pontos alinhados",
+    "topicos": [
+     "ita-9.1"
+    ],
+    "letra": "b",
+    "pede": "Um triângulo tem os 3 vértices e mais 2 pontos em cada lado, 9 no total. Quantos triângulos dá para formar?",
+    "md": "- C(9, 3) = 84. Cada lado tem 4 pontos alinhados: C(4, 3) = 4 trios que não servem, vezes 3 lados: 12.\n- 84 − 12 = 72.",
+    "copiar": "84 − 3 · 4 = 72",
+    "figura": true
+   },
+   {
+    "n": 6,
+    "tema": "Suficiência com luzes alternadas",
+    "topicos": [
+     "ita-1.5"
+    ],
+    "letra": "b",
+    "pede": "Luzes azuis e verdes se alternam em fila. Quantas são verdes? Informações: são 51; tirando as duas das pontas, ficam 24 verdes e 25 azuis.",
+    "md": "- Primeira: 25 ou 26, conforme a cor da ponta. Não basta.\n- Segunda: sobram 49, com uma azul a mais, então as novas pontas são azuis e as retiradas eram verdes: 26. Basta.",
+    "copiar": "I: 25 ou 26\nII: pontas retiradas verdes → 24 + 2 = 26"
+   },
+   {
+    "n": 7,
+    "tema": "Varetas coloridas no tetraedro",
+    "topicos": [
+     "ita-9.4"
+    ],
+    "letra": "e",
+    "pede": "Seis varetas de cores diferentes formam as arestas de um tetraedro. Dois arranjos são iguais se uma rotação deixa cada cor na mesma direção. Quantos há?",
+    "md": "- São 6! = 720 modos de pôr as cores.\n- As seis arestas têm as direções das diagonais das faces de um cubo. As 24 rotações do cubo trocam essas direções entre si.\n- 720/24 = 30.\n**Atenção:** o critério é a direção da vareta, e não a posição. Exigindo que o tetraedro inteiro coincida, valeriam só 12 rotações e daria 60, que não está nas opções. Não achei gabarito publicado desta prova.",
+    "copiar": "direções das arestas = diagonais das faces do cubo\n6!/24 = 30"
+   },
+   {
+    "n": 8,
+    "tema": "Suficiência com máquinas",
+    "topicos": [
+     "ita-1.5"
+    ],
+    "letra": "e",
+    "pede": "Em quanto tempo A, B e C juntas fazem o pedido? Informações: A sozinha leva 20 h; B leva metade do tempo de C.",
+    "md": "- Taxas: A = 1/20 e B = 2C. Falta o valor de C.\n- Nem juntas bastam.",
+    "copiar": "A = 1/20; B = 2C; C desconhecida"
+   },
+   {
+    "n": 9,
+    "tema": "Funções hiperbólicas",
+    "topicos": [
+     "ita-3.3"
+    ],
+    "letra": "d",
+    "pede": "Com t = tanh(x/2), simplifique ((1 + t)(1 − t) + 2t)/((1 + t)(1 − t) − 2t).",
+    "md": "- Multiplique em cima e embaixo por cosh²(x/2).\n- (1 − t²)cosh²(x/2) = cosh² − senh² = 1. E 2t cosh²(x/2) = 2 senh(x/2) cosh(x/2) = senh x.\n- Resultado: (1 + senh x)/(1 − senh x).",
+    "copiar": "vezes cosh²(x/2): 1 − t² → 1; 2t → senh x\n(1 + senh x)/(1 − senh x)"
+   },
+   {
+    "n": 10,
+    "tema": "Cubo de 1001",
+    "topicos": [
+     "ita-2.1",
+     "ita-1.2"
+    ],
+    "letra": "c",
+    "pede": "O que se pode dizer de 1003003001?",
+    "md": "- Os coeficientes 1, 3, 3, 1 são do binômio: (1000 + 1)³ = 1001³.\n- 1001 = 7 · 11 · 13: o número é 7³ · 11³ · 13³. É divisível por 7 e por 11 e é cubo.\n- Os expoentes são ímpares: não é quadrado perfeito. A (c) é a certa.",
+    "copiar": "1001³ = 7³ · 11³ · 13³\nexpoentes ímpares → não é quadrado"
+   },
+   {
+    "n": 11,
+    "tema": "Afirmações sobre inteiros",
+    "topicos": [
+     "ita-1.2",
+     "ita-2.1"
+    ],
+    "letra": "d",
+    "pede": "Com n inteiro, o que não se pode afirmar?",
+    "md": "- (a) n(n + 3)/2: um dos dois é par. Inteiro. (b) n(n + 1)(n + 2)/3: três seguidos. Inteiro.\n- (c) (n − 1)⁴ é quadrado. (e) A raiz cúbica de (2n + 1)³ é inteira.\n- (d) (−7n³ + 27n² − 18n)/2 dá 0, 1, 8 e 0 para n = 0, 1, 2 e 3, mas −44 para n = 4, que não é cubo.\n**Lição:** três casos certos não provam a regra.",
+    "copiar": "n = 4: (−448 + 432 − 72)/2 = −44: não é cubo"
+   },
+   {
+    "n": 12,
+    "tema": "Troca de variáveis",
+    "topicos": [
+     "ita-2.1"
+    ],
+    "letra": "e",
+    "pede": "a = (x + y)/2, b = (x − y)/2, a′ = (x + 2y)/3, b′ = x − y. Escreva b′/a′ com a e b.",
+    "md": "- x = a + b e y = a − b.\n- a′ = (3a − b)/3 e b′ = 2b. Razão: 6b/(3a − b).",
+    "copiar": "x = a + b, y = a − b\nb′/a′ = 2b · 3/(3a − b) = 6b/(3a − b)"
+   },
+   {
+    "n": 13,
+    "tema": "Volume do cuboctaedro",
+    "topicos": [
+     "ita-6.4",
+     "ita-6.3"
+    ],
+    "letra": "a",
+    "pede": "Qual o volume do cuboctaedro de aresta l?",
+    "md": "- É um cubo com os 8 cantos cortados pelos meios das arestas. A aresta l é a diagonal de um quadrado de lado metade do cubo: o cubo tem lado l√2.\n- Volume do cubo: 2√2 l³. Cada canto é uma pirâmide de três arestas l√2/2 perpendiculares: (1/6)(√2/2)³ l³ = √2 l³/24.\n- 2√2 − 8 · √2/24 = 2√2 − √2/3 = 5√2/3.",
+    "copiar": "cubo de lado √2 l: 2√2 l³\n8 cantos: √2 l³/3\n5√2 l³/3",
+    "figura": true
+   },
+   {
+    "n": 14,
+    "tema": "Pentágono com ângulos retos",
+    "topicos": [
+     "ita-6.1"
+    ],
+    "letra": "a",
+    "pede": "Um pentágono tem lados 4 e 8 com ângulo reto entre eles, e depois 5, l e 3, também com ângulos retos em zigue-zague. Quanto vale l?",
+    "md": "- A distância entre as pontas é a hipotenusa: 4² + 8² = 80.\n- No zigue-zague, 3 e 5 têm a mesma direção e l é perpendicular: 80 = (3 + 5)² + l².\n- l² = 16, l = 4.",
+    "copiar": "4² + 8² = 80\n80 = 8² + l² → l = 4",
+    "figura": true
+   },
+   {
+    "n": 15,
+    "tema": "Distância da origem ao plano",
+    "topicos": [
+     "ita-7.3"
+    ],
+    "letra": "e",
+    "pede": "Um plano corta os eixos em x₀, y₀ e z₀. Qual a distância até a origem?",
+    "md": "- Equação: x/x₀ + y/y₀ + z/z₀ = 1.\n- d = 1/√(1/x₀² + 1/y₀² + 1/z₀²).\n- Multiplicando em cima e embaixo por x₀y₀z₀: x₀y₀z₀/√(x₀²y₀² + y₀²z₀² + x₀²z₀²).",
+    "copiar": "1/d² = 1/x₀² + 1/y₀² + 1/z₀²\nd = x₀y₀z₀/√(x₀²y₀² + y₀²z₀² + x₀²z₀²)",
+    "figura": true
+   },
+   {
+    "n": 16,
+    "tema": "Pontos médios do quadrilátero",
+    "topicos": [
+     "ita-6.1"
+    ],
+    "letra": "e",
+    "pede": "E, F, G e H são os pontos médios dos lados de um quadrilátero, e EG e FH se cruzam em O. Qual afirmação é errada?",
+    "md": "- EFGH é sempre um paralelogramo. As diagonais se cortam ao meio: FO = OH e EF = GH. Certas.\n- EOF e FOG têm bases iguais, EO e OG, e a mesma altura: áreas iguais. Certa.\n- A soma dos quadrados das diagonais é 2(EF² + EH²). Certa.\n- A diagonal EG só divide o ângulo G ao meio se o paralelogramo for losango. Errada.",
+    "copiar": "EFGH é paralelogramo\ndiagonal só é bissetriz no losango → (e)",
+    "figura": true
+   }
+  ],
+  "ingles": []
+ },
  "2022-1": {
   "url": "https://www.civil.ita.br/posgrad/Prova_Selecao_PG-EIA_2022-1oSem.pdf",
   "urlIngles": "https://www.civil.ita.br/posgrad/Prova_Selecao_Ingles_PG-EIA_2022-1oSem.pdf",
