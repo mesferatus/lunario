@@ -8,6 +8,8 @@ import { mudar, useEstado } from '../lib/estado'
 import { ir } from '../lib/rota'
 import { nomeLink, Texto } from '../lib/texto'
 import { CartaoModulo } from './Ita'
+import { ListaApostilas } from './Apostila'
+import { APOSTILAS } from '../lib/provas'
 
 const LIVROS = AVULSO.biblioteca.split('\n').flatMap(l => { const m = l.match(/^- \*\*(.+?):\*\* (.+)$/); return m ? m[2].split(' · ').map(x => { const i = x.lastIndexOf('http'); return { grupo: m[1], nome: x.slice(0, i).trim(), link: x.slice(i).trim() } }) : [] })
 const limpo = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -22,7 +24,7 @@ export function Estudos() {
   return <><Titulo abas={<AbasEstudo atual="estudos" />} sub={`${ESTUDOS.reduce((s, x) => s + x.modulos.length, 0)} módulos numa lista só`}>Estudos</Titulo>
     {c && <section className="continuar"><div><p>Continuar de onde parei</p><h2>{c.t.nome}</h2><p>{NOMES[c.p.id]} · {c.m.nome}</p></div><button type="button" className="botao" onClick={() => ir(`topico/${c.t.id}`)}>Continuar</button></section>}
     <Abas nome="Filtrar por parte" atual={filtro} aoMudar={setF} itens={[['tudo', 'Tudo'], ...partesNaOrdem(e).map(x => [x.id, NOMES[x.id]] as [string, string])]} />
-    {ps.map((x, i) => { const dentro = <>{x.id === 'blue' && <p className="aviso-uso">Pratique só em máquinas suas, laboratórios e ambientes autorizados.</p>}{x.modulos.map(m => <CartaoModulo key={m.id} m={m} />)}{x.intro && <details className="dobra"><summary>Cursos que reforçam esta parte</summary><div className="guias"><Texto md={x.intro} /></div></details>}</>, f = x.modulos.reduce((s, m) => { const p = progresso(e, m); return [s[0] + p.feitos, s[1] + p.total] }, [0, 0])
+    {ps.map((x, i) => { const dentro = <>{x.id === 'blue' && <p className="aviso-uso">Pratique só em máquinas suas, laboratórios e ambientes autorizados.</p>}{APOSTILAS.some(a => a.parte === x.id) && <details className="dobra"><summary>Apostilas de {NOMES[x.id]}</summary><ListaApostilas parte={x.id} /></details>}{x.modulos.map(m => <CartaoModulo key={m.id} m={m} />)}{x.intro && <details className="dobra"><summary>Cursos que reforçam esta parte</summary><div className="guias"><Texto md={x.intro} /></div></details>}</>, f = x.modulos.reduce((s, m) => { const p = progresso(e, m); return [s[0] + p.feitos, s[1] + p.total] }, [0, 0])
       return filtro === 'tudo' ? <SecaoQueAbre key={x.id} titulo={NOMES[x.id]} resumo={`${x.modulos.length} módulos · ${f[0]} de ${f[1]} tópicos`}>{dentro}{i > 0 && <button type="button" className="texto-botao" onClick={() => subir(x.id)}><ArrowUp size={18} />Estudar {NOMES[x.id]} antes</button>}</SecaoQueAbre> : <Secao key={x.id} titulo={NOMES[x.id]}>{dentro}</Secao> })}
     <Horas />
     {p.falta > 0 && <p className="nota-p">Faltam cerca de {p.falta}h. {p.real ? `No seu ritmo das últimas 4 semanas (${p.ritmo.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}h por semana)` : 'Com 1h30 por semana até a prova do ITA e 8h depois'}, isso leva até {mesAno(p.fim)}, mais ou menos.</p>}

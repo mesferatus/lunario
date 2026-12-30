@@ -19,7 +19,7 @@ export const novo = (): Estado => ({
     lembretes: { ligado: false, manha: true, noite: true, preparar: true, dormir: true, hora: '06:20', pendencias: true, ciclo: true },
     ordem: ['base', 'ia', 'blue', 'java'],
   },
-  checks: {}, notas: {}, respostas: {}, meusEx: {}, revisao: {}, revistos: {}, erros: [], provas: {},
+  checks: {}, notas: {}, respostas: {}, meusEx: {}, revisao: {}, revistos: {}, erros: [], provas: {}, metodo: {},
   pendencias: structuredClone(PENDENCIAS), dias: {}, trocas: { sempre: {}, semanas: {} }, noitesDaSemana: {}, tempo: [],
   prontoTreino: {}, treinos: [], corpo: { pesos: [], medidas: [], plano: '' },
   materias: [], cuidados: structuredClone(CUIDADOS), tiragens: [], rituais: [], kali: '', cartaDoDia: {},

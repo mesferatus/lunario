@@ -71,6 +71,24 @@ test('fechar com Esc não perde o que estava sendo digitado', async ({ page }) =
   await page.getByLabel('Ano em que nasci').fill('1990'); await page.keyboard.press('Escape'); await expect(page.getByRole('dialog', { name: 'Medir o pulso' })).toHaveCount(0)
   await page.getByRole('button', { name: 'Medir o pulso agora' }).click(); await expect(page.getByLabel('Ano em que nasci')).toHaveValue('1990')
 })
+test('prova: ler, copiar, responder sem olhar e voltar na revisão', async ({ page }) => {
+  await abrir(page, 'ita/provas'); await page.getByRole('button', { name: 'Começar', exact: true }).click(); await expect(page.getByRole('heading', { level: 1 })).toHaveText('2024-2, questão 1')
+  await page.getByRole('button', { name: 'Entendi, agora copiar' }).click(); await page.getByRole('button', { name: 'Copiei uma vez' }).click(); await expect(page.getByText('linha escondida')).toHaveCount(1); await recarregar(page)
+  await expect(page.getByRole('button', { name: '3. Sem olhar' })).toHaveAttribute('aria-pressed', 'true'); await expect(page.getByText('entrada = 1/12')).toHaveCount(0); await page.getByRole('button', { name: 'B', exact: true }).click(); await page.getByRole('button', { name: 'Conferir' }).click(); await expect(page.getByText('Letra certa')).toBeVisible(); await page.getByRole('button', { name: 'Saiu inteira' }).click()
+  await page.getByRole('button', { name: /^Próxima: 2024-2/ }).click(); await expect(page.getByRole('heading', { level: 1 })).toHaveText('2024-2, questão 2')
+  await recarregar(page); await page.goto('/#/prova/2024-2'); await expect(page.getByText(/^1 de \d+ respondidas sem olhar/)).toBeVisible()
+})
+test('prova de simulado: fica fechada, abre com aviso, e o gabarito do app corrige', async ({ page }) => {
+  await abrir(page, 'prova/2025-1/1'); await expect(page.getByText('Guardada para o simulado')).toBeVisible(); await expect(page.getByText('Entender')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Fazer o simulado' }).click(); await page.getByRole('button', { name: 'Começar agora' }).click(); await page.getByRole('group', { name: 'Questão 1', exact: true }).getByRole('button', { name: 'A' }).click(); await page.getByRole('button', { name: 'Terminar e corrigir' }).click()
+  await page.goto('/#/prova/2025-1'); await expect(page.locator('.questao-linha').first()).toBeVisible(); await page.getByRole('button', { name: /Falta corrigir/ }).click(); await page.getByRole('button', { name: 'Preencher com o gabarito do app' }).click(); await page.getByRole('button', { name: 'Guardar a correção' }).click(); await expect(page.getByRole('button', { name: /certas/ })).toBeVisible()
+  await page.goto('/#/prova/2026-1'); await page.getByRole('button', { name: 'Abrir mesmo assim' }).click(); await page.getByRole('button', { name: 'Abrir', exact: true }).click(); await expect(page.locator('.questao-linha').first()).toBeVisible()
+})
+test('apostila: ler o capítulo, exercício com passo a passo, seguir e abrir tudo para o PDF', async ({ page }) => {
+  await abrir(page, 'ita/apostilas'); await page.getByRole('button', { name: /^Álgebra/ }).click(); await page.getByRole('button', { name: 'Começar a ler' }).click(); await page.getByRole('button', { name: /^Próximo:/ }).click()
+  await expect(page.getByRole('heading', { name: 'Teoria' })).toBeVisible(); await page.getByRole('button', { name: 'Ver a resposta' }).first().click(); await page.getByText('Ver passo a passo').first().click(); await expect(page.locator('.passos li').first()).toBeVisible()
+  await recarregar(page); await page.goto('/#/apostila/ita-algebra'); await expect(page.getByRole('button', { name: /^Continuar:/ })).toBeVisible(); await page.getByRole('button', { name: 'Tudo em PDF' }).click(); await expect(page.locator('.capitulo')).toHaveCount(7); await expect(page.getByRole('button', { name: 'Salvar em PDF' })).toBeEnabled()
+})
 test('backup leva tudo e volta em um aparelho novo', async ({ page, browser }) => {
   await abrir(page, 'topico/B1.1/minhas'); await page.getByRole('textbox', { name: 'Minhas anotações' }).fill('nota do backup'); await page.waitForTimeout(700)
   await page.goto('/#/ajustes/dados'); const d = page.waitForEvent('download'); await page.getByRole('button', { name: 'Exportar' }).click(); const arq = await (await d).path()
@@ -155,7 +173,7 @@ test('telas mais leves: listas compridas e anotações abrem aos poucos, sem per
   await page.goto('/#/topico/B5.1/anotacoes'); const fim = page.getByText('FIFO tira a mais antiga'); await expect(fim).toBeHidden(); await page.getByRole('button', { name: 'Abrir tudo' }).click(); await expect(fim).toBeVisible(); await recarregar(page); await expect(fim).toBeVisible()
   await page.goto('/#/metas/datas'); await page.getByText(/^Já passaram/).click(); await expect(page.getByText('Rituais de Ano Novo')).toBeVisible()
 })
-const TELAS = ['hoje', 'semana/mes', 'semana/semana', 'semana/lista', 'semana/ano', 'ita', 'ita/provas', 'ita/erros', 'ita/formulas', 'ita/tese', 'estudos', 'topico/ita-4.1', 'topico/B5.1/anotacoes', 'topico/J1.1/cartoes', 'topico/J1.1/exercicios', 'treino', 'treino/cardio', 'treino/cargas', 'treino/corpo', 'faculdade', 'cuidados', 'cuidados/casa', 'ciclo', 'espirito', 'espirito/lua', 'espirito/diario', 'metas', 'metas/datas', 'metas/quadro', 'ceu', 'ajustes', 'ajustes/tema', 'ajustes/luma', 'ajustes/horarios', 'ajustes/lembretes', 'ajustes/dados']
+const TELAS = ['hoje', 'semana/mes', 'semana/semana', 'semana/lista', 'semana/ano', 'ita', 'ita/provas', 'ita/apostilas', 'prova/2024-2', 'prova/2024-2/1', 'prova/2025-1', 'apostila/ita-algebra', 'apostila/ita-algebra/c2', 'ita/erros', 'ita/formulas', 'ita/tese', 'estudos', 'topico/ita-4.1', 'topico/B5.1/anotacoes', 'topico/J1.1/cartoes', 'topico/J1.1/exercicios', 'treino', 'treino/cardio', 'treino/cargas', 'treino/corpo', 'faculdade', 'cuidados', 'cuidados/casa', 'ciclo', 'espirito', 'espirito/lua', 'espirito/diario', 'metas', 'metas/datas', 'metas/quadro', 'ceu', 'ajustes', 'ajustes/tema', 'ajustes/luma', 'ajustes/horarios', 'ajustes/lembretes', 'ajustes/dados']
 for (const colorScheme of ['dark', 'light'] as const) test.describe(colorScheme, () => {
   test.use({ colorScheme })
   for (const grupo of [0, 1, 2, 3]) test(`telas ${grupo + 1}: sem erro, sem vazar para o lado e acessíveis`, async ({ page }) => {

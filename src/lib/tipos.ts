@@ -59,7 +59,10 @@ export interface Estado {
   revisao: Record<string, { passo: number; vence: string }>
   revistos: Record<string, number>
   erros: Erro[]
-  provas: Record<string, { nota?: string; tempo?: string; data?: string }>
+  provas: Record<string, { nota?: string; tempo?: string; data?: string; /** a pessoa abriu a resolução antes do simulado */ aberta?: string }>
+  /** ler, copiar e responder sem olhar: em que passo está cada questão de prova, como "2024-2/5" */
+  metodo: Record<string, { leu?: string; copias?: number; ok?: boolean; vezes?: number; data?: string }>
+  ultimaQuestao?: string
   ultimoTopico?: string
   pendencias: Pendencia[]
   dias: Record<string, { feitos: string[]; corrido?: boolean; largados?: string[] }>
