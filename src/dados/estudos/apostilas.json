@@ -980,5 +980,1691 @@
     "topicos": []
    }
   ]
+ },
+ {
+  "id": "base-hardware",
+  "nome": "Hardware e arquitetura",
+  "parte": "base",
+  "resumo": "Do gabinete ao transistor: escolher, montar, diagnosticar e entender o que a CPU faz.",
+  "min": 17,
+  "modulo": "B1",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Peças do computador",
+    "topicos": [
+     "B1.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Montar, instalar e cuidar",
+    "topicos": [
+     "B1.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Binário, portas lógicas e CPU por dentro",
+    "topicos": [
+     "B1.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Caso resolvido: o PC que não dá imagem",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c7",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "base-logica",
+  "nome": "Lógica e algoritmos",
+  "parte": "base",
+  "resumo": "Transformar um problema em passos que o computador consegue seguir.",
+  "min": 11,
+  "modulo": "B2",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Variáveis, operadores e condições",
+    "topicos": [
+     "B2.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Repetição, funções, vetores e matrizes",
+    "topicos": [
+     "B2.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Caso resolvido: média sem quebrar",
+    "topicos": []
+   },
+   {
+    "id": "c5",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "base-estruturas",
+  "nome": "Estruturas de dados e complexidade",
+  "parte": "base",
+  "resumo": "Escolher a estrutura certa e prever se o código aguenta crescer.",
+  "min": 20,
+  "modulo": "B3",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Memória e complexidade",
+    "topicos": [
+     "B3.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Listas, pilhas e filas",
+    "topicos": [
+     "B3.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Árvores, hash e grafos",
+    "topicos": [
+     "B3.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Projeto de algoritmos",
+    "topicos": [
+     "B3.4"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c6",
+    "nome": "Caso resolvido: achar repetidos",
+    "topicos": []
+   },
+   {
+    "id": "c7",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c8",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "base-python-e-git",
+  "nome": "Python e Git",
+  "parte": "base",
+  "resumo": "Escrever código que outra pessoa entende, testar e guardar a história.",
+  "min": 14,
+  "modulo": "B4",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Python essencial",
+    "topicos": [
+     "B4.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Git e GitHub",
+    "topicos": [
+     "B4.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Python avançado e testes",
+    "topicos": [
+     "B4.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Caso resolvido: do arquivo solto ao projeto",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c7",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "base-linux",
+  "nome": "Sistemas operacionais e Linux",
+  "parte": "base",
+  "resumo": "O que o sistema faz por baixo e como mandar nele pelo terminal.",
+  "min": 16,
+  "modulo": "B5",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Como o sistema funciona",
+    "topicos": [
+     "B5.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Linux no terminal",
+    "topicos": [
+     "B5.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Shell script e servidor seguro",
+    "topicos": [
+     "B5.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Caso resolvido: o disco encheu",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c7",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "base-redes",
+  "nome": "Redes",
+  "parte": "base",
+  "resumo": "O caminho de um pacote, endereços, sub-redes e como diagnosticar uma conexão.",
+  "min": 17,
+  "modulo": "B6",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Fundamentos e endereços",
+    "topicos": [
+     "B6.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Cabos, Wi-Fi e prática",
+    "topicos": [
+     "B6.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Roteamento, IPv6 e redes de empresa",
+    "topicos": [
+     "B6.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Caso resolvido: dividir uma rede",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c7",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "base-banco-de-dados",
+  "nome": "Banco de dados",
+  "parte": "base",
+  "resumo": "Modelar sem repetir, consultar com segurança e entender por que uma busca fica lenta.",
+  "min": 17,
+  "modulo": "B7",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Modelar e criar",
+    "topicos": [
+     "B7.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Consultar",
+    "topicos": [
+     "B7.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Banco por dentro: índices, concorrência e NoSQL",
+    "topicos": [
+     "B7.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Caso resolvido: clientes sem pedido",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c7",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "base-web",
+  "nome": "Web",
+  "parte": "base",
+  "resumo": "Do clique à resposta da API, com sessão, segurança e desempenho.",
+  "min": 12,
+  "modulo": "B8",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Do navegador à API",
+    "topicos": [
+     "B8.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Web avançada: sessão, segurança e desempenho",
+    "topicos": [
+     "B8.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Caso resolvido: o botão que não salva",
+    "topicos": []
+   },
+   {
+    "id": "c5",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "base-engenharia-de-software",
+  "nome": "Engenharia de software",
+  "parte": "base",
+  "resumo": "Do pedido vago ao sistema que aguenta crescer.",
+  "min": 22,
+  "modulo": "B9",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Do requisito ao teste",
+    "topicos": [
+     "B9.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Arquitetura e sistemas distribuídos",
+    "topicos": [
+     "B9.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "System design: desenhar um sistema",
+    "topicos": [
+     "B9.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Caso resolvido: encurtador de links",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c7",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "base-estatistica",
+  "nome": "Estatística e probabilidade",
+  "parte": "base",
+  "resumo": "Resumir dados, medir incerteza e não se enganar com um resultado bonito.",
+  "min": 17,
+  "modulo": "B10",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Descrever dados",
+    "topicos": [
+     "B10.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Probabilidade e inferência",
+    "topicos": [
+     "B10.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Estatística para pesquisa",
+    "topicos": [
+     "B10.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Caso resolvido: o modelo novo é melhor?",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c7",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "ia-primeiros-modelos",
+  "nome": "Primeiros modelos de IA",
+  "parte": "ia",
+  "resumo": "O que é aprender com dados, e os modelos simples que ainda resolvem muita coisa.",
+  "min": 11,
+  "modulo": "I1",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "O que é aprender com dados",
+    "topicos": [
+     "I1.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Regressão, árvores e Bayes",
+    "topicos": [
+     "I1.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Caso resolvido: prever o preço de um imóvel",
+    "topicos": []
+   },
+   {
+    "id": "c5",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "ia-avaliar",
+  "nome": "Avaliar e melhorar modelos",
+  "parte": "ia",
+  "resumo": "Escolher a métrica que combina com o problema e levar o modelo até o uso real.",
+  "min": 16,
+  "modulo": "I2",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Métricas",
+    "topicos": [
+     "I2.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Projeto completo",
+    "topicos": [
+     "I2.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Conjuntos, calibração e modelo em produção",
+    "topicos": [
+     "I2.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Caso resolvido: 99% de acerto que não serve",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c7",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "ia-classica",
+  "nome": "IA clássica",
+  "parte": "ia",
+  "resumo": "Busca, lógica, incerteza, otimização e reforço: o que veio antes das redes e ainda vale.",
+  "min": 26,
+  "modulo": "I3",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Busca e conhecimento",
+    "topicos": [
+     "I3.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Incerteza e otimização",
+    "topicos": [
+     "I3.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Aprendizado, redes neurais e linguagem",
+    "topicos": [
+     "I3.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Aprendizado por reforço",
+    "topicos": [
+     "I3.4"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c6",
+    "nome": "Caso resolvido: A* no papel",
+    "topicos": []
+   },
+   {
+    "id": "c7",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c8",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "ia-redes-neurais",
+  "nome": "Redes neurais",
+  "parte": "ia",
+  "resumo": "Do neurônio ao Transformer e à difusão, com o gradiente feito à mão uma vez.",
+  "min": 22,
+  "modulo": "I4",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Como uma rede aprende",
+    "topicos": [
+     "I4.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Convolucionais, Transformers e PyTorch",
+    "topicos": [
+     "I4.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Modelos de difusão",
+    "topicos": [
+     "I4.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Caso resolvido: um passo de treino à mão",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c7",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "ia-llms-e-agentes",
+  "nome": "LLMs e agentes",
+  "parte": "ia",
+  "resumo": "Como os modelos de linguagem funcionam, quando buscar em documentos e quando ajustar.",
+  "min": 18,
+  "modulo": "I5",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Como funcionam os modelos de linguagem",
+    "topicos": [
+     "I5.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "RAG, ferramentas e agentes",
+    "topicos": [
+     "I5.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Ajustar, servir e avaliar LLMs",
+    "topicos": [
+     "I5.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Caso resolvido: o RAG que responde errado",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c7",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "ia-seguranca",
+  "nome": "Segurança de IA",
+  "parte": "ia",
+  "resumo": "Injeção de prompt, defesas em camadas e como avaliar uma defesa sem se enganar.",
+  "min": 13,
+  "modulo": "I6",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Injeção de prompt e defesas",
+    "topicos": [
+     "I6.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Red team e avaliação de defesas",
+    "topicos": [
+     "I6.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Caso resolvido: modelo de ameaça de um agente de e-mail",
+    "topicos": []
+   },
+   {
+    "id": "c5",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "ia-pesquisa",
+  "nome": "Pesquisar em IA",
+  "parte": "ia",
+  "resumo": "Ler artigos, fazer uma pergunta que se responde e montar um experimento honesto.",
+  "min": 7,
+  "modulo": "I7",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Método científico em IA",
+    "topicos": [
+     "I7.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Caso resolvido: da ideia ao experimento",
+    "topicos": []
+   },
+   {
+    "id": "c4",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c5",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "blue-fundamentos",
+  "nome": "Fundamentos de segurança",
+  "parte": "blue",
+  "resumo": "Risco, identidade e criptografia: o vocabulário e as escolhas que vêm antes das ferramentas.",
+  "min": 18,
+  "modulo": "S1",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Risco, criptografia e identidade",
+    "topicos": [
+     "S1.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Trilha da Cisco",
+    "topicos": [
+     "S1.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Criptografia aplicada",
+    "topicos": [
+     "S1.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Caso resolvido: o notebook perdido",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c7",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "blue-active-directory",
+  "nome": "Windows e Active Directory",
+  "parte": "blue",
+  "resumo": "Montar um domínio em laboratório e fechar as portas que quem ataca procura primeiro.",
+  "min": 13,
+  "modulo": "S2",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Domínio em laboratório",
+    "topicos": [
+     "S2.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Defender o Active Directory",
+    "topicos": [
+     "S2.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Caso resolvido: muitos 4625 de madrugada",
+    "topicos": []
+   },
+   {
+    "id": "c5",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "blue-aplicacoes",
+  "nome": "Segurança de aplicações",
+  "parte": "blue",
+  "resumo": "As falhas que mais aparecem, como corrigir e como pensar nelas antes do código.",
+  "min": 12,
+  "modulo": "S3",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Falhas mais comuns",
+    "topicos": [
+     "S3.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Desenvolvimento seguro e modelagem de ameaças",
+    "topicos": [
+     "S3.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Caso resolvido: o pedido do vizinho",
+    "topicos": []
+   },
+   {
+    "id": "c5",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "blue-soc",
+  "nome": "SOC na prática com Wazuh",
+  "parte": "blue",
+  "resumo": "Coletar, criar regras, reduzir ruído e caçar o que nenhuma regra pegou.",
+  "min": 17,
+  "modulo": "S4",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Instalar e coletar",
+    "topicos": [
+     "S4.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Regras e detecção",
+    "topicos": [
+     "S4.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Engenharia de detecção e caça",
+    "topicos": [
+     "S4.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Caso resolvido: triagem de um alerta",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c7",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "blue-resposta-a-incidentes",
+  "nome": "Ameaças e resposta a incidentes",
+  "parte": "blue",
+  "resumo": "ATT&CK, contenção, análise segura de arquivo suspeito e tráfego de rede.",
+  "min": 30,
+  "modulo": "S5",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "ATT&CK, hunting e resposta",
+    "topicos": [
+     "S5.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Análise de malware, primeiros passos",
+    "topicos": [
+     "S5.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "PCAP, Zeek e Suricata",
+    "topicos": [
+     "S5.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "YARA e engenharia reversa",
+    "topicos": [
+     "S5.4"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c6",
+    "nome": "Caso resolvido: ransomware numa estação",
+    "topicos": []
+   },
+   {
+    "id": "c7",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c8",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "blue-forense-windows",
+  "nome": "Forense de Windows",
+  "parte": "blue",
+  "resumo": "Preservar a prova e responder o que foi aberto, quando e por qual conta.",
+  "min": 19,
+  "modulo": "S6",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Evidência e aquisição",
+    "topicos": [
+     "S6.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Arquivos e atividade do usuário",
+    "topicos": [
+     "S6.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Eventos e persistência",
+    "topicos": [
+     "S6.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Caso resolvido: cópia para pendrive",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c7",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "blue-memoria",
+  "nome": "Forense de memória",
+  "parte": "blue",
+  "resumo": "O que só existe na RAM: processos escondidos, conexões, senhas e código injetado.",
+  "min": 11,
+  "modulo": "S7",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Analisar a RAM",
+    "topicos": [
+     "S7.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Memória avançada",
+    "topicos": [
+     "S7.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Caso resolvido: o svchost errado",
+    "topicos": []
+   },
+   {
+    "id": "c5",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "blue-relatorio",
+  "nome": "Linha do tempo e relatório",
+  "parte": "blue",
+  "resumo": "Juntar as peças numa história que outra pessoa consegue conferir.",
+  "min": 8,
+  "modulo": "S8",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Caso completo",
+    "topicos": [
+     "S8.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Caso resolvido: da linha do tempo à frase",
+    "topicos": []
+   },
+   {
+    "id": "c4",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c5",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "blue-especialista",
+  "nome": "Nuvem, Linux e celulares",
+  "parte": "blue",
+  "resumo": "O método é o mesmo, mas a prova mora em outro lugar.",
+  "min": 12,
+  "modulo": "S9",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Nuvem e contêineres",
+    "topicos": [
+     "S9.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Linux e celulares",
+    "topicos": [
+     "S9.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Caso resolvido: chave de nuvem no repositório",
+    "topicos": []
+   },
+   {
+    "id": "c5",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "java-essencial",
+  "nome": "Java essencial",
+  "parte": "java",
+  "resumo": "Tipos, laços, métodos, arrays e recursão até o primeiro programa inteiro.",
+  "min": 11,
+  "modulo": "J1",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Primeiros programas",
+    "topicos": [
+     "J1.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Arrays e recursão",
+    "topicos": [
+     "J1.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Caso resolvido: o maior valor de um array",
+    "topicos": []
+   },
+   {
+    "id": "c5",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "java-objetos",
+  "nome": "Orientação a objetos",
+  "parte": "java",
+  "resumo": "Classes que protegem o próprio estado e trocam de comportamento sem uma fila de if.",
+  "min": 11,
+  "modulo": "J2",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Classes e encapsulamento",
+    "topicos": [
+     "J2.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Herança, interface e polimorfismo",
+    "topicos": [
+     "J2.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Caso resolvido: tirar o if do pagamento",
+    "topicos": []
+   },
+   {
+    "id": "c5",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "java-dia-a-dia",
+  "nome": "Java do dia a dia",
+  "parte": "java",
+  "resumo": "Exceções, coleções, streams, threads e o que a JVM faz por baixo.",
+  "min": 22,
+  "modulo": "J3",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Exceções, enum e datas",
+    "topicos": [
+     "J3.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Coleções, lambdas e streams",
+    "topicos": [
+     "J3.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Threads",
+    "topicos": [
+     "J3.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "JVM por dentro e desempenho",
+    "topicos": [
+     "J3.4"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c6",
+    "nome": "Caso resolvido: o contador que perde números",
+    "topicos": []
+   },
+   {
+    "id": "c7",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c8",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "java-spring",
+  "nome": "API com Spring Boot",
+  "parte": "java",
+  "resumo": "Do primeiro endpoint ao banco, com cache e cuidado quando o vizinho cai.",
+  "min": 17,
+  "modulo": "J4",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Primeira API",
+    "topicos": [
+     "J4.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Banco com JPA e documentação",
+    "topicos": [
+     "J4.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Spring avançado: cache, eventos e resiliência",
+    "topicos": [
+     "J4.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Caso resolvido: a lista que faz 101 consultas",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c7",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "java-seguranca-e-testes",
+  "nome": "Segurança e testes",
+  "parte": "java",
+  "resumo": "Login que não vaza, permissão por pessoa e testes que pegam defeito de verdade.",
+  "min": 12,
+  "modulo": "J5",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Login, JWT e testes",
+    "topicos": [
+     "J5.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "OAuth 2.0, testes de verdade e qualidade",
+    "topicos": [
+     "J5.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Caso resolvido: o token que não expira",
+    "topicos": []
+   },
+   {
+    "id": "c5",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "java-no-ar",
+  "nome": "Colocar no ar",
+  "parte": "java",
+  "resumo": "Imagem pequena, entrega automática, sinais para enxergar e Kubernetes sem susto.",
+  "min": 13,
+  "modulo": "J6",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "Docker, automação e projeto",
+    "topicos": [
+     "J6.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Observabilidade e Kubernetes",
+    "topicos": [
+     "J6.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Caso resolvido: o contêiner que reinicia sem parar",
+    "topicos": []
+   },
+   {
+    "id": "c5",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
+ },
+ {
+  "id": "java-especialista",
+  "nome": "Desenho de sistemas em Java",
+  "parte": "java",
+  "resumo": "Domínio no centro, eventos com Kafka e consistência quando há mais de um banco.",
+  "min": 25,
+  "modulo": "J7",
+  "capitulos": [
+   {
+    "id": "c1",
+    "nome": "O que você vai saber fazer",
+    "topicos": []
+   },
+   {
+    "id": "c2",
+    "nome": "DDD, arquitetura hexagonal e serviços",
+    "topicos": [
+     "J7.1"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c3",
+    "nome": "Kafka com Spring",
+    "topicos": [
+     "J7.2"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c4",
+    "nome": "Saga, outbox e consistência",
+    "topicos": [
+     "J7.3"
+    ],
+    "junta": true
+   },
+   {
+    "id": "c5",
+    "nome": "Caso resolvido: o pedido salvo e o evento perdido",
+    "topicos": []
+   },
+   {
+    "id": "c6",
+    "nome": "Teste-se",
+    "topicos": []
+   },
+   {
+    "id": "c7",
+    "nome": "Folha para consultar",
+    "topicos": []
+   }
+  ]
  }
 ]
