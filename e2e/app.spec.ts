@@ -181,7 +181,7 @@ test('telas mais leves: listas compridas e anotações abrem aos poucos, sem per
   await page.goto('/#/topico/B5.1/anotacoes'); const fim = page.getByText('FIFO tira a mais antiga'); await expect(fim).toBeHidden(); await page.getByRole('button', { name: 'Abrir tudo' }).click(); await expect(fim).toBeVisible(); await recarregar(page); await expect(fim).toBeVisible()
   await page.goto('/#/metas/datas'); await page.getByText(/^Já passaram/).click(); await expect(page.getByText('Rituais de Ano Novo')).toBeVisible()
 })
-const TELAS = ['hoje', 'semana/mes', 'semana/semana', 'semana/lista', 'semana/ano', 'ita', 'ita/provas', 'ita/apostilas', 'prova/2024-2', 'prova/2024-2/1', 'prova/2025-1', 'apostila/ita-algebra', 'apostila/ita-algebra/c2', 'ita/erros', 'ita/formulas', 'ita/tese', 'estudos', 'topico/ita-4.1', 'topico/B5.1/anotacoes', 'topico/J1.1/cartoes', 'topico/J1.1/exercicios', 'treino', 'treino/cardio', 'treino/cargas', 'treino/corpo', 'faculdade', 'cuidados', 'cuidados/casa', 'ciclo', 'espirito', 'espirito/lua', 'espirito/diario', 'metas', 'metas/datas', 'metas/quadro', 'ceu', 'ajustes', 'ajustes/tema', 'ajustes/luma', 'ajustes/horarios', 'ajustes/lembretes', 'ajustes/dados']
+const TELAS = ['hoje', 'semana/mes', 'semana/semana', 'semana/lista', 'semana/ano', 'ita', 'ita/provas', 'ita/apostilas', 'prova/2024-2', 'prova/2024-2/1', 'prova/2025-1', 'apostila/ita-algebra', 'apostila/ita-algebra/c2', 'ita/mapa', 'ita/ingles', 'ita/erros', 'ita/formulas', 'ita/tese', 'estudos', 'topico/ita-4.1', 'topico/B5.1/anotacoes', 'topico/J1.1/cartoes', 'topico/J1.1/exercicios', 'treino', 'treino/cardio', 'treino/cargas', 'treino/corpo', 'faculdade', 'cuidados', 'cuidados/casa', 'ciclo', 'espirito', 'espirito/lua', 'espirito/diario', 'metas', 'metas/datas', 'metas/quadro', 'ceu', 'ajustes', 'ajustes/tema', 'ajustes/luma', 'ajustes/horarios', 'ajustes/lembretes', 'ajustes/dados']
 for (const colorScheme of ['dark', 'light'] as const) test.describe(colorScheme, () => {
   test.use({ colorScheme })
   for (const grupo of [0, 1, 2, 3]) test(`telas ${grupo + 1}: sem erro, sem vazar para o lado e acessíveis`, async ({ page }) => {
@@ -200,4 +200,34 @@ test('aviso aparece por cima da janela aberta, não atrás dela', async ({ page 
   await abrir(page, 'treino/corpo'); await page.getByRole('button', { name: 'Registrar' }).first().click(); await page.getByRole('button', { name: 'Guardar' }).click()
   const a = page.locator('.avisos'); await expect(a).toHaveText('Digite o peso.'); expect(await a.evaluate(x => x.matches(':popover-open') && x.getBoundingClientRect().top < 40)).toBe(true)
   await page.keyboard.press('Escape'); await expect(page.locator('dialog[open]')).toHaveCount(0)
+})
+test('treino por tema: responder, corrigir, caderno de erros e mapa', async ({ page }) => {
+  await abrir(page, 'ita/mapa'); await page.getByRole('button', { name: 'Treinar', exact: true }).click(); await page.getByRole('dialog').getByRole('button', { name: 'Começar' }).click()
+  await expect(page.getByText('Questão 1 de 5')).toBeVisible(); await page.getByRole('button', { name: 'A', exact: true }).click(); await page.getByRole('button', { name: 'Próxima' }).click(); await expect(page.getByText('Questão 2 de 5')).toBeVisible()
+  await recarregar(page); await expect(page.getByRole('button', { name: 'Questão 1, respondida' })).toBeVisible()
+  await page.getByRole('button', { name: 'Questão 5', exact: true }).click(); await page.getByRole('button', { name: 'Corrigir' }).click(); const d = page.getByRole('dialog'); await expect(d.getByText(/Faltam 4 questões/)).toBeVisible(); await d.getByRole('button', { name: 'Corrigir', exact: true }).click()
+  await expect(page.getByRole('heading', { name: /de 5 certas/ })).toBeVisible(); await expect(page.locator('.questao-linha')).toHaveCount(5); await page.locator('.questao-linha').first().click(); await expect(page.getByText('Entender')).toBeVisible()
+  await page.goto('/#/ita/erros'); expect(await page.getByRole('checkbox', { name: /^Refeito: Prova/ }).count()).toBeGreaterThanOrEqual(4)
+  await page.goto('/#/ita/mapa'); await expect(page.getByRole('heading', { name: 'Treinos feitos' })).toBeVisible()
+})
+test('inglês: a palavra respondida entra na revisão', async ({ page }) => {
+  await abrir(page, 'ita/ingles'); await expect(page.getByText(/^0 de \d+ já vistas/)).toBeVisible(); await page.getByRole('button', { name: 'Começar' }).click(); await page.getByRole('button', { name: 'Virar o cartão' }).click(); await page.getByRole('button', { name: 'Não lembrei' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Fechar' }).click(); await expect(page.getByText(/^1 de \d+ já vistas/)).toBeVisible()
+})
+test('treino do dia: 20 minutos e só com apoio', async ({ page }) => {
+  await abrir(page, 'treino'); await page.getByRole('checkbox', { name: 'Comprei top e short' }).click(); await page.getByRole('checkbox', { name: 'Escolhi a academia' }).click()
+  await page.getByRole('button', { name: 'Ajustar ao meu dia' }).click(); const d = page.getByRole('dialog'); await d.getByRole('button', { name: 'Só com apoio' }).click(); await expect(d.getByText('Stiff com halteres', { exact: true })).toHaveCount(0); const n = await d.locator('.ajuste li').count()
+  await d.getByRole('button', { name: /^Começar, cerca de/ }).click(); await expect(page.locator('.exe')).toHaveCount(n); expect(n).toBeLessThan(6)
+})
+test('apostila em voz alta: segue os trechos, pausa, muda a velocidade e fecha', async ({ page }) => {
+  await page.addInitScript(() => {
+    const falas: { text: string; rate: number; onend?: () => void }[] = []; (globalThis as unknown as { falas: typeof falas }).falas = falas
+    Object.defineProperty(globalThis, 'speechSynthesis', { value: { speak: (u: never) => falas.push(u), cancel: () => { /* nada */ }, getVoices: () => [] } })
+    Object.defineProperty(globalThis, 'SpeechSynthesisUtterance', { value: class { rate = 1; constructor(public text: string) {} } })
+  })
+  const acaba = () => page.evaluate(() => { const f = (globalThis as unknown as { falas: { onend(): void }[] }).falas; f.at(-1)!.onend() }), ultima = () => page.evaluate(() => { const f = (globalThis as unknown as { falas: { text: string; rate: number }[] }).falas.at(-1)!; return { t: f.text, r: f.rate } })
+  await abrir(page, 'apostila/ita-algebra'); await page.getByRole('button', { name: 'Começar a ler' }).click(); await page.getByRole('button', { name: 'Ouvir a partir daqui' }).click()
+  const v = page.getByRole('region', { name: 'Leitura em voz alta' }); await expect(v.getByText(/trecho 1 de/)).toBeVisible(); await acaba(); await expect(v.getByText(/trecho 2 de/)).toBeVisible(); const t = (await ultima()).t
+  await v.getByRole('button', { name: 'Pausar a leitura' }).click(); await page.goto('/#/hoje'); await v.getByRole('button', { name: /^Velocidade/ }).click(); await v.getByRole('button', { name: 'Continuar a leitura' }).click(); expect(await ultima()).toEqual({ t, r: 1.25 })
+  await v.getByRole('button', { name: 'Fechar a leitura' }).click(); await expect(v).toHaveCount(0)
 })

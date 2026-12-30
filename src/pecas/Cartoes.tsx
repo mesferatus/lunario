@@ -30,12 +30,12 @@ export function Cartoes({ cartoes }: { cartoes: Cartao[] }) {
 }
 
 /** a fila do dia: cartões e exercícios errados, misturados */
-export function Revisao({ ids, aoFim }: { ids: string[]; aoFim: () => void }) {
+export function Revisao({ ids, aoFim, fim = 'Pronto, a revisão de hoje acabou.', solta }: { ids: string[]; aoFim: () => void; fim?: string; /** fora da fila do dia: não gasta o limite dela */ solta?: boolean }) {
   const [i, setI] = useState(0), id = ids[i], c = CARTOES.get(id), x = EXERCICIOS.get(id), daProva = id?.startsWith('prova:'), ps = useProvas(), palavras = usePalavras(), w = id?.startsWith('ing:') ? palavras?.find(y => y.id === id) : undefined, q = daProva && ps ? acharQuestao(ps, id.slice(6)) : undefined
-  if (i >= ids.length) return <div className="fim-cartoes"><p>Pronto, a revisão de hoje acabou.</p><button type="button" className="botao" onClick={aoFim}>Fechar</button></div>
+  if (i >= ids.length) return <div className="fim-cartoes"><p>{fim}</p><button type="button" className="botao" onClick={aoFim}>Fechar</button></div>
   if (daProva && !ps) return <p className="nota-p">Abrindo a questão…</p>
   if (id.startsWith('ing:') && !palavras) return <p className="nota-p">Abrindo o cartão…</p>
-  const o = c ?? x, prox = (l: boolean) => { mudar(e => responder(e, id, l, hoje())); setI(n => n + 1) }
+  const o = c ?? x, prox = (l: boolean) => { mudar(e => responder(e, id, l, hoje(), !solta)); setI(n => n + 1) }
   if (q) return <div><CartaoVirar key={id} rotulo={`${i + 1} de ${ids.length} · ${nomeDaQuestao(q)}`} frente={q.q.pede} verso={`${q.q.letra.toUpperCase()}. ${q.q.copiar.split('\n').join('; ')}`} aoResponder={prox} /><button type="button" className="texto-botao" onClick={() => { aoFim(); ir(`prova/${q.id}`) }}>Abrir a questão</button></div>
   if (w) return <div><CartaoVirar key={id} rotulo={`${i + 1} de ${ids.length} · inglês`} frente={w.termo} verso={w.pt} exemplo={[w.frase, w.frasePt]} aoResponder={prox} /></div>
   if (!o) return <div className="fim-cartoes"><p>Este cartão saiu do conteúdo.</p><button type="button" className="botao" onClick={() => { mudar(e => { delete e.revisao[id] }); setI(n => n + 1) }}>Próximo</button></div>

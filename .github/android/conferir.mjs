@@ -23,6 +23,14 @@ if (fase === 'pronta') {
   certo(await tocar('Começar'), 'boas-vindas'); await dorme(600); certo(await tocar('Pular'), 'pular os números'); await dorme(1200)
   certo(await js(`!!document.querySelector('.topo .luma')`), 'Hoje com a Luma')
   certo(await tocar('Fazer um check-up'), 'marcar uma pendência'); await dorme(1200)
+} else if (fase === 'entrada') {
+  let t; for (let i = 0; i < 10 && !t; i++) { await dorme(700); t = await js(`document.querySelector('dialog textarea')?.value`) }
+  certo(t === 'Pilha', `texto de outro app: ${t}`); certo(await tocar('Como pendência'), 'guardar como pendência'); await dorme(900)
+} else if (fase === 'widget') {
+  let h; for (let i = 0; i < 10 && h !== '#/treino/cardio'; i++) { await dorme(700); h = await js('location.hash') }
+  certo(h === '#/treino/cardio', `o widget abre a tela: ${h}`)
+  await js(`location.hash='#/apostila/ita-algebra'`); await dorme(1200); await js(`[...document.querySelectorAll('.questao-linha')][0]?.click()`); await dorme(1800)
+  certo(await tocar('Ouvir a partir daqui'), 'ouvir a apostila'); await dorme(5000); console.log('voz:', await js(`document.querySelector('.faixa-voz span')?.textContent`)); certo(await js(`!!document.querySelector('.faixa-voz')`), 'a faixa da leitura'); await tocar('Fechar a leitura')
 } else {
   certo(await js(guardado), 'a pendência continua marcada depois de fechar')
   await js(`location.hash='#/topico/ita-1.1'`); await dorme(1500); await js(`[...document.querySelectorAll('[role=tab],.abas button')].find(b=>/^Anota/.test(b.textContent.trim()))?.click()`); await dorme(1500); certo((await js(`document.querySelector('.nota')?.textContent.length??0`)) > 500, 'anotação aberta sem internet do app')

@@ -1,6 +1,7 @@
 import type { Estado } from './tipos'
 import { DIAS, diaSemana, extenso, falaHora, mais } from './datas'
 import { diaDe, treinoLiberado } from './rotina'
+import { fase } from './lua'
 import { fichasDe, proximaLetra } from './treino'
 
 const DIAS_A_FRENTE = 7, LINHAS = 7
@@ -10,7 +11,7 @@ const treinoDoDia = (e: Estado, d: string, h: string) => {
   return b && treinoLiberado(e, d) ? { titulo: `Treino ${f.letra}, ${falaHora(b.ini)}`, linhas: f.nome, ir: 'treino' } : { titulo: 'Treino', linhas: 'Hoje é dia de descanso.', ir: 'treino' }
 }
 const proximaDe = (e: Estado) => { const u = e.ultimaQuestao, n = Object.values(e.metodo).filter(x => x.ok).length; return { titulo: 'Próxima questão', linhas: u ? `Prova ${u.split('/')[0]}, ${u.includes('/i') ? 'inglês ' : 'questão '}${u.split('/')[1].replace('i', '')}\n${n} já gravadas` : 'Toque para começar a primeira.' } }
-const luaDoDia = (d: string) => { const f = faseDaLua(d); return { titulo: 'Lua de hoje', linhas: f, ir: 'espirito' } }
+const luaDoDia = (d: string) => { const f = fase(new Date(`${d}T12:00:00`)); return { titulo: f.nome[0].toUpperCase() + f.nome.slice(1), linhas: `${Math.round(f.luz * 100)}% iluminada`, ir: 'espirito' } }
 /** O que o widget mostra em cada um dos próximos dias, para ele virar o dia sem o app abrir. */
 export function diasDoWidget(e: Estado, h: string) {
   const questao = { ...proximaDe(e), ir: e.ultimaQuestao ? `prova/${e.ultimaQuestao}` : 'ita/provas' }
