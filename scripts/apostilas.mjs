@@ -34,7 +34,45 @@ export function lerPassos(texto, topicos, prefixo) {
 /** corta nos títulos "# ", menos dentro de bloco de código */
 const partesDe = texto => { const xs = []; let codigo = false; for (const l of texto.split('\n')) { if (l.startsWith('```')) codigo = !codigo; if (!codigo && l.startsWith('# ')) xs.push(l.slice(2)); else if (xs.length) xs[xs.length - 1] += '\n' + l } return xs }
 
-export function gerar(raiz, partes, notas = {}) {
+/** cada questão fica em um tema só, pelo primeiro tópico; os outros tópicos vão para "tambem" */
+export function agrupar(temas, provas) {
+  const ids = Object.keys(provas).sort(), comIngles = ids.filter(p => provas[p].ingles.length)
+  const saida = temas.map(t => ({ id: t.id, nome: t.nome, ...(t.ingles ? { ingles: true } : {}), topicos: t.topicos.map(x => `ita-${x}`), questoes: [], tambem: [] }))
+  const doTopico = c => saida.find(t => !t.ingles && t.topicos.includes(c))
+  for (const p of ids) {
+    for (const q of provas[p].matematica) {
+      const [dono, ...outros] = [...new Set(q.topicos.map(doTopico))]
+      if (!dono) throw new Error(`prova ${p}, questão ${q.n}: sem tema`)
+      dono.questoes.push(`${p}/${q.n}`); for (const o of outros) o?.tambem.push(`${p}/${q.n}`)
+    }
+    for (const q of provas[p].ingles) saida.find(t => t.id === (q.tema.startsWith('Gramática') ? 'ingles-gramatica' : 'ingles-texto')).questoes.push(`${p}/i${q.n}`)
+  }
+  for (const t of saida) {
+    const base = t.ingles ? comIngles : ids, ultimas = base.slice(-8), em = ps => t.questoes.filter(q => ps.includes(q.split('/')[0])).length / ps.length
+    Object.assign(t, { provas: new Set(t.questoes.map(q => q.split('/')[0])).size, media: +em(base).toFixed(2), recente: +em(ultimas).toFixed(2) })
+  }
+  // o peso junta a história toda com as provas recentes; inglês e matemática têm cada um a sua régua
+  for (const lado of [false, true]) { const xs = saida.filter(t => !!t.ingles === lado), max = Math.max(...xs.map(t => t.media + t.recente)); for (const t of xs) t.peso = Math.round(100 * (t.media + t.recente) / max) }
+  return saida.sort((a, b) => !!a.ingles - !!b.ingles || b.peso - a.peso)
+}
+
+/** "# baralho | grupo" e uma linha por palavra: "- termo | tradução | frase | tradução da frase" */
+export function lerVocabulario(texto, provas = {}, marca = x => x) {
+  // só as provas abertas viram exemplo: palavra de simulado não aparece antes da hora
+  const questoes = Object.entries(provas).filter(([, p]) => !p.trava).flatMap(([id, p]) => p.ingles.map(q => [`${id}/i${q.n}`, `${q.md}\n${q.copiar}`.replace(/\*\*.+?\*\*/g, '').toLowerCase()]))
+  return texto.split(/^# /m).slice(1).flatMap(b => {
+    const [cab, ...ls] = b.trim().split('\n'), [baralho, grupo] = cab.split(' | ')
+    if (!['prova', 'tecnico', 'aeroespacial'].includes(grupo)) throw new Error(`vocabulário sem grupo: ${cab}`)
+    return ls.filter(Boolean).map(l => {
+      const [termo, pt, frase, frasePt, ...sobra] = l.replace(/^- /, '').split(' | ')
+      if (!frasePt || sobra.length) throw new Error(`palavra fora do formato: ${l}`)
+      const acha = new RegExp(`(^|[^a-z])${termo}($|[^a-z])`), em = grupo === 'aeroespacial' ? [] : questoes.filter(([, t]) => acha.test(t)).map(([id]) => id)
+      return { id: `ing:${marca(termo)}`, termo, pt, frase, frasePt, grupo, baralho, ...(em.length ? { provas: em } : {}) }
+    })
+  })
+}
+
+export function gerar(raiz, partes, notas = {}, marca) {
   const saida = join(raiz, 'src/dados/estudos'), grava = (f, d) => writeFileSync(join(saida, f), JSON.stringify(d, null, 1) + '\n')
   mkdirSync(saida, { recursive: true })
   const topicos = new Map(partes.flatMap(p => p.modulos.flatMap(m => m.topicos.map(t => [t.id, t]))))
@@ -53,6 +91,10 @@ export function gerar(raiz, partes, notas = {}) {
     provas[id] = { url: `${SITE}PG-EIA_${id}oSem.pdf`, ...(SEM_INGLES.includes(id) ? {} : { urlIngles: `${SITE}Ingles_PG-EIA_${id}oSem.pdf` }), ...(OFICIAIS.includes(id) ? { oficial: true } : {}), ...(SIMULADOS.includes(id) ? { trava: true } : {}), matematica, ...(doIngles.get(id)?.startsWith('com') ? { inglesOficial: true } : {}), ingles: inglesDe(id) }
   }
   grava('provas.json', provas)
+  const temas = agrupar(JSON.parse(readFileSync(join(raiz, 'conteudo/provas/temas.json'), 'utf8')), provas)
+  grava('temas.json', temas)
+  const vocabulario = ler(raiz, 'vocabulario').flatMap(([, texto]) => lerVocabulario(texto, provas, marca))
+  grava('vocabulario.json', vocabulario)
   let passos = 0
   for (const [parte, texto] of ler(raiz, 'passos')) { const d = lerPassos(texto, topicos, parte === 'ita' ? 'ita-' : ''); passos += Object.keys(d).length; grava(`passos-${parte}.json`, d) }
   const lista = []
@@ -81,5 +123,5 @@ export function gerar(raiz, partes, notas = {}) {
   }
   if (lista.length) grava('apostilas.json', lista)
   const q = Object.values(provas).reduce((s, p) => s + p.matematica.length + p.ingles.length, 0)
-  console.log(`provas ${Object.keys(provas).length} com ${q} questões · passo a passo ${passos} · apostilas ${lista.length} com ${lista.reduce((s, a) => s + a.capitulos.length, 0)} capítulos`)
+  console.log(`provas ${Object.keys(provas).length} com ${q} questões · passo a passo ${passos} · apostilas ${lista.length} com ${lista.reduce((s, a) => s + a.capitulos.length, 0)} capítulos · temas ${temas.length} · vocabulário ${vocabulario.length}`)
 }

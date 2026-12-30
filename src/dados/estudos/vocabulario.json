@@ -1,0 +1,2593 @@
+[
+ {
+  "id": "ing:1hfo0xg",
+  "termo": "unearth",
+  "pt": "desenterrar, trazer à luz",
+  "frase": "The team unearthed letters that nobody had read.",
+  "frasePt": "A equipe trouxe à luz cartas que ninguém tinha lido.",
+  "grupo": "prova",
+  "baralho": "Verbos dos textos"
+ },
+ {
+  "id": "ing:z4dygc",
+  "termo": "reveal",
+  "pt": "revelar, mostrar",
+  "frase": "The images reveal a crack near the edge.",
+  "frasePt": "As imagens mostram uma trinca perto da borda.",
+  "grupo": "prova",
+  "baralho": "Verbos dos textos"
+ },
+ {
+  "id": "ing:yiwiy7",
+  "termo": "flee",
+  "pt": "fugir (passado: fled)",
+  "frase": "Many families fled the city during the war.",
+  "frasePt": "Muitas famílias fugiram da cidade durante a guerra.",
+  "grupo": "prova",
+  "baralho": "Verbos dos textos",
+  "provas": [
+   "2021-2/i3"
+  ]
+ },
+ {
+  "id": "ing:30ir7d",
+  "termo": "trawl",
+  "pt": "vasculhar",
+  "frase": "She trawled old files for a single name.",
+  "frasePt": "Ela vasculhou arquivos antigos atrás de um único nome.",
+  "grupo": "prova",
+  "baralho": "Verbos dos textos"
+ },
+ {
+  "id": "ing:j8x8n8",
+  "termo": "enable",
+  "pt": "permitir, tornar possível",
+  "frase": "Cheap sensors enable constant monitoring.",
+  "frasePt": "Sensores baratos permitem o monitoramento constante.",
+  "grupo": "prova",
+  "baralho": "Verbos dos textos"
+ },
+ {
+  "id": "ing:q3jkan",
+  "termo": "outweigh",
+  "pt": "pesar mais que, superar",
+  "frase": "The benefits outweigh the costs.",
+  "frasePt": "Os benefícios superam os custos.",
+  "grupo": "prova",
+  "baralho": "Verbos dos textos"
+ },
+ {
+  "id": "ing:q81a86",
+  "termo": "hamper",
+  "pt": "atrapalhar",
+  "frase": "Bad weather hampered the search.",
+  "frasePt": "O tempo ruim atrapalhou a busca.",
+  "grupo": "prova",
+  "baralho": "Verbos dos textos"
+ },
+ {
+  "id": "ing:qklukr",
+  "termo": "impair",
+  "pt": "prejudicar, enfraquecer",
+  "frase": "Lack of sleep impairs memory.",
+  "frasePt": "A falta de sono prejudica a memória.",
+  "grupo": "prova",
+  "baralho": "Verbos dos textos"
+ },
+ {
+  "id": "ing:1wgxl3g",
+  "termo": "struggle",
+  "pt": "ter dificuldade, lutar",
+  "frase": "New students often struggle with the pace.",
+  "frasePt": "Alunos novos costumam ter dificuldade com o ritmo.",
+  "grupo": "prova",
+  "baralho": "Verbos dos textos"
+ },
+ {
+  "id": "ing:1quadia",
+  "termo": "navigate",
+  "pt": "orientar-se em, lidar com",
+  "frase": "He helped us navigate the application process.",
+  "frasePt": "Ele nos ajudou a lidar com o processo de inscrição.",
+  "grupo": "prova",
+  "baralho": "Verbos dos textos"
+ },
+ {
+  "id": "ing:1bzfcue",
+  "termo": "encourage",
+  "pt": "incentivar",
+  "frase": "The rule encourages companies to recycle.",
+  "frasePt": "A regra incentiva as empresas a reciclar.",
+  "grupo": "prova",
+  "baralho": "Verbos dos textos"
+ },
+ {
+  "id": "ing:vpa9h7",
+  "termo": "drive down",
+  "pt": "fazer cair",
+  "frase": "Competition drove down prices.",
+  "frasePt": "A concorrência fez os preços caírem.",
+  "grupo": "prova",
+  "baralho": "Verbos dos textos"
+ },
+ {
+  "id": "ing:uz4ie",
+  "termo": "overturn",
+  "pt": "derrubar, anular",
+  "frase": "The court overturned the decision.",
+  "frasePt": "O tribunal derrubou a decisão.",
+  "grupo": "prova",
+  "baralho": "Verbos dos textos"
+ },
+ {
+  "id": "ing:pjbs3l",
+  "termo": "comply",
+  "pt": "cumprir, obedecer",
+  "frase": "Every supplier must comply with the standard.",
+  "frasePt": "Todo fornecedor precisa cumprir a norma.",
+  "grupo": "prova",
+  "baralho": "Verbos dos textos"
+ },
+ {
+  "id": "ing:1z05opv",
+  "termo": "lag behind",
+  "pt": "ficar para trás",
+  "frase": "Their tools lag behind ours by a decade.",
+  "frasePt": "As ferramentas deles estão uma década atrás das nossas.",
+  "grupo": "prova",
+  "baralho": "Verbos dos textos"
+ },
+ {
+  "id": "ing:196q2vk",
+  "termo": "persevere",
+  "pt": "persistir",
+  "frase": "She persevered despite three rejections.",
+  "frasePt": "Ela persistiu apesar de três recusas.",
+  "grupo": "prova",
+  "baralho": "Verbos dos textos"
+ },
+ {
+  "id": "ing:16zyhzq",
+  "termo": "portray",
+  "pt": "retratar",
+  "frase": "The book portrays him as a careful engineer.",
+  "frasePt": "O livro o retrata como um engenheiro cuidadoso.",
+  "grupo": "prova",
+  "baralho": "Verbos dos textos"
+ },
+ {
+  "id": "ing:2wkao0",
+  "termo": "boost",
+  "pt": "aumentar, dar força a",
+  "frase": "Exercise boosts attention.",
+  "frasePt": "O exercício aumenta a atenção.",
+  "grupo": "prova",
+  "baralho": "Verbos dos textos"
+ },
+ {
+  "id": "ing:p381k5",
+  "termo": "buffer",
+  "pt": "amortecer",
+  "frase": "Good sleep buffers stress.",
+  "frasePt": "Dormir bem amortece o estresse.",
+  "grupo": "prova",
+  "baralho": "Verbos dos textos",
+  "provas": [
+   "2024-1/i4"
+  ]
+ },
+ {
+  "id": "ing:2vy3qy",
+  "termo": "mould",
+  "pt": "moldar",
+  "frase": "Early habits mould the way we learn.",
+  "frasePt": "Os primeiros hábitos moldam o jeito de aprender.",
+  "grupo": "prova",
+  "baralho": "Verbos dos textos"
+ },
+ {
+  "id": "ing:yj0zwz",
+  "termo": "harm",
+  "pt": "prejudicar, fazer mal a",
+  "frase": "High heat can harm the seal.",
+  "frasePt": "O calor forte pode prejudicar a vedação.",
+  "grupo": "prova",
+  "baralho": "Verbos dos textos"
+ },
+ {
+  "id": "ing:375g2x",
+  "termo": "aid",
+  "pt": "ajudar",
+  "frase": "The map aided the rescue team.",
+  "frasePt": "O mapa ajudou a equipe de resgate.",
+  "grupo": "prova",
+  "baralho": "Verbos dos textos"
+ },
+ {
+  "id": "ing:qge7nr",
+  "termo": "hurdle",
+  "pt": "obstáculo",
+  "frase": "Money was the main hurdle.",
+  "frasePt": "Dinheiro foi o principal obstáculo.",
+  "grupo": "prova",
+  "baralho": "Substantivos dos textos",
+  "provas": [
+   "2022-2/i2"
+  ]
+ },
+ {
+  "id": "ing:b3esvb",
+  "termo": "footnote",
+  "pt": "nota de rodapé; detalhe esquecido",
+  "frase": "His work became a footnote in history.",
+  "frasePt": "O trabalho dele virou um detalhe esquecido da história.",
+  "grupo": "prova",
+  "baralho": "Substantivos dos textos",
+  "provas": [
+   "2021-2/i2"
+  ]
+ },
+ {
+  "id": "ing:17lhbqh",
+  "termo": "decline",
+  "pt": "queda, diminuição",
+  "frase": "The report shows a decline in sales.",
+  "frasePt": "O relatório mostra uma queda nas vendas.",
+  "grupo": "prova",
+  "baralho": "Substantivos dos textos",
+  "provas": [
+   "2022-1/i4"
+  ]
+ },
+ {
+  "id": "ing:10ezysy",
+  "termo": "benefit",
+  "pt": "benefício",
+  "frase": "The main benefit is lower weight.",
+  "frasePt": "O principal benefício é o peso menor.",
+  "grupo": "prova",
+  "baralho": "Substantivos dos textos",
+  "provas": [
+   "2024-1/i2"
+  ]
+ },
+ {
+  "id": "ing:sy3vi3",
+  "termo": "threat",
+  "pt": "ameaça",
+  "frase": "Debris is a threat to satellites.",
+  "frasePt": "O lixo espacial é uma ameaça aos satélites.",
+  "grupo": "prova",
+  "baralho": "Substantivos dos textos"
+ },
+ {
+  "id": "ing:11e84e4",
+  "termo": "funding",
+  "pt": "verba, financiamento",
+  "frase": "The lab lost its funding last year.",
+  "frasePt": "O laboratório perdeu a verba no ano passado.",
+  "grupo": "prova",
+  "baralho": "Substantivos dos textos"
+ },
+ {
+  "id": "ing:yj723r",
+  "termo": "peer",
+  "pt": "colega do mesmo nível",
+  "frase": "Peers reviewed the article.",
+  "frasePt": "Colegas da área revisaram o artigo.",
+  "grupo": "prova",
+  "baralho": "Substantivos dos textos"
+ },
+ {
+  "id": "ing:djti1n",
+  "termo": "supply chain",
+  "pt": "cadeia de fornecimento",
+  "frase": "A strike stopped the supply chain.",
+  "frasePt": "Uma greve parou a cadeia de fornecimento.",
+  "grupo": "prova",
+  "baralho": "Substantivos dos textos"
+ },
+ {
+  "id": "ing:2pwp4w",
+  "termo": "draft",
+  "pt": "rascunho, versão inicial",
+  "frase": "This is only a draft of the rules.",
+  "frasePt": "Isto é só um rascunho das regras.",
+  "grupo": "prova",
+  "baralho": "Substantivos dos textos"
+ },
+ {
+  "id": "ing:1poqg4e",
+  "termo": "standard",
+  "pt": "padrão, norma",
+  "frase": "The new standard starts in May.",
+  "frasePt": "A nova norma começa em maio.",
+  "grupo": "prova",
+  "baralho": "Substantivos dos textos"
+ },
+ {
+  "id": "ing:ijl25e",
+  "termo": "demand",
+  "pt": "demanda, procura",
+  "frase": "Demand for pilots keeps rising.",
+  "frasePt": "A procura por pilotos continua subindo.",
+  "grupo": "prova",
+  "baralho": "Substantivos dos textos"
+ },
+ {
+  "id": "ing:1usv0em",
+  "termo": "advantage",
+  "pt": "vantagem",
+  "frase": "Wild animals had an advantage.",
+  "frasePt": "Os animais selvagens tinham uma vantagem.",
+  "grupo": "prova",
+  "baralho": "Substantivos dos textos"
+ },
+ {
+  "id": "ing:doyzan",
+  "termo": "outcome",
+  "pt": "resultado, desfecho",
+  "frase": "Nobody could predict the outcome.",
+  "frasePt": "Ninguém podia prever o desfecho.",
+  "grupo": "prova",
+  "baralho": "Substantivos dos textos"
+ },
+ {
+  "id": "ing:dpgk2i",
+  "termo": "outrage",
+  "pt": "indignação",
+  "frase": "The delay caused public outrage.",
+  "frasePt": "O atraso causou indignação pública.",
+  "grupo": "prova",
+  "baralho": "Substantivos dos textos",
+  "provas": [
+   "2023-1/i8"
+  ]
+ },
+ {
+  "id": "ing:k86rz6",
+  "termo": "death toll",
+  "pt": "número de mortos",
+  "frase": "The death toll was revised twice.",
+  "frasePt": "O número de mortos foi revisto duas vezes.",
+  "grupo": "prova",
+  "baralho": "Substantivos dos textos"
+ },
+ {
+  "id": "ing:yj493t",
+  "termo": "tide",
+  "pt": "maré",
+  "frase": "The boats waited for high tide.",
+  "frasePt": "Os barcos esperaram a maré alta.",
+  "grupo": "prova",
+  "baralho": "Substantivos dos textos"
+ },
+ {
+  "id": "ing:1ircmh7",
+  "termo": "coverage",
+  "pt": "cobertura",
+  "frase": "Rural coverage is still poor.",
+  "frasePt": "A cobertura no campo ainda é ruim.",
+  "grupo": "prova",
+  "baralho": "Substantivos dos textos"
+ },
+ {
+  "id": "ing:30ixk7",
+  "termo": "trial",
+  "pt": "teste, ensaio",
+  "frase": "The first trial lasted two weeks.",
+  "frasePt": "O primeiro teste durou duas semanas.",
+  "grupo": "prova",
+  "baralho": "Substantivos dos textos"
+ },
+ {
+  "id": "ing:38q5is",
+  "termo": "skill",
+  "pt": "habilidade",
+  "frase": "Writing is a skill you can train.",
+  "frasePt": "Escrever é uma habilidade que se treina.",
+  "grupo": "prova",
+  "baralho": "Substantivos dos textos"
+ },
+ {
+  "id": "ing:1ukw4g0",
+  "termo": "mind wandering",
+  "pt": "mente que divaga",
+  "frase": "Mind wandering can help with new ideas.",
+  "frasePt": "Deixar a mente divagar pode ajudar a ter ideias.",
+  "grupo": "prova",
+  "baralho": "Substantivos dos textos"
+ },
+ {
+  "id": "ing:37l31u",
+  "termo": "pickpocket",
+  "pt": "batedor de carteira",
+  "frase": "A pickpocket took her phone on the bus.",
+  "frasePt": "Um batedor de carteira levou o celular dela no ônibus.",
+  "grupo": "prova",
+  "baralho": "Substantivos dos textos"
+ },
+ {
+  "id": "ing:14oo906",
+  "termo": "feasible",
+  "pt": "viável",
+  "frase": "The plan is feasible with two teams.",
+  "frasePt": "O plano é viável com duas equipes.",
+  "grupo": "prova",
+  "baralho": "Adjetivos e advérbios dos textos",
+  "provas": [
+   "2020-1/i1"
+  ]
+ },
+ {
+  "id": "ing:3fxwt3",
+  "termo": "stunning",
+  "pt": "deslumbrante",
+  "frase": "The view from orbit is stunning.",
+  "frasePt": "A vista da órbita é deslumbrante.",
+  "grupo": "prova",
+  "baralho": "Adjetivos e advérbios dos textos",
+  "provas": [
+   "2020-1/i8"
+  ]
+ },
+ {
+  "id": "ing:14sq9u8",
+  "termo": "incredible",
+  "pt": "incrível",
+  "frase": "They finished with incredible speed.",
+  "frasePt": "Eles terminaram com uma velocidade incrível.",
+  "grupo": "prova",
+  "baralho": "Adjetivos e advérbios dos textos"
+ },
+ {
+  "id": "ing:1u9h8rw",
+  "termo": "ongoing",
+  "pt": "em andamento",
+  "frase": "The investigation is ongoing.",
+  "frasePt": "A investigação está em andamento.",
+  "grupo": "prova",
+  "baralho": "Adjetivos e advérbios dos textos",
+  "provas": [
+   "2022-1/i4"
+  ]
+ },
+ {
+  "id": "ing:1ykmjgw",
+  "termo": "plentiful",
+  "pt": "abundante",
+  "frase": "Water is plentiful in the north.",
+  "frasePt": "A água é abundante no norte.",
+  "grupo": "prova",
+  "baralho": "Adjetivos e advérbios dos textos"
+ },
+ {
+  "id": "ing:yjbnr5",
+  "termo": "rare",
+  "pt": "raro",
+  "frase": "This failure is rare but serious.",
+  "frasePt": "Esta falha é rara, mas grave.",
+  "grupo": "prova",
+  "baralho": "Adjetivos e advérbios dos textos"
+ },
+ {
+  "id": "ing:130lb4i",
+  "termo": "scrupulous",
+  "pt": "cuidadoso, criterioso",
+  "frase": "She was scrupulous about her sources.",
+  "frasePt": "Ela era criteriosa com as fontes.",
+  "grupo": "prova",
+  "baralho": "Adjetivos e advérbios dos textos"
+ },
+ {
+  "id": "ing:ns2pbf",
+  "termo": "widespread",
+  "pt": "espalhado, generalizado",
+  "frase": "The change had widespread support.",
+  "frasePt": "A mudança teve apoio generalizado.",
+  "grupo": "prova",
+  "baralho": "Adjetivos e advérbios dos textos"
+ },
+ {
+  "id": "ing:5k0ff",
+  "termo": "domestic",
+  "pt": "doméstico; nacional",
+  "frase": "Domestic flights use the small terminal.",
+  "frasePt": "Os voos nacionais usam o terminal menor.",
+  "grupo": "prova",
+  "baralho": "Adjetivos e advérbios dos textos",
+  "provas": [
+   "2023-1/i5"
+  ]
+ },
+ {
+  "id": "ing:tcb3w1",
+  "termo": "posthumously",
+  "pt": "depois da morte",
+  "frase": "The medal was given posthumously.",
+  "frasePt": "A medalha foi dada depois da morte.",
+  "grupo": "prova",
+  "baralho": "Adjetivos e advérbios dos textos",
+  "provas": [
+   "2023-1/i9"
+  ]
+ },
+ {
+  "id": "ing:nhk7uj",
+  "termo": "likely",
+  "pt": "provável",
+  "frase": "Rain is likely this afternoon.",
+  "frasePt": "A chuva é provável nesta tarde.",
+  "grupo": "prova",
+  "baralho": "Adjetivos e advérbios dos textos",
+  "provas": [
+   "2020-1/i1"
+  ]
+ },
+ {
+  "id": "ing:1piv9mc",
+  "termo": "promptly",
+  "pt": "logo, prontamente",
+  "frase": "They promptly fixed the error.",
+  "frasePt": "Eles corrigiram o erro logo.",
+  "grupo": "prova",
+  "baralho": "Adjetivos e advérbios dos textos",
+  "provas": [
+   "2023-2/i8"
+  ]
+ },
+ {
+  "id": "ing:1gd169p",
+  "termo": "reliable",
+  "pt": "confiável",
+  "frase": "We need a more reliable engine.",
+  "frasePt": "Precisamos de um motor mais confiável.",
+  "grupo": "prova",
+  "baralho": "Adjetivos e advérbios dos textos"
+ },
+ {
+  "id": "ing:o2a0dn",
+  "termo": "minute",
+  "pt": "minúsculo (como adjetivo)",
+  "frase": "A minute crack can grow quickly.",
+  "frasePt": "Uma trinca minúscula pode crescer rápido.",
+  "grupo": "prova",
+  "baralho": "Adjetivos e advérbios dos textos"
+ },
+ {
+  "id": "ing:ykkvde",
+  "termo": "measurable",
+  "pt": "mensurável",
+  "frase": "The effect was small but measurable.",
+  "frasePt": "O efeito foi pequeno, mas mensurável.",
+  "grupo": "prova",
+  "baralho": "Adjetivos e advérbios dos textos",
+  "provas": [
+   "2024-1/i4"
+  ]
+ },
+ {
+  "id": "ing:1lynq0v",
+  "termo": "at least",
+  "pt": "pelo menos",
+  "frase": "The test takes at least one hour.",
+  "frasePt": "O teste leva pelo menos uma hora.",
+  "grupo": "tecnico",
+  "baralho": "Palavras que mudam a resposta",
+  "provas": [
+   "2020-1/i2"
+  ]
+ },
+ {
+  "id": "ing:316p7f",
+  "termo": "up to",
+  "pt": "até, no máximo",
+  "frase": "The cabin holds up to four people.",
+  "frasePt": "A cabine leva até quatro pessoas.",
+  "grupo": "tecnico",
+  "baralho": "Palavras que mudam a resposta"
+ },
+ {
+  "id": "ing:bzi2oe",
+  "termo": "rather than",
+  "pt": "em vez de",
+  "frase": "They repaired it rather than replace it.",
+  "frasePt": "Eles consertaram em vez de trocar.",
+  "grupo": "tecnico",
+  "baralho": "Palavras que mudam a resposta",
+  "provas": [
+   "2023-2/i7"
+  ]
+ },
+ {
+  "id": "ing:5ufyx8",
+  "termo": "instead of",
+  "pt": "no lugar de",
+  "frase": "Use steel instead of plastic here.",
+  "frasePt": "Use aço no lugar de plástico aqui.",
+  "grupo": "tecnico",
+  "baralho": "Palavras que mudam a resposta"
+ },
+ {
+  "id": "ing:tlhxud",
+  "termo": "unlike",
+  "pt": "ao contrário de",
+  "frase": "Unlike the old model, this one is quiet.",
+  "frasePt": "Ao contrário do modelo antigo, este é silencioso.",
+  "grupo": "tecnico",
+  "baralho": "Palavras que mudam a resposta",
+  "provas": [
+   "2021-2/i2"
+  ]
+ },
+ {
+  "id": "ing:zs8xkq",
+  "termo": "whereas",
+  "pt": "enquanto que, ao passo que",
+  "frase": "Boys chose maths, whereas girls chose physics.",
+  "frasePt": "Os meninos escolheram matemática, ao passo que as meninas escolheram física.",
+  "grupo": "tecnico",
+  "baralho": "Palavras que mudam a resposta"
+ },
+ {
+  "id": "ing:9o6nhd",
+  "termo": "although",
+  "pt": "embora",
+  "frase": "Although it was late, they kept working.",
+  "frasePt": "Embora fosse tarde, continuaram trabalhando.",
+  "grupo": "tecnico",
+  "baralho": "Palavras que mudam a resposta",
+  "provas": [
+   "2024-1/i2",
+   "2024-2/i8"
+  ]
+ },
+ {
+  "id": "ing:17wczr3",
+  "termo": "despite",
+  "pt": "apesar de (+ nome ou -ing)",
+  "frase": "Despite the rain, the launch went ahead.",
+  "frasePt": "Apesar da chuva, o lançamento aconteceu.",
+  "grupo": "tecnico",
+  "baralho": "Palavras que mudam a resposta"
+ },
+ {
+  "id": "ing:4ie7u9",
+  "termo": "however",
+  "pt": "porém, no entanto",
+  "frase": "The idea is good. However, it is expensive.",
+  "frasePt": "A ideia é boa. No entanto, é cara.",
+  "grupo": "tecnico",
+  "baralho": "Palavras que mudam a resposta",
+  "provas": [
+   "2021-2/i1",
+   "2024-2/i8"
+  ]
+ },
+ {
+  "id": "ing:1mzfgk5",
+  "termo": "therefore",
+  "pt": "portanto",
+  "frase": "The part failed; therefore, we stopped.",
+  "frasePt": "A peça falhou; portanto, paramos.",
+  "grupo": "tecnico",
+  "baralho": "Palavras que mudam a resposta"
+ },
+ {
+  "id": "ing:yj47y7",
+  "termo": "thus",
+  "pt": "assim, portanto",
+  "frase": "The wing is lighter and thus cheaper.",
+  "frasePt": "A asa é mais leve e, assim, mais barata.",
+  "grupo": "tecnico",
+  "baralho": "Palavras que mudam a resposta"
+ },
+ {
+  "id": "ing:1irtpru",
+  "termo": "furthermore",
+  "pt": "além disso",
+  "frase": "Furthermore, the method is simple.",
+  "frasePt": "Além disso, o método é simples.",
+  "grupo": "tecnico",
+  "baralho": "Palavras que mudam a resposta"
+ },
+ {
+  "id": "ing:d0con3",
+  "termo": "nevertheless",
+  "pt": "mesmo assim",
+  "frase": "It was risky; nevertheless, they tried.",
+  "frasePt": "Era arriscado; mesmo assim, tentaram.",
+  "grupo": "tecnico",
+  "baralho": "Palavras que mudam a resposta"
+ },
+ {
+  "id": "ing:tlhuaf",
+  "termo": "unless",
+  "pt": "a menos que",
+  "frase": "Do not open it unless the light is green.",
+  "frasePt": "Não abra, a menos que a luz esteja verde.",
+  "grupo": "tecnico",
+  "baralho": "Palavras que mudam a resposta"
+ },
+ {
+  "id": "ing:1qx1eg9",
+  "termo": "otherwise",
+  "pt": "caso contrário",
+  "frase": "Leave now, otherwise you will be late.",
+  "frasePt": "Saia agora, caso contrário vai se atrasar.",
+  "grupo": "tecnico",
+  "baralho": "Palavras que mudam a resposta"
+ },
+ {
+  "id": "ing:o4r1uq",
+  "termo": "regardless of",
+  "pt": "independentemente de",
+  "frase": "All must wear a helmet, regardless of rank.",
+  "frasePt": "Todos devem usar capacete, independentemente do cargo.",
+  "grupo": "tecnico",
+  "baralho": "Palavras que mudam a resposta"
+ },
+ {
+  "id": "ing:iuo5re",
+  "termo": "due to",
+  "pt": "por causa de",
+  "frase": "The flight was delayed due to fog.",
+  "frasePt": "O voo atrasou por causa da neblina.",
+  "grupo": "tecnico",
+  "baralho": "Palavras que mudam a resposta"
+ },
+ {
+  "id": "ing:2xblxr",
+  "termo": "as long as",
+  "pt": "desde que",
+  "frase": "You may stay as long as you are quiet.",
+  "frasePt": "Pode ficar, desde que faça silêncio.",
+  "grupo": "tecnico",
+  "baralho": "Palavras que mudam a resposta"
+ },
+ {
+  "id": "ing:zuwifg",
+  "termo": "so far",
+  "pt": "até agora",
+  "frase": "So far, nothing has failed.",
+  "frasePt": "Até agora, nada falhou.",
+  "grupo": "tecnico",
+  "baralho": "Palavras que mudam a resposta"
+ },
+ {
+  "id": "ing:8f0yhl",
+  "termo": "no longer",
+  "pt": "não mais",
+  "frase": "The company no longer builds engines.",
+  "frasePt": "A empresa não fabrica mais motores.",
+  "grupo": "tecnico",
+  "baralho": "Palavras que mudam a resposta"
+ },
+ {
+  "id": "ing:odm6n2",
+  "termo": "actually",
+  "pt": "na verdade (não é \"atualmente\")",
+  "frase": "It looks heavy, but it is actually light.",
+  "frasePt": "Parece pesado, mas na verdade é leve.",
+  "grupo": "tecnico",
+  "baralho": "Falsos amigos"
+ },
+ {
+  "id": "ing:tvz3g9",
+  "termo": "currently",
+  "pt": "atualmente",
+  "frase": "She currently works in Lisbon.",
+  "frasePt": "Atualmente ela trabalha em Lisboa.",
+  "grupo": "tecnico",
+  "baralho": "Falsos amigos"
+ },
+ {
+  "id": "ing:1vgzffo",
+  "termo": "eventually",
+  "pt": "por fim, uma hora (não é \"eventualmente\")",
+  "frase": "They eventually found the leak.",
+  "frasePt": "Por fim, eles acharam o vazamento.",
+  "grupo": "tecnico",
+  "baralho": "Falsos amigos"
+ },
+ {
+  "id": "ing:lv7nqj",
+  "termo": "attend",
+  "pt": "frequentar, comparecer (não é \"atender\")",
+  "frase": "He attended every lecture.",
+  "frasePt": "Ele compareceu a todas as aulas.",
+  "grupo": "tecnico",
+  "baralho": "Falsos amigos"
+ },
+ {
+  "id": "ing:m1cbqi",
+  "termo": "assist",
+  "pt": "ajudar (não é \"assistir\")",
+  "frase": "A robot assists the surgeon.",
+  "frasePt": "Um robô ajuda o cirurgião.",
+  "grupo": "tecnico",
+  "baralho": "Falsos amigos"
+ },
+ {
+  "id": "ing:m1ceux",
+  "termo": "assume",
+  "pt": "supor (não é \"assumir\")",
+  "frase": "Do not assume the data is correct.",
+  "frasePt": "Não suponha que os dados estão certos.",
+  "grupo": "tecnico",
+  "baralho": "Falsos amigos"
+ },
+ {
+  "id": "ing:mvb609",
+  "termo": "realize",
+  "pt": "perceber (não é \"realizar\")",
+  "frase": "I realized my mistake too late.",
+  "frasePt": "Percebi meu erro tarde demais.",
+  "grupo": "tecnico",
+  "baralho": "Falsos amigos"
+ },
+ {
+  "id": "ing:tnuaqh",
+  "termo": "pretend",
+  "pt": "fingir (não é \"pretender\")",
+  "frase": "He pretended to understand.",
+  "frasePt": "Ele fingiu que entendeu.",
+  "grupo": "tecnico",
+  "baralho": "Falsos amigos"
+ },
+ {
+  "id": "ing:qk120p",
+  "termo": "intend",
+  "pt": "pretender",
+  "frase": "We intend to publish the results.",
+  "frasePt": "Pretendemos publicar os resultados.",
+  "grupo": "tecnico",
+  "baralho": "Falsos amigos"
+ },
+ {
+  "id": "ing:vpp3ai",
+  "termo": "support",
+  "pt": "apoiar, dar apoio (não é \"suportar\")",
+  "frase": "My family supports my choice.",
+  "frasePt": "Minha família apoia a minha escolha.",
+  "grupo": "tecnico",
+  "baralho": "Falsos amigos"
+ },
+ {
+  "id": "ing:z4gk0s",
+  "termo": "resume",
+  "pt": "retomar (não é \"resumir\")",
+  "frase": "Work resumed after lunch.",
+  "frasePt": "O trabalho foi retomado depois do almoço.",
+  "grupo": "tecnico",
+  "baralho": "Falsos amigos"
+ },
+ {
+  "id": "ing:cec9u1",
+  "termo": "comprehensive",
+  "pt": "completo, abrangente (não é \"compreensivo\")",
+  "frase": "We need a comprehensive review.",
+  "frasePt": "Precisamos de uma revisão completa.",
+  "grupo": "tecnico",
+  "baralho": "Falsos amigos"
+ },
+ {
+  "id": "ing:wa34zw",
+  "termo": "sensible",
+  "pt": "sensato (não é \"sensível\")",
+  "frase": "That is a sensible decision.",
+  "frasePt": "Essa é uma decisão sensata.",
+  "grupo": "tecnico",
+  "baralho": "Falsos amigos"
+ },
+ {
+  "id": "ing:1ytipmx",
+  "termo": "sensitive",
+  "pt": "sensível",
+  "frase": "The sensor is sensitive to light.",
+  "frasePt": "O sensor é sensível à luz.",
+  "grupo": "tecnico",
+  "baralho": "Falsos amigos"
+ },
+ {
+  "id": "ing:2z80m3",
+  "termo": "novel",
+  "pt": "novo, inédito; romance",
+  "frase": "They propose a novel approach.",
+  "frasePt": "Eles propõem uma abordagem inédita.",
+  "grupo": "tecnico",
+  "baralho": "Falsos amigos"
+ },
+ {
+  "id": "ing:1snpf5m",
+  "termo": "library",
+  "pt": "biblioteca (não é \"livraria\")",
+  "frase": "The library closes at nine.",
+  "frasePt": "A biblioteca fecha às nove.",
+  "grupo": "tecnico",
+  "baralho": "Falsos amigos"
+ },
+ {
+  "id": "ing:vebgd5",
+  "termo": "parent",
+  "pt": "pai ou mãe (não é \"parente\")",
+  "frase": "One parent must sign the form.",
+  "frasePt": "O pai ou a mãe precisa assinar.",
+  "grupo": "tecnico",
+  "baralho": "Falsos amigos"
+ },
+ {
+  "id": "ing:vfy9r9",
+  "termo": "policy",
+  "pt": "política, regra (não é \"polícia\")",
+  "frase": "The new policy reduces waste.",
+  "frasePt": "A nova política reduz o desperdício.",
+  "grupo": "tecnico",
+  "baralho": "Falsos amigos"
+ },
+ {
+  "id": "ing:ratd9c",
+  "termo": "facility",
+  "pt": "instalação, unidade (não é \"facilidade\")",
+  "frase": "The facility tests engines.",
+  "frasePt": "A instalação testa motores.",
+  "grupo": "tecnico",
+  "baralho": "Falsos amigos"
+ },
+ {
+  "id": "ing:15t14zf",
+  "termo": "physician",
+  "pt": "médico (não é \"físico\")",
+  "frase": "The physician checked the crew.",
+  "frasePt": "O médico examinou a tripulação.",
+  "grupo": "tecnico",
+  "baralho": "Falsos amigos"
+ },
+ {
+  "id": "ing:1ysgyxq",
+  "termo": "even number",
+  "pt": "número par",
+  "frase": "Two is the only even prime number.",
+  "frasePt": "Dois é o único número primo par.",
+  "grupo": "tecnico",
+  "baralho": "Enunciado de matemática"
+ },
+ {
+  "id": "ing:1p4gbc9",
+  "termo": "odd number",
+  "pt": "número ímpar",
+  "frase": "The sum of two odd numbers is even.",
+  "frasePt": "A soma de dois números ímpares é par.",
+  "grupo": "tecnico",
+  "baralho": "Enunciado de matemática"
+ },
+ {
+  "id": "ing:nzluir",
+  "termo": "integer",
+  "pt": "número inteiro",
+  "frase": "Find the smallest integer that satisfies it.",
+  "frasePt": "Ache o menor inteiro que satisfaz a condição.",
+  "grupo": "tecnico",
+  "baralho": "Enunciado de matemática"
+ },
+ {
+  "id": "ing:4ab7xm",
+  "termo": "remainder",
+  "pt": "resto",
+  "frase": "The remainder is always less than the divisor.",
+  "frasePt": "O resto é sempre menor que o divisor.",
+  "grupo": "tecnico",
+  "baralho": "Enunciado de matemática"
+ },
+ {
+  "id": "ing:n71wdo",
+  "termo": "quotient",
+  "pt": "quociente",
+  "frase": "The quotient of 12 and 3 is 4.",
+  "frasePt": "O quociente de 12 por 3 é 4.",
+  "grupo": "tecnico",
+  "baralho": "Enunciado de matemática"
+ },
+ {
+  "id": "ing:adgl7q",
+  "termo": "average",
+  "pt": "média",
+  "frase": "The average of the grades is seven.",
+  "frasePt": "A média das notas é sete.",
+  "grupo": "tecnico",
+  "baralho": "Enunciado de matemática"
+ },
+ {
+  "id": "ing:37vy6c",
+  "termo": "ratio",
+  "pt": "razão",
+  "frase": "The ratio of boys to girls is 2 to 3.",
+  "frasePt": "A razão de meninos para meninas é de 2 para 3.",
+  "grupo": "tecnico",
+  "baralho": "Enunciado de matemática"
+ },
+ {
+  "id": "ing:yjbnt3",
+  "termo": "rate",
+  "pt": "taxa",
+  "frase": "Water flows at a constant rate.",
+  "frasePt": "A água corre a uma taxa constante.",
+  "grupo": "tecnico",
+  "baralho": "Enunciado de matemática"
+ },
+ {
+  "id": "ing:38mfcw",
+  "termo": "slope",
+  "pt": "inclinação, coeficiente angular",
+  "frase": "Parallel lines have the same slope.",
+  "frasePt": "Retas paralelas têm a mesma inclinação.",
+  "grupo": "tecnico",
+  "baralho": "Enunciado de matemática"
+ },
+ {
+  "id": "ing:1d5f31z",
+  "termo": "hypotenuse",
+  "pt": "hipotenusa",
+  "frase": "The hypotenuse is the longest side.",
+  "frasePt": "A hipotenusa é o maior lado.",
+  "grupo": "tecnico",
+  "baralho": "Enunciado de matemática"
+ },
+ {
+  "id": "ing:1mdsp4h",
+  "termo": "isosceles triangle",
+  "pt": "triângulo isósceles",
+  "frase": "An isosceles triangle has two equal sides.",
+  "frasePt": "Um triângulo isósceles tem dois lados iguais.",
+  "grupo": "tecnico",
+  "baralho": "Enunciado de matemática"
+ },
+ {
+  "id": "ing:2xenbr",
+  "termo": "chord",
+  "pt": "corda",
+  "frase": "The longest chord is the diameter.",
+  "frasePt": "A maior corda é o diâmetro.",
+  "grupo": "tecnico",
+  "baralho": "Enunciado de matemática"
+ },
+ {
+  "id": "ing:1rnek4q",
+  "termo": "inscribed",
+  "pt": "inscrito",
+  "frase": "A square is inscribed in the circle.",
+  "frasePt": "Um quadrado está inscrito no círculo.",
+  "grupo": "tecnico",
+  "baralho": "Enunciado de matemática"
+ },
+ {
+  "id": "ing:prs622",
+  "termo": "perpendicular bisector",
+  "pt": "mediatriz",
+  "frase": "Every point of the perpendicular bisector is equidistant from the ends.",
+  "frasePt": "Todo ponto da mediatriz está à mesma distância das pontas.",
+  "grupo": "tecnico",
+  "baralho": "Enunciado de matemática"
+ },
+ {
+  "id": "ing:l4ztot",
+  "termo": "shaded area",
+  "pt": "área sombreada",
+  "frase": "Find the shaded area.",
+  "frasePt": "Ache a área sombreada.",
+  "grupo": "tecnico",
+  "baralho": "Enunciado de matemática"
+ },
+ {
+  "id": "ing:q5aebe",
+  "termo": "height",
+  "pt": "altura",
+  "frase": "The height of the cone is 6.",
+  "frasePt": "A altura do cone é 6.",
+  "grupo": "tecnico",
+  "baralho": "Enunciado de matemática"
+ },
+ {
+  "id": "ing:wore99",
+  "termo": "vertex",
+  "pt": "vértice (plural: vertices)",
+  "frase": "A cube has eight vertices.",
+  "frasePt": "Um cubo tem oito vértices.",
+  "grupo": "tecnico",
+  "baralho": "Enunciado de matemática"
+ },
+ {
+  "id": "ing:yisjba",
+  "termo": "edge",
+  "pt": "aresta; borda",
+  "frase": "A tetrahedron has six edges.",
+  "frasePt": "Um tetraedro tem seis arestas.",
+  "grupo": "tecnico",
+  "baralho": "Enunciado de matemática"
+ },
+ {
+  "id": "ing:yiw9r8",
+  "termo": "face",
+  "pt": "face",
+  "frase": "Paint each face of the cube.",
+  "frasePt": "Pinte cada face do cubo.",
+  "grupo": "tecnico",
+  "baralho": "Enunciado de matemática"
+ },
+ {
+  "id": "ing:18c26b6",
+  "termo": "fair coin",
+  "pt": "moeda honesta",
+  "frase": "A fair coin is tossed three times.",
+  "frasePt": "Uma moeda honesta é lançada três vezes.",
+  "grupo": "tecnico",
+  "baralho": "Enunciado de matemática"
+ },
+ {
+  "id": "ing:yirxgu",
+  "termo": "dice",
+  "pt": "dado, dados",
+  "frase": "Two dice are rolled.",
+  "frasePt": "Dois dados são lançados.",
+  "grupo": "tecnico",
+  "baralho": "Enunciado de matemática"
+ },
+ {
+  "id": "ing:18g7i5z",
+  "termo": "without replacement",
+  "pt": "sem reposição",
+  "frase": "Two balls are drawn without replacement.",
+  "frasePt": "Duas bolas são tiradas sem reposição.",
+  "grupo": "tecnico",
+  "baralho": "Enunciado de matemática"
+ },
+ {
+  "id": "ing:2r61tz",
+  "termo": "likelihood",
+  "pt": "chance, probabilidade",
+  "frase": "What is the likelihood of rain?",
+  "frasePt": "Qual é a chance de chover?",
+  "grupo": "tecnico",
+  "baralho": "Enunciado de matemática"
+ },
+ {
+  "id": "ing:400qpr",
+  "termo": "sufficient",
+  "pt": "suficiente",
+  "frase": "Statement I alone is sufficient.",
+  "frasePt": "A afirmação I sozinha é suficiente.",
+  "grupo": "tecnico",
+  "baralho": "Enunciado de matemática"
+ },
+ {
+  "id": "ing:up3fy2",
+  "termo": "if and only if",
+  "pt": "se e somente se",
+  "frase": "It is even if and only if 2 divides it.",
+  "frasePt": "É par se e somente se 2 o divide.",
+  "grupo": "tecnico",
+  "baralho": "Enunciado de matemática"
+ },
+ {
+  "id": "ing:m1c1nl",
+  "termo": "assess",
+  "pt": "avaliar",
+  "frase": "We assessed three materials.",
+  "frasePt": "Avaliamos três materiais.",
+  "grupo": "tecnico",
+  "baralho": "Verbos de artigo científico"
+ },
+ {
+  "id": "ing:k6qtjx",
+  "termo": "measure",
+  "pt": "medir",
+  "frase": "They measured the pressure twice.",
+  "frasePt": "Eles mediram a pressão duas vezes.",
+  "grupo": "tecnico",
+  "baralho": "Verbos de artigo científico"
+ },
+ {
+  "id": "ing:hq1hjn",
+  "termo": "estimate",
+  "pt": "estimar",
+  "frase": "We estimate a gain of ten percent.",
+  "frasePt": "Estimamos um ganho de dez por cento.",
+  "grupo": "tecnico",
+  "baralho": "Verbos de artigo científico"
+ },
+ {
+  "id": "ing:1pdk84i",
+  "termo": "compare",
+  "pt": "comparar",
+  "frase": "The table compares both methods.",
+  "frasePt": "A tabela compara os dois métodos.",
+  "grupo": "tecnico",
+  "baralho": "Verbos de artigo científico"
+ },
+ {
+  "id": "ing:1cffknk",
+  "termo": "carry out",
+  "pt": "realizar, executar",
+  "frase": "The tests were carried out at night.",
+  "frasePt": "Os testes foram realizados à noite.",
+  "grupo": "tecnico",
+  "baralho": "Verbos de artigo científico"
+ },
+ {
+  "id": "ing:yiwg74",
+  "termo": "find",
+  "pt": "achar, constatar",
+  "frase": "We found no difference between the groups.",
+  "frasePt": "Não achamos diferença entre os grupos.",
+  "grupo": "tecnico",
+  "baralho": "Verbos de artigo científico",
+  "provas": [
+   "2021-2/i8"
+  ]
+ },
+ {
+  "id": "ing:ve3gwx",
+  "termo": "suggest",
+  "pt": "sugerir, indicar",
+  "frase": "The data suggest a different cause.",
+  "frasePt": "Os dados indicam outra causa.",
+  "grupo": "tecnico",
+  "baralho": "Verbos de artigo científico",
+  "provas": [
+   "2022-1/i10"
+  ]
+ },
+ {
+  "id": "ing:1vkkz71",
+  "termo": "demonstrate",
+  "pt": "demonstrar",
+  "frase": "The study demonstrates the effect.",
+  "frasePt": "O estudo demonstra o efeito.",
+  "grupo": "tecnico",
+  "baralho": "Verbos de artigo científico"
+ },
+ {
+  "id": "ing:g01vb3",
+  "termo": "account for",
+  "pt": "explicar; representar",
+  "frase": "Fuel accounts for a third of the cost.",
+  "frasePt": "O combustível representa um terço do custo.",
+  "grupo": "tecnico",
+  "baralho": "Verbos de artigo científico"
+ },
+ {
+  "id": "ing:n3m8yu",
+  "termo": "rely on",
+  "pt": "depender de, basear-se em",
+  "frase": "The model relies on old data.",
+  "frasePt": "O modelo se baseia em dados antigos.",
+  "grupo": "tecnico",
+  "baralho": "Verbos de artigo científico"
+ },
+ {
+  "id": "ing:tuqcip",
+  "termo": "propose",
+  "pt": "propor",
+  "frase": "We propose a simpler design.",
+  "frasePt": "Propomos um projeto mais simples.",
+  "grupo": "tecnico",
+  "baralho": "Verbos de artigo científico"
+ },
+ {
+  "id": "ing:oifvb3",
+  "termo": "improve",
+  "pt": "melhorar",
+  "frase": "The coating improves heat resistance.",
+  "frasePt": "O revestimento melhora a resistência ao calor.",
+  "grupo": "tecnico",
+  "baralho": "Verbos de artigo científico"
+ },
+ {
+  "id": "ing:i712g7",
+  "termo": "decrease",
+  "pt": "diminuir",
+  "frase": "Drag decreases at high altitude.",
+  "frasePt": "O arrasto diminui em grande altitude.",
+  "grupo": "tecnico",
+  "baralho": "Verbos de artigo científico"
+ },
+ {
+  "id": "ing:z5074p",
+  "termo": "remain",
+  "pt": "permanecer",
+  "frase": "The cause remains unknown.",
+  "frasePt": "A causa permanece desconhecida.",
+  "grupo": "tecnico",
+  "baralho": "Verbos de artigo científico"
+ },
+ {
+  "id": "ing:1eik36",
+  "termo": "lead to",
+  "pt": "levar a, causar",
+  "frase": "Small errors led to a large delay.",
+  "frasePt": "Pequenos erros levaram a um grande atraso.",
+  "grupo": "tecnico",
+  "baralho": "Verbos de artigo científico"
+ },
+ {
+  "id": "ing:ugdlb",
+  "termo": "overcome",
+  "pt": "superar",
+  "frase": "The new alloy overcomes this limit.",
+  "frasePt": "A nova liga supera esse limite.",
+  "grupo": "tecnico",
+  "baralho": "Verbos de artigo científico"
+ },
+ {
+  "id": "ing:19s4mr",
+  "termo": "address",
+  "pt": "tratar de, enfrentar",
+  "frase": "This paper addresses the noise problem.",
+  "frasePt": "Este artigo trata do problema do ruído.",
+  "grupo": "tecnico",
+  "baralho": "Verbos de artigo científico"
+ },
+ {
+  "id": "ing:17syyvp",
+  "termo": "highlight",
+  "pt": "destacar",
+  "frase": "The results highlight the need for tests.",
+  "frasePt": "Os resultados destacam a necessidade de testes.",
+  "grupo": "tecnico",
+  "baralho": "Verbos de artigo científico"
+ },
+ {
+  "id": "ing:mumkqw",
+  "termo": "gather",
+  "pt": "reunir, coletar",
+  "frase": "Satellites gather data every day.",
+  "frasePt": "Os satélites coletam dados todos os dias.",
+  "grupo": "tecnico",
+  "baralho": "Verbos de artigo científico"
+ },
+ {
+  "id": "ing:6ruyms",
+  "termo": "replicate",
+  "pt": "repetir, reproduzir",
+  "frase": "Nobody could replicate the experiment.",
+  "frasePt": "Ninguém conseguiu repetir o experimento.",
+  "grupo": "tecnico",
+  "baralho": "Verbos de artigo científico"
+ },
+ {
+  "id": "ing:tgtajk",
+  "termo": "finding",
+  "pt": "achado, resultado",
+  "frase": "The main finding was a surprise.",
+  "frasePt": "O principal achado foi uma surpresa.",
+  "grupo": "tecnico",
+  "baralho": "Palavras de artigo científico"
+ },
+ {
+  "id": "ing:14ox1p2",
+  "termo": "evidence",
+  "pt": "provas, indícios (sem plural)",
+  "frase": "There is little evidence of damage.",
+  "frasePt": "Há poucos indícios de dano.",
+  "grupo": "tecnico",
+  "baralho": "Palavras de artigo científico"
+ },
+ {
+  "id": "ing:zs4l4z",
+  "termo": "sample",
+  "pt": "amostra",
+  "frase": "The sample had 200 parts.",
+  "frasePt": "A amostra tinha 200 peças.",
+  "grupo": "tecnico",
+  "baralho": "Palavras de artigo científico"
+ },
+ {
+  "id": "ing:15at06v",
+  "termo": "dataset",
+  "pt": "conjunto de dados",
+  "frase": "The dataset is open to everyone.",
+  "frasePt": "O conjunto de dados é aberto a todos.",
+  "grupo": "tecnico",
+  "baralho": "Palavras de artigo científico"
+ },
+ {
+  "id": "ing:ysbmmu",
+  "termo": "shortcoming",
+  "pt": "limitação, falha",
+  "frase": "The method has one shortcoming.",
+  "frasePt": "O método tem uma limitação.",
+  "grupo": "tecnico",
+  "baralho": "Palavras de artigo científico"
+ },
+ {
+  "id": "ing:g3vl",
+  "termo": "trade-off",
+  "pt": "troca, meio-termo entre dois ganhos",
+  "frase": "There is a trade-off between weight and cost.",
+  "frasePt": "Existe um meio-termo entre peso e custo.",
+  "grupo": "tecnico",
+  "baralho": "Palavras de artigo científico"
+ },
+ {
+  "id": "ing:1rv2jbt",
+  "termo": "framework",
+  "pt": "estrutura, modelo de trabalho",
+  "frase": "We used the same framework in both cases.",
+  "frasePt": "Usamos o mesmo modelo nos dois casos.",
+  "grupo": "tecnico",
+  "baralho": "Palavras de artigo científico"
+ },
+ {
+  "id": "ing:u0gigj",
+  "termo": "approach",
+  "pt": "abordagem",
+  "frase": "A new approach is needed.",
+  "frasePt": "É preciso uma nova abordagem.",
+  "grupo": "tecnico",
+  "baralho": "Palavras de artigo científico"
+ },
+ {
+  "id": "ing:mvrusr",
+  "termo": "background",
+  "pt": "contexto, base",
+  "frase": "The first section gives the background.",
+  "frasePt": "A primeira seção dá o contexto.",
+  "grupo": "tecnico",
+  "baralho": "Palavras de artigo científico"
+ },
+ {
+  "id": "ing:tda4bf",
+  "termo": "purpose",
+  "pt": "objetivo, finalidade",
+  "frase": "The purpose of the test is simple.",
+  "frasePt": "O objetivo do teste é simples.",
+  "grupo": "tecnico",
+  "baralho": "Palavras de artigo científico"
+ },
+ {
+  "id": "ing:iyce8g",
+  "termo": "assumption",
+  "pt": "suposição, hipótese",
+  "frase": "The model makes one assumption.",
+  "frasePt": "O modelo faz uma suposição.",
+  "grupo": "tecnico",
+  "baralho": "Palavras de artigo científico"
+ },
+ {
+  "id": "ing:1tcxbnk",
+  "termo": "constraint",
+  "pt": "restrição",
+  "frase": "Weight is the main constraint.",
+  "frasePt": "O peso é a principal restrição.",
+  "grupo": "tecnico",
+  "baralho": "Palavras de artigo científico"
+ },
+ {
+  "id": "ing:4b5n22",
+  "termo": "requirement",
+  "pt": "requisito",
+  "frase": "Safety is the first requirement.",
+  "frasePt": "A segurança é o primeiro requisito.",
+  "grupo": "tecnico",
+  "baralho": "Palavras de artigo científico"
+ },
+ {
+  "id": "ing:dzs86w",
+  "termo": "accuracy",
+  "pt": "exatidão",
+  "frase": "The accuracy of the sensor is high.",
+  "frasePt": "A exatidão do sensor é alta.",
+  "grupo": "tecnico",
+  "baralho": "Palavras de artigo científico"
+ },
+ {
+  "id": "ing:k711p1",
+  "termo": "uncertainty",
+  "pt": "incerteza",
+  "frase": "The uncertainty is about two percent.",
+  "frasePt": "A incerteza é de cerca de dois por cento.",
+  "grupo": "tecnico",
+  "baralho": "Palavras de artigo científico"
+ },
+ {
+  "id": "ing:10o01ki",
+  "termo": "threshold",
+  "pt": "limite, limiar",
+  "frase": "The alarm sounds above the threshold.",
+  "frasePt": "O alarme toca acima do limite.",
+  "grupo": "tecnico",
+  "baralho": "Palavras de artigo científico"
+ },
+ {
+  "id": "ing:1x4n4xi",
+  "termo": "further research",
+  "pt": "mais pesquisas",
+  "frase": "Further research is needed.",
+  "frasePt": "São necessárias mais pesquisas.",
+  "grupo": "tecnico",
+  "baralho": "Palavras de artigo científico"
+ },
+ {
+  "id": "ing:xgvyf9",
+  "termo": "state of the art",
+  "pt": "o que há de mais avançado",
+  "frase": "The first chapter reviews the state of the art.",
+  "frasePt": "O primeiro capítulo revê o que há de mais avançado.",
+  "grupo": "tecnico",
+  "baralho": "Palavras de artigo científico"
+ },
+ {
+  "id": "ing:ta7kwt",
+  "termo": "peer review",
+  "pt": "revisão por especialistas da área",
+  "frase": "Peer review took four months.",
+  "frasePt": "A revisão pelos especialistas levou quatro meses.",
+  "grupo": "tecnico",
+  "baralho": "Palavras de artigo científico"
+ },
+ {
+  "id": "ing:nzte3b",
+  "termo": "roughly",
+  "pt": "mais ou menos, cerca de",
+  "frase": "It weighs roughly two tonnes.",
+  "frasePt": "Pesa cerca de duas toneladas.",
+  "grupo": "tecnico",
+  "baralho": "Palavras de artigo científico",
+  "provas": [
+   "2020-1/i5"
+  ]
+ },
+ {
+  "id": "ing:15qmgjf",
+  "termo": "offspring",
+  "pt": "filhotes, descendentes",
+  "frase": "The offspring share the same genes.",
+  "frasePt": "Os descendentes têm os mesmos genes.",
+  "grupo": "tecnico",
+  "baralho": "Palavras de artigo científico"
+ },
+ {
+  "id": "ing:2y41dx",
+  "termo": "harsh",
+  "pt": "duro, severo",
+  "frase": "Space is a harsh environment.",
+  "frasePt": "O espaço é um ambiente severo.",
+  "grupo": "tecnico",
+  "baralho": "Palavras de artigo científico"
+ },
+ {
+  "id": "ing:ov0adg",
+  "termo": "barely",
+  "pt": "mal, por pouco",
+  "frase": "We barely had time to land.",
+  "frasePt": "Mal tivemos tempo de pousar.",
+  "grupo": "tecnico",
+  "baralho": "Palavras de artigo científico"
+ },
+ {
+  "id": "ing:oatqsv",
+  "termo": "merely",
+  "pt": "apenas, meramente",
+  "frase": "It was not merely a delay.",
+  "frasePt": "Não foi apenas um atraso.",
+  "grupo": "tecnico",
+  "baralho": "Palavras de artigo científico"
+ },
+ {
+  "id": "ing:58h8cd",
+  "termo": "aircraft",
+  "pt": "aeronave (o plural é igual)",
+  "frase": "Two aircraft landed at noon.",
+  "frasePt": "Duas aeronaves pousaram ao meio-dia.",
+  "grupo": "aeroespacial",
+  "baralho": "O avião por fora"
+ },
+ {
+  "id": "ing:yj9gdu",
+  "termo": "wing",
+  "pt": "asa",
+  "frase": "The wing carries most of the load.",
+  "frasePt": "A asa leva a maior parte da carga.",
+  "grupo": "aeroespacial",
+  "baralho": "O avião por fora"
+ },
+ {
+  "id": "ing:g8vyim",
+  "termo": "wingspan",
+  "pt": "envergadura",
+  "frase": "The wingspan is 35 metres.",
+  "frasePt": "A envergadura é de 35 metros.",
+  "grupo": "aeroespacial",
+  "baralho": "O avião por fora"
+ },
+ {
+  "id": "ing:hpc1fz",
+  "termo": "fuselage",
+  "pt": "fuselagem",
+  "frase": "Passengers sit inside the fuselage.",
+  "frasePt": "Os passageiros ficam dentro da fuselagem.",
+  "grupo": "aeroespacial",
+  "baralho": "O avião por fora"
+ },
+ {
+  "id": "ing:yj42np",
+  "termo": "tail",
+  "pt": "cauda",
+  "frase": "The tail keeps the aircraft stable.",
+  "frasePt": "A cauda mantém a aeronave estável.",
+  "grupo": "aeroespacial",
+  "baralho": "O avião por fora"
+ },
+ {
+  "id": "ing:yj27si",
+  "termo": "nose",
+  "pt": "nariz",
+  "frase": "The radar is in the nose.",
+  "frasePt": "O radar fica no nariz.",
+  "grupo": "aeroespacial",
+  "baralho": "O avião por fora"
+ },
+ {
+  "id": "ing:1pjvwrw",
+  "termo": "cockpit",
+  "pt": "cabine de comando",
+  "frase": "The cockpit has two seats.",
+  "frasePt": "A cabine de comando tem dois assentos.",
+  "grupo": "aeroespacial",
+  "baralho": "O avião por fora"
+ },
+ {
+  "id": "ing:53pkur",
+  "termo": "landing gear",
+  "pt": "trem de pouso",
+  "frase": "The landing gear did not lock.",
+  "frasePt": "O trem de pouso não travou.",
+  "grupo": "aeroespacial",
+  "baralho": "O avião por fora"
+ },
+ {
+  "id": "ing:83z853",
+  "termo": "aileron",
+  "pt": "aileron, controla o giro lateral",
+  "frase": "The aileron makes the aircraft roll.",
+  "frasePt": "O aileron faz a aeronave girar de lado.",
+  "grupo": "aeroespacial",
+  "baralho": "O avião por fora"
+ },
+ {
+  "id": "ing:18r5yhj",
+  "termo": "elevator",
+  "pt": "profundor (no avião), sobe e desce o nariz",
+  "frase": "The elevator moves the nose up.",
+  "frasePt": "O profundor levanta o nariz.",
+  "grupo": "aeroespacial",
+  "baralho": "O avião por fora"
+ },
+ {
+  "id": "ing:ytk52t",
+  "termo": "rudder",
+  "pt": "leme",
+  "frase": "The rudder turns the nose left or right.",
+  "frasePt": "O leme leva o nariz para a esquerda ou a direita.",
+  "grupo": "aeroespacial",
+  "baralho": "O avião por fora"
+ },
+ {
+  "id": "ing:yiwj26",
+  "termo": "flap",
+  "pt": "flape, aumenta a sustentação no pouso",
+  "frase": "The pilot extended the flaps.",
+  "frasePt": "O piloto baixou os flapes.",
+  "grupo": "aeroespacial",
+  "baralho": "O avião por fora"
+ },
+ {
+  "id": "ing:y7frje",
+  "termo": "leading edge",
+  "pt": "bordo de ataque",
+  "frase": "Ice formed on the leading edge.",
+  "frasePt": "Formou-se gelo no bordo de ataque.",
+  "grupo": "aeroespacial",
+  "baralho": "O avião por fora"
+ },
+ {
+  "id": "ing:1kuge90",
+  "termo": "trailing edge",
+  "pt": "bordo de fuga",
+  "frase": "Flaps are on the trailing edge.",
+  "frasePt": "Os flapes ficam no bordo de fuga.",
+  "grupo": "aeroespacial",
+  "baralho": "O avião por fora"
+ },
+ {
+  "id": "ing:375xq4",
+  "termo": "rib",
+  "pt": "nervura",
+  "frase": "Ribs give the wing its shape.",
+  "frasePt": "As nervuras dão a forma da asa.",
+  "grupo": "aeroespacial",
+  "baralho": "O avião por fora"
+ },
+ {
+  "id": "ing:yjc05x",
+  "termo": "spar",
+  "pt": "longarina",
+  "frase": "The spar runs along the wing.",
+  "frasePt": "A longarina percorre a asa.",
+  "grupo": "aeroespacial",
+  "baralho": "O avião por fora"
+ },
+ {
+  "id": "ing:yjckre",
+  "termo": "skin",
+  "pt": "revestimento",
+  "frase": "The skin is only two millimetres thick.",
+  "frasePt": "O revestimento tem só dois milímetros.",
+  "grupo": "aeroespacial",
+  "baralho": "O avião por fora"
+ },
+ {
+  "id": "ing:381yzd",
+  "termo": "rivet",
+  "pt": "rebite",
+  "frase": "One rivet was missing.",
+  "frasePt": "Faltava um rebite.",
+  "grupo": "aeroespacial",
+  "baralho": "O avião por fora"
+ },
+ {
+  "id": "ing:yixpzm",
+  "termo": "lift",
+  "pt": "sustentação",
+  "frase": "Lift must balance the weight.",
+  "frasePt": "A sustentação precisa equilibrar o peso.",
+  "grupo": "aeroespacial",
+  "baralho": "Voo e aerodinâmica"
+ },
+ {
+  "id": "ing:yis1px",
+  "termo": "drag",
+  "pt": "arrasto",
+  "frase": "A smooth surface reduces drag.",
+  "frasePt": "Uma superfície lisa reduz o arrasto.",
+  "grupo": "aeroespacial",
+  "baralho": "Voo e aerodinâmica"
+ },
+ {
+  "id": "ing:x9ueth",
+  "termo": "weight",
+  "pt": "peso",
+  "frase": "Every kilo of weight costs fuel.",
+  "frasePt": "Cada quilo de peso custa combustível.",
+  "grupo": "aeroespacial",
+  "baralho": "Voo e aerodinâmica"
+ },
+ {
+  "id": "ing:8rqedv",
+  "termo": "airfoil",
+  "pt": "perfil aerodinâmico",
+  "frase": "The airfoil is thin and curved.",
+  "frasePt": "O perfil é fino e curvo.",
+  "grupo": "aeroespacial",
+  "baralho": "Voo e aerodinâmica"
+ },
+ {
+  "id": "ing:3bijwl",
+  "termo": "angle of attack",
+  "pt": "ângulo de ataque",
+  "frase": "Lift grows with the angle of attack, up to a limit.",
+  "frasePt": "A sustentação cresce com o ângulo de ataque, até um limite.",
+  "grupo": "aeroespacial",
+  "baralho": "Voo e aerodinâmica"
+ },
+ {
+  "id": "ing:3846v7",
+  "termo": "stall",
+  "pt": "estol, perda de sustentação",
+  "frase": "The wing stalls at a high angle.",
+  "frasePt": "A asa estola num ângulo alto.",
+  "grupo": "aeroespacial",
+  "baralho": "Voo e aerodinâmica"
+ },
+ {
+  "id": "ing:8rqf2l",
+  "termo": "airflow",
+  "pt": "escoamento de ar",
+  "frase": "The airflow separates from the wing.",
+  "frasePt": "O escoamento de ar se descola da asa.",
+  "grupo": "aeroespacial",
+  "baralho": "Voo e aerodinâmica"
+ },
+ {
+  "id": "ing:d1pr0e",
+  "termo": "boundary layer",
+  "pt": "camada-limite",
+  "frase": "Friction acts inside the boundary layer.",
+  "frasePt": "O atrito age dentro da camada-limite.",
+  "grupo": "aeroespacial",
+  "baralho": "Voo e aerodinâmica"
+ },
+ {
+  "id": "ing:1tgjyjd",
+  "termo": "wind tunnel",
+  "pt": "túnel de vento",
+  "frase": "The model was tested in a wind tunnel.",
+  "frasePt": "O modelo foi testado num túnel de vento.",
+  "grupo": "aeroespacial",
+  "baralho": "Voo e aerodinâmica"
+ },
+ {
+  "id": "ing:4mrckg",
+  "termo": "turbulence",
+  "pt": "turbulência",
+  "frase": "The crew expected turbulence.",
+  "frasePt": "A tripulação esperava turbulência.",
+  "grupo": "aeroespacial",
+  "baralho": "Voo e aerodinâmica"
+ },
+ {
+  "id": "ing:3zxxcs",
+  "termo": "shock wave",
+  "pt": "onda de choque",
+  "frase": "A shock wave forms near the speed of sound.",
+  "frasePt": "Forma-se uma onda de choque perto da velocidade do som.",
+  "grupo": "aeroespacial",
+  "baralho": "Voo e aerodinâmica"
+ },
+ {
+  "id": "ing:aguqyk",
+  "termo": "supersonic",
+  "pt": "supersônico",
+  "frase": "Supersonic flight is very noisy.",
+  "frasePt": "O voo supersônico faz muito barulho.",
+  "grupo": "aeroespacial",
+  "baralho": "Voo e aerodinâmica"
+ },
+ {
+  "id": "ing:pmrev2",
+  "termo": "cruise",
+  "pt": "cruzeiro, voo de cruzeiro",
+  "frase": "The engine is efficient at cruise.",
+  "frasePt": "O motor é eficiente em cruzeiro.",
+  "grupo": "aeroespacial",
+  "baralho": "Voo e aerodinâmica"
+ },
+ {
+  "id": "ing:2xbsoc",
+  "termo": "climb",
+  "pt": "subir, subida",
+  "frase": "The aircraft climbs at 10 metres per second.",
+  "frasePt": "A aeronave sobe a 10 metros por segundo.",
+  "grupo": "aeroespacial",
+  "baralho": "Voo e aerodinâmica"
+ },
+ {
+  "id": "ing:17wl6ob",
+  "termo": "descent",
+  "pt": "descida",
+  "frase": "The descent took twenty minutes.",
+  "frasePt": "A descida levou vinte minutos.",
+  "grupo": "aeroespacial",
+  "baralho": "Voo e aerodinâmica"
+ },
+ {
+  "id": "ing:1r5ym58",
+  "termo": "take-off",
+  "pt": "decolagem",
+  "frase": "Take-off needs a long runway.",
+  "frasePt": "A decolagem precisa de uma pista longa.",
+  "grupo": "aeroespacial",
+  "baralho": "Voo e aerodinâmica"
+ },
+ {
+  "id": "ing:1xqzin6",
+  "termo": "landing",
+  "pt": "pouso",
+  "frase": "The landing was smooth.",
+  "frasePt": "O pouso foi suave.",
+  "grupo": "aeroespacial",
+  "baralho": "Voo e aerodinâmica"
+ },
+ {
+  "id": "ing:ytm2sj",
+  "termo": "runway",
+  "pt": "pista",
+  "frase": "The runway was wet.",
+  "frasePt": "A pista estava molhada.",
+  "grupo": "aeroespacial",
+  "baralho": "Voo e aerodinâmica"
+ },
+ {
+  "id": "ing:1utlee1",
+  "termo": "headwind",
+  "pt": "vento contra",
+  "frase": "A headwind made the flight longer.",
+  "frasePt": "O vento contra deixou o voo mais longo.",
+  "grupo": "aeroespacial",
+  "baralho": "Voo e aerodinâmica"
+ },
+ {
+  "id": "ing:1sbd3lt",
+  "termo": "tailwind",
+  "pt": "vento a favor",
+  "frase": "With a tailwind we arrived early.",
+  "frasePt": "Com vento a favor, chegamos cedo.",
+  "grupo": "aeroespacial",
+  "baralho": "Voo e aerodinâmica"
+ },
+ {
+  "id": "ing:33wl1f",
+  "termo": "pitch",
+  "pt": "arfagem, nariz para cima ou para baixo",
+  "frase": "Pitch is controlled by the elevator.",
+  "frasePt": "A arfagem é controlada pelo profundor.",
+  "grupo": "aeroespacial",
+  "baralho": "Voo e aerodinâmica"
+ },
+ {
+  "id": "ing:yjbmmw",
+  "termo": "roll",
+  "pt": "rolagem, giro em torno do próprio eixo",
+  "frase": "The roll was faster than expected.",
+  "frasePt": "A rolagem foi mais rápida que o esperado.",
+  "grupo": "aeroespacial",
+  "baralho": "Voo e aerodinâmica"
+ },
+ {
+  "id": "ing:376016",
+  "termo": "yaw",
+  "pt": "guinada, nariz para os lados",
+  "frase": "The rudder controls yaw.",
+  "frasePt": "O leme controla a guinada.",
+  "grupo": "aeroespacial",
+  "baralho": "Voo e aerodinâmica"
+ },
+ {
+  "id": "ing:sy48l5",
+  "termo": "thrust",
+  "pt": "empuxo, força do motor",
+  "frase": "Thrust pushes the aircraft forward.",
+  "frasePt": "O empuxo leva a aeronave para a frente.",
+  "grupo": "aeroespacial",
+  "baralho": "Motores e energia"
+ },
+ {
+  "id": "ing:l38974",
+  "termo": "jet engine",
+  "pt": "motor a jato",
+  "frase": "A jet engine burns fuel with air.",
+  "frasePt": "O motor a jato queima combustível com ar.",
+  "grupo": "aeroespacial",
+  "baralho": "Motores e energia"
+ },
+ {
+  "id": "ing:nbeuk8",
+  "termo": "turbine blade",
+  "pt": "pá de turbina",
+  "frase": "Each turbine blade faces extreme heat.",
+  "frasePt": "Cada pá de turbina enfrenta calor extremo.",
+  "grupo": "aeroespacial",
+  "baralho": "Motores e energia"
+ },
+ {
+  "id": "ing:wojv6m",
+  "termo": "compressor",
+  "pt": "compressor",
+  "frase": "The compressor raises the air pressure.",
+  "frasePt": "O compressor aumenta a pressão do ar.",
+  "grupo": "aeroespacial",
+  "baralho": "Motores e energia"
+ },
+ {
+  "id": "ing:1tp0kum",
+  "termo": "combustion chamber",
+  "pt": "câmara de combustão",
+  "frase": "Fuel burns in the combustion chamber.",
+  "frasePt": "O combustível queima na câmara de combustão.",
+  "grupo": "aeroespacial",
+  "baralho": "Motores e energia"
+ },
+ {
+  "id": "ing:r9h5sd",
+  "termo": "nozzle",
+  "pt": "bocal, tubeira",
+  "frase": "The gas leaves through the nozzle.",
+  "frasePt": "O gás sai pelo bocal.",
+  "grupo": "aeroespacial",
+  "baralho": "Motores e energia"
+ },
+ {
+  "id": "ing:1dpk0iy",
+  "termo": "propeller",
+  "pt": "hélice",
+  "frase": "The propeller has four blades.",
+  "frasePt": "A hélice tem quatro pás.",
+  "grupo": "aeroespacial",
+  "baralho": "Motores e energia"
+ },
+ {
+  "id": "ing:yiwqf3",
+  "termo": "fuel",
+  "pt": "combustível",
+  "frase": "The tanks hold 20 tonnes of fuel.",
+  "frasePt": "Os tanques levam 20 toneladas de combustível.",
+  "grupo": "aeroespacial",
+  "baralho": "Motores e energia"
+ },
+ {
+  "id": "ing:1rr2aka",
+  "termo": "fuel consumption",
+  "pt": "consumo de combustível",
+  "frase": "The new engine cuts fuel consumption.",
+  "frasePt": "O novo motor corta o consumo de combustível.",
+  "grupo": "aeroespacial",
+  "baralho": "Motores e energia"
+ },
+ {
+  "id": "ing:1gycwk1",
+  "termo": "sustainable aviation fuel",
+  "pt": "combustível sustentável de aviação (SAF)",
+  "frase": "Sustainable aviation fuel can use plant waste.",
+  "frasePt": "O combustível sustentável de aviação pode usar resíduo de plantas.",
+  "grupo": "aeroespacial",
+  "baralho": "Motores e energia"
+ },
+ {
+  "id": "ing:6prbba",
+  "termo": "propellant",
+  "pt": "propelente, combustível e oxidante do foguete",
+  "frase": "Most of the rocket is propellant.",
+  "frasePt": "A maior parte do foguete é propelente.",
+  "grupo": "aeroespacial",
+  "baralho": "Motores e energia"
+ },
+ {
+  "id": "ing:4qvhhf",
+  "termo": "exhaust",
+  "pt": "escape, gás de escape",
+  "frase": "The exhaust is very hot.",
+  "frasePt": "O gás de escape é muito quente.",
+  "grupo": "aeroespacial",
+  "baralho": "Motores e energia"
+ },
+ {
+  "id": "ing:nbotxo",
+  "termo": "emission",
+  "pt": "emissão",
+  "frase": "The goal is to cut emissions by half.",
+  "frasePt": "A meta é cortar as emissões pela metade.",
+  "grupo": "aeroespacial",
+  "baralho": "Motores e energia"
+ },
+ {
+  "id": "ing:2z7ycb",
+  "termo": "noise",
+  "pt": "ruído",
+  "frase": "Noise limits night flights.",
+  "frasePt": "O ruído limita os voos noturnos.",
+  "grupo": "aeroespacial",
+  "baralho": "Motores e energia"
+ },
+ {
+  "id": "ing:ghizs3",
+  "termo": "spacecraft",
+  "pt": "nave espacial (o plural é igual)",
+  "frase": "The spacecraft reached Mars.",
+  "frasePt": "A nave espacial chegou a Marte.",
+  "grupo": "aeroespacial",
+  "baralho": "Espaço e satélites"
+ },
+ {
+  "id": "ing:nni060",
+  "termo": "launch",
+  "pt": "lançar, lançamento",
+  "frase": "The launch was moved to Friday.",
+  "frasePt": "O lançamento passou para sexta.",
+  "grupo": "aeroespacial",
+  "baralho": "Espaço e satélites"
+ },
+ {
+  "id": "ing:yxskjk",
+  "termo": "launch vehicle",
+  "pt": "veículo lançador",
+  "frase": "The launch vehicle has three stages.",
+  "frasePt": "O veículo lançador tem três estágios.",
+  "grupo": "aeroespacial",
+  "baralho": "Espaço e satélites"
+ },
+ {
+  "id": "ing:c1m9yl",
+  "termo": "launch pad",
+  "pt": "plataforma de lançamento",
+  "frase": "The rocket is on the launch pad.",
+  "frasePt": "O foguete está na plataforma de lançamento.",
+  "grupo": "aeroespacial",
+  "baralho": "Espaço e satélites"
+ },
+ {
+  "id": "ing:3846jl",
+  "termo": "stage",
+  "pt": "estágio",
+  "frase": "The first stage falls into the sea.",
+  "frasePt": "O primeiro estágio cai no mar.",
+  "grupo": "aeroespacial",
+  "baralho": "Espaço e satélites"
+ },
+ {
+  "id": "ing:11p0bqv",
+  "termo": "booster",
+  "pt": "foguete auxiliar, propulsor",
+  "frase": "The booster lands on its own.",
+  "frasePt": "O propulsor pousa sozinho.",
+  "grupo": "aeroespacial",
+  "baralho": "Espaço e satélites"
+ },
+ {
+  "id": "ing:15v368b",
+  "termo": "payload",
+  "pt": "carga útil",
+  "frase": "The payload is a small telescope.",
+  "frasePt": "A carga útil é um telescópio pequeno.",
+  "grupo": "aeroespacial",
+  "baralho": "Espaço e satélites"
+ },
+ {
+  "id": "ing:yj0abq",
+  "termo": "crew",
+  "pt": "tripulação",
+  "frase": "The crew stays for six months.",
+  "frasePt": "A tripulação fica seis meses.",
+  "grupo": "aeroespacial",
+  "baralho": "Espaço e satélites"
+ },
+ {
+  "id": "ing:zynndl",
+  "termo": "low Earth orbit",
+  "pt": "órbita baixa da Terra",
+  "frase": "The station is in low Earth orbit.",
+  "frasePt": "A estação fica em órbita baixa da Terra.",
+  "grupo": "aeroespacial",
+  "baralho": "Espaço e satélites"
+ },
+ {
+  "id": "ing:5dp01m",
+  "termo": "geostationary orbit",
+  "pt": "órbita geoestacionária",
+  "frase": "In geostationary orbit, a satellite seems to stand still.",
+  "frasePt": "Na órbita geoestacionária, o satélite parece parado.",
+  "grupo": "aeroespacial",
+  "baralho": "Espaço e satélites"
+ },
+ {
+  "id": "ing:1mlpkri",
+  "termo": "trajectory",
+  "pt": "trajetória",
+  "frase": "A small burn changed the trajectory.",
+  "frasePt": "Uma queima curta mudou a trajetória.",
+  "grupo": "aeroespacial",
+  "baralho": "Espaço e satélites"
+ },
+ {
+  "id": "ing:yizm6m",
+  "termo": "burn",
+  "pt": "queima, acionamento do motor",
+  "frase": "The burn lasted eight seconds.",
+  "frasePt": "A queima durou oito segundos.",
+  "grupo": "aeroespacial",
+  "baralho": "Espaço e satélites"
+ },
+ {
+  "id": "ing:1dqbc2y",
+  "termo": "attitude control",
+  "pt": "controle de atitude (para onde a nave aponta)",
+  "frase": "Attitude control keeps the antenna towards Earth.",
+  "frasePt": "O controle de atitude mantém a antena voltada para a Terra.",
+  "grupo": "aeroespacial",
+  "baralho": "Espaço e satélites"
+ },
+ {
+  "id": "ing:1iywz4g",
+  "termo": "solar panel",
+  "pt": "painel solar",
+  "frase": "One solar panel did not open.",
+  "frasePt": "Um painel solar não abriu.",
+  "grupo": "aeroespacial",
+  "baralho": "Espaço e satélites"
+ },
+ {
+  "id": "ing:1ueel16",
+  "termo": "ground station",
+  "pt": "estação de solo",
+  "frase": "The ground station lost the signal.",
+  "frasePt": "A estação de solo perdeu o sinal.",
+  "grupo": "aeroespacial",
+  "baralho": "Espaço e satélites"
+ },
+ {
+  "id": "ing:px5zt6",
+  "termo": "space debris",
+  "pt": "lixo espacial",
+  "frase": "Space debris can destroy a satellite.",
+  "frasePt": "O lixo espacial pode destruir um satélite.",
+  "grupo": "aeroespacial",
+  "baralho": "Espaço e satélites"
+ },
+ {
+  "id": "ing:cvirqj",
+  "termo": "re-entry",
+  "pt": "reentrada",
+  "frase": "The capsule heats up during re-entry.",
+  "frasePt": "A cápsula esquenta durante a reentrada.",
+  "grupo": "aeroespacial",
+  "baralho": "Espaço e satélites"
+ },
+ {
+  "id": "ing:10w499e",
+  "termo": "heat shield",
+  "pt": "escudo térmico",
+  "frase": "The heat shield protects the crew.",
+  "frasePt": "O escudo térmico protege a tripulação.",
+  "grupo": "aeroespacial",
+  "baralho": "Espaço e satélites"
+ },
+ {
+  "id": "ing:yirz52",
+  "termo": "dock",
+  "pt": "acoplar",
+  "frase": "The capsule docked with the station.",
+  "frasePt": "A cápsula acoplou na estação.",
+  "grupo": "aeroespacial",
+  "baralho": "Espaço e satélites"
+ },
+ {
+  "id": "ing:8pig5e",
+  "termo": "splash down",
+  "pt": "pousar no mar",
+  "frase": "The capsule splashed down near the coast.",
+  "frasePt": "A cápsula pousou no mar, perto da costa.",
+  "grupo": "aeroespacial",
+  "baralho": "Espaço e satélites"
+ },
+ {
+  "id": "ing:16bmane",
+  "termo": "remote sensing",
+  "pt": "sensoriamento remoto",
+  "frase": "Remote sensing helps to map forests.",
+  "frasePt": "O sensoriamento remoto ajuda a mapear florestas.",
+  "grupo": "aeroespacial",
+  "baralho": "Espaço e satélites"
+ },
+ {
+  "id": "ing:nmz12t",
+  "termo": "lander",
+  "pt": "módulo de pouso",
+  "frase": "The lander touched the lunar surface.",
+  "frasePt": "O módulo de pouso tocou a superfície da Lua.",
+  "grupo": "aeroespacial",
+  "baralho": "Espaço e satélites"
+ },
+ {
+  "id": "ing:2t6e0i",
+  "termo": "alloy",
+  "pt": "liga metálica",
+  "frase": "Aluminium alloys are light.",
+  "frasePt": "As ligas de alumínio são leves.",
+  "grupo": "aeroespacial",
+  "baralho": "Materiais e estruturas"
+ },
+ {
+  "id": "ing:18gsc8r",
+  "termo": "composite material",
+  "pt": "material compósito",
+  "frase": "Half of the wing is composite material.",
+  "frasePt": "Metade da asa é de material compósito.",
+  "grupo": "aeroespacial",
+  "baralho": "Materiais e estruturas"
+ },
+ {
+  "id": "ing:16u5ujw",
+  "termo": "carbon fibre",
+  "pt": "fibra de carbono",
+  "frase": "Carbon fibre is strong and light.",
+  "frasePt": "A fibra de carbono é forte e leve.",
+  "grupo": "aeroespacial",
+  "baralho": "Materiais e estruturas"
+ },
+ {
+  "id": "ing:1wsjjkw",
+  "termo": "strength",
+  "pt": "resistência",
+  "frase": "Heat reduces the strength of the metal.",
+  "frasePt": "O calor reduz a resistência do metal.",
+  "grupo": "aeroespacial",
+  "baralho": "Materiais e estruturas"
+ },
+ {
+  "id": "ing:1yeb7fk",
+  "termo": "stiffness",
+  "pt": "rigidez",
+  "frase": "Stiffness prevents bending.",
+  "frasePt": "A rigidez evita que a peça entorte.",
+  "grupo": "aeroespacial",
+  "baralho": "Materiais e estruturas"
+ },
+ {
+  "id": "ing:zeyjo5",
+  "termo": "stress",
+  "pt": "tensão (força por área)",
+  "frase": "Stress is highest near the hole.",
+  "frasePt": "A tensão é maior perto do furo.",
+  "grupo": "aeroespacial",
+  "baralho": "Materiais e estruturas"
+ },
+ {
+  "id": "ing:zeygye",
+  "termo": "strain",
+  "pt": "deformação",
+  "frase": "The gauge measures strain.",
+  "frasePt": "O sensor mede a deformação.",
+  "grupo": "aeroespacial",
+  "baralho": "Materiais e estruturas"
+ },
+ {
+  "id": "ing:ovqcrs",
+  "termo": "fatigue",
+  "pt": "fadiga",
+  "frase": "Fatigue starts after many cycles.",
+  "frasePt": "A fadiga começa depois de muitos ciclos.",
+  "grupo": "aeroespacial",
+  "baralho": "Materiais e estruturas"
+ },
+ {
+  "id": "ing:2xgovx",
+  "termo": "crack",
+  "pt": "trinca",
+  "frase": "The inspector found a crack.",
+  "frasePt": "O inspetor achou uma trinca.",
+  "grupo": "aeroespacial",
+  "baralho": "Materiais e estruturas"
+ },
+ {
+  "id": "ing:yixroj",
+  "termo": "load",
+  "pt": "carga, esforço",
+  "frase": "The structure supports twice the load.",
+  "frasePt": "A estrutura aguenta o dobro da carga.",
+  "grupo": "aeroespacial",
+  "baralho": "Materiais e estruturas"
+ },
+ {
+  "id": "ing:1cpoks6",
+  "termo": "buckling",
+  "pt": "flambagem",
+  "frase": "Thin columns fail by buckling.",
+  "frasePt": "Colunas finas falham por flambagem.",
+  "grupo": "aeroespacial",
+  "baralho": "Materiais e estruturas"
+ },
+ {
+  "id": "ing:yj9ddr",
+  "termo": "weld",
+  "pt": "solda, soldar",
+  "frase": "The weld must be inspected.",
+  "frasePt": "A solda precisa ser inspecionada.",
+  "grupo": "aeroespacial",
+  "baralho": "Materiais e estruturas"
+ },
+ {
+  "id": "ing:1pggt30",
+  "termo": "coating",
+  "pt": "revestimento, camada protetora",
+  "frase": "The coating prevents rust.",
+  "frasePt": "O revestimento evita a ferrugem.",
+  "grupo": "aeroespacial",
+  "baralho": "Materiais e estruturas"
+ },
+ {
+  "id": "ing:1tm05tv",
+  "termo": "additive manufacturing",
+  "pt": "manufatura aditiva, impressão 3D",
+  "frase": "Additive manufacturing saves material.",
+  "frasePt": "A manufatura aditiva economiza material.",
+  "grupo": "aeroespacial",
+  "baralho": "Materiais e estruturas"
+ },
+ {
+  "id": "ing:1jzidbv",
+  "termo": "lightweight",
+  "pt": "leve",
+  "frase": "They need a lightweight battery.",
+  "frasePt": "Eles precisam de uma bateria leve.",
+  "grupo": "aeroespacial",
+  "baralho": "Materiais e estruturas"
+ },
+ {
+  "id": "ing:w3gz1x",
+  "termo": "assembly line",
+  "pt": "linha de montagem",
+  "frase": "The assembly line stopped for a day.",
+  "frasePt": "A linha de montagem parou por um dia.",
+  "grupo": "aeroespacial",
+  "baralho": "Materiais e estruturas"
+ },
+ {
+  "id": "ing:zc8lez",
+  "termo": "airworthiness",
+  "pt": "aeronavegabilidade, condição segura de voar",
+  "frase": "The agency checks airworthiness every year.",
+  "frasePt": "A agência confere a aeronavegabilidade todo ano.",
+  "grupo": "aeroespacial",
+  "baralho": "Sistemas, segurança e operação"
+ },
+ {
+  "id": "ing:99l0cd",
+  "termo": "certification",
+  "pt": "certificação",
+  "frase": "Certification may take five years.",
+  "frasePt": "A certificação pode levar cinco anos.",
+  "grupo": "aeroespacial",
+  "baralho": "Sistemas, segurança e operação"
+ },
+ {
+  "id": "ing:zrzmm1",
+  "termo": "safety",
+  "pt": "segurança contra acidentes",
+  "frase": "Safety comes before speed.",
+  "frasePt": "A segurança vem antes da velocidade.",
+  "grupo": "aeroespacial",
+  "baralho": "Sistemas, segurança e operação"
+ },
+ {
+  "id": "ing:p7qhzn",
+  "termo": "security",
+  "pt": "segurança contra ataques",
+  "frase": "Airport security found the bag.",
+  "frasePt": "A segurança do aeroporto achou a mala.",
+  "grupo": "aeroespacial",
+  "baralho": "Sistemas, segurança e operação"
+ },
+ {
+  "id": "ing:omdeat",
+  "termo": "failure",
+  "pt": "falha, pane",
+  "frase": "A single failure must not cause a crash.",
+  "frasePt": "Uma falha sozinha não pode causar uma queda.",
+  "grupo": "aeroespacial",
+  "baralho": "Sistemas, segurança e operação"
+ },
+ {
+  "id": "ing:1ng5m58",
+  "termo": "redundancy",
+  "pt": "redundância, sistema reserva",
+  "frase": "Redundancy keeps the system working.",
+  "frasePt": "A redundância mantém o sistema funcionando.",
+  "grupo": "aeroespacial",
+  "baralho": "Sistemas, segurança e operação"
+ },
+ {
+  "id": "ing:q8fk01",
+  "termo": "hazard",
+  "pt": "perigo",
+  "frase": "Birds are a hazard near airports.",
+  "frasePt": "Aves são um perigo perto de aeroportos.",
+  "grupo": "aeroespacial",
+  "baralho": "Sistemas, segurança e operação"
+ },
+ {
+  "id": "ing:nl6ngw",
+  "termo": "risk assessment",
+  "pt": "avaliação de risco",
+  "frase": "The risk assessment lists ten items.",
+  "frasePt": "A avaliação de risco lista dez itens.",
+  "grupo": "aeroespacial",
+  "baralho": "Sistemas, segurança e operação"
+ },
+ {
+  "id": "ing:jlrl3s",
+  "termo": "maintenance",
+  "pt": "manutenção",
+  "frase": "Maintenance is done at night.",
+  "frasePt": "A manutenção é feita à noite.",
+  "grupo": "aeroespacial",
+  "baralho": "Sistemas, segurança e operação"
+ },
+ {
+  "id": "ing:1p2a1sz",
+  "termo": "avionics",
+  "pt": "aviônica, eletrônica de bordo",
+  "frase": "The avionics were replaced.",
+  "frasePt": "A aviônica foi trocada.",
+  "grupo": "aeroespacial",
+  "baralho": "Sistemas, segurança e operação"
+ },
+ {
+  "id": "ing:3a1o32",
+  "termo": "embedded system",
+  "pt": "sistema embarcado",
+  "frase": "An embedded system controls the brakes.",
+  "frasePt": "Um sistema embarcado controla os freios.",
+  "grupo": "aeroespacial",
+  "baralho": "Sistemas, segurança e operação"
+ },
+ {
+  "id": "ing:19o210",
+  "termo": "autopilot",
+  "pt": "piloto automático",
+  "frase": "The autopilot was off.",
+  "frasePt": "O piloto automático estava desligado.",
+  "grupo": "aeroespacial",
+  "baralho": "Sistemas, segurança e operação"
+ },
+ {
+  "id": "ing:9rwtiv",
+  "termo": "flight data recorder",
+  "pt": "gravador de dados de voo",
+  "frase": "The flight data recorder was found intact.",
+  "frasePt": "O gravador de dados de voo foi achado intacto.",
+  "grupo": "aeroespacial",
+  "baralho": "Sistemas, segurança e operação"
+ },
+ {
+  "id": "ing:9m60ph",
+  "termo": "air traffic control",
+  "pt": "controle de tráfego aéreo",
+  "frase": "Air traffic control cleared the landing.",
+  "frasePt": "O controle de tráfego aéreo autorizou o pouso.",
+  "grupo": "aeroespacial",
+  "baralho": "Sistemas, segurança e operação"
+ },
+ {
+  "id": "ing:1bx48sr",
+  "termo": "unmanned aircraft",
+  "pt": "aeronave não tripulada, drone",
+  "frase": "An unmanned aircraft mapped the area.",
+  "frasePt": "Uma aeronave não tripulada mapeou a área.",
+  "grupo": "aeroespacial",
+  "baralho": "Sistemas, segurança e operação"
+ },
+ {
+  "id": "ing:outhzf",
+  "termo": "backup",
+  "pt": "reserva",
+  "frase": "The backup system took over.",
+  "frasePt": "O sistema reserva assumiu.",
+  "grupo": "aeroespacial",
+  "baralho": "Sistemas, segurança e operação"
+ },
+ {
+  "id": "ing:1t2e8jl",
+  "termo": "checklist",
+  "pt": "lista de verificação",
+  "frase": "The pilot read the checklist aloud.",
+  "frasePt": "O piloto leu a lista de verificação em voz alta.",
+  "grupo": "aeroespacial",
+  "baralho": "Sistemas, segurança e operação"
+ },
+ {
+  "id": "ing:1ymekr",
+  "termo": "flight test",
+  "pt": "ensaio em voo",
+  "frase": "The first flight test lasted an hour.",
+  "frasePt": "O primeiro ensaio em voo durou uma hora.",
+  "grupo": "aeroespacial",
+  "baralho": "Sistemas, segurança e operação"
+ },
+ {
+  "id": "ing:twemk7",
+  "termo": "power outage",
+  "pt": "queda de energia",
+  "frase": "A power outage closed the airport.",
+  "frasePt": "Uma queda de energia fechou o aeroporto.",
+  "grupo": "aeroespacial",
+  "baralho": "Sistemas, segurança e operação"
+ },
+ {
+  "id": "ing:2drxwk",
+  "termo": "human factors",
+  "pt": "fatores humanos",
+  "frase": "Human factors explain many errors.",
+  "frasePt": "Os fatores humanos explicam muitos erros.",
+  "grupo": "aeroespacial",
+  "baralho": "Sistemas, segurança e operação"
+ }
+]

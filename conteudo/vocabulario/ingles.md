@@ -1,0 +1,294 @@
+# Verbos dos textos | prova
+- unearth | desenterrar, trazer à luz | The team unearthed letters that nobody had read. | A equipe trouxe à luz cartas que ninguém tinha lido.
+- reveal | revelar, mostrar | The images reveal a crack near the edge. | As imagens mostram uma trinca perto da borda.
+- flee | fugir (passado: fled) | Many families fled the city during the war. | Muitas famílias fugiram da cidade durante a guerra.
+- trawl | vasculhar | She trawled old files for a single name. | Ela vasculhou arquivos antigos atrás de um único nome.
+- enable | permitir, tornar possível | Cheap sensors enable constant monitoring. | Sensores baratos permitem o monitoramento constante.
+- outweigh | pesar mais que, superar | The benefits outweigh the costs. | Os benefícios superam os custos.
+- hamper | atrapalhar | Bad weather hampered the search. | O tempo ruim atrapalhou a busca.
+- impair | prejudicar, enfraquecer | Lack of sleep impairs memory. | A falta de sono prejudica a memória.
+- struggle | ter dificuldade, lutar | New students often struggle with the pace. | Alunos novos costumam ter dificuldade com o ritmo.
+- navigate | orientar-se em, lidar com | He helped us navigate the application process. | Ele nos ajudou a lidar com o processo de inscrição.
+- encourage | incentivar | The rule encourages companies to recycle. | A regra incentiva as empresas a reciclar.
+- drive down | fazer cair | Competition drove down prices. | A concorrência fez os preços caírem.
+- overturn | derrubar, anular | The court overturned the decision. | O tribunal derrubou a decisão.
+- comply | cumprir, obedecer | Every supplier must comply with the standard. | Todo fornecedor precisa cumprir a norma.
+- lag behind | ficar para trás | Their tools lag behind ours by a decade. | As ferramentas deles estão uma década atrás das nossas.
+- persevere | persistir | She persevered despite three rejections. | Ela persistiu apesar de três recusas.
+- portray | retratar | The book portrays him as a careful engineer. | O livro o retrata como um engenheiro cuidadoso.
+- boost | aumentar, dar força a | Exercise boosts attention. | O exercício aumenta a atenção.
+- buffer | amortecer | Good sleep buffers stress. | Dormir bem amortece o estresse.
+- mould | moldar | Early habits mould the way we learn. | Os primeiros hábitos moldam o jeito de aprender.
+- harm | prejudicar, fazer mal a | High heat can harm the seal. | O calor forte pode prejudicar a vedação.
+- aid | ajudar | The map aided the rescue team. | O mapa ajudou a equipe de resgate.
+# Substantivos dos textos | prova
+- hurdle | obstáculo | Money was the main hurdle. | Dinheiro foi o principal obstáculo.
+- footnote | nota de rodapé; detalhe esquecido | His work became a footnote in history. | O trabalho dele virou um detalhe esquecido da história.
+- decline | queda, diminuição | The report shows a decline in sales. | O relatório mostra uma queda nas vendas.
+- benefit | benefício | The main benefit is lower weight. | O principal benefício é o peso menor.
+- threat | ameaça | Debris is a threat to satellites. | O lixo espacial é uma ameaça aos satélites.
+- funding | verba, financiamento | The lab lost its funding last year. | O laboratório perdeu a verba no ano passado.
+- peer | colega do mesmo nível | Peers reviewed the article. | Colegas da área revisaram o artigo.
+- supply chain | cadeia de fornecimento | A strike stopped the supply chain. | Uma greve parou a cadeia de fornecimento.
+- draft | rascunho, versão inicial | This is only a draft of the rules. | Isto é só um rascunho das regras.
+- standard | padrão, norma | The new standard starts in May. | A nova norma começa em maio.
+- demand | demanda, procura | Demand for pilots keeps rising. | A procura por pilotos continua subindo.
+- advantage | vantagem | Wild animals had an advantage. | Os animais selvagens tinham uma vantagem.
+- outcome | resultado, desfecho | Nobody could predict the outcome. | Ninguém podia prever o desfecho.
+- outrage | indignação | The delay caused public outrage. | O atraso causou indignação pública.
+- death toll | número de mortos | The death toll was revised twice. | O número de mortos foi revisto duas vezes.
+- tide | maré | The boats waited for high tide. | Os barcos esperaram a maré alta.
+- coverage | cobertura | Rural coverage is still poor. | A cobertura no campo ainda é ruim.
+- trial | teste, ensaio | The first trial lasted two weeks. | O primeiro teste durou duas semanas.
+- skill | habilidade | Writing is a skill you can train. | Escrever é uma habilidade que se treina.
+- mind wandering | mente que divaga | Mind wandering can help with new ideas. | Deixar a mente divagar pode ajudar a ter ideias.
+- pickpocket | batedor de carteira | A pickpocket took her phone on the bus. | Um batedor de carteira levou o celular dela no ônibus.
+# Adjetivos e advérbios dos textos | prova
+- feasible | viável | The plan is feasible with two teams. | O plano é viável com duas equipes.
+- stunning | deslumbrante | The view from orbit is stunning. | A vista da órbita é deslumbrante.
+- incredible | incrível | They finished with incredible speed. | Eles terminaram com uma velocidade incrível.
+- ongoing | em andamento | The investigation is ongoing. | A investigação está em andamento.
+- plentiful | abundante | Water is plentiful in the north. | A água é abundante no norte.
+- rare | raro | This failure is rare but serious. | Esta falha é rara, mas grave.
+- scrupulous | cuidadoso, criterioso | She was scrupulous about her sources. | Ela era criteriosa com as fontes.
+- widespread | espalhado, generalizado | The change had widespread support. | A mudança teve apoio generalizado.
+- domestic | doméstico; nacional | Domestic flights use the small terminal. | Os voos nacionais usam o terminal menor.
+- posthumously | depois da morte | The medal was given posthumously. | A medalha foi dada depois da morte.
+- likely | provável | Rain is likely this afternoon. | A chuva é provável nesta tarde.
+- promptly | logo, prontamente | They promptly fixed the error. | Eles corrigiram o erro logo.
+- reliable | confiável | We need a more reliable engine. | Precisamos de um motor mais confiável.
+- minute | minúsculo (como adjetivo) | A minute crack can grow quickly. | Uma trinca minúscula pode crescer rápido.
+- measurable | mensurável | The effect was small but measurable. | O efeito foi pequeno, mas mensurável.
+# Palavras que mudam a resposta | tecnico
+- at least | pelo menos | The test takes at least one hour. | O teste leva pelo menos uma hora.
+- up to | até, no máximo | The cabin holds up to four people. | A cabine leva até quatro pessoas.
+- rather than | em vez de | They repaired it rather than replace it. | Eles consertaram em vez de trocar.
+- instead of | no lugar de | Use steel instead of plastic here. | Use aço no lugar de plástico aqui.
+- unlike | ao contrário de | Unlike the old model, this one is quiet. | Ao contrário do modelo antigo, este é silencioso.
+- whereas | enquanto que, ao passo que | Boys chose maths, whereas girls chose physics. | Os meninos escolheram matemática, ao passo que as meninas escolheram física.
+- although | embora | Although it was late, they kept working. | Embora fosse tarde, continuaram trabalhando.
+- despite | apesar de (+ nome ou -ing) | Despite the rain, the launch went ahead. | Apesar da chuva, o lançamento aconteceu.
+- however | porém, no entanto | The idea is good. However, it is expensive. | A ideia é boa. No entanto, é cara.
+- therefore | portanto | The part failed; therefore, we stopped. | A peça falhou; portanto, paramos.
+- thus | assim, portanto | The wing is lighter and thus cheaper. | A asa é mais leve e, assim, mais barata.
+- furthermore | além disso | Furthermore, the method is simple. | Além disso, o método é simples.
+- nevertheless | mesmo assim | It was risky; nevertheless, they tried. | Era arriscado; mesmo assim, tentaram.
+- unless | a menos que | Do not open it unless the light is green. | Não abra, a menos que a luz esteja verde.
+- otherwise | caso contrário | Leave now, otherwise you will be late. | Saia agora, caso contrário vai se atrasar.
+- regardless of | independentemente de | All must wear a helmet, regardless of rank. | Todos devem usar capacete, independentemente do cargo.
+- due to | por causa de | The flight was delayed due to fog. | O voo atrasou por causa da neblina.
+- as long as | desde que | You may stay as long as you are quiet. | Pode ficar, desde que faça silêncio.
+- so far | até agora | So far, nothing has failed. | Até agora, nada falhou.
+- no longer | não mais | The company no longer builds engines. | A empresa não fabrica mais motores.
+# Falsos amigos | tecnico
+- actually | na verdade (não é "atualmente") | It looks heavy, but it is actually light. | Parece pesado, mas na verdade é leve.
+- currently | atualmente | She currently works in Lisbon. | Atualmente ela trabalha em Lisboa.
+- eventually | por fim, uma hora (não é "eventualmente") | They eventually found the leak. | Por fim, eles acharam o vazamento.
+- attend | frequentar, comparecer (não é "atender") | He attended every lecture. | Ele compareceu a todas as aulas.
+- assist | ajudar (não é "assistir") | A robot assists the surgeon. | Um robô ajuda o cirurgião.
+- assume | supor (não é "assumir") | Do not assume the data is correct. | Não suponha que os dados estão certos.
+- realize | perceber (não é "realizar") | I realized my mistake too late. | Percebi meu erro tarde demais.
+- pretend | fingir (não é "pretender") | He pretended to understand. | Ele fingiu que entendeu.
+- intend | pretender | We intend to publish the results. | Pretendemos publicar os resultados.
+- support | apoiar, dar apoio (não é "suportar") | My family supports my choice. | Minha família apoia a minha escolha.
+- resume | retomar (não é "resumir") | Work resumed after lunch. | O trabalho foi retomado depois do almoço.
+- comprehensive | completo, abrangente (não é "compreensivo") | We need a comprehensive review. | Precisamos de uma revisão completa.
+- sensible | sensato (não é "sensível") | That is a sensible decision. | Essa é uma decisão sensata.
+- sensitive | sensível | The sensor is sensitive to light. | O sensor é sensível à luz.
+- novel | novo, inédito; romance | They propose a novel approach. | Eles propõem uma abordagem inédita.
+- library | biblioteca (não é "livraria") | The library closes at nine. | A biblioteca fecha às nove.
+- parent | pai ou mãe (não é "parente") | One parent must sign the form. | O pai ou a mãe precisa assinar.
+- policy | política, regra (não é "polícia") | The new policy reduces waste. | A nova política reduz o desperdício.
+- facility | instalação, unidade (não é "facilidade") | The facility tests engines. | A instalação testa motores.
+- physician | médico (não é "físico") | The physician checked the crew. | O médico examinou a tripulação.
+# Enunciado de matemática | tecnico
+- even number | número par | Two is the only even prime number. | Dois é o único número primo par.
+- odd number | número ímpar | The sum of two odd numbers is even. | A soma de dois números ímpares é par.
+- integer | número inteiro | Find the smallest integer that satisfies it. | Ache o menor inteiro que satisfaz a condição.
+- remainder | resto | The remainder is always less than the divisor. | O resto é sempre menor que o divisor.
+- quotient | quociente | The quotient of 12 and 3 is 4. | O quociente de 12 por 3 é 4.
+- average | média | The average of the grades is seven. | A média das notas é sete.
+- ratio | razão | The ratio of boys to girls is 2 to 3. | A razão de meninos para meninas é de 2 para 3.
+- rate | taxa | Water flows at a constant rate. | A água corre a uma taxa constante.
+- slope | inclinação, coeficiente angular | Parallel lines have the same slope. | Retas paralelas têm a mesma inclinação.
+- hypotenuse | hipotenusa | The hypotenuse is the longest side. | A hipotenusa é o maior lado.
+- isosceles triangle | triângulo isósceles | An isosceles triangle has two equal sides. | Um triângulo isósceles tem dois lados iguais.
+- chord | corda | The longest chord is the diameter. | A maior corda é o diâmetro.
+- inscribed | inscrito | A square is inscribed in the circle. | Um quadrado está inscrito no círculo.
+- perpendicular bisector | mediatriz | Every point of the perpendicular bisector is equidistant from the ends. | Todo ponto da mediatriz está à mesma distância das pontas.
+- shaded area | área sombreada | Find the shaded area. | Ache a área sombreada.
+- height | altura | The height of the cone is 6. | A altura do cone é 6.
+- vertex | vértice (plural: vertices) | A cube has eight vertices. | Um cubo tem oito vértices.
+- edge | aresta; borda | A tetrahedron has six edges. | Um tetraedro tem seis arestas.
+- face | face | Paint each face of the cube. | Pinte cada face do cubo.
+- fair coin | moeda honesta | A fair coin is tossed three times. | Uma moeda honesta é lançada três vezes.
+- dice | dado, dados | Two dice are rolled. | Dois dados são lançados.
+- without replacement | sem reposição | Two balls are drawn without replacement. | Duas bolas são tiradas sem reposição.
+- likelihood | chance, probabilidade | What is the likelihood of rain? | Qual é a chance de chover?
+- sufficient | suficiente | Statement I alone is sufficient. | A afirmação I sozinha é suficiente.
+- if and only if | se e somente se | It is even if and only if 2 divides it. | É par se e somente se 2 o divide.
+# Verbos de artigo científico | tecnico
+- assess | avaliar | We assessed three materials. | Avaliamos três materiais.
+- measure | medir | They measured the pressure twice. | Eles mediram a pressão duas vezes.
+- estimate | estimar | We estimate a gain of ten percent. | Estimamos um ganho de dez por cento.
+- compare | comparar | The table compares both methods. | A tabela compara os dois métodos.
+- carry out | realizar, executar | The tests were carried out at night. | Os testes foram realizados à noite.
+- find | achar, constatar | We found no difference between the groups. | Não achamos diferença entre os grupos.
+- suggest | sugerir, indicar | The data suggest a different cause. | Os dados indicam outra causa.
+- demonstrate | demonstrar | The study demonstrates the effect. | O estudo demonstra o efeito.
+- account for | explicar; representar | Fuel accounts for a third of the cost. | O combustível representa um terço do custo.
+- rely on | depender de, basear-se em | The model relies on old data. | O modelo se baseia em dados antigos.
+- propose | propor | We propose a simpler design. | Propomos um projeto mais simples.
+- improve | melhorar | The coating improves heat resistance. | O revestimento melhora a resistência ao calor.
+- decrease | diminuir | Drag decreases at high altitude. | O arrasto diminui em grande altitude.
+- remain | permanecer | The cause remains unknown. | A causa permanece desconhecida.
+- lead to | levar a, causar | Small errors led to a large delay. | Pequenos erros levaram a um grande atraso.
+- overcome | superar | The new alloy overcomes this limit. | A nova liga supera esse limite.
+- address | tratar de, enfrentar | This paper addresses the noise problem. | Este artigo trata do problema do ruído.
+- highlight | destacar | The results highlight the need for tests. | Os resultados destacam a necessidade de testes.
+- gather | reunir, coletar | Satellites gather data every day. | Os satélites coletam dados todos os dias.
+- replicate | repetir, reproduzir | Nobody could replicate the experiment. | Ninguém conseguiu repetir o experimento.
+# Palavras de artigo científico | tecnico
+- finding | achado, resultado | The main finding was a surprise. | O principal achado foi uma surpresa.
+- evidence | provas, indícios (sem plural) | There is little evidence of damage. | Há poucos indícios de dano.
+- sample | amostra | The sample had 200 parts. | A amostra tinha 200 peças.
+- dataset | conjunto de dados | The dataset is open to everyone. | O conjunto de dados é aberto a todos.
+- shortcoming | limitação, falha | The method has one shortcoming. | O método tem uma limitação.
+- trade-off | troca, meio-termo entre dois ganhos | There is a trade-off between weight and cost. | Existe um meio-termo entre peso e custo.
+- framework | estrutura, modelo de trabalho | We used the same framework in both cases. | Usamos o mesmo modelo nos dois casos.
+- approach | abordagem | A new approach is needed. | É preciso uma nova abordagem.
+- background | contexto, base | The first section gives the background. | A primeira seção dá o contexto.
+- purpose | objetivo, finalidade | The purpose of the test is simple. | O objetivo do teste é simples.
+- assumption | suposição, hipótese | The model makes one assumption. | O modelo faz uma suposição.
+- constraint | restrição | Weight is the main constraint. | O peso é a principal restrição.
+- requirement | requisito | Safety is the first requirement. | A segurança é o primeiro requisito.
+- accuracy | exatidão | The accuracy of the sensor is high. | A exatidão do sensor é alta.
+- uncertainty | incerteza | The uncertainty is about two percent. | A incerteza é de cerca de dois por cento.
+- threshold | limite, limiar | The alarm sounds above the threshold. | O alarme toca acima do limite.
+- further research | mais pesquisas | Further research is needed. | São necessárias mais pesquisas.
+- state of the art | o que há de mais avançado | The first chapter reviews the state of the art. | O primeiro capítulo revê o que há de mais avançado.
+- peer review | revisão por especialistas da área | Peer review took four months. | A revisão pelos especialistas levou quatro meses.
+- roughly | mais ou menos, cerca de | It weighs roughly two tonnes. | Pesa cerca de duas toneladas.
+- offspring | filhotes, descendentes | The offspring share the same genes. | Os descendentes têm os mesmos genes.
+- harsh | duro, severo | Space is a harsh environment. | O espaço é um ambiente severo.
+- barely | mal, por pouco | We barely had time to land. | Mal tivemos tempo de pousar.
+- merely | apenas, meramente | It was not merely a delay. | Não foi apenas um atraso.
+# O avião por fora | aeroespacial
+- aircraft | aeronave (o plural é igual) | Two aircraft landed at noon. | Duas aeronaves pousaram ao meio-dia.
+- wing | asa | The wing carries most of the load. | A asa leva a maior parte da carga.
+- wingspan | envergadura | The wingspan is 35 metres. | A envergadura é de 35 metros.
+- fuselage | fuselagem | Passengers sit inside the fuselage. | Os passageiros ficam dentro da fuselagem.
+- tail | cauda | The tail keeps the aircraft stable. | A cauda mantém a aeronave estável.
+- nose | nariz | The radar is in the nose. | O radar fica no nariz.
+- cockpit | cabine de comando | The cockpit has two seats. | A cabine de comando tem dois assentos.
+- landing gear | trem de pouso | The landing gear did not lock. | O trem de pouso não travou.
+- aileron | aileron, controla o giro lateral | The aileron makes the aircraft roll. | O aileron faz a aeronave girar de lado.
+- elevator | profundor (no avião), sobe e desce o nariz | The elevator moves the nose up. | O profundor levanta o nariz.
+- rudder | leme | The rudder turns the nose left or right. | O leme leva o nariz para a esquerda ou a direita.
+- flap | flape, aumenta a sustentação no pouso | The pilot extended the flaps. | O piloto baixou os flapes.
+- leading edge | bordo de ataque | Ice formed on the leading edge. | Formou-se gelo no bordo de ataque.
+- trailing edge | bordo de fuga | Flaps are on the trailing edge. | Os flapes ficam no bordo de fuga.
+- rib | nervura | Ribs give the wing its shape. | As nervuras dão a forma da asa.
+- spar | longarina | The spar runs along the wing. | A longarina percorre a asa.
+- skin | revestimento | The skin is only two millimetres thick. | O revestimento tem só dois milímetros.
+- rivet | rebite | One rivet was missing. | Faltava um rebite.
+# Voo e aerodinâmica | aeroespacial
+- lift | sustentação | Lift must balance the weight. | A sustentação precisa equilibrar o peso.
+- drag | arrasto | A smooth surface reduces drag. | Uma superfície lisa reduz o arrasto.
+- weight | peso | Every kilo of weight costs fuel. | Cada quilo de peso custa combustível.
+- airfoil | perfil aerodinâmico | The airfoil is thin and curved. | O perfil é fino e curvo.
+- angle of attack | ângulo de ataque | Lift grows with the angle of attack, up to a limit. | A sustentação cresce com o ângulo de ataque, até um limite.
+- stall | estol, perda de sustentação | The wing stalls at a high angle. | A asa estola num ângulo alto.
+- airflow | escoamento de ar | The airflow separates from the wing. | O escoamento de ar se descola da asa.
+- boundary layer | camada-limite | Friction acts inside the boundary layer. | O atrito age dentro da camada-limite.
+- wind tunnel | túnel de vento | The model was tested in a wind tunnel. | O modelo foi testado num túnel de vento.
+- turbulence | turbulência | The crew expected turbulence. | A tripulação esperava turbulência.
+- shock wave | onda de choque | A shock wave forms near the speed of sound. | Forma-se uma onda de choque perto da velocidade do som.
+- supersonic | supersônico | Supersonic flight is very noisy. | O voo supersônico faz muito barulho.
+- cruise | cruzeiro, voo de cruzeiro | The engine is efficient at cruise. | O motor é eficiente em cruzeiro.
+- climb | subir, subida | The aircraft climbs at 10 metres per second. | A aeronave sobe a 10 metros por segundo.
+- descent | descida | The descent took twenty minutes. | A descida levou vinte minutos.
+- take-off | decolagem | Take-off needs a long runway. | A decolagem precisa de uma pista longa.
+- landing | pouso | The landing was smooth. | O pouso foi suave.
+- runway | pista | The runway was wet. | A pista estava molhada.
+- headwind | vento contra | A headwind made the flight longer. | O vento contra deixou o voo mais longo.
+- tailwind | vento a favor | With a tailwind we arrived early. | Com vento a favor, chegamos cedo.
+- pitch | arfagem, nariz para cima ou para baixo | Pitch is controlled by the elevator. | A arfagem é controlada pelo profundor.
+- roll | rolagem, giro em torno do próprio eixo | The roll was faster than expected. | A rolagem foi mais rápida que o esperado.
+- yaw | guinada, nariz para os lados | The rudder controls yaw. | O leme controla a guinada.
+# Motores e energia | aeroespacial
+- thrust | empuxo, força do motor | Thrust pushes the aircraft forward. | O empuxo leva a aeronave para a frente.
+- jet engine | motor a jato | A jet engine burns fuel with air. | O motor a jato queima combustível com ar.
+- turbine blade | pá de turbina | Each turbine blade faces extreme heat. | Cada pá de turbina enfrenta calor extremo.
+- compressor | compressor | The compressor raises the air pressure. | O compressor aumenta a pressão do ar.
+- combustion chamber | câmara de combustão | Fuel burns in the combustion chamber. | O combustível queima na câmara de combustão.
+- nozzle | bocal, tubeira | The gas leaves through the nozzle. | O gás sai pelo bocal.
+- propeller | hélice | The propeller has four blades. | A hélice tem quatro pás.
+- fuel | combustível | The tanks hold 20 tonnes of fuel. | Os tanques levam 20 toneladas de combustível.
+- fuel consumption | consumo de combustível | The new engine cuts fuel consumption. | O novo motor corta o consumo de combustível.
+- sustainable aviation fuel | combustível sustentável de aviação (SAF) | Sustainable aviation fuel can use plant waste. | O combustível sustentável de aviação pode usar resíduo de plantas.
+- propellant | propelente, combustível e oxidante do foguete | Most of the rocket is propellant. | A maior parte do foguete é propelente.
+- exhaust | escape, gás de escape | The exhaust is very hot. | O gás de escape é muito quente.
+- emission | emissão | The goal is to cut emissions by half. | A meta é cortar as emissões pela metade.
+- noise | ruído | Noise limits night flights. | O ruído limita os voos noturnos.
+# Espaço e satélites | aeroespacial
+- spacecraft | nave espacial (o plural é igual) | The spacecraft reached Mars. | A nave espacial chegou a Marte.
+- launch | lançar, lançamento | The launch was moved to Friday. | O lançamento passou para sexta.
+- launch vehicle | veículo lançador | The launch vehicle has three stages. | O veículo lançador tem três estágios.
+- launch pad | plataforma de lançamento | The rocket is on the launch pad. | O foguete está na plataforma de lançamento.
+- stage | estágio | The first stage falls into the sea. | O primeiro estágio cai no mar.
+- booster | foguete auxiliar, propulsor | The booster lands on its own. | O propulsor pousa sozinho.
+- payload | carga útil | The payload is a small telescope. | A carga útil é um telescópio pequeno.
+- crew | tripulação | The crew stays for six months. | A tripulação fica seis meses.
+- low Earth orbit | órbita baixa da Terra | The station is in low Earth orbit. | A estação fica em órbita baixa da Terra.
+- geostationary orbit | órbita geoestacionária | In geostationary orbit, a satellite seems to stand still. | Na órbita geoestacionária, o satélite parece parado.
+- trajectory | trajetória | A small burn changed the trajectory. | Uma queima curta mudou a trajetória.
+- burn | queima, acionamento do motor | The burn lasted eight seconds. | A queima durou oito segundos.
+- attitude control | controle de atitude (para onde a nave aponta) | Attitude control keeps the antenna towards Earth. | O controle de atitude mantém a antena voltada para a Terra.
+- solar panel | painel solar | One solar panel did not open. | Um painel solar não abriu.
+- ground station | estação de solo | The ground station lost the signal. | A estação de solo perdeu o sinal.
+- space debris | lixo espacial | Space debris can destroy a satellite. | O lixo espacial pode destruir um satélite.
+- re-entry | reentrada | The capsule heats up during re-entry. | A cápsula esquenta durante a reentrada.
+- heat shield | escudo térmico | The heat shield protects the crew. | O escudo térmico protege a tripulação.
+- dock | acoplar | The capsule docked with the station. | A cápsula acoplou na estação.
+- splash down | pousar no mar | The capsule splashed down near the coast. | A cápsula pousou no mar, perto da costa.
+- remote sensing | sensoriamento remoto | Remote sensing helps to map forests. | O sensoriamento remoto ajuda a mapear florestas.
+- lander | módulo de pouso | The lander touched the lunar surface. | O módulo de pouso tocou a superfície da Lua.
+# Materiais e estruturas | aeroespacial
+- alloy | liga metálica | Aluminium alloys are light. | As ligas de alumínio são leves.
+- composite material | material compósito | Half of the wing is composite material. | Metade da asa é de material compósito.
+- carbon fibre | fibra de carbono | Carbon fibre is strong and light. | A fibra de carbono é forte e leve.
+- strength | resistência | Heat reduces the strength of the metal. | O calor reduz a resistência do metal.
+- stiffness | rigidez | Stiffness prevents bending. | A rigidez evita que a peça entorte.
+- stress | tensão (força por área) | Stress is highest near the hole. | A tensão é maior perto do furo.
+- strain | deformação | The gauge measures strain. | O sensor mede a deformação.
+- fatigue | fadiga | Fatigue starts after many cycles. | A fadiga começa depois de muitos ciclos.
+- crack | trinca | The inspector found a crack. | O inspetor achou uma trinca.
+- load | carga, esforço | The structure supports twice the load. | A estrutura aguenta o dobro da carga.
+- buckling | flambagem | Thin columns fail by buckling. | Colunas finas falham por flambagem.
+- weld | solda, soldar | The weld must be inspected. | A solda precisa ser inspecionada.
+- coating | revestimento, camada protetora | The coating prevents rust. | O revestimento evita a ferrugem.
+- additive manufacturing | manufatura aditiva, impressão 3D | Additive manufacturing saves material. | A manufatura aditiva economiza material.
+- lightweight | leve | They need a lightweight battery. | Eles precisam de uma bateria leve.
+- assembly line | linha de montagem | The assembly line stopped for a day. | A linha de montagem parou por um dia.
+# Sistemas, segurança e operação | aeroespacial
+- airworthiness | aeronavegabilidade, condição segura de voar | The agency checks airworthiness every year. | A agência confere a aeronavegabilidade todo ano.
+- certification | certificação | Certification may take five years. | A certificação pode levar cinco anos.
+- safety | segurança contra acidentes | Safety comes before speed. | A segurança vem antes da velocidade.
+- security | segurança contra ataques | Airport security found the bag. | A segurança do aeroporto achou a mala.
+- failure | falha, pane | A single failure must not cause a crash. | Uma falha sozinha não pode causar uma queda.
+- redundancy | redundância, sistema reserva | Redundancy keeps the system working. | A redundância mantém o sistema funcionando.
+- hazard | perigo | Birds are a hazard near airports. | Aves são um perigo perto de aeroportos.
+- risk assessment | avaliação de risco | The risk assessment lists ten items. | A avaliação de risco lista dez itens.
+- maintenance | manutenção | Maintenance is done at night. | A manutenção é feita à noite.
+- avionics | aviônica, eletrônica de bordo | The avionics were replaced. | A aviônica foi trocada.
+- embedded system | sistema embarcado | An embedded system controls the brakes. | Um sistema embarcado controla os freios.
+- autopilot | piloto automático | The autopilot was off. | O piloto automático estava desligado.
+- flight data recorder | gravador de dados de voo | The flight data recorder was found intact. | O gravador de dados de voo foi achado intacto.
+- air traffic control | controle de tráfego aéreo | Air traffic control cleared the landing. | O controle de tráfego aéreo autorizou o pouso.
+- unmanned aircraft | aeronave não tripulada, drone | An unmanned aircraft mapped the area. | Uma aeronave não tripulada mapeou a área.
+- backup | reserva | The backup system took over. | O sistema reserva assumiu.
+- checklist | lista de verificação | The pilot read the checklist aloud. | O piloto leu a lista de verificação em voz alta.
+- flight test | ensaio em voo | The first flight test lasted an hour. | O primeiro ensaio em voo durou uma hora.
+- power outage | queda de energia | A power outage closed the airport. | Uma queda de energia fechou o aeroporto.
+- human factors | fatores humanos | Human factors explain many errors. | Os fatores humanos explicam muitos erros.
