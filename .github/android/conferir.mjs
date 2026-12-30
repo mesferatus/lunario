@@ -25,7 +25,7 @@ if (fase === 'pronta') {
   certo(await tocar('Fazer um check-up'), 'marcar uma pendência'); await dorme(1200)
 } else if (fase === 'entrada') {
   let t; for (let i = 0; i < 10 && !t; i++) { await dorme(700); t = await js(`document.querySelector('dialog textarea')?.value`) }
-  certo(t === 'Pilha', `texto de outro app: ${t}`); certo(await tocar('Como pendência'), 'guardar como pendência'); await dorme(900)
+  certo(t === 'Pilha', `texto de outro app: ${t}`); certo(await tocar('Guardar'), 'guardar como pendência'); await dorme(900)
 } else if (fase === 'widget') {
   let h; for (let i = 0; i < 10 && h !== '#/treino/cardio'; i++) { await dorme(700); h = await js('location.hash') }
   certo(h === '#/treino/cardio', `o widget abre a tela: ${h}`)

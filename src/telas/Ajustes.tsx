@@ -28,7 +28,7 @@ export const SECOES = [
   { id: 'voce', nome: 'Você', acha: 'nome som sininho vibrar toque', g: 0 }, { id: 'tema', nome: 'Aparência', acha: 'tema cores letra escuro claro barra menu movimento estrelas', g: 0 }, { id: 'luma', nome: 'Luma', acha: 'mascote roupa guarda-roupa', g: 0 },
   { id: 'horarios', nome: 'Horários e aulas', acha: 'trabalho fretado férias feriados folgas acordar dormir noites', g: 1 }, { id: 'agenda', nome: 'Google Agenda', acha: 'calendário eventos', g: 1 }, { id: 'lembretes', nome: 'Lembretes', acha: 'avisos notificações xiaomi bateria', g: 1 },
   { id: 'sincronizar', nome: 'Celular e computador', acha: 'sincronizar parear wi-fi pc', g: 2 }, { id: 'senha', nome: 'Privacidade', acha: 'senha digital trancar pin', g: 2 }, { id: 'dados', nome: 'Backup e dados', acha: 'exportar importar cópia restaurar', g: 2 },
-  { id: 'versao', nome: 'Versão e atalhos', acha: 'atualizar app novidades teclado ajuda', g: 3 },
+  { id: 'versao', nome: 'Versão e atalhos', acha: 'atualizar app novidades teclado ajuda widget', g: 3 },
 ] as const
 type Id = typeof SECOES[number]['id']
 const DESENHO: Record<Id, ReactNode> = { voce: <User />, tema: <Palette />, luma: <MoonStar />, horarios: <Clock />, agenda: <CalendarDays />, lembretes: <Bell />, sincronizar: <RefreshCw />, senha: <Lock />, dados: <Save />, versao: <CircleHelp /> }
@@ -56,7 +56,7 @@ function Parte({ id }: { id: Id }) {
   if (id === 'sincronizar') return <Sincronizar />
   if (id === 'senha') return <Senha />
   if (id === 'dados') return <Dados />
-  if (id === 'versao') return <><Atualizacao /><Secao titulo="Atalhos do teclado"><p className="nota-p">No computador dá para fazer quase tudo sem o mouse.</p><button type="button" className="botao-2" onClick={() => dispatchEvent(new Event('lunario:atalhos'))}>Ver os atalhos</button></Secao></>
+  if (id === 'versao') return <><Atualizacao />{nativo && <Secao titulo="Widgets da tela inicial"><p>Há quatro: o dia, o treino, a próxima questão e a lua. Segure um espaço vazio da tela inicial do celular, toque em Widgets e procure Lunário.</p></Secao>}<Secao titulo="Atalhos do teclado"><p className="nota-p">No computador dá para fazer quase tudo sem o mouse.</p><button type="button" className="botao-2" onClick={() => dispatchEvent(new Event('lunario:atalhos'))}>Ver os atalhos</button></Secao></>
   if (id === 'horarios') return <><Secao titulo="Horários e aulas"><h3>Noites de aula</h3><EscolherNoites valor={c.noites} aoMudar={v => conf(x => { x.noites = v; x.ferias = false })} /><Chave nome="Férias" sub="Monta a semana sem aulas até você desligar" on={c.ferias} aoMudar={v => conf(x => { x.ferias = v })} />
       <div className="tres">{([['acordar', 'Acordar', '03:00', c.trabalho.ida], ['skincare', 'Skincare', '22:00', '23:30'], ['dormir', 'Dormir', '22:00', '23:58']] as const).map(([k, n, min, max]) => <Campo key={k} nome={n}><input type="time" value={c.horas[k]} min={min} max={max} onChange={x => { const v = x.target.value; if (!v) return; const h = { ...c.horas, [k]: v }; if (v < min || v > max || k === 'acordar' && v === max || h.skincare >= h.dormir) return avisar(k === 'acordar' ? `Precisa ser antes de sair de casa, às ${falaHora(max)}.` : 'O skincare vem antes de dormir, a partir das 22h.'); conf(y => { y.horas[k] = v }) }} /></Campo>)}</div>
       <Trabalho />

@@ -1,9 +1,10 @@
-import { ArrowRight, Bell, CalendarDays, Check, Pencil, Plus, Repeat, Sun, Timer, Trash2, Undo2, X } from 'lucide-react'
+import { ArrowRight, Bell, CalendarDays, Check, ExternalLink, ListChecks, Pencil, Plus, Repeat, Sun, Timer, Trash2, Undo2, X } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { DIAS_CURTOS, diaSemana, hoje, mais, relativa, SEMANA } from '../lib/datas'
 import { mudar, novoId, useEstado } from '../lib/estado'
 import { alternar, falaRepete, levar } from '../lib/pendencias'
 import type { Pendencia, Repete } from '../lib/tipos'
+import { ir } from '../lib/rota'
 import { comecarFoco } from './Foco'
 import { avisar, Campo, Folha, Marca, PeEditar, type Acao } from './Ui'
 
@@ -22,11 +23,13 @@ const tipoDe = (r?: Repete) => !r ? 'nao' : r.unidade === 'mes' ? r.cada === 1 ?
 export function EditarPendencia({ id, aoFechar }: { id: string; aoFechar: () => void }) {
   const e = useEstado(), h = hoje(), p = e.pendencias.find(x => x.id === id), antes = useRef(p), [novo, setN] = useState(''), [tipo, setT] = useState(() => tipoDe(p?.repete))
   if (!p) return null
+  const link = p.texto.match(/https?:\/\/[^\s<>"]+/)?.[0]
   const muda = (f: (x: Pendencia) => void) => mudar(y => { const z = y.pendencias.find(w => w.id === id); if (z) f(z) })
   const escolher = (k: string) => { setT(k); const r = TIPOS.find(t => t[0] === k)![2]; muda(x => { if (!r) { delete x.repete; return } x.data ??= h; x.repete = { ...r, ...(r.dias ? { dias: r.dias.length ? [...r.dias] : [diaSemana(x.data)] } : {}) } }) }
   const somar = () => { const t = novo.trim(); if (!t) return; muda(x => { (x.sub ??= []).push({ id: novoId(), t }) }); setN('') }
   const cancelar = () => { const a = antes.current; if (a) mudar(x => { const i = x.pendencias.findIndex(y => y.id === id); if (i >= 0) x.pendencias[i] = a }); aoFechar() }
   return <Folha titulo="Editar pendência" lado aoFechar={() => { somar(); aoFechar() }} rodape={<PeEditar apagar={() => { aoFechar(); apagarPendencia(p) }} meio={<button type="button" className="botao-3" onClick={() => { somar(); aoFechar(); comecarFoco('estudos', p.texto, 25) }}><Timer size={17} />Foco</button>} cancelar={cancelar} salvar={() => { somar(); aoFechar() }} />}><Campo nome="O que é"><textarea rows={2} defaultValue={p.texto} onBlur={x => { const v = x.target.value.trim(); if (v) muda(y => { y.texto = v }) }} /></Campo>
+    {p.lista && e.listas.some(l => l.id === p.lista) && <button type="button" className="botao-2" onClick={() => { aoFechar(); ir(`listas/${p.lista}`) }}><ListChecks size={18} />Abrir a lista</button>}{link && <a className="botao-2" href={link} target="_blank" rel="noreferrer"><ExternalLink size={18} />Abrir o link</a>}
     <div className="dois"><Campo nome="Dia"><input type="date" value={p.data ?? ''} onChange={x => muda(y => { if (x.target.value) { y.data = x.target.value; delete y.repete?.diaMes } else if (!y.repete) { delete y.data; delete y.hora } })} /></Campo><Campo nome="Hora"><input type="time" value={p.hora ?? ''} onChange={x => muda(y => { if (x.target.value) { y.hora = x.target.value; y.data ??= h } else delete y.hora })} /></Campo></div>
     {p.hora && <Campo nome="Lembrete" sub={e.config.lembretes.ligado && e.config.lembretes.pendencias ? undefined : 'Os lembretes estão desligados em Ajustes'}><select value={p.avisar ?? 0} onChange={x => muda(y => { y.avisar = +x.target.value })}><option value={0}>Na hora</option><option value={10}>10 minutos antes</option><option value={30}>30 minutos antes</option><option value={60}>1 hora antes</option><option value={1440}>Um dia antes</option><option value={-1}>Sem lembrete</option></select></Campo>}
     <Campo nome="Repetir"><select value={tipo} onChange={x => escolher(x.target.value)}>{TIPOS.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></Campo>

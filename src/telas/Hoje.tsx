@@ -7,6 +7,8 @@ import { fala } from '../dados/falas'
 import { marcados, rotinaDo } from '../lib/calendario'
 import { acoesDe, Detalhe, EditarPendencia, levarPara } from '../pecas/Pendencia'
 import { Um } from '../pecas/Diario'
+import { Microfone, somar } from '../pecas/Microfone'
+import { oQueCabe, tempoLivre } from '../lib/cabe'
 import { alternar, largar, levar } from '../lib/pendencias'
 import { useEventos } from '../lib/fonteAgenda'
 import { feriadosDe } from '../lib/feriados'
@@ -55,6 +57,14 @@ export function atrasados(e: Estado, h: string): Atrasado[] {
 function OutroDia({ d, abrir }: { d: string; abrir: (id: string) => void }) {
   const e = useEstado(), xs = [...rotinaDo(e, d).filter(x => x.bloco!.marca), ...marcados(e, d, d, useEventos())].sort((a, b) => (a.hora ?? '').localeCompare(b.hora ?? ''))
   return xs.length ? <ul className="linha-tempo">{xs.map(x => <li key={x.id} className={x.feito ? 'feito' : undefined}><time>{x.hora && falaHora(x.hora)}</time><i className={`ponto-k k-${x.tipo}`} aria-hidden="true" />{x.pend ? <button type="button" className="item-texto" onClick={() => abrir(x.pend!.id)}>{x.nome}{x.sub && <small>{x.sub}</small>}</button> : <span className="item-texto">{x.nome}{x.sub && <small>{x.sub}</small>}</span>}</li>)}</ul> : <p className="nota-p">Nada marcado para este dia.</p>
+}
+
+/** Sobrou um tempo: até três coisas que cabem nele. */
+function CabeAgora({ livre, criar, abrir }: { livre: number; criar: (c: Criacao) => void; abrir: (id: string) => void }) {
+  const e = useEstado(), [quer, setQ] = useState(0), min = quer || Math.min(60, livre), xs = oQueCabe(e, hoje(), min)
+  if (livre < 5) return null
+  return <Secao titulo="Cabe agora" acao={<span className="nota-p">{livre >= 60 ? 'Tempo livre' : `${livre} min livres`}</span>}><div className="chips" role="group" aria-label="Quanto tempo tenho">{[5, 15, 30, 60].filter(n => n <= Math.max(5, livre)).map(n => <button type="button" key={n} aria-pressed={n === quer} onClick={() => setQ(n === quer ? 0 : n)}>{n} min</button>)}</div>
+    <ul className="itens cabe">{xs.map(x => <li key={x.id}><button type="button" className="item-texto" onClick={() => { if (x.criar) criar({ o: x.criar }); else if (x.pend) abrir(x.pend); else ir(x.ir!) }}>{x.nome}<small>{x.porque}, cerca de {x.min} min</small></button></li>)}</ul></Secao>
 }
 
 export function Hoje({ criar }: { criar: (c: Criacao) => void }) {
@@ -113,8 +123,9 @@ export function Hoje({ criar }: { criar: (c: Criacao) => void }) {
       <div className="atalhos"><button type="button" onClick={() => criar({ o: 'pendencia' })}><i><CircleCheck size={19} /></i>Pendência</button><button type="button" onClick={() => criar({ o: 'foco' })}><i><Timer size={19} /></i>Foco</button><button type="button" onClick={() => criar({ o: 'revisar' })}><i><Sparkles size={19} /></i>Cartões{fila.length > 0 && <em aria-label={`${fila.length} para hoje`}>{fila.length}</em>}</button></div>
     </div></div>
     <div className="grade">
+      {ehHoje && !corrido && <CabeAgora livre={tempoLivre(e, h, min)} criar={criar} abrir={setEd} />}
       <Secao titulo="Pendências" acao={<span className="nota-p">{soltas.length > 0 && `${soltas.length} sem data`}</span>}>
-        <form className="rapida" onSubmit={x => { x.preventDefault(); anotar() }}><input value={entrada} onChange={x => setEntrada(x.target.value)} aria-label="Nova pendência" placeholder="Ligar para a clínica sexta 14h" enterKeyHint="done" /><button className="botao" aria-label="Adicionar"><Plus size={22} /></button></form>
+        <form className="rapida" onSubmit={x => { x.preventDefault(); anotar() }}><input value={entrada} onChange={x => setEntrada(x.target.value)} aria-label="Nova pendência" placeholder="Ligar para a clínica sexta 14h" enterKeyHint="done" /><Microfone dica="Ligar para a clínica sexta às 14 horas" aoTexto={x => setEntrada(y => somar(y, x))} /><button className="botao" aria-label="Adicionar"><Plus size={22} /></button></form>
         <Lido texto={entrada} />{soltas.length > 0 ? <Poucos nome="pendências" classe="itens" n={4} itens={[...soltas].reverse().map(linhaPend)} /> : <p className="nota-p">Nada solto por aqui.</p>}
       </Secao>
     {atras.length > 0 && <Secao titulo="Ficou para trás"><Poucos nome="o que ficou para trás" classe="itens" n={2} itens={atras.map(a => <li key={a.id} className="atras"><p>{a.texto}<small>{relativa(a.data)}</small></p><div className="linha-botoes"><button type="button" className="botao-2" onClick={() => tiraAtrasado(a, h)}>Fazer hoje</button><button type="button" className="botao-2" onClick={() => setMover(a)}>Reagendar</button><button type="button" className="texto-botao" onClick={() => { const antes = a.pend && e.pendencias.find(p => p.id === a.pend), dia = e.dias[a.data]; tiraAtrasado(a); avisar(antes && antes.repete ? 'Pulei esta vez. A próxima continua marcada.' : 'Saiu da lista.', () => mudar(x => { if (antes) { const i = x.pendencias.findIndex(p => p.id === antes.id); if (i >= 0) x.pendencias[i] = antes } else if (dia) x.dias[a.data] = dia; else delete x.dias[a.data] })) }}>{a.pend && e.pendencias.find(p => p.id === a.pend)?.repete ? 'Pular esta' : 'Deixar pra lá'}</button></div></li>)} /></Secao>}

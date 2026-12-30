@@ -17,6 +17,8 @@ export const vozNativa = {
   async falar(trechos: string[], de: number, ritmo: number, titulo: string, f: (que: string, n: number) => void) { deVoz = f; await (escutaVoz ??= plugin.addListener('voz', x => deVoz?.(x.que, x.trecho))); await plugin.falar({ trechos, de, ritmo, titulo }) },
   calar: () => quieto(plugin.calar()),
 }
+/** a janela de voz do próprio Android; só existe no app instalado */
+export const ouvirNativo = nativo ? async (dica: string) => (await plugin.ouvir({ dica })).texto : undefined
 /** avisa quando chega algo de fora, e também o que chegou antes de o app abrir */
 export function aoEntrar(f: (x: Entrada) => void) {
   if (!nativo) return () => { /* só no celular */ }

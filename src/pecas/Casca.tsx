@@ -21,6 +21,7 @@ const TRACO: Record<string, string> = {
   cuidados: 'M12 21C5 16 3 12.5 3 9a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 3.5-2 7-9 12Z',
   espirito: 'M2.5 12C7 5.5 17 5.5 21.5 12 17 18.5 7 18.5 2.5 12ZM12 9a3 3 0 1 0 .1 0M12 2v2M12 20v2M5 4l1 1.500M19 4l-1 1.5',
   metas: 'M5 21V4c4-2 7 2 14 0v10c-7 2-10-2-14 0',
+  listas: 'M4 6.500l1.500 1.500L8 5M4 13l1.500 1.500L8 11.500M4 19.500l1.500 1.500L8 18M12 6.500h8M12 13h8M12 19.500h8',
   ceu: 'M4 17 9 8l6 5 5-9M4 17h.1M9 8h.1M15 13h.1M20 4h.1M8 20h.1M18 19h.1',
   ciclo: 'M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11ZM14 18a4 4 0 0 1-4-6',
   ajustes: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5a2 2 0 1 0 .1 0M9 15a2 2 0 1 0 .1 0',
@@ -29,7 +30,7 @@ export const Traco = ({ k, t = 20 }: { k: string; t?: number }) => <svg viewBox=
 /** todas as telas, na ordem do menu: as quatro primeiras ficam na barra de baixo, até a pessoa trocar em Ajustes */
 export const TELAS: Record<string, { n: string; d: string; c: string }> = {
   hoje: { n: 'Início', d: 'O seu dia', c: '#e8c98f,#b07a3c' }, semana: { n: 'Calendário', d: 'Mês, semana e lista', c: '#8fb4ee,#4a6fc0' }, estudos: { n: 'Estudos', d: 'Cursos, ITA e faculdade', c: '#8fd0b4,#3f8a6c' }, treino: { n: 'Treino', d: 'Fichas, cargas e corpo', c: '#f0a184,#b9573a' },
-  cuidados: { n: 'Cuidados', d: 'Pele, casa, sono e humor', c: '#e57f9b,#b8476b' }, ciclo: { n: 'Ciclo', d: 'Calendário e previsão', c: '#d86a78,#93304d' }, espirito: { n: 'Espiritualidade', d: 'Tarô, lua e rituais', c: '#a98bea,#6646b4' }, metas: { n: 'Metas', d: 'O que você quer e quando', c: '#e6b064,#a86a20' }, ceu: { n: 'Meu céu', d: 'Suas constelações', c: '#7f9df0,#3c57b3' }, ajustes: { n: 'Ajustes', d: 'Temas, avisos e backup', c: '#9c938d,#5f5651' },
+  cuidados: { n: 'Cuidados', d: 'Pele, casa, sono e humor', c: '#e57f9b,#b8476b' }, ciclo: { n: 'Ciclo', d: 'Calendário e previsão', c: '#d86a78,#93304d' }, espirito: { n: 'Espiritualidade', d: 'Tarô, lua e rituais', c: '#a98bea,#6646b4' }, metas: { n: 'Metas', d: 'O que você quer e quando', c: '#e6b064,#a86a20' }, listas: { n: 'Listas', d: 'Mercado, mala e o que quiser', c: '#9fc98a,#55813f' }, ceu: { n: 'Meu céu', d: 'Suas constelações', c: '#7f9df0,#3c57b3' }, ajustes: { n: 'Ajustes', d: 'Temas, avisos e backup', c: '#9c938d,#5f5651' },
 }
 export const NA_BARRA = 4
 export function telasNaOrdem(barra = daqui().barra) { const todas = Object.keys(TELAS), b = [...new Set(barra ?? [])].filter(k => k in TELAS).slice(0, NA_BARRA); return b.length === NA_BARRA ? [...b, ...todas.filter(k => !b.includes(k))] : todas }

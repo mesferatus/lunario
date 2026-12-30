@@ -4,7 +4,9 @@ export interface Bloco { id: string; dia: number; ini: string; fim: string; nome
 export interface Troca { dia?: number; ini?: string; fim?: string; cancelado?: boolean }
 
 export interface Repete { cada: number; unidade: 'dia' | 'semana' | 'mes'; /** dias da semana, 0 = domingo; só vale para semana */ dias?: number[]; /** no mensal, o dia combinado: 31 vira 28 em fevereiro e volta a 31 em março */ diaMes?: number }
-export interface Pendencia { id: string; texto: string; data?: string; hora?: string; feita?: string; largada?: string; de?: string; repete?: Repete; /** a repetição que criou esta */ veio?: string; sub?: { id: string; t: string; feito?: string }[]; /** minutos antes da hora; -1 não avisa */ avisar?: number; /** passo de meta que esta pendência conclui: "meta:passo" */ passo?: string }
+export interface Pendencia { id: string; texto: string; data?: string; hora?: string; feita?: string; largada?: string; de?: string; repete?: Repete; /** a repetição que criou esta */ veio?: string; sub?: { id: string; t: string; feito?: string }[]; /** minutos antes da hora; -1 não avisa */ avisar?: number; /** passo de meta que esta pendência conclui: "meta:passo" */ passo?: string; /** lista que ela abre */ lista?: string }
+/** lista que se usa mais de uma vez */
+export interface Lista { id: string; nome: string; itens: { id: string; t: string; feito?: string }[] }
 export type Motivo = 'teoria' | 'conta' | 'leitura' | 'tempo'
 export interface Erro { id: string; questao: string; tema: string; motivo: Motivo; resolucao: string; foto?: string; criado: string; volta?: string; refeito?: string; origem?: string }
 export interface Serie { carga?: number; reps?: number; ok?: boolean; /** repetições que ainda sobravam */ sobra?: number }
@@ -72,6 +74,7 @@ export interface Estado {
   ultimaQuestao?: string
   ultimoTopico?: string
   pendencias: Pendencia[]
+  listas: Lista[]
   dias: Record<string, { feitos: string[]; corrido?: boolean; largados?: string[] }>
   trocas: { sempre: Record<string, Troca>; semanas: Record<string, Record<string, Troca>> }
   noitesDaSemana: Record<string, number[]>
