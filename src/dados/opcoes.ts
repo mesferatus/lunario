@@ -1,10 +1,10 @@
 import type { Exercicio } from './treino'
 
 /** Tudo o que dá para pôr no lugar de um exercício, separado pelo trabalho que ele faz. O id do grupo não muda: a troca depende dele. */
-export type Grupo = 'quadril' | 'dobradica' | 'coxa' | 'gluteo' | 'abdutor' | 'posterior' | 'puxar' | 'remar' | 'empurrar' | 'ombro' | 'braco' | 'panturrilha' | 'centro'
+export type Grupo = 'quadril' | 'dobradica' | 'coxa' | 'gluteo' | 'abdutor' | 'posterior' | 'puxar' | 'remar' | 'empurrar' | 'ombro' | 'biceps' | 'triceps' | 'panturrilha' | 'centro'
 export type Jeito = 'sentada' | 'deitada' | 'de pé' | 'no chão'
 export interface Opcao { nome: string; desenho: string; grupo: Grupo; jeito: Jeito; /** dá para fazer sem aparelho de academia */ casa?: true; dica: string; min?: number; max?: number; unidade?: 's'; lado?: string }
-export const NOME_GRUPO: Record<Grupo, string> = { quadril: 'Subir o quadril', dobradica: 'Dobrar no quadril', coxa: 'Empurrar com as pernas', gluteo: 'Glúteo, uma perna por vez', abdutor: 'Abrir as pernas', posterior: 'Dobrar o joelho', puxar: 'Puxar de cima', remar: 'Remar', empurrar: 'Empurrar à frente', ombro: 'Ombros', braco: 'Braços', panturrilha: 'Panturrilha', centro: 'Abdômen' }
+export const NOME_GRUPO: Record<Grupo, string> = { quadril: 'Subir o quadril', dobradica: 'Dobrar no quadril', coxa: 'Empurrar com as pernas', gluteo: 'Glúteo, uma perna por vez', abdutor: 'Abrir as pernas', posterior: 'Dobrar o joelho', puxar: 'Puxar de cima', remar: 'Remar', empurrar: 'Empurrar à frente', ombro: 'Ombros', biceps: 'Bíceps', triceps: 'Tríceps', panturrilha: 'Panturrilha', centro: 'Abdômen' }
 
 const o = (grupo: Grupo, nome: string, desenho: string, jeito: Jeito, dica: string, x: Partial<Opcao> = {}): Opcao => ({ grupo, nome, desenho, jeito, dica, ...x }), C = { casa: true } as const
 const PERNA = 'por perna', LADO = 'por lado'
@@ -41,6 +41,7 @@ export const OPCOES: Opcao[] = [
   o('posterior', 'Mesa flexora', 'flexora', 'deitada', 'Quadril colado no banco'),
   o('posterior', 'Cadeira flexora', 'flexorasentada', 'sentada', 'Encosto ajustado para o joelho ficar na linha do eixo'),
   o('posterior', 'Flexora deslizando no chão', 'deslize', 'no chão', 'De meia ou com um pano embaixo dos calcanhares', { ...C, min: 6, max: 12 }),
+  o('posterior', 'Mesa flexora, uma perna por vez', 'flexora', 'deitada', 'Comece pela perna mais fraca e repita o mesmo número na outra', { lado: PERNA }),
 
   o('puxar', 'Puxada na frente', 'puxada', 'sentada', 'Puxar com os cotovelos'),
   o('puxar', 'Puxada com triângulo', 'puxada', 'sentada', 'Mãos próximas, peito alto'),
@@ -62,10 +63,17 @@ export const OPCOES: Opcao[] = [
   o('ombro', 'Elevação lateral', 'lateral', 'de pé', 'Carga leve e sem balanço. Dá para fazer sentada', { ...C, min: 12, max: 15 }),
   o('ombro', 'Elevação frontal sentada', 'frontal', 'sentada', 'Só até a altura do ombro', { ...C, min: 12, max: 15 }),
 
-  o('braco', 'Rosca sentada', 'rosca', 'sentada', 'Cotovelo parado', C),
-  o('braco', 'Tríceps na corda', 'tricepscorda', 'de pé', 'Cotovelo colado no corpo'),
+  o('biceps', 'Rosca sentada', 'rosca', 'sentada', 'Cotovelo parado', C),
+  o('biceps', 'Rosca martelo sentada', 'rosca', 'sentada', 'Palmas viradas uma para a outra o tempo todo', C),
+  o('biceps', 'Rosca alternada sentada', 'rosca', 'sentada', 'Um braço por vez, sem jogar o ombro', { ...C, lado: 'por braço' }),
+  o('biceps', 'Rosca sentada com elástico', 'rosca', 'sentada', 'Pise no meio do elástico e desça devagar', C),
+  o('triceps', 'Tríceps na corda', 'tricepscorda', 'de pé', 'Cotovelo colado no corpo'),
+  o('triceps', 'Tríceps na barra', 'tricepscorda', 'de pé', 'Punho reto e só o antebraço mexe'),
+  o('triceps', 'Tríceps no cabo, um braço por vez', 'tricepscorda', 'de pé', 'Carga menor, com a outra mão apoiada na cintura', { lado: 'por braço' }),
+  o('triceps', 'Tríceps com elástico preso no alto', 'tricepscorda', 'de pé', 'Elástico bem preso acima da cabeça', C),
 
   o('panturrilha', 'Panturrilha sentada', 'panturrilha', 'sentada', 'Comece leve, bem devagar'),
+  o('panturrilha', 'Panturrilha sentada, uma perna por vez', 'panturrilha', 'sentada', 'Metade da carga das duas pernas, subindo devagar', { lado: PERNA }),
   o('panturrilha', 'Panturrilha no leg press', 'panturrilhapress', 'sentada', 'Só a ponta dos pés na plataforma, joelho quase reto'),
   o('panturrilha', 'Panturrilha em pé', 'panturrilhape', 'de pé', 'Com apoio para as mãos, sem pressa', C),
 

@@ -23,7 +23,7 @@ export function Folha({ titulo, topo, aoFechar, children, larga, lado, rodape, c
     const foco = document.activeElement as HTMLElement | null; if (foco && r.current?.contains(foco)) foco.blur()
     r.current?.classList.add('saindo'); setTimeout(() => f.current(), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 150) }, arrasto = useArrasto(r, sai)
   useEffect(() => { const d = r.current!; if (!d.open) d.showModal(); return () => d.close() }, [])
-  return <dialog ref={r} className={`folha${larga ? ' folha-larga' : ''}${lado ? ' folha-lado' : ''}${classe ? ` ${classe}` : ''}`} aria-label={titulo} onCancel={x => { x.preventDefault(); sai() }} onMouseDown={x => { if (x.target === r.current) sai() }}>
+  return <dialog ref={r} className={`folha${larga ? ' folha-larga' : ''}${lado ? ' folha-lado' : ''}${classe ? ` ${classe}` : ''}`} aria-label={titulo} onCancel={x => { /* o React sobe este evento até a folha de baixo, e um Esc fechava as duas */ if (x.target !== r.current) return; x.preventDefault(); sai() }} onMouseDown={x => { if (x.target === r.current) sai() }}>
     <div className="folha-dentro"><header {...arrasto}><i className="alca" aria-hidden="true" />{topo ?? <h2>{titulo}</h2>}<button type="button" className="icone" onClick={sai} aria-label="Fechar"><X size={20} /></button></header>{children}{rodape && <footer className="folha-pe">{rodape}</footer>}</div>
   </dialog>
 }

@@ -52,7 +52,7 @@ export const FICHAS4: Ficha[] = [
     e('2-remada', 'Remada com apoio no peito', 'remadaapoio', 3, 10, 12, 90, 'Sem usar impulso', ['Remada na máquina', 'remadamaquina']),
     e('2-supino', 'Supino com halteres', 'supino', 3, 8, 12, 90, 'Descer com controle', ['Chest press', 'chestpress']),
     e('2-lateral', 'Elevação lateral', 'lateral', 3, 12, 15, 60, 'Carga leve e sem balanço. Dá para fazer sentada', ['Elevação frontal sentada', 'frontal']),
-    e('2-rosca', 'Rosca sentada', 'rosca', 2, 10, 12, 60, 'Cotovelo parado', ['Tríceps na corda', 'tricepscorda']),
+    e('2-rosca', 'Rosca sentada', 'rosca', 2, 10, 12, 60, 'Cotovelo parado', ['Rosca martelo sentada', 'rosca']),
     e('2-deadbug', 'Dead bug', 'deadbug', 3, 8, 10, 45, 'Lombar no chão', ['Perdigueiro', 'perdigueiro'], { lado: 'por lado' }),
   ] },
   { letra: '3', nome: 'Glúteo e posterior', ex: [
@@ -67,7 +67,7 @@ export const FICHAS4: Ficha[] = [
     e('4-remada', 'Remada baixa', 'remada', 3, 10, 12, 90, 'Peito aberto', ['Remada na máquina', 'remadamaquina']),
     e('4-ombro', 'Desenvolvimento sentado com halteres', 'ombro', 3, 10, 12, 90, 'Costas apoiadas, sem arquear', ['Máquina de ombro', 'ombro']),
     e('4-abdutora', 'Cadeira abdutora, tronco à frente', 'abdutorafrente', 3, 15, 20, 60, 'Segurar 1 s aberto', ['Abdução deitada de lado', 'abducaolado']),
-    e('4-triceps', 'Tríceps na corda', 'tricepscorda', 2, 10, 12, 60, 'Cotovelo colado no corpo', ['Rosca sentada', 'rosca']),
+    e('4-triceps', 'Tríceps na corda', 'tricepscorda', 2, 10, 12, 60, 'Cotovelo colado no corpo', ['Tríceps na barra', 'tricepscorda']),
     e('4-perdigueiro', 'Perdigueiro', 'perdigueiro', 3, 8, 10, 45, 'Devagar, sem girar o quadril', ['Prancha com joelhos', 'prancha'], { lado: 'por lado' }),
   ] },
 ]
