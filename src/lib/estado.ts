@@ -25,7 +25,7 @@ export const novo = (): Estado => ({
   prontoTreino: {}, treinos: [], corpo: { pesos: [], medidas: [], plano: '' },
   materias: [], cuidados: structuredClone(CUIDADOS), tiragens: [], rituais: [], kali: '', cartaDoDia: {},
   metas: structuredClone(METAS), datas: structuredClone(DATAS), fichas: {}, matriz: [], artigosMeus: [],
-  pontos: {}, simulados: [], praticas: [], grifos: [], duvidas: [], meusCartoes: {}, planoIta: {}, minhasFichas: {}, escala: { vezes: 3 }, planoMeu: [], listas: [], cardio: [], metaCardio: 90, fechos: {}, ciclo: { periodos: [], dias: {} }, diario: {}, bem: structuredClone(BEM), paginas: {}, gastos: [],
+  pontos: {}, simulados: [], praticas: [], grifos: [], duvidas: [], meusCartoes: {}, planoIta: {}, minhasFichas: {}, escala: { vezes: 3 }, planoMeu: [], listas: [], cardio: [], metaCardio: 90, fechos: {}, ciclo: { periodos: [], dias: {} }, diario: {}, bem: structuredClone(BEM), paginas: {},
 })
 
 const objeto = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x)

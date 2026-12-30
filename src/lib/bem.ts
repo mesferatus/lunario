@@ -1,7 +1,7 @@
 import type { Aviso } from './avisos'
 import { resumir } from './ciclo'
 import { diaSemana, entre, hora, iso, ler, mais, minutos } from './datas'
-import type { Bem, Estado, Gasto, Refeicao, Remedio } from './tipos'
+import type { Bem, Estado, Refeicao, Remedio } from './tipos'
 
 export const BEM: Bem = { agua: {}, metaAgua: 2000, copo: 250, remedios: [], tomados: {}, refeicoes: [] }
 
@@ -59,13 +59,7 @@ export function achados(xs: DiaDoGrafico[]): Achado[] {
   return out
 }
 
-// ---------- gastos ----------
-export const CATEGORIAS: [string, string][] = [['mercado', 'Mercado'], ['casa', 'Casa'], ['transporte', 'Transporte'], ['comida', 'Comer fora'], ['saude', 'Saúde'], ['estudo', 'Estudo'], ['beleza', 'Beleza e roupa'], ['lazer', 'Lazer'], ['outros', 'Outros']]
-export const reais = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-/** os do mês, com os fixos: eles contam em todo mês desde que começaram, até serem encerrados */
-export const gastosDo = (gs: Gasto[], mes: string) => gs.filter(g => g.fixo ? g.data.slice(0, 7) <= mes && (!g.ate || mes <= g.ate) : g.data.slice(0, 7) === mes).sort((a, b) => b.data.slice(8).localeCompare(a.data.slice(8)))
-export const porCategoria = (gs: Gasto[]) => CATEGORIAS.map(([k, n]) => ({ k, n, v: gs.filter(g => g.cat === k).reduce((s, g) => s + g.valor, 0) })).filter(x => x.v > 0).sort((a, b) => b.v - a.v)
-export const soma = (gs: Gasto[]) => gs.reduce((s, g) => s + g.valor, 0)
+// ---------- meses ----------
 /** os dias do mês que já chegaram */
 export const diasDoMes = (mes: string, h: string) => { const ini = `${mes}-01`, n = new Date(+mes.slice(0, 4), +mes.slice(5), 0).getDate(), fim = `${mes}-${String(n).padStart(2, '0')}`, ate = fim < h ? fim : h; return ate < ini ? [] : Array.from({ length: entre(ini, ate) + 1 }, (_, i) => mais(ini, i)) }
 export const mesMais = (mes: string, n: number) => iso(new Date(+mes.slice(0, 4), +mes.slice(5) - 1 + n, 1)).slice(0, 7)
