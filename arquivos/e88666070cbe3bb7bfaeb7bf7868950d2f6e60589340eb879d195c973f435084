@@ -1,0 +1,7 @@
+import{bq as p,bc as $,q as u,s as f,z as d}from"./index-oG29F2vP.js";function m(s){var i;const[o,a,n]=s.split("/");if(o==="apostila"){const t=p.get(a),e=t==null?void 0:t.capitulos.find(r=>r.id===n);return t?e?`${t.nome}: ${e.nome}`:t.nome:"Apostila"}return o==="topico"?((i=$.get(a))==null?void 0:i.t.nome)??"Aula":o==="prova"?n?`Prova ${a}, ${n[0]==="i"?`inglês ${n.slice(1)}`:`questão ${n}`}`:`Prova ${a}`:"Geral"}function l(s){const o=new Map;for(const a of s)o.set(a.onde,[...o.get(a.onde)??[],a]);return[...o]}const q=s=>l(s).map(([o,a])=>`${m(o)}
+${a.map(n=>`- ${n.texto}`).join(`
+`)}`).join(`
+
+`),x=s=>s.map((o,a)=>`${a+1}. ${o.onde?`${m(o.onde)}. `:""}${o.texto}${o.foto?" (tenho foto da conta)":""}`).join(`
+
+`);function M(s,o,a=6){const n=new Map,i=(t,e)=>{if(!t)return;const r=f(t);n.set(r,(n.get(r)??new Set).add(e))};for(const t of s.praticas)for(const e of t.qs)t.marcou[e]&&i(t.data,e);for(const t of s.simulados)t.marcou.forEach((e,r)=>{e&&i(t.data,`${t.prova}/${r+1}`)});for(const[t,e]of Object.entries(s.metodo))e.vezes&&i(e.data,t);return Array.from({length:a},(t,e)=>{var c;const r=u(f(o),(e-a+1)*7);return{data:r,v:((c=n.get(r))==null?void 0:c.size)??0}})}function S(s,o,a){const n=Math.max(1,Math.floor((d(a,o&&o>a?o:u(a,140))-7)/7));return{semanas:n,porSemana:Math.max(5,Math.ceil(s/n))}}export{q as a,S as m,m as n,l as p,M as q,x as t};

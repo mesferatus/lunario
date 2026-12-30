@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/web-TeloA88O.js","assets/index-oG29F2vP.js","assets/base-Cf0v1K2S.js","assets/indice-DWDLlc1u.js","assets/index-BLdGvRzi.css"])))=>i.map(i=>d[i]);
+import{dX as r,cC as t}from"./index-oG29F2vP.js";import"./base-Cf0v1K2S.js";import"./indice-DWDLlc1u.js";const a=r("Share",{web:()=>t(()=>import("./web-TeloA88O.js"),__vite__mapDeps([0,1,2,3,4])).then(e=>new e.ShareWeb)});export{a as Share};
