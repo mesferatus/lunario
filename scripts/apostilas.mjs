@@ -39,11 +39,18 @@ export function gerar(raiz, partes, notas = {}) {
   mkdirSync(saida, { recursive: true })
   const topicos = new Map(partes.flatMap(p => p.modulos.flatMap(m => m.topicos.map(t => [t.id, t]))))
   const { OFICIAIS, SIMULADOS, SEM_INGLES } = JSON.parse(readFileSync(join(raiz, 'conteudo/provas/provas.json'), 'utf8'))
-  const provas = {}
+  const doIngles = new Map(ler(raiz, 'provas/ingles')), provas = {}
+  // a primeira linha do arquivo diz se o ITA publicou o gabarito do inglês, que pode ser diferente do de matemática
+  const inglesDe = id => {
+    const texto = doIngles.get(id)
+    if (!texto) return []
+    if (!/^(com|sem) gabarito\n/.test(texto)) throw new Error(`inglês ${id}: falta dizer se tem gabarito`)
+    return lerProva(texto, `inglês ${id}`)
+  }
   for (const [id, texto] of ler(raiz, 'provas')) {
     const matematica = lerProva(texto, id)
-    for (const q of matematica) for (const t of q.topicos) if (!topicos.has(t)) throw new Error(`prova ${id}, questão ${q.n}: tópico ${t} não existe`)
-    provas[id] = { url: `${SITE}PG-EIA_${id}oSem.pdf`, ...(SEM_INGLES.includes(id) ? {} : { urlIngles: `${SITE}Ingles_PG-EIA_${id}oSem.pdf` }), ...(OFICIAIS.includes(id) ? { oficial: true } : {}), ...(SIMULADOS.includes(id) ? { trava: true } : {}), matematica, ingles: [] }
+    for (const q of [...matematica, ...inglesDe(id)]) for (const t of q.topicos) if (!topicos.has(t)) throw new Error(`prova ${id}, questão ${q.n}: tópico ${t} não existe`)
+    provas[id] = { url: `${SITE}PG-EIA_${id}oSem.pdf`, ...(SEM_INGLES.includes(id) ? {} : { urlIngles: `${SITE}Ingles_PG-EIA_${id}oSem.pdf` }), ...(OFICIAIS.includes(id) ? { oficial: true } : {}), ...(SIMULADOS.includes(id) ? { trava: true } : {}), matematica, ...(doIngles.get(id)?.startsWith('com') ? { inglesOficial: true } : {}), ingles: inglesDe(id) }
   }
   grava('provas.json', provas)
   let passos = 0
@@ -73,6 +80,6 @@ export function gerar(raiz, partes, notas = {}) {
     if (Object.keys(textos).length) grava(`apostila-${parte.id}.json`, textos)
   }
   if (lista.length) grava('apostilas.json', lista)
-  const q = Object.values(provas).reduce((s, p) => s + p.matematica.length, 0)
+  const q = Object.values(provas).reduce((s, p) => s + p.matematica.length + p.ingles.length, 0)
   console.log(`provas ${Object.keys(provas).length} com ${q} questões · passo a passo ${passos} · apostilas ${lista.length} com ${lista.reduce((s, a) => s + a.capitulos.length, 0)} capítulos`)
 }
