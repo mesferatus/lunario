@@ -60,6 +60,30 @@
     "copiar": "1/(cos a cos b − sen a sen b)\n÷ cos a cos b → sec a sec b/(1 − tg a tg b)"
    },
    {
+    "n": 6,
+    "tema": "Raízes de x⁶ = 64",
+    "topicos": [
+     "ita-11.3",
+     "ita-2.1"
+    ],
+    "letra": "c",
+    "pede": "O que se pode dizer das raízes de x⁶ − 64 = 0?",
+    "md": "- Como diferença de quadrados: (x³ − 8)(x³ + 8) = 0.\n- x³ = 8 dá 2 e −1 ± √3 i. x³ = −8 dá −2 e 1 ± √3 i.\n- Duas raízes inteiras, 2 e −2, e quatro complexas.\n**Atenção:** a (b), \"4 raízes não inteiras\", diz o mesmo de outro jeito e também é verdadeira. Não achei gabarito publicado desta prova; marquei a (c), que fala direto das raízes inteiras.",
+    "copiar": "(x³ − 8)(x³ + 8) = 0\ninteiras: 2 e −2; complexas: −1 ± √3 i e 1 ± √3 i"
+   },
+   {
+    "n": 7,
+    "tema": "Logaritmo e fatoração",
+    "topicos": [
+     "ita-3.2",
+     "ita-2.1"
+    ],
+    "letra": "e",
+    "pede": "Qual expressão, dividida por ln(x + 1), dá um número racional para todo x > 1?",
+    "md": "O quociente só é constante se a expressão for ln(x + 1) elevada a alguma potência.\n- (a) ln(x − 1)⁴ = 4 ln(x − 1). (b) ln(x − 1) + ln(x + 1). (c) 2 ln(x − 1). (d) ½ ln(x − 1). Todas trazem x − 1: não servem.\n- (e) ln(x³ + 1) − ln(x² − x + 1) = ln(x + 1), porque x³ + 1 = (x + 1)(x² − x + 1). O quociente é 1.\n**Atenção:** no PDF, a (e) está impressa com x³ − 1, e assim nenhuma opção funcionaria. Tudo indica erro de digitação: com x³ + 1 a conta fecha. Não achei gabarito publicado desta prova.",
+    "copiar": "x³ + 1 = (x + 1)(x² − x + 1)\nln(x³ + 1) − ln(x² − x + 1) = ln(x + 1)\ndividido por ln(x + 1): 1"
+   },
+   {
     "n": 8,
     "tema": "Contagem de pares",
     "topicos": [
@@ -91,6 +115,18 @@
     "pede": "Quantas soluções tem cos 2θ + 3 sen θ − 2 = 0 em [0, π]?",
     "md": "- cos 2θ = 1 − 2 sen²θ. Com s = sen θ: 2s² − 3s + 1 = 0, então s = 1 ou s = 1/2.\n- s = 1: θ = π/2. s = 1/2: θ = π/6 e 5π/6.\nTrês soluções.",
     "copiar": "2s² − 3s + 1 = 0 → s = 1 ou 1/2\nπ/2, π/6 e 5π/6 → 3"
+   },
+   {
+    "n": 11,
+    "tema": "Sistema com logaritmo",
+    "topicos": [
+     "ita-3.2",
+     "ita-2.4"
+    ],
+    "letra": "b",
+    "pede": "log x − log y = 1 e x² − 198y = 4, com solução x = a e y = b. Quanto vale a/5 + b?",
+    "md": "- log(x/y) = 1, então x = 10y.\n- Na outra: 100y² − 198y − 4 = 0, ou 50y² − 99y − 2 = 0.\n- Delta: 9.801 + 400 = 10.201 = 101². y = 2 ou y = −0,02.\n- O logaritmo exige y > 0: y = 2 e x = 20.\n- 20/5 + 2 = 6.\n**Armadilha:** a opção \"6 ou −0,06\" usa a raiz negativa, que o logaritmo não aceita.",
+    "copiar": "x = 10y → 50y² − 99y − 2 = 0\ny = 2 (−0,02 não vale no log), x = 20\n20/5 + 2 = 6"
    },
    {
     "n": 12,
@@ -215,6 +251,30 @@
     "copiar": "Y = y², Z = z³ → x = 3, Y = 4, Z = −1\ny = ±2, z = −1 → 2 soluções"
    },
    {
+    "n": 6,
+    "tema": "Eventos independentes",
+    "topicos": [
+     "ita-9.3"
+    ],
+    "letra": "b",
+    "pede": "Só A tem x elementos, só B tem y, os dois têm x²y e fora há 1. A e B são independentes, com xy ≠ 0. O que se pode descobrir?",
+    "md": "Independentes: P(A e B) = P(A) · P(B). Com contagens, isso vira uma regra curta: (os dois) · (nenhum) = (só A) · (só B).\n- x²y · 1 = x · y.\n- Como xy ≠ 0, divida por xy: x = 1.\n- O y sumiu da conta: qualquer valor serve.\n**Por que a regra vale:** com c nos dois, a só em A, b só em B e d fora, c(a + b + c + d) = (a + c)(b + c) se reduz a cd = ab.",
+    "copiar": "independentes: (os dois)(nenhum) = (só A)(só B)\nx²y · 1 = x · y → x = 1\ny fica livre",
+    "figura": true
+   },
+   {
+    "n": 7,
+    "tema": "Determinantes com complexos",
+    "topicos": [
+     "ita-10.2",
+     "ita-11.3"
+    ],
+    "letra": "e",
+    "pede": "Qual das matrizes 2 × 2 dadas tem determinante 1?",
+    "md": "Calcule ad − bc em cada uma.\n- (a) −1/2 − 1/2 = −1.\n- (b) 0 − (√2/2 − (√2/2)i)(√2/2 + (√2/2)i) = −(1/2 + 1/2) = −1.\n- (c) (√2/2)i · (−(√2/2)i) = 1/2. O outro produto é −((√2/4)(1 + i))² = −(1/8)(2i) = −i/4. Total: 1/2 + i/4.\n- (d) 1 · (−1) − (1 + i)(1 − i) = −1 − 2 = −3.\nNenhuma dá 1.",
+    "copiar": "(a) −1 (b) −1 (c) 1/2 + i/4 (d) −3\nnenhuma vale 1 → (e)"
+   },
+   {
     "n": 8,
     "tema": "Suficiência de dados com tabela",
     "topicos": [
@@ -292,6 +352,18 @@
     "copiar": "restam 22,5 − 1,5 = 21 km\n21/3,5 = 6 h\nJulia: 2 · 6 = 12 km"
    },
    {
+    "n": 15,
+    "tema": "Convergência com cosseno",
+    "topicos": [
+     "ita-8.3",
+     "ita-5.1"
+    ],
+    "letra": "c",
+    "pede": "Para quais θ converge a sequência aₙ = cosⁿ⁺¹(nθ)?",
+    "md": "- θ = π: cos(nπ) = (−1)ⁿ, e aₙ = (−1)^(n(n + 1)). Como n(n + 1) é sempre par, aₙ = 1. Converge.\n- θ = 2π: cos(2πn) = 1, e aₙ = 1. Converge também.\n- θ = π/2, no intervalo (0, π): n ímpar dá 0 e n múltiplo de 4 dá 1. Não converge, então a (a) é falsa.\n- θ = 3π/2, no intervalo (π, 2π): o mesmo vaivém. A (b) é falsa.\n**Atenção:** as opções (c), θ = π, e (d), θ = 2π, são as duas verdadeiras. O gabarito oficial aceita ambas; aqui fica marcada a (c).",
+    "copiar": "θ = π: (−1)^(n(n + 1)) = 1 → converge\nθ = 2π: 1 sempre → converge\nθ = π/2: ora 0, ora 1 → diverge"
+   },
+   {
     "n": 16,
     "tema": "Área com faixa em volta",
     "topicos": [
@@ -332,6 +404,18 @@
     "pede": "4 homens e 4 mulheres em roda, sem dois homens vizinhos. De quantas formas?",
     "md": "Com 4 e 4, os lugares precisam alternar.\n- Sente as 4 mulheres em roda: (4 − 1)! = 6.\n- Sobram 4 lugares entre elas, agora diferentes: 4! = 24.\n- Total: 6 · 24 = 144.\n**Armadilha:** usar 3! outra vez para os homens dá 36, que está nas opções. A roda só desconta uma vez.",
     "copiar": "mulheres em roda: 3! = 6\nhomens nos 4 vãos: 4! = 24\n6 · 24 = 144"
+   },
+   {
+    "n": 3,
+    "tema": "Equação com radicais",
+    "topicos": [
+     "ita-2.2",
+     "ita-2.1"
+    ],
+    "letra": "e",
+    "pede": "O que não se pode dizer de √3 x² + (√3/(√2 + 1)) x − √6 = 0?",
+    "md": "- Divida por √3: x² + x/(√2 + 1) − √2 = 0.\n- Racionalize: 1/(√2 + 1) = √2 − 1. Fica x² + (√2 − 1)x − √2 = 0.\n- Soma 1 − √2 e produto −√2: as raízes são 1 e −√2.\nHá uma inteira e positiva (1) e uma negativa e irracional (−√2). Só é falso dizer que não há raízes reais.\n**Atalho:** a e c têm sinais contrários, então o delta é positivo e sempre há duas raízes reais.",
+    "copiar": "x² + (√2 − 1)x − √2 = 0\nraízes 1 e −√2\ntem raízes reais → a falsa é a (e)"
    },
    {
     "n": 4,
@@ -719,6 +803,18 @@
     "figura": true
    },
    {
+    "n": 5,
+    "tema": "Caminhos em malha",
+    "topicos": [
+     "ita-9.1"
+    ],
+    "letra": "d",
+    "pede": "Malha de ruas com 5 quadras para o leste e 4 para o sul. Quantos caminhos de A a C não passam por B, que está 3 a leste e 2 ao sul de A?",
+    "md": "- Todos: 9 passos, dos quais 4 para o sul. C(9, 4) = 126.\n- Passando por B: de A a B, C(5, 2) = 10; de B a C, com 2 a leste e 2 ao sul, C(4, 2) = 6. Total 60.\n- Sem passar por B: 126 − 60 = 66.\n**Dica:** contar os que não podem e tirar do total é quase sempre mais curto.",
+    "copiar": "todos: C(9, 4) = 126\npor B: C(5, 2) · C(4, 2) = 10 · 6 = 60\n126 − 60 = 66",
+    "figura": true
+   },
+   {
     "n": 6,
     "tema": "Sistema simétrico",
     "topicos": [
@@ -739,6 +835,17 @@
     "pede": "Soma dos coeficientes dos termos de grau 2 em (x − y + z − 1)³.",
     "md": "Separe a parte com letras: S = x − y + z. Então (S − 1)³ = S³ − 3S² + 3S − 1.\n- Os termos de grau 2 são os de −3S².\n- A soma dos coeficientes sai trocando x, y e z por 1: S = 1 − 1 + 1 = 1.\n- −3 · 1² = −3.",
     "copiar": "(S − 1)³ = S³ − 3S² + 3S − 1, com S = x − y + z\ngrau 2: −3S²; em (1, 1, 1), S = 1 → −3"
+   },
+   {
+    "n": 8,
+    "tema": "Equação exponencial",
+    "topicos": [
+     "ita-3.1"
+    ],
+    "letra": "a",
+    "pede": "Quantas raízes reais tem 64/32ˣ = 1/8^(x²)?",
+    "md": "Passe tudo para base 2.\n- Lado esquerdo: 2⁶/2⁵ˣ = 2^(6 − 5x). Lado direito: 2^(−3x²).\n- Expoentes iguais: 6 − 5x = −3x², ou 3x² − 5x + 6 = 0.\n- Delta: 25 − 72 = −47. Negativo: nenhuma raiz real.",
+    "copiar": "2^(6 − 5x) = 2^(−3x²)\n3x² − 5x + 6 = 0\nΔ = 25 − 72 < 0 → sem raiz real"
    },
    {
     "n": 9,
@@ -772,6 +879,18 @@
     "pede": "x + ay = b e x + y = a. Qual afirmação sobre a e b é falsa?",
     "md": "Subtraia as equações: (a − 1) y = b − a.\n- a ≠ 1: solução única.\n- a = 1 e b = 1: vira 0 = 0, com a reta x + y = 1 inteira de soluções.\n- a = 1 e b ≠ 1: impossível. Isso confirma as opções com b = 2 e b = 3.\n- A opção (e) diz que a + b = 1 sempre dá solução. Com a = 1 e b = 0, a soma é 1 e o sistema é impossível: x + y = 0 e x + y = 1. Ela é a falsa.",
     "copiar": "(a − 1) y = b − a\na = 1, b = 0: a + b = 1, mas 0 · y = −1 → impossível"
+   },
+   {
+    "n": 12,
+    "tema": "Quadrilátero inscrito e circunscrito",
+    "topicos": [
+     "ita-6.2"
+    ],
+    "letra": "c",
+    "pede": "Quadrilátero A, C, D, B em que os lados opostos, prolongados, se cortam formando o mesmo ângulo β. O que é preciso para ele ser inscrito e circunscrito ao mesmo tempo?",
+    "md": "Chame de θ o ângulo em A.\n- O prolongamento de AC e BD forma um triângulo com ângulos θ, β e o ângulo em B: B = 180° − θ − β.\n- O prolongamento de AB e CD forma outro, com θ, β e o ângulo em C: C = 180° − θ − β. Então B = C.\n- Inscrito: ângulos opostos somam 180°. B e C são opostos e iguais: 90° cada. Logo α = 90°.\n- Com ângulos retos em B e C, AD é diâmetro: AC² + CD² = AB² + BD².\n- Circunscrito: somas de lados opostos iguais, AC + BD = AB + CD, ou AC − AB = CD − BD.\n- Da primeira: (AC − AB)(AC + AB) = −(CD − BD)(CD + BD). Com as duas diferenças iguais, isso só vale se forem zero: AB = AC.",
+    "copiar": "mesmo β → ângulos B = C; inscrito: B + C = 180° → α = 90°\ncircunscrito: AC + BD = AB + CD\njunto com Pitágoras: AB = AC",
+    "figura": true
    },
    {
     "n": 13,
@@ -857,6 +976,18 @@
     "pede": "f″ = a constante, f′(x₀) = b e f(x₀) = c. Duas fórmulas: quais estão certas?",
     "md": "É o movimento uniformemente variado escrito com outras letras. Chame d = x − x₀.\n- Integrando uma vez: f′ = a d + b.\n- Integrando de novo: f = (a/2) d² + b d + c. A fórmula I esqueceu o 1/2: está errada.\n- Para a II, eleve f′ ao quadrado: (a d + b)² = b² + 2a (a d²/2 + b d) = b² + 2a [f(x) − f(x₀)]. É a equação de Torricelli: está certa.\n**Armadilha:** o fator 1/2 some fácil. Derive a fórmula I duas vezes: ela dá 2a, e não a.",
     "copiar": "f′ = a d + b\nf = (a/2) d² + b d + c → I errada\n(a d + b)² = b² + 2a (a d²/2 + b d) → II certa"
+   },
+   {
+    "n": 4,
+    "tema": "Caminhos no tetraedro",
+    "topicos": [
+     "ita-9.4"
+    ],
+    "letra": "e",
+    "pede": "Quantos caminhos percorrem 5 das 6 arestas de um tetraedro sem repetir nenhuma?",
+    "md": "Retirar uma aresta deixa 5. Falta contar os caminhos que passam por todas elas.\n- Cada vértice do tetraedro tem 3 arestas. Sem a aresta ab, a e b ficam com 2, e c e d continuam com 3.\n- Um caminho que usa todas as arestas começa e termina nos vértices com número ímpar delas: vai de c a d, ou de d a c.\n- Entre c e d há três ligações: a aresta direta, por a e por b. O caminho usa as três, em qualquer ordem: 3! = 6.\n- Dois sentidos: 2 · 6 = 12. São 6 escolhas da aresta retirada: 6 · 12 = 72.\nO enunciado descreve o caminho pela lista de vértices na ordem em que são visitados, então ir e voltar contam como dois.\n**Armadilha:** dividir por 2 e achar 36, que também está nas opções.",
+    "copiar": "tira 1 aresta: 6 modos; sobram 2 vértices ímpares (c e d)\n3 ligações entre c e d: 3! ordens, 2 sentidos → 12\n6 · 12 = 72",
+    "figura": true
    },
    {
     "n": 5,
@@ -947,6 +1078,17 @@
     "copiar": "cos²x − cotg x = cotg x (sen x cos x − 1)\nsen²x − tg x = tg x (sen x cos x − 1)\nrazão = cotg x/tg x = cotg²x"
    },
    {
+    "n": 13,
+    "tema": "Série geométrica infinita",
+    "topicos": [
+     "ita-8.2"
+    ],
+    "letra": "e",
+    "pede": "A soma infinita 2 + 4/m + 8/m² + … vale 14/2. Qual é m?",
+    "md": "- Primeiro termo 2 e razão 2/m. A soma é 2/(1 − 2/m).\n- 14/2 = 7. Então 1 − 2/m = 2/7 e 2/m = 5/7.\n- m = 14/5 = 2,8. A razão 5/7 é menor que 1: a série converge.\n2,8 não aparece entre os números dados: nenhuma das anteriores.\n**Conferindo as opções:** m = 7 daria 2/(5/7) = 14/5, e não 14/2. É a armadilha de quem lê depressa.",
+    "copiar": "S = 2/(1 − 2/m) = 7\n2/m = 5/7 → m = 14/5 = 2,8\nnão está nas opções → (e)"
+   },
+   {
     "n": 14,
     "tema": "Fatorial",
     "topicos": [
@@ -1033,6 +1175,18 @@
     "copiar": "8! · 3! = 40.320 · 6 = 241.920"
    },
    {
+    "n": 5,
+    "tema": "Arco seno do arco seno",
+    "topicos": [
+     "ita-5.5",
+     "ita-14.1"
+    ],
+    "letra": "b",
+    "pede": "Qual afirmação sobre f(x) = arcsen(arcsen x) é errada?",
+    "md": "O arcsen de dentro devolve valores até π/2 ≈ 1,57, e o de fora só aceita até 1.\n- Domínio: |arcsen x| ≤ 1, ou seja, |x| ≤ sen 1 ≈ 0,84. Dizer que é (−1, 1) está errado.\n- Imagem: o de dentro cobre [−1, 1], então o de fora cobre [−π/2, π/2], a mesma do arcsen. Certo.\n- Inversa: sen(sen y), ímpar porque o seno é ímpar. Certo.\n- Derivada pela regra da cadeia: 1/√(1 − arcsen² x) · 1/√(1 − x²). Certo.\n- Derivada da inversa: cos(sen y) · cos y. Certo.",
+    "copiar": "arcsen de fora exige |arcsen x| ≤ 1\ndomínio: |x| ≤ sen 1 ≈ 0,84, e não (−1, 1)"
+   },
+   {
     "n": 6,
     "tema": "Determinante com logaritmos",
     "topicos": [
@@ -1089,6 +1243,18 @@
     "figura": true
    },
    {
+    "n": 11,
+    "tema": "Caminhos orientados",
+    "topicos": [
+     "ita-9.1"
+    ],
+    "letra": "e",
+    "pede": "Num quadrado apoiado na ponta, dividido em 3 × 3, quantos caminhos vão do vértice de cima ao de baixo seguindo as setas?",
+    "md": "- As setas só descem: para a esquerda ou para a direita.\n- Do alto até embaixo são 3 passos para cada lado, em qualquer ordem: C(6, 3) = 20.\n**Conferindo:** some em cada ponto os caminhos que chegam. Na linha do meio: 1, 3, 3, 1. Depois 4, 6, 4; depois 10, 10; no fim, 20.",
+    "copiar": "3 passos à esquerda e 3 à direita\nC(6, 3) = 20",
+    "figura": true
+   },
+   {
     "n": 12,
     "tema": "Colorações do cubo",
     "topicos": [
@@ -1120,6 +1286,19 @@
     "pede": "Qual opção é igual à raiz cúbica de 5√2 − 7?",
     "md": "Tente (√2 − 1)³:\n- (√2)³ − 3 · 2 · 1 + 3 · √2 − 1 = 2√2 − 6 + 3√2 − 1 = 5√2 − 7.\n- A raiz cúbica é √2 − 1, que é igual a 1/(√2 + 1), porque (√2 − 1)(√2 + 1) = 1.\n**Atalho:** 5√2 − 7 ≈ 0,071, e a raiz cúbica é cerca de 0,414. Teste as opções por tamanho.",
     "copiar": "(√2 − 1)³ = 5√2 − 7\n√2 − 1 = 1/(√2 + 1)"
+   },
+   {
+    "n": 15,
+    "tema": "Quadrilátero com ângulo reto",
+    "topicos": [
+     "ita-6.1",
+     "ita-6.2"
+    ],
+    "letra": "c",
+    "pede": "Quadrilátero de lados 4, 3, 12 e 13, nessa ordem, com ângulo reto entre 4 e 3. A área é 36? Dá para inscrever numa circunferência?",
+    "md": "- A diagonal que fecha o ângulo reto mede 5 (3, 4, 5).\n- Os lados 5, 12 e 13 formam outro triângulo retângulo.\n- Área: 3 · 4/2 + 5 · 12/2 = 6 + 30 = 36. A primeira é verdadeira.\n- Inscrito: o ângulo oposto ao reto, entre 12 e 13, também teria de ser 90°. Ele é agudo, com tangente 5/12. A segunda é falsa.",
+    "copiar": "diagonal 5; triângulos 3-4-5 e 5-12-13\nárea 6 + 30 = 36 → I verdadeira\nângulo oposto ao reto é agudo → não é inscrito",
+    "figura": true
    },
    {
     "n": 16,
@@ -1175,6 +1354,17 @@
     "copiar": "f = (x² − x − 1)²\nem x = 2: f = 1, e a opção (c) dá 25 → errada"
    },
    {
+    "n": 4,
+    "tema": "Binômio de Newton",
+    "topicos": [
+     "ita-9.2"
+    ],
+    "letra": "b",
+    "pede": "Quanto vale a soma de C(20, k) · 2ᵏ, com k de 0 a 20?",
+    "md": "- É o desenvolvimento de (1 + 2)²⁰ = 3²⁰.\n- As opções estão em outra base: 3²⁰ = (3²)¹⁰ = 9¹⁰.\n**Conferindo em pequeno:** com n = 2, 1 + 4 + 4 = 9 = 3².",
+    "copiar": "Σ C(20, k) 2ᵏ = (1 + 2)²⁰\n3²⁰ = 9¹⁰"
+   },
+   {
     "n": 5,
     "tema": "Diagonais espaciais",
     "topicos": [
@@ -1209,6 +1399,17 @@
     "copiar": "m = log na base x de (x + 2); divide tudo por m\n1 + L = 1/(1 + L) → L = −2\nx = 3⁻² = 1/9"
    },
    {
+    "n": 8,
+    "tema": "Conjugado e potências",
+    "topicos": [
+     "ita-11.3"
+    ],
+    "letra": "c",
+    "pede": "Duas afirmações: z² é sempre igual ao quadrado do conjugado; o conjugado de z⁴ é a quarta potência do conjugado.",
+    "md": "- Primeira: com z = 1 + i, z² = 2i e o quadrado do conjugado é −2i. Falsa.\n- Segunda: o conjugado de um produto é o produto dos conjugados. Vale para qualquer potência. Verdadeira.",
+    "copiar": "z = 1 + i: 2i ≠ −2i → I falsa\nconjugado do produto = produto dos conjugados → II verdadeira"
+   },
+   {
     "n": 9,
     "tema": "Produtividade",
     "topicos": [
@@ -1231,6 +1432,19 @@
     "copiar": "det = a²b²\npositivo ⇔ ab ≠ 0"
    },
    {
+    "n": 11,
+    "tema": "Prisma oblíquo",
+    "topicos": [
+     "ita-6.3",
+     "ita-6.4"
+    ],
+    "letra": "a",
+    "pede": "Prisma com todas as arestas 1, em que as diagonais BD e CD das faces laterais também medem 1. Qual o volume?",
+    "md": "- A base ABC é um triângulo equilátero de lado 1.\n- D está a distância 1 de A (aresta), de B e de C (diagonais). Então ABCD é um tetraedro regular de aresta 1.\n- A altura do prisma é a do tetraedro: √(1 − 1/3) = √6/3.\n- Volume: (√3/4)(√6/3) = √18/12 = √2/4.\n**Atalho:** o prisma tem três vezes o volume do tetraedro de mesma base e altura: 3 · √2/12.",
+    "copiar": "DA = DB = DC = 1 → tetraedro regular\naltura √6/3; base √3/4\nV = √2/4",
+    "figura": true
+   },
+   {
     "n": 12,
     "tema": "Algarismos invertidos",
     "topicos": [
@@ -1240,6 +1454,19 @@
     "pede": "Quantos números de dois algarismos aumentam 9 quando invertidos?",
     "md": "- (10b + a) − (10a + b) = 9(b − a) = 9, então b = a + 1.\n- a vai de 1 a 8: 12, 23, 34, 45, 56, 67, 78 e 89.\nSão 8. O a = 9 pediria b = 10.",
     "copiar": "9(b − a) = 9 → b = a + 1\na de 1 a 8 → 8 números"
+   },
+   {
+    "n": 13,
+    "tema": "Suficiência com ceviana",
+    "topicos": [
+     "ita-1.5",
+     "ita-6.1"
+    ],
+    "letra": "a",
+    "pede": "No triângulo ABC, D está em AC, com ângulo α em A e 2α em BDC e em C. Para achar BC basta saber AD = 6, ou basta saber α = 36°?",
+    "md": "- BDC é externo ao triângulo ABD: 2α = α + ABD, então ABD = α e BD = AD.\n- No triângulo BDC, os ângulos em D e C são iguais: BC = BD.\n- Logo BC = AD. Com AD = 6, BC = 6: a primeira basta.\n- Só com α, sabe-se a forma, mas não o tamanho: a segunda não basta.\n**Regra:** só ângulos nunca determinam um comprimento.",
+    "copiar": "ângulo externo: ABD = α → BD = AD\nângulos iguais em D e C → BC = BD\nBC = AD = 6; só o ângulo não dá tamanho",
+    "figura": true
    },
    {
     "n": 14,
@@ -1340,6 +1567,17 @@
     "copiar": "6!/2! = 360\n360/24 = 15"
    },
    {
+    "n": 6,
+    "tema": "Maior termo do binômio",
+    "topicos": [
+     "ita-9.2"
+    ],
+    "letra": "d",
+    "pede": "Para qual p é maior o valor de C(32, p) · 2^(32 − p) · (1/2)ᵖ?",
+    "md": "Compare cada termo com o seguinte.\n- T(p + 1)/T(p) = (32 − p)/(p + 1) · (1/2)/2 = (32 − p)/(4(p + 1)).\n- Ainda cresce enquanto isso passa de 1: 32 − p > 4p + 4, ou p < 5,6.\n- De p = 5 para 6 ainda sobe; de 6 para 7 já desce. O maior é p = 6.",
+    "copiar": "T(p + 1)/T(p) = (32 − p)/(4(p + 1))\nmaior que 1 quando p < 5,6\nmáximo em p = 6"
+   },
+   {
     "n": 7,
     "tema": "Binômio disfarçado",
     "topicos": [
@@ -1373,6 +1611,18 @@
     "copiar": "c³ − 3i c²s − 3cs² + i s³ = (c − i s)³\n(e^(−iπ/3))³ = e^(−iπ) = −1"
    },
    {
+    "n": 10,
+    "tema": "Leitura de gráfico logarítmico",
+    "topicos": [
+     "ita-3.2"
+    ],
+    "letra": "d",
+    "pede": "No gráfico de y = log x, A, B e C são as alturas dos pontos de abscissas a, b e c. Se OA = BC, qual a relação?",
+    "md": "- OA = log a. BC = log c − log b = log(c/b).\n- Iguais: a = c/b, então ab = c.\n**Ideia:** no eixo do logaritmo, distâncias iguais são razões iguais. É assim que a régua de cálculo multiplica.",
+    "copiar": "OA = log a; BC = log c − log b\nlog a = log(c/b) → ab = c",
+    "figura": true
+   },
+   {
     "n": 11,
     "tema": "Equação matricial",
     "topicos": [
@@ -1393,6 +1643,18 @@
     "pede": "1 + i/2 − 1/4 − i/8 + 1/16 + … Quanto vale a soma?",
     "md": "- Razão i/2, de módulo 1/2: converge.\n- S = 1/(1 − i/2) = 2/(2 − i) = 2(2 + i)/5 = 4/5 + (2/5)i.",
     "copiar": "q = i/2, |q| < 1\nS = 2/(2 − i) = (4 + 2i)/5"
+   },
+   {
+    "n": 13,
+    "tema": "Integral de radical infinito",
+    "topicos": [
+     "ita-15.2",
+     "ita-2.1"
+    ],
+    "letra": "b",
+    "pede": "Integral de 0 a 1 de ∛(x ∛(x ∛(x …))).",
+    "md": "- Chame o radical de y. Dentro dele aparece ele mesmo: y = ∛(x y).\n- y³ = xy, então y² = x e y = √x.\n- Integral de √x de 0 a 1: (2/3)x^(3/2) = 2/3.\n**Conferindo:** os expoentes somam 1/3 + 1/9 + 1/27 + … = 1/2.",
+    "copiar": "y³ = x y → y = √x\n∫₀¹ √x dx = 2/3"
    },
    {
     "n": 14,
@@ -1438,6 +1700,17 @@
   "oficial": true,
   "trava": true,
   "matematica": [
+   {
+    "n": 1,
+    "tema": "Logaritmo com valores dados",
+    "topicos": [
+     "ita-3.2"
+    ],
+    "letra": "b",
+    "pede": "Com log 2 = 0,301 e log 3 = 0,477, quanto vale log(6√2/5)?",
+    "md": "- log 6 = 0,301 + 0,477 = 0,778.\n- log √2 = 0,301/2 = 0,1505.\n- log 5 = log(10/2) = 1 − 0,301 = 0,699.\n- 0,778 + 0,1505 − 0,699 = 0,2295.\n**Dica:** log 5 nunca é dado, porque sai de log 2.",
+    "copiar": "log 6 + ½ log 2 − log 5\n0,778 + 0,1505 − 0,699 = 0,2295"
+   },
    {
     "n": 2,
     "tema": "Equação trigonométrica",
