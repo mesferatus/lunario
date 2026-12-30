@@ -1,3 +1,5 @@
+import { seloDe } from '../dados/selos'
+import { RodaMagica, Simbolo } from '../pecas/Selo'
 import { CircleCheck, CloudMoon, MoonStar, Plus, Sparkles, Timer } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Ar, Festa, Paisagem } from '../pecas/Ceu'
@@ -117,8 +119,8 @@ export function Hoje({ criar }: { criar: (c: Criacao) => void }) {
           {h < e.config.inicio && <button type="button" className="botao-2" onClick={() => mudar(x => { x.config.inicio = h })}>Começar a rotina hoje</button>}</>}
       </section></div>
 <div className="painel-b">
-      <section className="cartaz ceu-cartaz"><Paisagem cena={t.cena} escuro={t.escuro} />{e.config.ar === 'ceu' && <Ar tipo={t.ar} />}
-        <div className="ceu-num"><small>{total ? 'Feito hoje' : 'Lua de hoje'}</small><b>{total ? `${Math.round(cheia * 100)}%` : real.nome}</b><p>{total ? `${real.nome}, ` : ''}cheia em {curta(iso(cheiaEm))}</p></div><LuaReal data={agora} tamanho={84} />
+      <section className="cartaz ceu-cartaz"><Paisagem cena={t.cena} escuro={t.escuro} />{e.config.ar === 'ceu' && <Ar tipo={t.ar} />}<RodaMagica id={t.id} classe="do-ceu" />
+        <div className="ceu-num"><small>{total ? 'Feito hoje' : 'Lua de hoje'}</small><b>{total ? `${Math.round(cheia * 100)}%` : real.nome}</b><p>{total ? `${real.nome}, ` : ''}cheia em {curta(iso(cheiaEm))}</p></div><LuaReal data={agora} tamanho={84} /><p className="sentido"><Simbolo id={t.id} t={22} />{seloDe(t.id)?.sentido}</p>
         <dl><div><dt>ITA na semana</dt><dd>{duracao(resumo.ita)}</dd></div><div><dt>Treinos</dt><dd>{resumo.treinos}</dd></div><div><dt>Aulas</dt><dd>{resumo.topicos}</dd></div></dl></section>
       <div className="atalhos"><button type="button" onClick={() => criar({ o: 'pendencia' })}><i><CircleCheck size={19} /></i>Pendência</button><button type="button" onClick={() => criar({ o: 'foco' })}><i><Timer size={19} /></i>Foco</button><button type="button" onClick={() => criar({ o: 'revisar' })}><i><Sparkles size={19} /></i>Cartões{fila.length > 0 && <em aria-label={`${fila.length} para hoje`}>{fila.length}</em>}</button></div>
     </div></div>

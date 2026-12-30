@@ -19,6 +19,8 @@ export const vozNativa = {
 }
 /** a janela de voz do próprio Android; só existe no app instalado */
 export const ouvirNativo = nativo ? async (dica: string) => (await plugin.ouvir({ dica })).texto : undefined
+/** o atalho da tela inicial com o desenho recebido; `so` troca o desenho de um que já existe e nunca pergunta nada */
+export const iconeNativo = nativo ? async (png: string, so = false) => { try { return await plugin.atalho({ png, so }) } catch { return { ok: false } } } : undefined
 /** avisa quando chega algo de fora, e também o que chegou antes de o app abrir */
 export function aoEntrar(f: (x: Entrada) => void) {
   if (!nativo) return () => { /* só no celular */ }

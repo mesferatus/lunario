@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Estado } from './tipos'
 import { DA_LUA, FONTES, fundoDe, temaDe, type Tema } from '../dados/temas'
+import { fileteDe, seloDe } from '../dados/selos'
 import { estado, useEstado } from './estado'
 import { fase } from './lua'
 export { contraste } from './cores'
@@ -22,7 +23,7 @@ export function useTema(): Tema {
 }
 export const variaveis = (t: Tema): Record<string, string> => ({
   ...Object.fromEntries(Object.entries(t.cor).map(([k, v]) => [`--${k}`, v])),
-  '--magico': `${FONTES[t.fonte].familia}, Georgia, serif`, '--escala-m': String(FONTES[t.fonte].escala), '--motivo': fundoDe(t.motivo),
+  '--magico': `${FONTES[t.fonte].familia}, Georgia, serif`, '--escala-m': String(FONTES[t.fonte].escala), '--motivo': fundoDe(t), '--filete': fileteDe(t),
 })
 export function vestir(t: Tema) {
   const h = document.documentElement
@@ -30,5 +31,6 @@ export function vestir(t: Tema) {
   h.classList.toggle('letra-tema', !!estado().config.letraTema)
   h.style.colorScheme = t.escuro ? 'dark' : 'light'
   h.dataset.tema = t.id
+  h.classList.toggle('sem-selo', !seloDe(t.id))
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', t.cor.fundo)
 }

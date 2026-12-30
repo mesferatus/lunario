@@ -50,7 +50,7 @@ export interface Estado {
     temaModo: 'sistema' | 'horario' | 'lua' | 'fixo'; temaEscuro: string; temaClaro: string; tema: string; meuTema?: MeuTema
     /** o que flutua no fundo: só no céu de Hoje, em todas as telas ou em nenhuma */
     ar: 'ceu' | 'tudo' | 'nada'; sons: boolean; vibra: boolean
-    letra: number; roupa: string
+    letra: number; roupa: string; /** a Luma não troca de roupa nas datas festivas */ semDatas?: boolean
     noites: number[]; ferias: boolean; inicio: string
     horas: { acordar: string; dormir: string; skincare: string }
     trabalho: { ida: string; entrada: string; almoco: string; volta: string; saida: string; casa: string }

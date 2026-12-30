@@ -1,5 +1,5 @@
 // Lunário para Windows: uma janela com o app inteiro dentro. Os dados ficam no perfil do usuário e sobrevivem às atualizações.
-const { app, BrowserWindow, ipcMain, Menu, net, Notification, protocol, screen, session, shell, Tray } = require('electron')
+const { app, BrowserWindow, ipcMain, Menu, nativeImage, net, Notification, protocol, screen, session, shell, Tray } = require('electron')
 const fs = require('node:fs')
 const path = require('node:path')
 const { pathToFileURL } = require('node:url')
@@ -82,10 +82,13 @@ ipcMain.handle('avisos', (e, xs, ligado) => {
   if (fica === !!ligado) return
   fica = !!ligado; if (app.isPackaged && !TESTE) app.setLoginItemSettings({ openAtLogin: fica, args: ['--escondido'] })
   if (fica && !bandeja) {
-    bandeja = new Tray(ICONE); bandeja.setToolTip('Lunário'); bandeja.on('click', () => mostrar())
+    bandeja = new Tray(icone ?? ICONE); bandeja.setToolTip('Lunário'); bandeja.on('click', () => mostrar())
     bandeja.setContextMenu(Menu.buildFromTemplate([{ label: 'Abrir o Lunário', click: () => mostrar() }, { label: 'Sair', click: () => { saindo = true; app.quit() } }]))
   } else if (!fica && bandeja) { bandeja.destroy(); bandeja = null }
 })
+// o ícone acompanha o tema: só aceita um PNG pequeno, vindo da nossa tela
+let icone = null
+ipcMain.on('icone', (e, png) => { if (e.sender !== win?.webContents || typeof png !== 'string' || png.length > 400_000 || !png.startsWith('data:image/png;base64,')) return; const x = nativeImage.createFromDataURL(png); if (x.isEmpty()) return; icone = x; win.setIcon(x); bandeja?.setImage(x) })
 ipcMain.on('pronto', (e, v) => { if (e.sender === win?.webContents && v === emUso) clearTimeout(espera) })
 
 function abrir() {

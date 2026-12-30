@@ -2,9 +2,11 @@ import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type Poi
 import { vibrar as treme } from '../lib/nativo'
 import { tocar } from '../lib/som'
 import { Luma, type DaLuma, type Humor } from './Luma'
+import { magia, TRUQUES, type Magia } from './magia'
+import { desenhoDoSimbolo, seloDe } from '../dados/selos'
 
 type Po = 'estrela' | 'coracao' | 'nota' | 'poeira'
-interface Passo { q: Keyframe[]; ms: number; po?: [Po, number]; rosto?: Humor; curva?: string }
+interface Passo { q: Keyframe[]; ms: number; po?: [Po, number]; rosto?: Humor; magia?: Magia }
 const t = (x: number, y: number, giro = 0, sx = 1, sy = sx): Keyframe => ({ transform: `translate(${x}%, ${y}%) rotate(${giro}deg) scale(${sx}, ${sy})` })
 const Z = t(0, 0)
 /** tudo o que ela sabe fazer no lugar; as distâncias são em % do tamanho dela */
@@ -27,13 +29,29 @@ const GESTOS = {
   viva: { q: [Z, t(0, -38, -9), t(0, 0, 0, 1.1, .9), t(0, -22, 9), Z], ms: 900, po: ['estrela', 8], rosto: 'festa' },
   danca: { q: [Z, t(-20, -14, -15), t(0, 0), t(20, -14, 15), t(0, 0), t(-20, -14, -15), t(0, 0), t(20, -14, 15), t(0, 0, 0, 1.14, .86), t(0, -30, 180, 1.08), t(0, 0, 360, 1.14, .86), t(-12, -6, 342), t(12, -6, 378), t(0, -32, 360, 1.1), { transform: 'rotate(360deg)' }], ms: 4300, po: ['nota', 8], rosto: 'festa' },
   cochilo: { q: [Z, t(0, 4, 3, 1.04, .96), t(0, 0, 3), t(0, 4, 3, 1.04, .96), Z], ms: 4200, rosto: 'sono' },
+  // com o símbolo do tema em volta (magia.ts)
+  circulo: { q: [Z, t(0, -10, 0, 1.06), t(0, -14, 0, 1.08), t(0, -10, 0, 1.06), Z], ms: 2800, magia: 'circulo' },
+  orbita: { q: [Z, t(0, -7, -6), t(0, 0, 6), t(0, -7, -6), t(0, 0, 6), Z], ms: 3000, magia: 'orbita' },
+  bolha: { q: [Z, t(-5, -22, -6), t(6, -34, 6), t(-4, -24, -4), Z], ms: 2800, magia: 'bolha' },
+  chuvinha: { q: [Z, t(0, 0, -8), t(0, -5, 8), t(0, 0, -8), t(0, -5, 8), Z], ms: 2600, magia: 'chuvinha', rosto: 'festa' },
+  brota: { q: [Z, t(0, 7, 0, 1.12, .86), t(0, -14, 0, .95, 1.07), t(0, 0, 5), t(0, 0, -5), Z], ms: 2900, magia: 'brota' },
+  arco: { q: [Z, t(-9, 0, -14), t(9, 0, 14), t(0, -9), Z], ms: 2900, magia: 'arco', rosto: 'festa' },
+  cartas: { q: [Z, t(0, 5, 0, 1.05, .94), t(0, 0, -7), t(0, 0, 7), Z], ms: 2900, magia: 'cartas' },
+  malabares: { q: [Z, t(-7, 0, -7), t(7, 0, 7), t(-7, 0, -7), t(7, 0, 7), t(-7, 0, -7), t(7, 0, 7), Z], ms: 3000, magia: 'malabares' },
+  caldeirao: { q: [Z, t(0, -20, 0), t(0, -20, -9), t(0, -20, 9), t(0, -20, -9), t(0, -20, 0), Z], ms: 2900, magia: 'caldeirao' },
+  fogos: { q: [Z, t(0, -16), Z, t(0, -22), Z, t(0, -16), Z], ms: 2300, magia: 'fogos', rosto: 'festa' },
+  gemeas: { q: [Z, t(0, -20), Z, t(0, -20), Z, t(0, -20), Z], ms: 2600, magia: 'gemeas', rosto: 'festa' },
+  vassoura: { q: [Z, t(0, -22, -8), t(-60, -34, -10), t(-95, -10, 6), t(-40, -26, 10), t(20, -18, 4), Z], ms: 3000, magia: 'vassoura', rosto: 'festa' },
 } satisfies Record<string, Passo>
 export type Gesto = keyof typeof GESTOS | 'voo'
 const SOZINHA: Gesto[] = ['pulinho', 'giro', 'aceno', 'aceno', 'geleia', 'flutua', 'mortal', 'some', 'espirro', 'canta', 'estica', 'reverencia', 'passeio', 'passeio', 'eclipse', 'danca']
-const SURPRESA: Gesto[] = [...SOZINHA, 'carinho', 'viva', 'voo']
+const SURPRESA: Gesto[] = [...SOZINHA, ...TRUQUES.map(x => x[0]), 'carinho', 'viva', 'voo']
+const temaNaTela = () => document.documentElement.dataset.tema ?? ''
+/** o gesto preferido dela no tema em uso */
+export const truqueDoTema = (tema = temaNaTela()): Gesto => seloDe(tema)?.truque ?? 'eclipse'
 const um = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)]
 /** pede um gesto à Luma de qualquer lugar do app */
-export const lumaFaz = (g: Gesto | 'surpresa') => { dispatchEvent(new CustomEvent('lunario:luma', { detail: g === 'surpresa' ? um(SURPRESA) : g })) }
+export const lumaFaz = (g: Gesto | 'surpresa' | 'tema') => { dispatchEvent(new CustomEvent('lunario:luma', { detail: g === 'surpresa' ? um(SURPRESA) : g === 'tema' ? truqueDoTema() : g })) }
 
 const parada = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('pouco')
 interface Lugar { x: number; y: number; w: number }
@@ -55,7 +73,8 @@ function soltar(em: Lugar, tipo: Po, n: number) {
   const c = camada()
   for (let i = 0; i < n; i++) {
     const p = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), a = Math.random() * Math.PI * 2, sobe = tipo === 'coracao' || tipo === 'nota', l = em.w * (.45 + Math.random() * .6), dx = sobe ? (Math.random() - .5) * em.w * 1.3 : Math.cos(a) * l, dy = sobe ? -em.w * (.55 + Math.random() * .6) : Math.sin(a) * l
-    p.setAttribute('viewBox', '0 0 24 24'); p.setAttribute('class', `po po-${tipo}`); p.style.left = `${em.x}px`; p.style.top = `${em.y}px`; p.innerHTML = `<path d="${FORMA[tipo]}"/>`; c.append(p)
+    const doTema = tipo === 'estrela' && i % 2 === 1 && !!seloDe(temaNaTela())
+    p.setAttribute('viewBox', '0 0 24 24'); p.setAttribute('class', `po po-${doTema ? 'tema' : tipo}`); p.style.left = `${em.x}px`; p.style.top = `${em.y}px`; p.innerHTML = doTema ? desenhoDoSimbolo(temaNaTela()) : `<path d="${FORMA[tipo]}"/>`; c.append(p)
     p.animate([{ transform: 'translate(-50%, -50%) scale(.3)', opacity: 0 }, { opacity: 1, offset: .25 }, { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1) rotate(${sobe ? 0 : 120}deg)`, opacity: 0 }], { duration: 800 + Math.random() * 400, delay: tipo === 'nota' ? i * 230 : 0, easing: 'ease-out', fill: 'both' }).onfinish = () => tirar(p)
   }
 }
@@ -135,6 +154,7 @@ export function LumaViva({ aoTocar, rotulo, humor = 'animada', tamanho = 46, che
     const p: Passo = GESTOS[g], eu = ++vez.current; ocupada.current = true
     if (p.rosto) setRosto(p.rosto)
     const l = lugarDe(c); if (p.po && l) soltar(l, ...p.po)
+    if (p.magia && l && !parada()) magia(p.magia, l, temaNaTela(), camada(), tirar, () => c.firstElementChild?.cloneNode(true), p.q)
     try { if (parada()) await new Promise(ok => setTimeout(ok, 900)); else await c.animate(p.q, { duration: p.ms, easing: 'linear' }).finished } catch { /* interrompida */ }
     if (eu === vez.current) { ocupada.current = false; setRosto(undefined) }
   }
@@ -149,7 +169,7 @@ export function LumaViva({ aoTocar, rotulo, humor = 'animada', tamanho = 46, che
   useEffect(() => {
     let quando = Date.now(), quadro = 0, tempo: ReturnType<typeof setTimeout>
     const mexeu = (x: globalThis.PointerEvent) => { quando = Date.now(); setDorme(false); cancelAnimationFrame(quadro); quadro = requestAnimationFrame(() => { const l = lugarDe(el.current); if (!l) return; const dx = x.clientX - l.x, dy = x.clientY - l.y, d = Math.hypot(dx, dy) || 1, f = Math.min(1, d / 160); el.current!.style.setProperty('--ox', `${dx / d * f * 3.4}px`); el.current!.style.setProperty('--oy', `${dy / d * f * 2.6}px`) }) }
-    const gira = () => { tempo = setTimeout(() => { if (document.visibilityState === 'visible' && !parada()) { if (Date.now() - quando > 120_000) setDorme(true); else if (vivas.filter(v => v.getClientRects().length).at(-1) === el.current) void atual.current(um(SOZINHA)) } gira() }, 10_000 + Math.random() * 10_000) }
+    const gira = () => { tempo = setTimeout(() => { if (document.visibilityState === 'visible' && !parada()) { if (Date.now() - quando > 120_000) setDorme(true); else if (vivas.filter(v => v.getClientRects().length).at(-1) === el.current) void atual.current(Math.random() < .3 ? truqueDoTema() : um(SOZINHA)) } gira() }, 10_000 + Math.random() * 10_000) }
     addEventListener('pointermove', mexeu, { passive: true }); addEventListener('pointerdown', mexeu, { passive: true }); gira()
     return () => { clearTimeout(tempo); cancelAnimationFrame(quadro); removeEventListener('pointermove', mexeu); removeEventListener('pointerdown', mexeu) }
   }, [])

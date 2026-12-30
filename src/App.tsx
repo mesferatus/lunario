@@ -1,3 +1,4 @@
+import { Visita } from './pecas/Visita'
 import { Component, useEffect, useRef, useState, type CSSProperties, type ReactNode, type TouchEvent } from 'react'
 import { avisar, Avisos, Folha, MenuContexto } from './pecas/Ui'
 import { GavetaMais, Menu, NA_BARRA, telasNaOrdem, Topo, useTelas } from './pecas/Casca'
@@ -17,6 +18,7 @@ import { assinar, desfazer, estado, mudar, refazer, useEstado } from './lib/esta
 import { aoEntrar, atualizarWidget, nativo, vibrar, type Entrada } from './lib/nativo'
 import { diasDoWidget } from './lib/widget'
 import { ir, useRota, voltarNoAparelho } from './lib/rota'
+import { vestirIcone } from './lib/icone'
 import { useTema, vestir } from './lib/tema'
 import { manterJunto } from './lib/par'
 import { abriuBem, atualizarSozinho, pc } from './lib/versao'
@@ -61,6 +63,8 @@ class Segura extends Component<{ children: ReactNode }, { erro: boolean }> {
 export function App() {
   const e = useEstado(), { tela, resto } = useRota(), t = useTema(), [mais, setMais] = useState(false), [busca, setBusca] = useState(false), [leque, setLeque] = useState(false), [criacao, setCriacao] = useState<Criacao | null>(null), dedo = useRef<{ x: number; y: number; t: number } | null>(null), pouco = e.config.pouco, pronto = !!e.boasVindas, [teclas, setTeclas] = useState(false), telas = useTelas(), { larguraMenu = 248 } = useDaqui(), telaAgora = useRef(tela); telaAgora.current = tela
   useEffect(() => { vestir(t) }, [t])
+  // a troca rápida entre temas não fica redesenhando o ícone
+  useEffect(() => { const x = setTimeout(() => void vestirIcone(t).catch(() => { /* fica o ícone de antes */ }), 1500); return () => clearTimeout(x) }, [t])
   useEffect(() => { document.documentElement.classList.toggle('pouco', pouco) }, [pouco])
   const lugar = tela === 'topico' ? `topico/${resto[0]}` : tela === 'prova' || tela === 'apostila' || tela === 'resumo' || tela === 'pratica' || tela === 'listas' ? [tela, ...resto].join('/') : tela
   useEffect(() => { setMais(false); scrollTo(0, 0) }, [lugar])
@@ -134,6 +138,6 @@ export function App() {
     {busca && <Busca aoFechar={() => setBusca(false)} criar={setCriacao} />}
     {teclas && <Folha titulo="Atalhos do teclado" aoFechar={() => setTeclas(false)}><dl className="teclas">{ATALHOS.map(([k, n]) => <div key={k}><dt><kbd>{k}</kbd></dt><dd>{n}</dd></div>)}</dl></Folha>}
     {chegou && <Chegou x={chegou} fechar={() => setChegou(null)} />}
-    <TelaFoco /><MenuContexto /><Puxar />
+    <Visita /><TelaFoco /><MenuContexto /><Puxar />
   </div>
 }

@@ -287,3 +287,11 @@ test('cabe agora: sugere o que cabe no tempo escolhido', async ({ page }) => {
   await abrir(page); await page.getByRole('checkbox', { name: 'ITA', exact: true }).click(); const c = page.locator('.secao', { has: page.getByRole('heading', { name: 'Cabe agora' }) })
   await expect(c).toBeVisible(); await c.getByRole('button', { name: '5 min', exact: true }).click(); await expect(c.locator('.cabe li')).toHaveCount(2); await c.getByRole('button', { name: /Pausa para alongar/ }).click(); await expect(page).toHaveURL(/treino\/alongar/)
 })
+test('temas: selo, truques da Luma e torcida na última série', async ({ page }) => {
+  await abrir(page, 'ajustes/tema'); const f = page.locator('.ficha-tema'); await expect(f).toContainText('Café com lua'); await expect(f).toContainText('Pausa quente'); await expect(f.locator('.roda-magica svg')).toHaveCount(2)
+  await page.getByRole('button', { name: /^Flores/ }).click(); await page.getByRole('button', { name: /Cerejeira/ }).click(); await expect(f).toContainText('Bonito porque passa.')
+  await page.goto('/#/hoje'); await expect(page.locator('.sentido')).toContainText('Bonito porque passa.')
+  await page.getByRole('button', { name: /Falar com a Luma/ }).click(); await page.getByRole('button', { name: 'Truques mágicos' }).click(); const ts = page.getByRole('group', { name: 'Truques mágicos' }).getByRole('button'); await expect(ts).toHaveCount(12); await expect(ts.first()).toContainText('deste tema'); await page.keyboard.press('Escape')
+  await page.goto('/#/treino'); await page.getByRole('checkbox', { name: 'Comprei top e short' }).click(); await page.getByRole('checkbox', { name: 'Escolhi a academia' }).click(); await page.getByRole('button', { name: 'Começar', exact: true }).click()
+  const s = page.getByRole('checkbox', { name: /^Série \d de / }), n = await s.count(); for (let i = 0; i < n - 1; i++) await s.nth(i).click(); await expect(page.locator('.visita')).toContainText('Última série')
+})
