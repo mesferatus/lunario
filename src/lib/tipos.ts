@@ -36,8 +36,9 @@ export interface Pratica { id: string; nome: string; tema: string; data: string;
 export interface ExercicioMeu { id: string; nome: string; desenho: string; series: number; min: number; max: number; unidade?: 's'; lado?: string; descanso: number; dica: string; alternativa: { nome: string; desenho: string } }
 
 /** uma sessão de cardio: dado de saúde, só sai do aparelho se a pessoa ligar */
-export interface Cardio { id: string; tipo: string; data: string; /** segundos em movimento, sem as pausas */ seg: number; km?: number; /** de 1, bem leve, a 5, no limite */ esforco?: number; bpm?: number; bpmMax?: number; nota?: string }
-export interface CardioAberto { id: string; tipo: string; data: string; corrido: number; /** quando voltou a correr; sem isto está em pausa */ desde?: number; /** minutos combinados */ meta?: number; /** segundos forte e leve, repetidos até o fim */ ritmo?: [number, number]; /** pulso medido no meio do caminho */ bpms?: number[] }
+export interface Cardio { id: string; tipo: string; data: string; /** segundos em movimento, sem as pausas */ seg: number; km?: number; /** de 1, bem leve, a 5, no limite */ esforco?: number; bpm?: number; bpmMax?: number; nota?: string; /** o plano de que esta sessão faz parte */ plano?: string }
+export interface PlanoCardio { id: string; obj: 'folego' | 'intervalos' | 'correr'; semanas: number; vezes: number; tipo: string; desde: string }
+export interface CardioAberto { id: string; tipo: string; data: string; corrido: number; /** quando voltou a correr; sem isto está em pausa */ desde?: number; /** minutos combinados */ meta?: number; /** segundos forte e leve, repetidos até o fim */ ritmo?: [number, number]; /** pulso medido no meio do caminho */ bpms?: number[]; plano?: string; /** distância pelo GPS; o caminho não é guardado */ km?: number }
 
 export interface Estado {
   v: number
@@ -79,8 +80,11 @@ export interface Estado {
   prontoTreino: { roupa?: string; academia?: string }
   treinos: Treino[]
   treinoAberto?: Treino
-  /** 3 ou 4 treinos por semana. `desde` guarda o dia da troca, para a semana passada não mudar */
-  escala: { vezes: 3 | 4; desde?: string }
+  /** treinos por semana, de 1 a 6. `desde` e `era` guardam a troca, para a semana passada não mudar; `minha` usa o plano da pessoa */
+  escala: { vezes: number; desde?: string; era?: number; minha?: boolean }
+  /** as fichas do plano da pessoa, na ordem; os exercícios moram em minhasFichas */
+  planoMeu: { id: string; nome: string }[]
+  planoCardio?: PlanoCardio
   cardio: Cardio[]
   cardioAberto?: CardioAberto
   /** minutos de cardio por semana que a pessoa escolheu */

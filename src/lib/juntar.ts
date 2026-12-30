@@ -37,7 +37,7 @@ export function juntar(base: unknown, meu: unknown, outro: unknown): unknown {
 /** o que só sai do aparelho se a pessoa ligar: corpo, ciclo, sono, humor, cardio e como ficou depois do treino */
 export function semSaude(e: Estado): Estado {
   const r = structuredClone(e) as Partial<Estado> & O
-  delete r.corpo; delete r.ciclo; delete r.diario; delete r.cardio; delete r.cardioAberto; delete r.metaCardio
+  delete r.corpo; delete r.ciclo; delete r.diario; delete r.cardio; delete r.cardioAberto; delete r.metaCardio; delete r.planoCardio
   if (r.notas) delete r.notas.plano
   for (const t of [...(r.treinos ?? []), ...(r.treinoAberto ? [r.treinoAberto] : [])]) delete t.sentiu
   return r as Estado
@@ -45,7 +45,7 @@ export function semSaude(e: Estado): Estado {
 /** devolve aos dados juntados a parte de saúde deste aparelho */
 export function comMinhaSaude(junto: Estado, meu: Estado): Estado {
   const r = structuredClone(junto)
-  r.corpo = meu.corpo; r.ciclo = meu.ciclo; r.diario = meu.diario; r.cardio = meu.cardio; r.metaCardio = meu.metaCardio; if (meu.cardioAberto) r.cardioAberto = meu.cardioAberto; else delete r.cardioAberto
+  r.corpo = meu.corpo; r.ciclo = meu.ciclo; r.diario = meu.diario; r.cardio = meu.cardio; r.metaCardio = meu.metaCardio; if (meu.planoCardio) r.planoCardio = meu.planoCardio; else delete r.planoCardio; if (meu.cardioAberto) r.cardioAberto = meu.cardioAberto; else delete r.cardioAberto
   if (meu.notas.plano) r.notas.plano = meu.notas.plano; else delete r.notas.plano
   const s = new Map(meu.treinos.map(t => [t.id, t.sentiu])); for (const t of r.treinos) { const x = s.get(t.id); if (x) t.sentiu = x; else delete t.sentiu }
   return r
