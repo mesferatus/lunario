@@ -168,7 +168,7 @@ test('Luma com menos movimento: dá para arrastar e ela volta sem voar', async (
 })
 test('telas mais leves: listas compridas e anotações abrem aos poucos, sem perder nada', async ({ page }) => {
   await abrir(page); const p = page.getByRole('checkbox', { name: 'Tiragem de tarô para 2027' }); await expect(p).toHaveCount(0); await page.getByRole('button', { name: /^Ver mais .*pendências/ }).click(); await expect(p).toBeVisible()
-  await page.goto('/#/estudos'); await expect(page.getByText('Lógica e algoritmos')).toBeHidden(); await page.getByRole('heading', { name: 'Base' }).click(); await expect(page.getByText('Lógica e algoritmos')).toBeVisible()
+  await page.goto('/#/estudos'); await expect(page.locator('.modulo summary').getByText('Lógica e algoritmos')).toBeHidden(); await page.getByRole('heading', { name: 'Base' }).click(); await expect(page.locator('.modulo summary').getByText('Lógica e algoritmos')).toBeVisible()
   await page.goto('/#/ita'); await page.getByRole('button', { name: 'Ver os 17 módulos' }).click(); await expect(page.locator('.modulo')).toHaveCount(17)
   await page.goto('/#/topico/B5.1/anotacoes'); const fim = page.getByText('FIFO tira a mais antiga'); await expect(fim).toBeHidden(); await page.getByRole('button', { name: 'Abrir tudo' }).click(); await expect(fim).toBeVisible(); await recarregar(page); await expect(fim).toBeVisible()
   await page.goto('/#/metas/datas'); await page.getByText(/^Já passaram/).click(); await expect(page.getByText('Rituais de Ano Novo')).toBeVisible()
