@@ -279,7 +279,7 @@ test('listas: começar de uma pronta, somar vários, marcar, desmarcar e pôr em
 })
 test('foco sem distração: só o tempo na tela, pausa, volta e guarda', async ({ page }) => {
   await abrir(page); await page.getByRole('button', { name: 'Foco', exact: true }).click(); await page.getByRole('switch', { name: /Sem distração/ }).click(); await page.getByRole('button', { name: 'ITA', exact: true }).click()
-  const f = page.getByRole('dialog', { name: 'Foco: ITA' }); await expect(f.getByRole('timer')).toHaveText('25:00'); expect((await new AxeBuilder({ page }).include('.foco-cheio').analyze()).violations.map(v => v.id)).toEqual([])
+  const f = page.getByRole('dialog', { name: 'Foco: ITA' }); await expect(f.getByRole('timer')).toHaveText('25:00'); expect((await new AxeBuilder({ page: page as never }).include('.foco-cheio').analyze()).violations.map(v => v.id)).toEqual([])
   await page.clock.setFixedTime(new Date(TERCA.getTime() + 600000)); await expect(f.getByRole('timer')).toHaveText('15:00'); await f.getByRole('button', { name: 'Pausar' }).click(); await expect(f.getByText(/em pausa/)).toBeVisible()
   await f.getByRole('button', { name: 'Sair da tela cheia' }).click(); await expect(f).toHaveCount(0); await page.getByRole('button', { name: 'Terminar e guardar' }).click(); await expect(page.getByText('10 min de foco guardados.')).toBeVisible()
 })
