@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { CARTOES, EXERCICIOS, type Cartao } from '../lib/conteudo'
+import { acharQuestao, nomeDaQuestao, useProvas } from '../lib/provas'
 import { linha } from '../lib/texto'
 import { mudar, useEstado } from '../lib/estado'
 import { ESCADA, responder } from '../lib/revisao'
@@ -29,9 +30,11 @@ export function Cartoes({ cartoes }: { cartoes: Cartao[] }) {
 
 /** a fila do dia: cartões e exercícios errados, misturados */
 export function Revisao({ ids, aoFim }: { ids: string[]; aoFim: () => void }) {
-  const [i, setI] = useState(0), id = ids[i], c = CARTOES.get(id), x = EXERCICIOS.get(id)
+  const [i, setI] = useState(0), id = ids[i], c = CARTOES.get(id), x = EXERCICIOS.get(id), daProva = id?.startsWith('prova:'), ps = useProvas(), q = daProva && ps ? acharQuestao(ps, id.slice(6)) : undefined
   if (i >= ids.length) return <div className="fim-cartoes"><p>Pronto, a revisão de hoje acabou.</p><button type="button" className="botao" onClick={aoFim}>Fechar</button></div>
+  if (daProva && !ps) return <p className="nota-p">Abrindo a questão…</p>
   const o = c ?? x, prox = (l: boolean) => { mudar(e => responder(e, id, l, hoje())); setI(n => n + 1) }
+  if (q) return <div><CartaoVirar key={id} rotulo={`${i + 1} de ${ids.length} · ${nomeDaQuestao(q)}`} frente={q.q.pede} verso={`${q.q.letra.toUpperCase()}. ${q.q.copiar.split('\n').join('; ')}`} aoResponder={prox} /><button type="button" className="texto-botao" onClick={() => { aoFim(); ir(`prova/${q.id}`) }}>Abrir a questão</button></div>
   if (!o) return <div className="fim-cartoes"><p>Este cartão saiu do conteúdo.</p><button type="button" className="botao" onClick={() => { mudar(e => { delete e.revisao[id] }); setI(n => n + 1) }}>Próximo</button></div>
   return <div><CartaoVirar key={id} rotulo={`${i + 1} de ${ids.length} · ${o.t.nome}`} frente={c ? c.c.f : x!.x.p} verso={c ? c.c.v : x!.x.r ?? 'Confira com a sua resolução no tópico.'} aoResponder={prox} />
     <button type="button" className="texto-botao" onClick={() => { aoFim(); ir(`topico/${o.t.id}`) }}>Abrir o tópico</button></div>

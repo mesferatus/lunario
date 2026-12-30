@@ -28,7 +28,7 @@ test('nenhuma palavra das anotações se perdeu', async () => {
 })
 test('cartões e exercícios têm ids únicos', () => { expect(CARTOES.size).toBe(ts.reduce((s, t) => s + t.cartoes.length, 0)); expect(EXERCICIOS.size).toBe(ts.reduce((s, t) => s + t.exercicios.length, 0)) })
 test('os blocos mostram o texto inteiro da anotação', async () => {
-  const so = (s: string) => s.replace(/[^\p{L}\p{N}]+/gu, '')
-  for (const [id, md] of Object.entries(await tudo())) { const visto = so(JSON.stringify(blocos(md)).replace(/\\n/g, ' ')); for (const l of md.split('\n')) for (const p of l.replace(/https?:\S+/g, ' ').split(/[^\p{L}\p{N}]+/u).filter(x => x.length > 3)) if (!visto.includes(p)) throw new Error(`${id}: sumiu “${p}” em ${l.slice(0, 80)}`) }
+  const so = (s: string) => s.replace(/[^\p{L}\p{N}]+/gu, '').toLowerCase()
+  for (const [id, md] of Object.entries(await tudo())) { const visto = so(JSON.stringify(blocos(md)).replace(/\\n/g, ' ')); for (const l of md.split('\n')) for (const p of l.replace(/https?:\S+/g, ' ').split(/[^\p{L}\p{N}]+/u).filter(x => x.length > 3)) if (!visto.includes(p.toLowerCase())) throw new Error(`${id}: sumiu “${p}” em ${l.slice(0, 80)}`) }
 })
 test('nada particular no conteúdo publicado', () => expect(fonte).not.toMatch(/^#+.*Minha tese/im))

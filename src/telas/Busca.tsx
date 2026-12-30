@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { APOSTILAS } from '../lib/provas'
 import { avisar, Folha } from '../pecas/Ui'
 import { NOMES, notasDe, PARTES, TOPICOS } from '../lib/conteudo'
 import { falaHora, relativa } from '../lib/datas'
@@ -11,7 +12,7 @@ import type { Criacao } from '../pecas/Criar'
 import { SECOES } from './Ajustes'
 
 const limpo = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-const LUGARES: [string, string][] = [...Object.entries(TELAS).map(([k, t]) => [k, t.n] as [string, string]), ['ita', 'ITA'], ['ita/provas', 'Provas antigas'], ['ita/erros', 'Caderno de erros'], ['ita/formulas', 'Folha de fórmulas'], ['ita/tese', 'Minha tese'], ['treino/cardio', 'Cardio'], ['treino/cargas', 'Cargas'], ['treino/corpo', 'Corpo, peso e medidas'], ['faculdade', 'Faculdade'], ['semana/semana', 'Semana'], ['semana/lista', 'Lista de datas'], ...SECOES.map(x => [`ajustes/${x.id}`, `Ajustes: ${x.nome}`] as [string, string])]
+const LUGARES: [string, string][] = [...Object.entries(TELAS).map(([k, t]) => [k, t.n] as [string, string]), ['ita', 'ITA'], ['ita/apostilas', 'Apostilas do ITA'], ['ita/provas', 'Provas antigas'], ['ita/erros', 'Caderno de erros'], ['ita/formulas', 'Folha de fórmulas'], ['ita/tese', 'Minha tese'], ['treino/cardio', 'Cardio'], ['treino/cargas', 'Cargas'], ['treino/corpo', 'Corpo, peso e medidas'], ['faculdade', 'Faculdade'], ['semana/semana', 'Semana'], ['semana/lista', 'Lista de datas'], ...SECOES.map(x => [`ajustes/${x.id}`, `Ajustes: ${x.nome}`] as [string, string])]
 interface Linha { nome: string; lado: string; faz: () => void; peso: number }
 /** Buscar e mandar: acha telas, aulas, pendências e também cria. Setas e Enter funcionam. */
 export function Busca({ aoFechar, criar }: { aoFechar: () => void; criar: (c: Criacao) => void }) {
@@ -29,6 +30,7 @@ export function Busca({ aoFechar, criar }: { aoFechar: () => void; criar: (c: Cr
     for (const [k, n] of b ? LUGARES : LUGARES.slice(0, 10)) if (tem(n)) r.push({ nome: `Ir para ${n}`, lado: 'tela', faz: () => ir(k), peso: 0 })
     if (b.length < 2) return r
     for (const o of TOPICOS.values()) { const n = limpo(`${o.t.nome} ${o.t.cod} ${o.m.nome}`).includes(b); if (n || notas[o.t.id]?.includes(b) || limpo(e.notas[o.t.id]?.html ?? '').includes(b)) r.push({ nome: o.t.nome, lado: `${NOMES[o.p.id]}${n ? '' : ', na anotação'}`, faz: () => ir(`topico/${o.t.id}`), peso: n ? 1 : 3 }) }
+    for (const a of APOSTILAS) if (limpo(`${a.nome} ${a.resumo} ${a.capitulos.map(c => c.nome).join(' ')}`).includes(b)) r.push({ nome: a.nome, lado: 'apostila', faz: () => ir(`apostila/${a.id}`), peso: limpo(a.nome).includes(b) ? 1 : 2 })
     for (const p of e.pendencias) if (!p.largada && limpo(p.texto).includes(b)) r.push({ nome: p.texto, lado: p.feita ? 'pendência feita' : 'pendência', faz: () => ir('hoje'), peso: 2 })
     for (const x of e.erros) if (limpo(x.questao + x.resolucao).includes(b)) r.push({ nome: x.questao, lado: 'caderno de erros', faz: () => ir('ita/erros'), peso: 2 })
     return r.sort((a, c) => a.peso - c.peso).slice(0, 40)

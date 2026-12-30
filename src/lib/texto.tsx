@@ -129,6 +129,8 @@ const TIPOS: [Tipo, RegExp][] = [
   ['erro', /^(erros comuns|cuidado|atenção|duas pegadinhas|falhas)/i], ['truque', /^(truque|atalho|útil|dica|como reconhecer|critérios rápidos)/i],
   ['exemplo', /^(exemplo|no mundo real|primeiro modelo)/i], ['formula', /^(fórmula|propriedades|regras|tabela|fundamentais|medidas|relações|operações|produtos notáveis|as três básicas|as duas mães|as filhas|razões|áreas|potências|raízes|definição|teorema)/i],
 ]
+/** o texto que vinha depois dos dois pontos vira parágrafo próprio; funções e variáveis ficam como estão */
+const maiuscula = (s: string) => /^([oa] |é |[a-zà-ú]{2,}[ ,])/.test(s) && !/^(a [=+·<>−-]|sen|cos|tg|ln|log|lim|det|mdc|mmc|dx|dy|xy|ab)/.test(s) ? s[0].toUpperCase() + s.slice(1) : s
 /** Divide a anotação em blocos: cada parágrafo que começa em negrito abre um. */
 export function blocos(md: string): Bloco[] {
   const out: Bloco[] = []
@@ -138,7 +140,7 @@ export function blocos(md: string): Bloco[] {
       const titulo = m[1].replace(/[.:,]$/, ''), resto = p.s.slice(m[0].length), virgula = /^[,:.]?\s*$/.test(resto) ? '' : resto.replace(/^:/, '')
       // "**Triângulo**, com altura h": a frase continua o título, então fica inteira
       const cola = virgula !== '' && !/[.:?!]$/.test(m[1]) && !resto.startsWith(':')
-      out.push({ tipo: TIPOS.find(([, r]) => r.test(titulo))?.[0] ?? 'ideia', titulo: cola ? '' : titulo, ps: cola ? [p] : virgula ? [{ t: 'p', s: virgula.trim() }] : [] })
+      out.push({ tipo: TIPOS.find(([, r]) => r.test(titulo))?.[0] ?? 'ideia', titulo: cola ? '' : titulo, ps: cola ? [p] : virgula ? [{ t: 'p', s: maiuscula(virgula.trim()) }] : [] })
     } else if (out.length) out.at(-1)!.ps.push(p)
     else out.push({ tipo: 'ideia', titulo: '', ps: [p] })
   }
