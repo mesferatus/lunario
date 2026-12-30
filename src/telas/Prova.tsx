@@ -9,6 +9,9 @@ import { ir, trocar } from '../lib/rota'
 import { tocar } from '../lib/som'
 import { linha, Texto } from '../lib/texto'
 import { Abas, avisar, Barra, Campo, Folha, Secao, Titulo, Vazio } from '../pecas/Ui'
+import { apagarFoto } from '../lib/fotos'
+import { BotaoDuvida, Grifavel } from '../pecas/Caderno'
+import { BotaoFoto, Foto } from '../pecas/Fotos'
 import { Corrigir, Fazendo, Preparar } from './Simulado'
 import { acertos } from '../lib/simulado'
 
@@ -55,11 +58,12 @@ function Uma({ x, p, ps }: { x: Achada; p: TProva; ps: Provas }) {
   return <article className="questao"><Titulo volta={`prova/${x.prova}`} sub={x.q.tema}>{x.prova}, {x.ingles ? 'inglês ' : 'questão '}{x.q.n}</Titulo>
     <section className="questao-pede"><p>{linha(x.q.pede)}</p>{x.q.figura && <p className="nota-p">Esta depende da figura: deixe o PDF aberto na questão {x.q.n}.</p>}<Pdf p={p} ingles={x.ingles} nome={`Enunciado no PDF, questão ${x.q.n}`} /></section>
     <Abas nome="Passos" atual={passo} aoMudar={k => setP(k as Passo)} itens={PASSOS} />
-    {passo === 'ler' ? <Secao titulo="Entender"><div className="resposta"><small>Resposta</small><b>{x.q.letra.toUpperCase()}</b></div><div className="nota"><div className="bloco"><Texto md={x.q.md} /></div></div><p className="nota-p">{deOnde(p, x.ingles)}</p>
+    {passo === 'ler' ? <Secao titulo="Entender"><div className="resposta"><small>Resposta</small><b>{x.q.letra.toUpperCase()}</b></div><Grifavel onde={`prova/${x.id}`}><div className="nota"><div className="bloco"><Texto md={x.q.md} /></div></div></Grifavel><p className="nota-p">{deOnde(p, x.ingles)}</p>
         {x.q.topicos.length > 0 && <div className="linha-botoes">{x.q.topicos.filter(t => TOPICOS.has(t)).map(t => <button type="button" className="texto-botao" key={t} onClick={() => ir(`topico/${t}/anotacoes`)}>Teoria: {TOPICOS.get(t)!.t.nome}</button>)}</div>}
         <button type="button" className="botao cheio" onClick={() => { muda(y => { y.leu = hoje() }); vai('copiar') }}>Entendi, agora copiar</button></Secao>
       : passo === 'copiar' ? <Copiar x={x} vezes={m.copias ?? 0} aoCopiar={() => { muda(y => { y.leu ??= hoje(); y.copias = (y.copias ?? 0) + 1 }); tocar('feito') }} seguir={() => vai('sozinho')} />
       : <Sozinho x={x} volta={e.revisao[`prova:${x.id}`]?.passo} aoDizer={ok => { mudar(y => semOlhar(y, x.id, ok)); tocar(ok ? 'luma' : 'desfeito') }} copiar={() => vai('copiar')} prox={prox && prox.id !== x.id ? () => { trocar(`prova/${prox.id}`); scrollTo(0, 0) } : undefined} proxNome={prox && nomeDaQuestao(prox)} />}
+    <div className="linha-botoes conta-foto">{m.foto ? <Foto id={m.foto} nome="Minha conta" aoTirar={() => { void apagarFoto(m.foto!); muda(y => { delete y.foto }) }} /> : <BotaoFoto nome="Foto da minha conta" aoGuardar={f => muda(y => { y.foto = f })} />}<BotaoDuvida onde={`prova/${x.id}`} /></div>
   </article>
 }
 function Copiar({ x, vezes, aoCopiar, seguir }: { x: Achada; vezes: number; aoCopiar: () => void; seguir: () => void }) {

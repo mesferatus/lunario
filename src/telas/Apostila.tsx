@@ -10,6 +10,7 @@ import { acharQuestao, APOSTILA, APOSTILAS, capituloLido, trancada, usePassos, u
 import { ir, trocar } from '../lib/rota'
 import { linha, Texto } from '../lib/texto'
 import { ouvir, temVoz, trechosDe } from '../lib/voz'
+import { BotaoDuvida, Grifavel } from '../pecas/Caderno'
 import { Exercicios } from '../pecas/Exercicios'
 import { Barra, Poucos, Secao, Titulo, Vazio } from '../pecas/Ui'
 
@@ -46,8 +47,10 @@ function Lendo({ a, i }: { a: TApostila; i: number }) {
   const falar = () => ouvir(a.nome, a.capitulos.map(x => ({ nome: x.nome, ir: `apostila/${a.id}/${x.id}`, trechos: [`${x.nome}.`, ...trechosDe(textos?.[`${a.id}/${x.id}`] ?? ''), ...(x.junta ? x.topicos.flatMap(t => trechosDe(notas?.[t] ?? '')) : [])] })), i, f => { const k = f.ir.replace(/^apostila\//, 'apostila:'); mudar(y => { y.checks[k] ??= hoje() }) })
   return <article className="topico" style={{ ['--letra' as string]: e.config.letra }}><Titulo volta={`apostila/${a.id}`} sub={`${a.nome} · capítulo ${i + 1} de ${a.capitulos.length}`} acao={<button type="button" className="icone" onClick={letra} aria-label="Mudar o tamanho da letra"><ALargeSmall size={24} /></button>}>{c.nome}</Titulo>
     {textos && temVoz() && <button type="button" className="botao-2" onClick={falar}><Headphones size={18} />Ouvir a partir daqui</button>}
+    <Grifavel onde={`apostila/${a.id}/${c.id}`} cartao={c.topicos.find(t => TOPICOS.has(t))}><div className="pilha">
     {md === undefined ? <p className="nota-p">Abrindo o capítulo…</p> : <section className="secao"><Nota md={md} corrida /></section>}
     {md !== undefined && <Topicos c={c} cada={t => { const o = TOPICOS.get(t)!; return <div key={t} className="pilha">{notas?.[t] && <Secao titulo="Teoria"><Nota md={notas[t]} corrida /></Secao>}{o.t.exercicios.length > 0 && <Secao titulo="Exercícios"><Exercicios o={o} /></Secao>}</div> }} />}
+    </div></Grifavel><BotaoDuvida onde={`apostila/${a.id}/${c.id}`} />
     <button type="button" className="botao cheio" onClick={seguir}>{prox ? `Próximo: ${prox.nome}` : 'Terminar a apostila'}</button>
     <div className="linha-botoes">{i > 0 && <button type="button" className="texto-botao" onClick={() => { trocar(`apostila/${a.id}/${a.capitulos[i - 1].id}`); scrollTo(0, 0) }}>Capítulo anterior</button>}{ok && <button type="button" className="texto-botao" onClick={() => marcar(`apostila:${a.id}/${c.id}`, hoje())}>Marcar como não lido</button>}</div></article>
 }

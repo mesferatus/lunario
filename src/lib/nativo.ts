@@ -44,6 +44,12 @@ export function telaAcesa(quer: boolean, quem = 'foco') {
 }
 export const vibrar = (p: number | number[] = 12) => { if (estado().config.vibra) try { navigator.vibrate?.(p) } catch { /* sem motor */ } }
 
+/** abre a janela de compartilhar; onde ela não existe, copia */
+export async function mandarTexto(titulo: string, texto: string): Promise<'aberto' | 'copiado'> {
+  if (nativo) { const { Share } = await import('@capacitor/share'); await Share.share({ title: titulo, text: texto }).catch(() => { /* a pessoa fechou a janela */ }); return 'aberto' }
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: titulo, text: texto }); return 'aberto' } catch (x) { if ((x as Error).name === 'AbortError') return 'aberto' } }
+  await navigator.clipboard.writeText(texto); return 'copiado'
+}
 export async function entregarArquivo(nome: string, texto: string) {
   if (nativo) {
     const [{ Filesystem, Directory, Encoding }, { Share }] = await Promise.all([import('@capacitor/filesystem'), import('@capacitor/share')])

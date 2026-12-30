@@ -2,16 +2,18 @@ import { Check, ChevronDown, ChevronRight, ExternalLink, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { APOSTILAS, acharQuestao, nomeDaQuestao, useProvas, type Achada, type Provas } from '../lib/provas'
 import { TOPICOS } from '../lib/conteudo'
-import { curta } from '../lib/datas'
+import { metaSugerida, questoesPorSemana } from '../lib/caderno'
+import { curta, hoje } from '../lib/datas'
 import { mudar, novoId, useEstado } from '../lib/estado'
 import { telaAcesa } from '../lib/nativo'
 import { ir, trocar } from '../lib/rota'
 import { tocar } from '../lib/som'
 import { linha } from '../lib/texto'
-import { livresDe, mapa, minutosPara, sortearQuestoes, terminarPratica, usePalavras, useTemas, type Palavra, type Situacao, type Tema } from '../lib/temas'
+import { livresDe, mapa, minutosPara, respostasDadas, sortearQuestoes, terminarPratica, usePalavras, useTemas, type Palavra, type Situacao, type Tema } from '../lib/temas'
 import type { Pratica as TPratica, PraticaAberta } from '../lib/tipos'
+import { Barras } from '../pecas/Grafico'
 import { Revisao } from '../pecas/Cartoes'
-import { Abas, avisar, Barra, Chave, Folha, Poucos, Secao, Titulo, Vazio } from '../pecas/Ui'
+import { Abas, avisar, Barra, Campo, CampoNumero, Chave, Folha, Poucos, Secao, Titulo, Vazio } from '../pecas/Ui'
 
 /** escolhe quantas e sorteia: antes as que nunca fez, depois as que errou */
 export function PrepararPratica({ tema, aoFechar }: { tema: Tema; aoFechar: () => void }) {
@@ -29,15 +31,24 @@ export function PrepararPratica({ tema, aoFechar }: { tema: Tema; aoFechar: () =
 export function Mapa() {
   const e = useEstado(), ts = useTemas(), [ordem, setO] = useState('antes'), [treina, setT] = useState<Tema | null>(null)
   if (!ts) return <p className="nota-p">Abrindo o mapa…</p>
-  const xs = mapa(e, ts), mat = xs.filter(x => !x.tema.ingles).sort((a, b) => ordem === 'antes' ? b.urgencia - a.urgencia : b.tema.peso - a.tema.peso), ing = xs.filter(x => x.tema.ingles), prim = mat.reduce((a, b) => b.urgencia > a.urgencia ? b : a, mat[0]), feitas = xs.reduce((n, x) => n + x.feitas, 0)
+  const xs = mapa(e, ts), respondidas = respostasDadas(e), mat = xs.filter(x => !x.tema.ingles).sort((a, b) => ordem === 'antes' ? b.urgencia - a.urgencia : b.tema.peso - a.tema.peso), ing = xs.filter(x => x.tema.ingles), prim = mat.reduce((a, b) => b.urgencia > a.urgencia ? b : a, mat[0]), feitas = xs.reduce((n, x) => n + x.feitas, 0)
   return <>{e.praticaAberta ? <section className="continuar"><div><p>Treino por tema aberto</p><h2>{e.praticaAberta.nome}</h2><p>{Object.keys(e.praticaAberta.marcou).length} de {e.praticaAberta.qs.length} respondidas</p></div><button type="button" className="botao" onClick={() => ir('pratica')}>Continuar</button></section>
     : prim && <section className="continuar"><div><p>Estude primeiro</p><h2>{prim.tema.nome}</h2><p>{prim.feitas ? `Você acertou ${prim.certas} de ${prim.feitas}` : `Caiu em ${prim.tema.provas} provas e você ainda não treinou`}</p></div><button type="button" className="botao" onClick={() => setT(prim.tema)}>Treinar</button></section>}
+    <MetaQuestoes faltam={ts.flatMap(t => t.questoes).filter(q => !respondidas.has(q)).length} />
     <Secao titulo="Mapa da prova"><p className="nota-p">{feitas ? 'A barra mostra o quanto você já domina cada tema, pelas respostas em treinos, simulados e questões sem olhar.' : 'Conforme você responde, a barra de cada tema enche e a ordem muda para mostrar o que rende mais.'}</p>
       <Abas nome="Ordem dos temas" atual={ordem} aoMudar={setO} itens={[['antes', 'O que estudar antes'], ['cai', 'O que mais cai']]} />
       <Poucos key={ordem} nome="temas" lista={false} classe="pilha" n={6} itens={mat.map(x => <LinhaTema key={x.tema.id} x={x} aoTreinar={() => setT(x.tema)} />)} /></Secao>
     {ing.length > 0 && <Secao titulo="Inglês"><div className="pilha">{ing.map(x => <LinhaTema key={x.tema.id} x={x} aoTreinar={() => setT(x.tema)} />)}</div></Secao>}
     {e.praticas.length > 0 && <Secao titulo="Treinos feitos"><Poucos nome="treinos" classe="questoes" n={4} itens={[...e.praticas].reverse().map(p => <LinhaFeita key={p.id} p={p} />)} /></Secao>}
     {treina && <PrepararPratica tema={treina} aoFechar={() => setT(null)} />}</>
+}
+/** Quantas por semana para chegar na prova com tudo visto. */
+function MetaQuestoes({ faltam }: { faltam: number }) {
+  const e = useEstado(), h = hoje(), [ed, setEd] = useState(false), sem = questoesPorSemana(e, h), agora = sem.at(-1)!.v, sug = metaSugerida(faltam, e.config.provaIta, h), meta = e.config.metaQuestoes ?? Math.min(20, sug.porSemana), por = (n: number) => mudar(x => { x.config.metaQuestoes = Math.min(200, Math.max(1, Math.round(n))) })
+  return <Secao titulo="Meta da semana" acao={<button type="button" className="texto-botao" onClick={() => setEd(true)}>Mudar</button>}><p><b>{agora}</b> de {meta} questões{agora >= meta ? '. Meta feita!' : ''}</p><Barra v={Math.min(agora, meta)} total={meta} nome="Questões da semana" />
+    {ed && <Folha titulo="Questões por semana" aoFechar={() => setEd(false)}><p>Faltam {faltam} questões antigas que você ainda não respondeu e {sug.semanas === 1 ? 'uma semana' : `${sug.semanas} semanas`} {e.config.provaIta && e.config.provaIta > h ? 'até uma semana antes da prova' : 'num plano de cinco meses, já que a prova ainda não tem data'}. Para ver todas, seriam {sug.porSemana} por semana. Pelos temas que mais caem, menos já ajuda muito.</p>
+      <div className="chips" role="group" aria-label="Questões por semana">{[...new Set([10, 15, 20, 30, sug.porSemana])].sort((a, b) => a - b).map(n => <button type="button" key={n} aria-pressed={n === meta} onClick={() => por(n)}>{n}</button>)}</div><Campo nome="Outro número"><CampoNumero nome="Questões por semana" valor={meta} aoMudar={n => { if (n) por(n) }} /></Campo>
+      {sem.some(x => x.v) && <Barras nome="Questões por semana" itens={sem.map(x => [curta(x.data), x.v])} />}<button type="button" className="botao cheio" onClick={() => setEd(false)}>Pronto</button></Folha>}</Secao>
 }
 const LinhaFeita = ({ p }: { p: TPratica }) => <li><button type="button" className="questao-linha" onClick={() => ir(`pratica/${p.id}`)}><span className={`questao-n${p.certas.length === p.qs.length ? ' ok' : ' meio'}`}>{p.certas.length}</span><span><b>{p.nome}</b><small>{p.certas.length} de {p.qs.length} certas · {p.min} min · {curta(p.data)}</small></span><ChevronRight size={18} aria-hidden="true" /></button></li>
 const cai = (t: Tema) => t.media >= 1 ? `cerca de ${t.media.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} por prova` : `caiu em ${t.provas} provas`

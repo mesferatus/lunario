@@ -1,8 +1,9 @@
-import { ALargeSmall, BookOpen, Timer, ChevronDown } from 'lucide-react'
+import { ALargeSmall, BookOpen, Plus, Timer, ChevronDown } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { Luma } from '../pecas/Luma'
 import { Anotar, limpar } from '../pecas/Anotar'
 import { Cartoes } from '../pecas/Cartoes'
+import { BotaoDuvida, EscreverCartao, Grifavel } from '../pecas/Caderno'
 import { Constelacao } from '../pecas/Constelacao'
 import { Exercicios } from '../pecas/Exercicios'
 import { comecarFoco } from '../pecas/Foco'
@@ -38,13 +39,13 @@ export function Topico({ id, aba }: { id: string; aba?: string }) {
 }
 const PARTES: [string, string][] = [['videos', 'Vídeos'], ['anotacoes', 'Anotações'], ['cartoes', 'Cartões'], ['exercicios', 'Exercícios'], ['minhas', 'Minhas']]
 function Tela({ o, aba: pedida }: { o: Onde; aba?: string }) {
-  const e = useEstado(), { t, m, p } = o, notas = useNotas(p.id), tema = useTema(), [leitura, setL] = useState(false), [parte, setParte] = useState<'essencial' | 'fundo'>('essencial'), aba = PARTES.some(p => p[0] === pedida) ? pedida! : 'videos', md = notas?.[t.id], temFundo = useMemo(() => !!md && blocos(md).some(b => FUNDO.test(b.titulo ?? '')), [md]), [fim, setF] = useState(false), pronto = feito(e, t)
+  const e = useEstado(), { t, m, p } = o, notas = useNotas(p.id), tema = useTema(), [leitura, setL] = useState(false), [parte, setParte] = useState<'essencial' | 'fundo'>('essencial'), aba = PARTES.some(p => p[0] === pedida) ? pedida! : 'videos', md = notas?.[t.id], temFundo = useMemo(() => !!md && blocos(md).some(b => FUNDO.test(b.titulo ?? '')), [md]), [fim, setF] = useState(false), [nc, setNc] = useState(false), meus = e.meusCartoes[t.id] ?? [], pronto = feito(e, t)
   useEffect(() => { mudar(x => { x.ultimoTopico = t.id }) }, [t.id])
   const prox = seguinte(e, p.id === 'ita' ? [ITA] : partesNaOrdem(e), t.id), cs50 = /CS50x/.test(t.aulas.map(a => a.nota).join() + m.intro) ? t.aulas.flatMap(a => a.nota?.match(/aula (\d+)/)?.[1] ?? []) : []
   const seguinteAba = PARTES[PARTES.findIndex(p => p[0] === aba) + 1] as [string, string] | undefined
   const letra = () => mudar(x => { x.config.letra = LETRAS[(LETRAS.indexOf(x.config.letra) + 1) % LETRAS.length] ?? 1 })
   const concluir = () => { if (pronto) { marcar(`topico:${t.id}`, hoje()); avisar('Tópico reaberto.'); return } marcar(`topico:${t.id}`, hoje()); setF(true) }
-  const nota = md !== undefined ? <Nota md={md} corrida={leitura} parte={!leitura && temFundo ? parte : undefined} /> : <p className="nota-p">Abrindo a anotação…</p>
+  const nota = md !== undefined ? <Grifavel onde={`topico/${t.id}/anotacoes`} cartao={t.id}><Nota md={md} corrida={leitura} parte={!leitura && temFundo ? parte : undefined} /></Grifavel> : <p className="nota-p">Abrindo a anotação…</p>
   if (leitura) return <div className="leitura" style={{ ['--letra' as string]: e.config.letra }}><div className="leitura-topo"><button type="button" className="botao-2" onClick={() => setL(false)}>Sair da leitura</button><button type="button" className="icone" onClick={letra} aria-label="Mudar o tamanho da letra"><ALargeSmall size={24} /></button><button type="button" className="botao-2" onClick={() => imprimir(t.nome)}>PDF</button></div><h1>{t.nome}</h1><p className="frase">{linha(t.frase)}</p>{nota}{e.notas[t.id]?.html && <section className="nota"><h2>Minhas anotações</h2><div className="anotar-texto" dangerouslySetInnerHTML={{ __html: limpar(e.notas[t.id].html) }} /></section>}</div>
   return <article className="topico" style={{ ['--letra' as string]: e.config.letra }}>
     <Titulo volta={p.id === 'ita' ? 'ita' : 'estudos'} sub={`${NOMES[p.id]} · ${m.cod}. ${m.nome}`} acao={<button type="button" className="icone" aria-label="Começar 25 min de foco" onClick={() => comecarFoco(p.id === 'ita' ? 'ita' : 'estudos', t.nome, 25)}><Timer size={22} /></button>}>{t.nome}</Titulo>
@@ -62,9 +63,10 @@ function Tela({ o, aba: pedida }: { o: Onde; aba?: string }) {
       {temFundo && <Abas nome="Profundidade" atual={parte} aoMudar={k => setParte(k as 'essencial')} itens={[['essencial', 'Essencial'], ['fundo', 'Aprofundamento']]} />}{nota}
       {temFundo && parte === 'essencial' && <button type="button" className="botao-2 cheio" onClick={() => { setParte('fundo'); document.querySelector('.abas')?.scrollIntoView({ block: 'start' }) }}>Continuar no aprofundamento</button>}</Secao>
     {(m.notion.length > 0 || t.notion.length > 0) && <p className="nota-p">Para aprofundar, no seu Notion: {[...m.notion, ...t.notion].map((n, i) => <a key={n} href={NOTION + n} target="_blank" rel="noopener noreferrer">{i ? ' · ' : ''}capítulo {i + 1}</a>)}</p>}
+    <BotaoDuvida onde={`topico/${t.id}/anotacoes`} />
     {t.fontes && <p className="nota-p fontes">Fontes: {linha(t.fontes)}</p>}
     </>}
-    {aba === 'cartoes' && <Secao titulo="Cartões"><Cartoes cartoes={t.cartoes} /></Secao>}
+    {aba === 'cartoes' && <Secao titulo="Cartões" acao={<button type="button" className="texto-botao" onClick={() => setNc(true)}><Plus size={18} />Criar</button>}><Cartoes key={meus.length} cartoes={[...t.cartoes, ...meus]} />{meus.length > 0 && <button type="button" className="texto-botao" onClick={() => ir('caderno/cartoes')}>Mudar os meus cartões</button>}{nc && <EscreverCartao topico={t.id} aoFechar={() => setNc(false)} />}</Secao>}
     {aba === 'exercicios' && <Secao titulo="Exercícios"><Exercicios o={o} />{t.depois && <div className="guias"><Texto md={t.depois} /></div>}</Secao>}
     {aba === 'minhas' && <Secao titulo="Minhas anotações"><Anotar id={t.id} /></Secao>}
     {seguinteAba && <button type="button" className="botao-2 cheio" onClick={() => { trocar(`topico/${t.id}/${seguinteAba[0]}`); scrollTo(0, 0) }}>Ir para {seguinteAba[1].toLowerCase()}</button>}
