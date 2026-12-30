@@ -1,32 +1,20 @@
 import { HeartPulse, Pause, Play, Plus, Square } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { avisarFim } from '../lib/avisos'
-import { corridoDe, ESFORCO, FALA, faixaDoPulso, minutosPorSemana, parteDoRitmo, pausar, pulsoDe, relogio, ritmoDe, tipoDe, TIPOS } from '../lib/cardio'
+import { ESFORCO, FALA, faixaDoPulso, minutosPorSemana, parteDoRitmo, pausar, pulsoDe, relogio, ritmoDe, tipoDe, TIPOS } from '../lib/cardio'
 import { curta, duracao, hoje } from '../lib/datas'
-import { estado, mudar, novoId, useEstado } from '../lib/estado'
+import { mudar, novoId, useEstado } from '../lib/estado'
 import { telaAcesa, vibrar } from '../lib/nativo'
-import { ir } from '../lib/rota'
 import { diaDe } from '../lib/rotina'
 import { tocar } from '../lib/som'
 import type { SessaoCardio } from '../lib/plano'
 import type { Cardio as Sessao, CardioAberto } from '../lib/tipos'
+import { agendar, alternar, useSegundos } from '../pecas/FaixaCardio'
 import { Barras, Linha } from '../pecas/Grafico'
 import { AR_LIVRE, Percurso } from '../pecas/Percurso'
 import { CartaoPlano } from '../pecas/PlanoCardio'
 import { Abas, avisar, Barra, Campo, CampoNumero, Folha, mostra, Poucos, Secao } from '../pecas/Ui'
 
 const media = (xs: number[]) => Math.round(xs.reduce((a, b) => a + b, 0) / xs.length)
-/** a meta avisa mesmo com a tela apagada; em pausa, não */
-const agendar = () => { const c = estado().cardioAberto; void avisarFim('cardio', c?.desde && c.meta ? c.desde + (c.meta * 60 - c.corrido) * 1000 : 0).catch(() => { /* sem permissão: fica só a tela */ }) }
-const alternar = () => { mudar(e => { const c = e.cardioAberto; if (!c) return; if (c.desde) pausar(c); else c.desde = Date.now() }); vibrar(); agendar() }
-const useSegundos = (c?: CardioAberto) => { const [, bate] = useState(0), corre = !!c?.desde; useEffect(() => { if (!corre) return; const t = setInterval(() => bate(n => n + 1), 500); return () => clearInterval(t) }, [corre]); return c ? corridoDe(c) : 0 }
-
-/** faixa no pé das outras telas enquanto a sessão corre */
-export function FaixaCardio({ aqui }: { aqui: boolean }) {
-  const c = useEstado().cardioAberto, s = useSegundos(aqui ? undefined : c); if (!c || aqui) return null
-  return <div className="faixa-foco faixa-tempo"><button type="button" className="faixa-abre" onClick={() => ir('treino/cardio')}><b>{relogio(s)}</b> {tipoDe(c.tipo).nome}{!c.desde && ', em pausa'}</button><button type="button" className="icone" aria-label={c.desde ? 'Pausar o cardio' : 'Continuar o cardio'} onClick={alternar}>{c.desde ? <Pause size={19} /> : <Play size={19} />}</button></div>
-}
-
 function Pulso({ aoGuardar, aoFechar }: { aoGuardar: (bpm: number) => void; aoFechar: () => void }) {
   const e = useEstado(), [ts, setT] = useState<number[]>([]), [mao, setM] = useState<number>(), bpm = pulsoDe(ts), vale = mao ?? bpm, ano = new Date().getFullYear(), f = vale ? faixaDoPulso(vale, e.corpo.nasceu, ano) : undefined
   // parou por mais de 3 s: começa outra contagem

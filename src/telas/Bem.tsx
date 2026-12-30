@@ -1,18 +1,16 @@
-import { Bell, Droplet, Minus, Pencil, Pill, Plus, Trash2 } from 'lucide-react'
+import { Bell, Minus, Pencil, Pill, Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { BarrasDoBem } from '../pecas/GraficoDoBem'
 import { somar, Microfone } from '../pecas/Microfone'
 import { avisar, Campo, CampoNumero, Chave, Folha, Marca, mostra, numero, PeEditar, Poucos, Secao, segurar } from '../pecas/Ui'
-import { maisAgua } from '../pecas/Agua'
+import { agoraHora, maisAgua } from '../pecas/Agua'
 import { permitir } from '../lib/avisos'
 import { beber, COMIDAS, dosesDo, horasDaAgua, litros, proteina, REFEICOES, refeicoesDo, tomar } from '../lib/bem'
 import { DIAS, DIAS_CURTOS, falaHora, hoje, mais, relativa, SEMANA } from '../lib/datas'
 import { mudar, novoId, useEstado } from '../lib/estado'
 import { pc } from '../lib/versao'
-import { ir } from '../lib/rota'
 import type { Refeicao, Remedio } from '../lib/tipos'
 
-const agoraHora = () => new Date().toTimeString().slice(0, 5)
 const liberar = async () => { if (pc?.avisos) { avisar('No computador, ligue também “Avisar neste computador” em Ajustes, Lembretes.'); return true } if (await permitir().catch(() => false)) return true; avisar('O aparelho não liberou as notificações. Veja em Ajustes, Lembretes.'); return false }
 function Copo({ parte }: { parte: number }) {
   const y = 92 - Math.min(1, parte) * 74
@@ -74,10 +72,3 @@ function Refeicoes() {
     {meta && <Folha titulo="Meta de proteína" aoFechar={() => setM(false)}><Campo nome="Gramas por dia" sub="Deixe vazio para não usar meta"><CampoNumero nome="Meta de proteína" sufixo="g" valor={b.metaProt} aoMudar={n => mudar(x => { if (n) x.bem.metaProt = Math.round(n); else delete x.bem.metaProt })} /></Campo><p className="nota-p">O melhor número é o que uma nutricionista te passar.</p></Folha>}</Secao>
 }
 export function Bem() { return <><Agua /><Remedios /><Refeicoes /></> }
-
-/** em Hoje, só para quem usa: a próxima dose e o copo de água à mão */
-export function FaixaBem() {
-  const e = useEstado(), b = e.bem, h = hoje(), falta = dosesDo(b, h).filter(d => !d.tomou), usa = !!b.lembraAgua || Object.keys(b.agua).length > 0; if (!usa && !falta.length) return null
-  return <section className="faixa-bem">{falta[0] && <div><Marca nome={`${falta[0].r.nome}, ${falaHora(falta[0].hora)}`} feito={false} aoMudar={() => mudar(x => tomar(x, h, falta[0].chave, agoraHora()))} /><button type="button" className="item-texto" onClick={() => ir('cuidados/bem')}>{falta[0].r.nome}<small>{falaHora(falta[0].hora)}{falta.length > 1 && `, e mais ${falta.length - 1} hoje`}</small></button></div>}
-    {usa && <div><Droplet size={22} aria-hidden="true" /><button type="button" className="item-texto" onClick={() => ir('cuidados/bem')}>{litros(b.agua[h] ?? 0)}<small>de {litros(b.metaAgua)} de água</small></button><button type="button" className="botao-2" aria-label={`Beber ${litros(b.copo)}`} onClick={() => maisAgua(b.copo)}><Plus size={18} />{litros(b.copo)}</button></div>}</section>
-}

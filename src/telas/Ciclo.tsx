@@ -1,24 +1,15 @@
 import { ChevronLeft, ChevronRight, Upload } from 'lucide-react'
 import { useState } from 'react'
 import { avisar, Campo, Folha, Secao, Titulo } from '../pecas/Ui'
-import { Protegido, useTrancado } from '../pecas/Tranca'
+import { Protegido } from '../pecas/Tranca'
 import { alternarDia, arrumar, comecou, FLUXOS, lerDatas, resumir, SINAIS, terminou, tipoDoDiaCiclo } from '../lib/ciclo'
-import { curta, DIAS_CURTOS, entre, extenso, hoje, iso, ler, mesAno, relativa, SEMANA } from '../lib/datas'
+import { curta, DIAS_CURTOS, entre, extenso, hoje, iso, ler, mesAno, SEMANA } from '../lib/datas'
 import { mudar, useEstado } from '../lib/estado'
 import { fase } from '../lib/lua'
 import { vibrar } from '../lib/nativo'
-import { ir } from '../lib/rota'
 import { LuaReal } from './Hoje'
 
 const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`
-/** em Hoje, só quando faz diferença: durante, perto ou atrasado */
-export function FaixaCiclo() {
-  const e = useEstado(), h = hoje(), fechado = useTrancado('corpo'), r = resumir(e.ciclo.periodos, h)
-  if (fechado || !r.proximo) return null
-  const falta = entre(h, r.proximo); if (!r.agora && (falta > 3 || r.atraso > 45)) return null
-  return <section className="faixa-ciclo"><button type="button" onClick={() => ir('ciclo')}><LuaReal data={new Date()} tamanho={26} /><span>{r.agora ? `Dia ${r.diaDoCiclo} do ciclo` : falta > 0 ? `Seu ciclo deve recomeçar ${falta === 1 ? 'amanhã' : `em ${falta} dias`}` : falta === 0 ? 'Seu ciclo pode recomeçar hoje' : `O esperado era ${relativa(r.proximo)}`}</span></button>{!r.agora && falta <= 1 && <button type="button" className="texto-botao" onClick={() => { mudar(x => comecou(x, h)); vibrar(); avisar('Anotado.') }}>Começou</button>}</section>
-}
-
 function Importar({ aoFechar }: { aoFechar: () => void }) {
   const e = useEstado(), h = hoje(), [t, setT] = useState(''), r = lerDatas(t, h), novos = r.periodos.filter(p => !e.ciclo.periodos.some(x => x.ini === p.ini && x.fim === p.fim))
   const arquivo = async (f?: File) => { if (!f) return; if (f.size > 5e6) return avisar('Este arquivo é grande demais para uma lista de datas.'); setT(await f.text()) }
