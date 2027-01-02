@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { achados, serie, type DiaDoGrafico } from '../lib/bem'
 import { curta, DIAS_CURTOS, diaSemana, extenso, hoje } from '../lib/datas'
 import { useEstado } from '../lib/estado'
-import { Abas, mostra, Secao } from './Ui'
+import { Entenda, Abas, mostra, Secao } from './Ui'
 
 export function BarrasDoBem({ itens, meta, nome, fala }: { itens: { data: string; v: number }[]; meta?: number; nome: string; fala: (v: number) => string }) {
   const max = Math.max(meta ?? 0, ...itens.map(i => i.v), 1)
@@ -24,5 +24,5 @@ export function GraficoDoBem() {
         <text x="0" y="153">Movimento</text>{xs.map((y, j) => (y.treino || y.cardio > 0) && <circle key={j} cx={x(j) + larg / 2} cy="149" r={Math.min(4, larg * .42)} className={y.treino ? 'g-treino' : 'g-cardio'} />)}
         <line x1={x(i) + larg / 2} x2={x(i) + larg / 2} y1="6" y2="170" className="g-aqui" /><text x={E} y="187">{curta(xs[0].data)}</text><text x={L - D} y="187" textAnchor="end">{curta(h)}</text></svg>
       <ul className="legenda"><li><i className="l-treino" />Treino</li><li><i className="l-cardio" />Só cardio</li>{temCiclo && <li><i className="l-ciclo" />Menstruação</li>}</ul></figure>}</Secao>
-    <Secao titulo="O que os seus dias contam">{as.length ? <><ul className="achados-bem">{as.map(a => <li key={a.texto}><p>{a.texto}</p><small>{a.rotulos[0]}: {mostra(a.a)} de 5, em {a.n[0]} dias · {a.rotulos[1]}: {mostra(a.b)}, em {a.n[1]} dias</small></li>)}</ul><p className="nota-p">É uma comparação dos últimos 90 dias que você anotou. Mostra o que andou junto, não o que causou o quê.</p></> : <p className="nota-p">Com uns dias a mais anotados, aqui aparecem comparações como o seu humor nos dias com e sem treino.</p>}</Secao></>
+    <Secao titulo="O que os seus dias contam">{as.length ? <><ul className="achados-bem">{as.map(a => <li key={a.texto}><p>{a.texto}</p><small>{a.rotulos[0]}: {mostra(a.a)} de 5, em {a.n[0]} dias · {a.rotulos[1]}: {mostra(a.b)}, em {a.n[1]} dias</small></li>)}</ul><Entenda titulo="Como ler isto">É uma comparação dos últimos 90 dias que você anotou. Mostra o que andou junto, não o que causou o quê.</Entenda></> : <p className="nota-p">Com uns dias a mais anotados, aqui aparecem comparações como o seu humor nos dias com e sem treino.</p>}</Secao></>
 }

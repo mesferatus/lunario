@@ -31,6 +31,10 @@ if (fase === 'pronta') {
   certo(h === '#/treino/cardio', `o widget abre a tela: ${h}`)
   await js(`location.hash='#/apostila/ita-algebra'`); await dorme(1200); await js(`[...document.querySelectorAll('.questao-linha')][0]?.click()`); await dorme(1800)
   certo(await tocar('Ouvir a partir daqui'), 'ouvir a apostila'); await dorme(5000); console.log('voz:', await js(`document.querySelector('.faixa-voz span')?.textContent`)); certo(await js(`!!document.querySelector('.faixa-voz')`), 'a faixa da leitura'); await tocar('Fechar a leitura')
+  // o emulador não tem quem fale: o que importa é a folha sair de "Abrindo" e dizer o que houve, sem derrubar o app
+  await js(`location.hash='#/diario'`); await dorme(1500); certo(await tocar('Escrever falando'), 'abrir o ditado')
+  let d = ''; for (let i = 0; i < 40 && (!d || /^Abrindo/.test(d)); i++) { await dorme(1000); d = await js(`document.querySelector('.folha-voz h2')?.textContent ?? ''`) }
+  certo(!!d && !/^Abrindo/.test(d), `ditado respondeu: ${d}`); await js(`document.querySelector('.folha-voz .folha-pe button')?.click()`); await dorme(600)
 } else {
   certo(await js(guardado), 'a pendência continua marcada depois de fechar')
   await js(`location.hash='#/topico/ita-1.1'`); await dorme(1500); await js(`[...document.querySelectorAll('[role=tab],.abas button')].find(b=>/^Anota/.test(b.textContent.trim()))?.click()`); await dorme(1500); certo((await js(`document.querySelector('.nota')?.textContent.length??0`)) > 500, 'anotação aberta sem internet do app')

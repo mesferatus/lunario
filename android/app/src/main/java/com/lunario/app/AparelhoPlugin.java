@@ -1,5 +1,6 @@
 package com.lunario.app;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
@@ -14,6 +15,7 @@ import android.graphics.drawable.Icon;
 import android.net.Uri;
 import android.os.Build;
 import android.os.CancellationSignal;
+import android.provider.Settings;
 import android.speech.RecognizerIntent;
 import android.util.Base64;
 import androidx.activity.result.ActivityResult;
@@ -23,11 +25,14 @@ import android.view.WindowManager;
 import android.webkit.WebView;
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
+import com.getcapacitor.PermissionState;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import com.getcapacitor.annotation.Permission;
+import com.getcapacitor.annotation.PermissionCallback;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -35,7 +40,7 @@ import java.util.Collections;
 import java.util.List;
 
 /** O que o WebView não faz sozinho: o widget, a tela acesa, a digital, esconder a tela, imprimir, ler em voz alta, ouvir e receber de outros apps. */
-@CapacitorPlugin(name = "Aparelho")
+@CapacitorPlugin(name = "Aparelho", permissions = @Permission(alias = "microfone", strings = { Manifest.permission.RECORD_AUDIO }))
 public class AparelhoPlugin extends Plugin {
     @PluginMethod
     public void telaAcesa(PluginCall call) {
@@ -136,7 +141,56 @@ public class AparelhoPlugin extends Plugin {
         call.resolve();
     }
 
-    /** a janela de ditado do próprio Android: o app não pede o microfone nem guarda o som */
+    private Escuta escuta;
+
+    /** ouve uma frase dentro do app. O som vai direto para o serviço de voz do aparelho: o app só recebe o texto */
+    @PluginMethod
+    public void escutar(PluginCall call) {
+        if (getPermissionState("microfone") == PermissionState.GRANTED) comecarEscuta(call);
+        else requestPermissionForAlias("microfone", call, "liberouMicrofone");
+    }
+
+    @PermissionCallback
+    private void liberouMicrofone(PluginCall call) {
+        if (getPermissionState("microfone") == PermissionState.GRANTED) comecarEscuta(call);
+        else call.reject("negado");
+    }
+
+    private void comecarEscuta(PluginCall call) {
+        if (escuta == null) escuta = new Escuta(getContext(), (que, texto, nivel) -> notifyListeners("fala", new JSObject().put("que", que).put("texto", texto).put("nivel", nivel)));
+        escuta.comecar();
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void encerrarEscuta(PluginCall call) {
+        if (escuta != null) escuta.encerrar();
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void cancelarEscuta(PluginCall call) {
+        if (escuta != null) escuta.cancelar();
+        call.resolve();
+    }
+
+    /** sair do app no meio solta o microfone na hora */
+    @Override
+    protected void handleOnStop() {
+        super.handleOnStop();
+        if (escuta == null) return;
+        escuta.cancelar();
+        notifyListeners("fala", new JSObject().put("que", "saiu").put("texto", "").put("nivel", 0));
+    }
+
+    /** a tela do Android onde se liberam as permissões do Lunário */
+    @PluginMethod
+    public void abrirPermissoes(PluginCall call) {
+        getActivity().startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getContext().getPackageName(), null)));
+        call.resolve();
+    }
+
+    /** a janela de ditado do próprio Android: fica de reserva para quando nenhum serviço atende dentro do app */
     @PluginMethod
     public void ouvir(PluginCall call) {
         Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)

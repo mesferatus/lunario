@@ -67,7 +67,7 @@ input:not([type=checkbox], [type=file], [type=color]), select, textarea { min-he
 .modulo { border-radius: 18px } .modulo > summary b { font-family: var(--titulo); font-weight: 600; font-size: 1rem }
 .contagem { padding: 20px; border-radius: 22px; background: radial-gradient(120% 140% at 0 0, color-mix(in srgb, var(--acento2) 28%, var(--papel2)), var(--papel)); border: 1px solid color-mix(in srgb, var(--acento) 22%, var(--linha)) } .contagem b { font: 700 2.7rem/1.1 'Sora Variable', sans-serif; letter-spacing: -.035em } .contagem .palavra { font-size: 1.7rem }
 .exe { border: 1px solid var(--linha); border-radius: 22px; background: var(--papel); padding: 18px }
-.sete { gap: 10px } .sete section { border: 1px solid var(--linha); border-radius: 20px; padding: 14px 16px; background: var(--papel) } .sete li > button { background: var(--papel2) } .sete .e-hoje { border-color: var(--acento) } .navega h2 { font: 650 1.05rem 'Sora Variable', sans-serif } .navega { margin: 0 } .tipo-agenda span { color: var(--acento2) !important }
+.sete { gap: 10px } .sete > details { border: 1px solid var(--linha); border-radius: 20px; padding: 14px 16px; background: var(--papel) } .sete li > button { background: var(--papel2) } .sete .e-hoje { border-color: var(--acento) } .navega h2 { font: 650 1.05rem 'Sora Variable', sans-serif } .navega { margin: 0 } .tipo-agenda span { color: var(--acento2) !important }
 
 .destaque { padding: 18px 20px; border-radius: 22px; background: radial-gradient(120% 140% at 0 0, color-mix(in srgb, var(--acento2) 26%, var(--papel2)), var(--papel)); border: 1px solid color-mix(in srgb, var(--acento) 22%, var(--linha)) } .destaque h2 { font-size: 1.25rem; margin: 2px 0 6px } .destaque p { color: var(--tinta) }
 

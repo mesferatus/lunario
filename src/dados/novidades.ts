@@ -1,6 +1,12 @@
 /** O que mudou em cada versão, da mais nova à mais antiga. Só o que a pessoa vê e usa, com o lugar para experimentar. */
 export interface Novidade { nome: string; texto: string; ir?: string; botao?: string }
 export const NOVIDADES: { v: string; itens: Novidade[] }[] = [
+  { v: '0.16.0', itens: [
+    { nome: 'Escrever falando', texto: 'O microfone agora ouve dentro do app e mostra o texto enquanto você fala. Se algo impedir, ele diz o que é e como resolver.', ir: 'diario', botao: 'Experimentar no diário' },
+    { nome: 'Telas mais limpas', texto: 'Links, fontes e explicações foram para seções que abrem com um toque. Nada saiu do app.', ir: 'estudos', botao: 'Ver os estudos' },
+    { nome: 'Início em partes', texto: 'Tarefas, Como estou e Também hoje ficam em abas, logo abaixo do dia.', ir: 'hoje', botao: 'Ver o Início' },
+    { nome: 'Abas que cabem', texto: 'No celular, as abas que não cabem na largura ficam no botão Mais.', ir: 'ita', botao: 'Ver no ITA' },
+  ] },
   { v: '0.15.0', itens: [
     { nome: 'App mais leve', texto: 'As próximas atualizações baixam bem menos, e o app abre primeiro o Início e traz o resto em seguida.' },
     { nome: 'O que mudou', texto: 'Depois de cada atualização, este guia aparece uma vez. Para rever, vá em Ajustes, Versão e atalhos.', ir: 'ajustes/versao', botao: 'Ver onde fica' },

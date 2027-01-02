@@ -41,7 +41,7 @@ export function Videos({ topico, videos, tipo = 'Vídeo' }: { topico: string; vi
   const v = videos[i], nome = nomeDe(v, i, tipo)
   return <div className="videos">
     {toca ? <Tocador key={v.id} id={v.id} nome={nome} /> : <button type="button" className="video-capa" onClick={() => setT(true)} aria-label={`Tocar: ${nome}`}><img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" onError={x => { x.currentTarget.hidden = true }} /><span><Play size={30} fill="currentColor" /></span></button>}
-    <div className="video-agora"><p><strong>{nome}</strong>{v.nota && nome !== v.nota && <small>{v.nota}</small>}{!toca && e.pontos[v.id] && <small>Continua em {minuto(e.pontos[v.id])}</small>}</p><a className="texto-botao" href={linkVideo(v.id, e.pontos[v.id])} target="_blank" rel="noopener noreferrer"><ExternalLink size={16} />Abrir no YouTube</a></div>
+    <div className="video-agora"><p><strong>{nome}</strong>{v.nota && nome !== v.nota && <small>{v.nota}</small>}{!toca && e.pontos[v.id] && <small>Continua em {minuto(e.pontos[v.id])}</small>}</p><a className="texto-botao" href={linkVideo(v.id, e.pontos[v.id])} target="_blank" rel="noopener noreferrer"><ExternalLink size={16} /><span>Abrir no YouTube</span></a></div>
     <ol className="video-lista">{videos.map((x, j) => <li key={x.id} className={j === i ? 'atual' : undefined}><Marca pequeno nome={`Já vi: ${nomeDe(x, j, tipo)}`} feito={!!e.checks[chave(x)]} aoMudar={() => marcar(chave(x), hoje())} /><button type="button" onClick={() => { setI(j); setT(true) }} aria-current={j === i || undefined}>{nomeDe(x, j, tipo)}{x.nota && nomeDe(x, j, tipo) !== x.nota && <small> · {x.nota}</small>}</button></li>)}</ol>
   </div>
 }

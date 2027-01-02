@@ -10,7 +10,7 @@ import { seloDe } from '../dados/selos'
 import { lumaFaz, truqueDoTema } from '../pecas/LumaViva'
 import { TRUQUES } from '../pecas/magia'
 import { RodaMagica, Simbolo } from '../pecas/Selo'
-import { avisar, Abas, Campo, Chave, Folha, Secao } from '../pecas/Ui'
+import { avisar, Abas, Campo, Chave, Entenda, Folha, Secao, SecaoQueAbre } from '../pecas/Ui'
 import { ARES, CENAS, DA_LUA, FONTES, MEU, montar, MOTIVOS, PASTAS, ROUPAS, TEMAS, temaDe, type Fonte, type MeuTema, type Tema } from '../dados/temas'
 import { mudar, useEstado } from '../lib/estado'
 import { fase } from '../lib/lua'
@@ -66,16 +66,16 @@ export function Aparencia() {
       : <>{!fixo && <Abas nome="Qual deles escolher" atual={parte} aoMudar={k => setParte(k as typeof parte)} itens={[['escuro', `Escuro: ${temaDe(c.temaEscuro, c.meuTema).nome}`], ['claro', `Claro: ${temaDe(c.temaClaro, c.meuTema).nome}`]]} />}
         <div className="pastas" key={chave}>{PASTAS.map(([k, n]) => <PastaDeTemas key={k} nome={n} temas={TEMAS.filter(t => t.pasta === k && cabe(t))} atual={escolhido} aoEscolher={escolher} />)}
           <div className="pasta meu"><h3>Feito por você</h3><div className="temas"><Quadro t={meu} on={escolhido === 'meu'} aoEscolher={() => { escolher('meu'); setO(true) }} /></div><button type="button" className="botao-2" onClick={() => setO(true)}>Montar as cores e a roupa</button></div></div></>}
-    <Chave nome="Títulos com a letra do tema" sub="Cada tema tem uma letra própria. Desligado, todos usam a mesma" on={!!c.letraTema} aoMudar={v => conf(x => { x.letraTema = v })} />
-    <Campo nome="Letra das anotações"><select value={c.letra} onChange={x => conf(y => { y.letra = +x.target.value })}>{LETRAS.map((n, i) => <option key={n} value={n}>{['Pequena', 'Normal', 'Grande', 'Bem grande'][i]}</option>)}</select></Campo></Secao>
-    <Secao titulo="Barra de baixo"><p className="nota-p">As quatro telas que ficam à mão. As outras vão para o botão com a sua inicial.</p><div className="dois">{telas.slice(0, 4).map((k, i) => <Campo key={i} nome={`${i + 1}ª tela`}><select value={k} onChange={x => { const b = telas.slice(0, 4), j = b.indexOf(x.target.value); if (j >= 0) b[j] = k; b[i] = x.target.value; mudarDaqui({ barra: b }) }}>{Object.entries(TELAS).map(([v, t]) => <option key={v} value={v}>{t.n}</option>)}</select></Campo>)}</div></Secao>
-    <Secao titulo="Movimento"><Campo nome="Vaga-lumes, pétalas e estrelas no ar"><select value={c.ar} onChange={x => conf(y => { y.ar = x.target.value as typeof c.ar })}><option value="ceu">Só no céu do Início</option><option value="tudo">Em todas as telas</option><option value="nada">Desligado</option></select></Campo>
-      <Chave nome="Reduzir movimento" sub="O app também respeita a opção do aparelho" on={c.pouco} aoMudar={v => conf(x => { x.pouco = v })} /></Secao>
+    </Secao><SecaoQueAbre titulo="Letras" guarda="aj-letras" resumo="Títulos e anotações"><Chave nome="Títulos com a letra do tema" sub="Cada tema tem uma letra própria. Desligado, todos usam a mesma" on={!!c.letraTema} aoMudar={v => conf(x => { x.letraTema = v })} />
+    <Campo nome="Letra das anotações"><select value={c.letra} onChange={x => conf(y => { y.letra = +x.target.value })}>{LETRAS.map((n, i) => <option key={n} value={n}>{['Pequena', 'Normal', 'Grande', 'Bem grande'][i]}</option>)}</select></Campo></SecaoQueAbre>
+    <SecaoQueAbre titulo="Barra de baixo" guarda="aj-barra" resumo={telas.slice(0, 4).map(k => TELAS[k].n).join(', ')}><p className="nota-p">As quatro telas que ficam à mão. As outras vão para o botão com a sua inicial.</p><div className="dois">{telas.slice(0, 4).map((k, i) => <Campo key={i} nome={`${i + 1}ª tela`}><select value={k} onChange={x => { const b = telas.slice(0, 4), j = b.indexOf(x.target.value); if (j >= 0) b[j] = k; b[i] = x.target.value; mudarDaqui({ barra: b }) }}>{Object.entries(TELAS).map(([v, t]) => <option key={v} value={v}>{t.n}</option>)}</select></Campo>)}</div></SecaoQueAbre>
+    <SecaoQueAbre titulo="Movimento" guarda="aj-movimento" resumo="Vaga-lumes, pétalas e animações"><Campo nome="Vaga-lumes, pétalas e estrelas no ar"><select value={c.ar} onChange={x => conf(y => { y.ar = x.target.value as typeof c.ar })}><option value="ceu">Só no céu do Início</option><option value="tudo">Em todas as telas</option><option value="nada">Desligado</option></select></Campo>
+      <Chave nome="Reduzir movimento" sub="O app também respeita a opção do aparelho" on={c.pouco} aoMudar={v => conf(x => { x.pouco = v })} /></SecaoQueAbre>
     {oficina && <Oficina aoFechar={() => setO(false)} aoUsar={() => { escolher('meu'); setO(false) }} />}</>
 }
 export function DaLuma() {
   const c = useEstado().config, atual = useTema(), [guarda, setG] = useState(false), conf = (f: (x: typeof c) => void) => mudar(x => { f(x.config) })
-  return <Secao titulo={c.nomeLuma}><p className="nota-p">Toque nela para conversar, arraste para onde quiser que ela volta voando, segure para dar carinho e dê dois toques para dançar.</p>
+  return <Secao titulo={c.nomeLuma}><Entenda titulo="Como brincar com ela">Toque nela para conversar, arraste para onde quiser que ela volta voando, segure para dar carinho e dê dois toques para dançar.</Entenda>
       <Campo nome="Nome"><input defaultValue={c.nomeLuma} maxLength={20} onBlur={x => conf(y => { y.nomeLuma = x.target.value.trim() || 'Luma' })} /></Campo>
       <button type="button" className="pasta-topo" aria-expanded={guarda} onClick={() => setG(v => !v)}><span>Guarda-roupa<small>{c.roupa === 'tema' ? 'Veste a roupa de cada tema' : c.roupa === 'epoca' ? `Pela época: ${epocaDe(hoje()).nome}` : ROUPAS.find(r => r[0] === c.roupa)?.[1]}</small></span><Luma roupa={roupaHoje(c, atual.roupa, hoje())} tamanho={54} nome={c.nomeLuma} /><ChevronDown size={20} /></button>
       {guarda && <div className="armario">{[['tema', 'A do tema'] as const, ['epoca', 'Da época'] as const, ...ROUPAS].map(([k, n]) => <button type="button" key={k} aria-pressed={c.roupa === k} onClick={() => conf(x => { x.roupa = k })}><Luma roupa={k === 'tema' ? atual.roupa : k === 'epoca' ? epocaDe(hoje()).roupa : k} tamanho={64} />{n}</button>)}</div>}

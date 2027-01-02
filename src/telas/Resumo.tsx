@@ -5,7 +5,7 @@ import { marcar, mudar, useEstado } from '../lib/estado'
 import { imprimir } from '../lib/nativo'
 import { ir } from '../lib/rota'
 import { useLista } from '../lib/temas'
-import { Abas, Poucos, Secao, Titulo, Vazio } from '../pecas/Ui'
+import { Abas, Poucos, SecaoQueAbre, Titulo, Vazio } from '../pecas/Ui'
 import { LETRAS, Nota } from './Topico'
 
 interface Resumo { id: string; nome: string; parte: string; modulo?: string; md: string }
@@ -13,7 +13,7 @@ interface Leitura { id: string; grupo: string; titulo: string; autores?: string;
 
 export function ListaResumos({ parte }: { parte: string }) {
   const rs = useLista<Resumo>('resumos')?.filter(r => r.parte === parte); if (!rs?.length) return null
-  return <Secao titulo="Resumos de uma página"><p className="nota-p">Só o que não dá para esquecer, para a véspera ou para imprimir.</p><Poucos nome="resumos" classe="questoes" n={5} itens={rs.map(r => <li key={r.id}><button type="button" className="questao-linha" onClick={() => ir(`resumo/${r.id}`)}><span aria-hidden="true" className="questao-n">{r.modulo?.split('-')[1] ?? '·'}</span><span><b>{r.nome}</b></span><ChevronRight size={18} aria-hidden="true" /></button></li>)} /></Secao>
+  return <SecaoQueAbre titulo="Resumos de uma página" guarda="resumos" resumo={`${rs.length} folhas, para a véspera`}><p className="nota-p">Só o que não dá para esquecer, para a véspera ou para imprimir.</p><Poucos nome="resumos" classe="questoes" n={5} itens={rs.map(r => <li key={r.id}><button type="button" className="questao-linha" onClick={() => ir(`resumo/${r.id}`)}><span aria-hidden="true" className="questao-n">{r.modulo?.split('-')[1] ?? '·'}</span><span><b>{r.nome}</b></span><ChevronRight size={18} aria-hidden="true" /></button></li>)} /></SecaoQueAbre>
 }
 export function TelaResumo({ id }: { id: string }) {
   const e = useEstado(), rs = useLista<Resumo>('resumos'), r = rs?.find(x => x.id === id)

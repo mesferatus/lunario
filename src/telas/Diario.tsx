@@ -20,7 +20,7 @@ function Pagina({ d }: { d: string }) {
   const tira = (id: string) => { const antes = e.paginas[d]?.fotos ?? []; gravar(d, x => { x.fotos = x.fotos.filter(f => f !== id) }); avisar('Foto tirada da página.', () => gravar(d, x => { x.fotos = antes })) }
   return <section className="cartaz pagina"><textarea aria-label={`Página de ${extenso(d)}`} value={t} onChange={x => muda(x.target.value)} onBlur={salva} placeholder={PERGUNTAS[+d.slice(8) % PERGUNTAS.length]} rows={8} />
     {(p?.fotos.length ?? 0) > 0 && <div className="pagina-fotos">{p!.fotos.map((f, i) => <Foto key={f} id={f} nome={`Foto ${i + 1} de ${extenso(d)}`} aoTirar={() => tira(f)} />)}</div>}
-    <div className="pagina-pe"><Microfone aoTexto={x => muda(somar(ref.current, x))} dica="Hoje foi um dia…" /><BotaoFoto nome="Foto" aoGuardar={id => gravar(d, x => { x.fotos.push(id) })} />{dia && <small>{[dia.sono && `sono ${LUAS[dia.sono]}`, dia.humor && `humor ${LUAS[dia.humor]}`].filter(Boolean).join('  ')}</small>}</div></section>
+    <div className="pagina-pe"><Microfone longo aoTexto={x => muda(somar(ref.current, x))} dica="Hoje foi um dia…" /><BotaoFoto nome="Foto" aoGuardar={id => gravar(d, x => { x.fotos.push(id) })} />{dia && <small>{[dia.sono && `sono ${LUAS[dia.sono]}`, dia.humor && `humor ${LUAS[dia.humor]}`].filter(Boolean).join('  ')}</small>}</div></section>
 }
 function Conteudo({ dia }: { dia?: string }) {
   const e = useEstado(), h = hoje(), d = dia && /^\d{4}-\d{2}-\d{2}$/.test(dia) && dia <= h ? dia : h, [q, setQ] = useState(''), vai = (x: string) => { if (x && x <= h) trocar(x === h ? 'diario' : `diario/${x}`) }

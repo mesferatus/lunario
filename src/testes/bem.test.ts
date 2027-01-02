@@ -49,5 +49,5 @@ it('relatório: conta só o mês e só até hoje', () => {
 })
 it('novidades: só o que a pessoa não viu, e tudo leva a um lugar que existe', () => {
   expect(novasDesde('0.13.0', '0.14.0').map(n => n.v)).toEqual(['0.14.0']); expect(novasDesde('0.14.0', '0.14.1')).toEqual([]); expect(novasDesde(undefined, '0.13.0').map(n => n.v)).toEqual(['0.13.0', '0.12.0'])
-  const telas = new Set([...Object.keys(TELAS), 'caderno', 'relatorio']); for (const n of NOVIDADES) for (const x of n.itens) if (x.ir) expect(telas.has(x.ir.split('/')[0]), x.ir).toBe(true)
+  const telas = new Set([...Object.keys(TELAS), 'caderno', 'relatorio', 'ita']); for (const n of NOVIDADES) for (const x of n.itens) if (x.ir) expect(telas.has(x.ir.split('/')[0]), x.ir).toBe(true)
 })

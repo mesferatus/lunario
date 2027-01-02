@@ -37,7 +37,7 @@ public class VozService extends Service {
     private boolean pronta = false;
     private int vez = 0;
     private AudioManager som;
-    private final AudioManager.OnAudioFocusChangeListener foco = m -> { if (m < 0) encerrar("parou"); };
+    private final AudioManager.OnAudioFocusChangeListener foco = m -> { /* um aviso rápido de outro app só abaixa o som, não encerra a leitura */ if (m < 0 && m != AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK) encerrar("parou"); };
 
     static void parar(Context c) { c.stopService(new Intent(c, VozService.class)); }
 
@@ -46,11 +46,27 @@ public class VozService extends Service {
     @Override public int onStartCommand(Intent i, int f, int id) {
         if (i == null || PARAR.equals(i.getAction())) { encerrar("parou"); return START_NOT_STICKY; }
         aparecer();
-        if (voz == null) voz = new TextToSpeech(this, s -> fio.post(() -> {
-            if (voz == null) return;
-            if (s != TextToSpeech.SUCCESS) { encerrar("erro"); return; }
-            int l = voz.setLanguage(new Locale("pt", "BR"));
-            if (l == TextToSpeech.LANG_MISSING_DATA || l == TextToSpeech.LANG_NOT_SUPPORTED) { encerrar("semvoz"); return; }
+        if (voz == null) ligar(null);
+        else if (pronta) falar();
+        return START_NOT_STICKY;
+    }
+
+    private static final String DO_GOOGLE = "com.google.android.tts";
+
+    /** a voz padrão da marca às vezes não fala português: aí tenta a do Google antes de desistir */
+    private void ligar(String motor) {
+        TextToSpeech[] esta = new TextToSpeech[1];
+        esta[0] = voz = new TextToSpeech(this, s -> fio.post(() -> {
+            if (voz == null || voz != esta[0]) return;
+            boolean ok = s == TextToSpeech.SUCCESS;
+            if (!ok || !fala("pt", "BR") && !fala("pt", "")) {
+                boolean tem = false;
+                if (motor == null) for (TextToSpeech.EngineInfo e : voz.getEngines()) if (DO_GOOGLE.equals(e.name)) tem = true;
+                if (!tem || ok && DO_GOOGLE.equals(voz.getDefaultEngine())) { encerrar(ok ? "semvoz" : "erro"); return; }
+                voz.shutdown();
+                ligar(DO_GOOGLE);
+                return;
+            }
             voz.setOnUtteranceProgressListener(new UtteranceProgressListener() {
                 @Override public void onStart(String x) { avisar(x, false); }
                 @Override public void onDone(String x) { avisar(x, true); }
@@ -58,10 +74,10 @@ public class VozService extends Service {
             });
             pronta = true;
             falar();
-        }));
-        else if (pronta) falar();
-        return START_NOT_STICKY;
+        }), motor);
     }
+
+    private boolean fala(String lingua, String pais) { return voz.setLanguage(new Locale(lingua, pais)) >= TextToSpeech.LANG_AVAILABLE; }
 
     /** cada trecho leva o número da leitura, para o fim de uma antiga não encerrar a nova */
     private void avisar(String x, boolean acabou) {
