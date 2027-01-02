@@ -3,10 +3,12 @@ import { estado } from './estado'
 
 export const nativo = Capacitor.isNativePlatform()
 interface Aparelho { widget(o: { dias: string }): Promise<void>; telaAcesa(o: { ligado: boolean }): Promise<void>; temDigital(): Promise<{ tem: boolean }>; digital(): Promise<{ ok: boolean }>; esconder(o: { ligado: boolean }): Promise<void>; imprimir(o: { nome: string }): Promise<void>
-  falar(o: { trechos: string[]; de: number; ritmo: number; titulo: string }): Promise<void>; calar(): Promise<void>; ouvir(o: { dica: string }): Promise<{ texto: string }>; entrada(): Promise<Entrada>; atalho(o: { png: string; so?: boolean }): Promise<{ ok: boolean; tem?: boolean }>
-  addListener(e: 'voz', f: (x: { que: string; trecho: number }) => void): Promise<{ remove(): Promise<void> }>; addListener(e: 'entrada', f: () => void): Promise<{ remove(): Promise<void> }> }
+  falar(o: { trechos: string[]; de: number; ritmo: number; titulo: string }): Promise<void>; calar(): Promise<void>; ouvir(o: { dica: string }): Promise<{ texto: string }>; escutar(): Promise<void>; encerrarEscuta(): Promise<void>; cancelarEscuta(): Promise<void>; abrirPermissoes(): Promise<void>; entrada(): Promise<Entrada>; atalho(o: { png: string; so?: boolean }): Promise<{ ok: boolean; tem?: boolean }>
+  addListener(e: 'fala', f: (x: Fala) => void): Promise<{ remove(): Promise<void> }>; addListener(e: 'voz', f: (x: { que: string; trecho: number }) => void): Promise<{ remove(): Promise<void> }>; addListener(e: 'entrada', f: () => void): Promise<{ remove(): Promise<void> }> }
 /** o que veio de fora: um widget tocado, ou algo que outro app mandou */
 export interface Entrada { ir?: string; texto?: string; titulo?: string; foto?: string }
+/** o que o serviço de voz conta enquanto ouve uma frase */
+export interface Fala { que: 'pronto' | 'parte' | 'nivel' | 'texto' | 'erro' | 'saiu'; texto: string; nivel: number }
 const plugin = registerPlugin<Aparelho>('Aparelho')
 const quieto = (p: Promise<unknown>) => void p.catch(() => { /* recurso que este aparelho não tem */ })
 export const atualizarWidget = (dias: () => object) => { if (nativo) quieto(plugin.widget({ dias: JSON.stringify(dias()) })) }
@@ -17,8 +19,15 @@ export const vozNativa = {
   async falar(trechos: string[], de: number, ritmo: number, titulo: string, f: (que: string, n: number) => void) { deVoz = f; await (escutaVoz ??= plugin.addListener('voz', x => deVoz?.(x.que, x.trecho))); await plugin.falar({ trechos, de, ritmo, titulo }) },
   calar: () => quieto(plugin.calar()),
 }
-/** a janela de voz do próprio Android; só existe no app instalado */
-export const ouvirNativo = nativo ? async (dica: string) => (await plugin.ouvir({ dica })).texto : undefined
+let deFala: ((x: Fala) => void) | undefined, escutaFala: Promise<unknown> | undefined
+/** o ditado dentro do app; `janela` é a do próprio Android, que fica de reserva */
+export const falaNativa = nativo ? {
+  async comecar(f: (x: Fala) => void) { deFala = f; await (escutaFala ??= plugin.addListener('fala', x => deFala?.(x))); await plugin.escutar() },
+  encerrar: () => quieto(plugin.encerrarEscuta()),
+  cancelar() { deFala = undefined; quieto(plugin.cancelarEscuta()) },
+  async janela(dica: string) { return (await plugin.ouvir({ dica })).texto },
+} : undefined
+export const abrirPermissoes = () => { if (nativo) quieto(plugin.abrirPermissoes()) }
 /** o atalho da tela inicial com o desenho recebido; `so` troca o desenho de um que já existe e nunca pergunta nada */
 export const iconeNativo = nativo ? async (png: string, so = false) => { try { return await plugin.atalho({ png, so }) } catch { return { ok: false } } } : undefined
 /** avisa quando chega algo de fora, e também o que chegou antes de o app abrir */

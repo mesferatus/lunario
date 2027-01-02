@@ -37,6 +37,8 @@ conferir() {
 }
 servir() { [ -n "${S:-}" ] && kill "$S"; (cd "teste/$1" && exec python3 -m http.server 8123 >/dev/null 2>&1) & S=$!; sleep 1; }
 adb install -r teste/app-debug.apk || exit 1
+# a janela de permissão do Android não é clicável daqui
+adb shell pm grant $P android.permission.RECORD_AUDIO
 adb logcat -c
 abrir 15; conferir primeira
 timeout 40 adb exec-out screencap -p > saida/android-hoje.png
