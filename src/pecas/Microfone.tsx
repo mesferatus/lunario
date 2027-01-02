@@ -14,7 +14,7 @@ import { useTema } from '../lib/tema'
 export { somar } from '../lib/ditar'
 const noPc = () => navigator.userAgent.includes('Windows')
 const AJUDA: Record<Falha, [string, string]> = {
-  negado: ['O microfone está fechado para o Lunário', 'Toque em Abrir permissões, escolha Microfone e marque Permitir durante o uso do app.'],
+  negado: ['O microfone está fechado para o Lunário', nativo ? 'Toque em Abrir permissões, escolha Microfone e marque Permitir durante o uso do app.' : 'Libere o microfone para este site nas permissões do navegador e tente de novo.'],
   rede: ['Sem internet para transcrever', 'O serviço de voz deste aparelho precisa de conexão. Confira a rede e tente de novo.'],
   servico: ['Nenhum serviço de voz respondeu', 'Instale ou atualize o app Reconhecimento e síntese de fala do Google na Play Store e tente de novo.'],
   ocupado: ['O microfone está ocupado', 'Outro app está usando o microfone, como uma ligação ou gravação. Feche e tente de novo.'],

@@ -2,7 +2,7 @@ import { lumaVem } from '../pecas/Visita'
 import { Protegido } from '../pecas/Tranca'
 import { ChevronDown, Pencil, Repeat2, Timer, TrendingUp } from 'lucide-react'
 import { useRef, useState } from 'react'
-import { Abas, avisar, Barra, Campo, CampoNumero, Folha, Marca, mostra, Poucos, Secao, Titulo, Vazio } from '../pecas/Ui'
+import { Entenda, Abas, avisar, Barra, Campo, CampoNumero, Folha, Marca, mostra, Poucos, Secao, Titulo, Vazio } from '../pecas/Ui'
 import { Anotar } from '../pecas/Anotar'
 import { BotaoFoto, Foto } from '../pecas/Fotos'
 import { Barras, Linha } from '../pecas/Grafico'
@@ -83,7 +83,7 @@ function Aquecer({ carga }: { carga?: number }) {
 /** a maior carga e a força estimada de cada exercício */
 function Recordes() {
   const xs = recordes(useEstado().treinos); if (!xs.length) return null
-  return <Secao titulo="Recordes"><Poucos nome="recordes" classe="itens recordes" n={5} itens={xs.map(x => <li key={x.nome}><span className="item-texto">{x.nome}<small>{x.carga.reps ? `${x.carga.reps} ${x.carga.reps === 1 ? 'vez' : 'vezes'}, ` : ''}{curta(x.carga.data)}{x.forca && `. Força estimada: ${mostra(x.forca.kg, 1)} kg`}</small></span><b>{mostra(x.carga.kg, 2)} kg</b></li>)} /><p className="nota-p">A força estimada é quanto daria para levantar uma vez só. É uma conta pelas repetições: serve para comparar com você, não para testar na academia.</p></Secao>
+  return <Secao titulo="Recordes"><Poucos nome="recordes" classe="itens recordes" n={5} itens={xs.map(x => <li key={x.nome}><span className="item-texto">{x.nome}<small>{x.carga.reps ? `${x.carga.reps} ${x.carga.reps === 1 ? 'vez' : 'vezes'}, ` : ''}{curta(x.carga.data)}{x.forca && `. Força estimada: ${mostra(x.forca.kg, 1)} kg`}</small></span><b>{mostra(x.carga.kg, 2)} kg</b></li>)} /><Entenda titulo="O que é força estimada">A força estimada é quanto daria para levantar uma vez só. É uma conta pelas repetições: serve para comparar com você, não para testar na academia.</Entenda></Secao>
 }
 
 const TEMPOS: [string, string][] = [['20', '20 min'], ['40', '40 min'], ['60', '60 min'], ['0', 'Sem pressa']], COMO: [string, string][] = [['', 'Normal'], ['cansada', 'Pouca energia'], ['apoiada', 'Só com apoio']]

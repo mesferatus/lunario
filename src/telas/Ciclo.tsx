@@ -1,6 +1,6 @@
 import { ChevronLeft, ChevronRight, Upload } from 'lucide-react'
 import { useState } from 'react'
-import { avisar, Campo, Folha, Secao, Titulo } from '../pecas/Ui'
+import { avisar, Campo, Entenda, Folha, Secao, SecaoQueAbre, Titulo } from '../pecas/Ui'
 import { Protegido } from '../pecas/Tranca'
 import { alternarDia, arrumar, comecou, FLUXOS, lerDatas, resumir, SINAIS, terminou, tipoDoDiaCiclo } from '../lib/ciclo'
 import { curta, DIAS_CURTOS, entre, extenso, hoje, iso, ler, mesAno, SEMANA } from '../lib/datas'
@@ -38,9 +38,9 @@ function Tela() {
       <div className="chips" role="group" aria-label="Como estou">{SINAIS.map(([k, nome]) => <button type="button" key={k} aria-pressed={!!d.sinais?.includes(k)} onClick={() => mudaDia(x => { const s = x.sinais ?? []; x.sinais = s.includes(k) ? s.filter(y => y !== k) : [...s, k] })}>{nome}</button>)}</div>
       <Campo nome="Observação"><input key={dia} defaultValue={d.nota} onBlur={x => { const v = x.target.value.trim(); if (v !== (d.nota ?? '')) mudaDia(y => { if (v) y.nota = v; else delete y.nota }) }} /></Campo></> : <p className="nota-p">{tipo === 'previsto' ? 'Dia previsto para a menstruação.' : tipo === 'fertil' ? 'Dentro da janela fértil estimada.' : 'Nada previsto para este dia.'}</p>}</Secao>
 
-    {ps.length > 0 && <Secao titulo="Seus ciclos">{r.usados > 0 ? <p>Em média, {r.dias} dias de um começo ao outro{r.de !== r.ate && `, variando de ${r.de} a ${r.ate}`}, com {r.dura} dias de menstruação.</p> : <p className="nota-p">Com dois começos marcados, as médias aparecem. Até lá, a previsão usa 28 dias.</p>}
-      <ul className="ciclos">{ps.slice(-8).map((p, i, xs) => { const prox = xs[i + 1], d1 = prox ? entre(p.ini, prox.ini) : undefined, dura = p.fim ? entre(p.ini, p.fim) + 1 : 1; return <li key={p.ini}><time>{curta(p.ini)}</time>{d1 ? <span className="ciclo-barra" style={{ width: `${Math.min(100, d1 / 45 * 100)}%` }}><i style={{ width: `${Math.min(100, dura / d1 * 100)}%` }} /></span> : <span className="nota-p">em andamento</span>}<b>{d1 ? `${d1} dias` : ''}</b></li> })}</ul></Secao>}
-    <p className="nota-p">Tudo isto fica só neste aparelho. As datas são estimativas a partir do que você anotou: não servem para evitar gravidez nem substituem uma consulta.</p>
+    {ps.length > 0 && <SecaoQueAbre titulo="Seus ciclos" guarda="ciclos" resumo={r.usados > 0 ? `Em média, ${r.dias} dias` : 'Histórico e médias'}>{r.usados > 0 ? <p>Em média, {r.dias} dias de um começo ao outro{r.de !== r.ate && `, variando de ${r.de} a ${r.ate}`}, com {r.dura} dias de menstruação.</p> : <p className="nota-p">Com dois começos marcados, as médias aparecem. Até lá, a previsão usa 28 dias.</p>}
+      <ul className="ciclos">{ps.slice(-8).map((p, i, xs) => { const prox = xs[i + 1], d1 = prox ? entre(p.ini, prox.ini) : undefined, dura = p.fim ? entre(p.ini, p.fim) + 1 : 1; return <li key={p.ini}><time>{curta(p.ini)}</time>{d1 ? <span className="ciclo-barra" style={{ width: `${Math.min(100, d1 / 45 * 100)}%` }}><i style={{ width: `${Math.min(100, dura / d1 * 100)}%` }} /></span> : <span className="nota-p">em andamento</span>}<b>{d1 ? `${d1} dias` : ''}</b></li> })}</ul></SecaoQueAbre>}
+    <Entenda titulo="Privacidade e limites da previsão">Tudo isto fica só neste aparelho. As datas são estimativas a partir do que você anotou: não servem para evitar gravidez nem substituem uma consulta.</Entenda>
     {imp && <Importar aoFechar={() => setImp(false)} />}</>
 }
 export const Ciclo = () => <><Titulo sub="Junto das fases da lua.">Ciclo</Titulo><Protegido parte="corpo"><Tela /></Protegido></>

@@ -1,6 +1,7 @@
-import { Check as Visto, ChevronDown, ChevronLeft, Ellipsis, Trash2, X } from 'lucide-react'
-import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent, type ReactNode } from 'react'
+import { Check as Visto, ChevronDown, ChevronLeft, Ellipsis, Info, Trash2, X } from 'lucide-react'
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type PointerEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import { daqui, mudarDaqui } from '../lib/aparelho'
 import { ir, voltar } from '../lib/rota'
 import { vibrar } from '../lib/nativo'
 import { tocar } from '../lib/som'
@@ -56,17 +57,39 @@ export const Titulo = ({ children, sub, acao, abas, volta }: { children: ReactNo
   <div className="titulo-t"><h1>{children}</h1>{sub && <p>{sub}</p>}</div>{abas}{acao && <div className="titulo-acao">{acao}</div>}
 </header>
 export const Secao = ({ titulo, acao, children, id }: { titulo: string; acao?: ReactNode; children: ReactNode; id?: string }) => <section className="secao" id={id}><header><h2>{titulo}</h2>{acao}</header>{children}</section>
+/** largura de um nome na aba, com a folga dos lados */
+const daAba = (n: string) => n.length * 6.8 + 13
+/** quantas abas cabem numa largura; as outras vão para o botão Mais */
+export function cabem(nomes: string[], largura: number): number {
+  const soma = (xs: string[]) => xs.reduce((s, n) => s + daAba(n) + 2, 10)
+  if (soma(nomes) <= largura) return nomes.length
+  let n = 0; while (n < nomes.length && soma(nomes.slice(0, n + 1)) + 84 <= largura) n++
+  return Math.max(1, n)
+}
+/** Abas que sempre cabem na tela: no celular, o que passar da largura fica no botão Mais, com todos os nomes à vista. */
 export function Abas({ itens, atual, aoMudar, nome }: { itens: [string, string][]; atual: string; aoMudar: (k: string) => void; nome: string }) {
-  // muitas abas rolam para o lado: a escolhida vem para o meio
-  const r = useRef<HTMLDivElement>(null)
-  useEffect(() => { const d = r.current, b = d?.querySelector<HTMLElement>('[aria-pressed=true]'); if (d && b && d.scrollWidth > d.clientWidth) d.scrollLeft += b.getBoundingClientRect().left - d.getBoundingClientRect().left - (d.clientWidth - b.offsetWidth) / 2 }, [atual])
-  return <div ref={r} className={itens.length < 5 && itens.map(i => i[1]).join('').length < 37 ? 'abas seg' : 'abas'} role="group" aria-label={nome}>{itens.map(([k, n]) => <button type="button" key={k} aria-pressed={k === atual} onClick={() => aoMudar(k)}>{n}</button>)}</div>
+  const r = useRef<HTMLDivElement>(null), m = useRef<HTMLDivElement>(null), b = useRef<HTMLButtonElement>(null), [largo, setL] = useState(() => Math.min(innerWidth, 899) - 32), [pos, setP] = useState<{ top: number; right: number } | null>(null), celular = innerWidth < 900
+  useLayoutEffect(() => {
+    const mede = () => { setP(null); const p = r.current?.parentElement; if (!p) return; const c = getComputedStyle(p); setL(p.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight)) }
+    mede(); addEventListener('resize', mede); return () => removeEventListener('resize', mede)
+  }, [])
+  useEffect(() => { if (!pos) return; m.current?.querySelector<HTMLElement>('button')?.focus(); const h = (x: KeyboardEvent) => { if (x.key === 'Escape') { x.preventDefault(); setP(null); b.current?.focus() } }; addEventListener('keydown', h); return () => removeEventListener('keydown', h) }, [pos])
+  const cabe = cabem(itens.map(i => i[1]), largo), dupla = celular && itens.length > 2 && itens.length < 5 && cabe < itens.length, n = celular && !dupla ? cabe : itens.length, resto = itens.slice(n), fora = resto.find(i => i[0] === atual)
+  const um = ([k, t]: [string, string], depois?: () => void) => <button type="button" key={k} aria-pressed={k === atual} onClick={() => { depois?.(); aoMudar(k) }}>{t}</button>
+  const abrir = () => { if (pos) return setP(null); const q = b.current!.getBoundingClientRect(); setP({ top: Math.max(8, Math.min(q.bottom + 8, innerHeight - 24 - resto.length * 48)), right: Math.max(8, innerWidth - q.right) }) }
+  // dentro de uma janela aberta, o menu precisa nascer nela para não ficar atrás
+  const onde = r.current?.closest('dialog') ?? document.body
+  return <div ref={r} className={celular || itens.length < 5 && itens.map(i => i[1]).join('').length < 37 ? `abas seg${dupla ? ' dupla' : ''}` : 'abas'} role="group" aria-label={nome}>{itens.slice(0, n).map(i => um(i))}
+    {resto.length > 0 && <button ref={b} type="button" className={`aba-mais${fora ? ' tem' : ''}`} aria-haspopup="dialog" aria-expanded={!!pos} onClick={abrir}><span>{fora ? fora[1] : 'Mais'}</span><ChevronDown size={16} aria-hidden="true" /></button>}
+    {pos && createPortal(<div className="flutua-fundo" onClick={x => { x.stopPropagation(); setP(null) }}><div ref={m} className="flutua flutua-abas" role="dialog" aria-label={`Mais: ${nome}`} style={{ top: pos.top, right: pos.right, left: 'auto' }} onClick={x => x.stopPropagation()}>{resto.map(i => um(i, () => setP(null)))}</div></div>, onde)}</div>
 }
 export const AbasEstudo = ({ atual }: { atual: string }) => <Abas nome="Partes dos estudos" atual={atual} aoMudar={ir} itens={[['estudos', 'Cursos'], ['ita', 'ITA'], ['faculdade', 'Faculdade']]} />
 export const Chave = ({ nome, sub, on, aoMudar }: { nome: string; sub?: string; on: boolean; aoMudar: (v: boolean) => void }) => <label className="chave"><span>{nome}{sub && <small>{sub}</small>}</span><input type="checkbox" role="switch" checked={on} onChange={x => aoMudar(x.target.checked)} /></label>
 export const Campo = ({ nome, children, sub }: { nome: string; children: ReactNode; sub?: string }) => <label className="campo"><span>{nome}</span>{children}{sub && <small>{sub}</small>}</label>
 /** Uma seção que abre com um toque: fechada, mostra só o título e o resumo. */
-export const SecaoQueAbre = ({ titulo, resumo, aberta, children }: { titulo: string; resumo?: ReactNode; aberta?: boolean; children: ReactNode }) => <details className="secao secao-abre" open={aberta || undefined}><summary><span><h2>{titulo}</h2>{resumo && <small>{resumo}</small>}</span><ChevronDown size={20} aria-hidden="true" /></summary><div className="secao-dentro">{children}</div></details>
+export const SecaoQueAbre = ({ titulo, resumo, aberta, guarda, classe, children }: { titulo: string; resumo?: ReactNode; aberta?: boolean; /** nome com que este aparelho lembra se ela ficou aberta */ guarda?: string; classe?: string; children: ReactNode }) => <details className={`secao secao-abre${classe ? ` ${classe}` : ''}`} open={(guarda ? daqui().abertas?.[guarda] : undefined) ?? aberta ?? undefined} onToggle={guarda ? x => { const on = x.currentTarget.open; if ((daqui().abertas?.[guarda] ?? !!aberta) !== on) mudarDaqui({ abertas: { ...daqui().abertas, [guarda]: on } }) } : undefined}><summary><span><h2>{titulo}</h2>{resumo && <small>{resumo}</small>}</span><ChevronDown size={20} aria-hidden="true" /></summary><div className="secao-dentro">{children}</div></details>
+/** Uma explicação que não precisa ocupar a tela o tempo todo: fica atrás de um toque. */
+export const Entenda = ({ titulo = 'Entenda', children }: { titulo?: string; children: ReactNode }) => <details className="entenda"><summary><Info size={17} aria-hidden="true" />{titulo}</summary><div className="nota-p">{children}</div></details>
 /** Os primeiros itens de uma lista comprida; o resto vem com um toque. */
 export function Poucos({ itens, n, classe, nome, lista = true }: { itens: ReactNode[]; n: number; classe?: string; /** o que são, para o leitor de tela */ nome: string; lista?: boolean }) {
   const [tudo, setT] = useState(false), T = lista ? 'ul' : 'div', resto = itens.length - n

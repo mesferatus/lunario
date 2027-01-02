@@ -48,11 +48,11 @@ function Lendo({ a, i }: { a: TApostila; i: number }) {
   return <article className="topico" style={{ ['--letra' as string]: e.config.letra }}><Titulo volta={`apostila/${a.id}`} sub={`${a.nome} · capítulo ${i + 1} de ${a.capitulos.length}`} acao={<button type="button" className="icone" onClick={letra} aria-label="Mudar o tamanho da letra"><ALargeSmall size={24} /></button>}>{c.nome}</Titulo>
     {textos && temVoz() && <button type="button" className="botao-2" onClick={falar}><Headphones size={18} />Ouvir a partir daqui</button>}
     <Grifavel onde={`apostila/${a.id}/${c.id}`} cartao={c.topicos.find(t => TOPICOS.has(t))}><div className="pilha">
-    {md === undefined ? <p className="nota-p">Abrindo o capítulo…</p> : <section className="secao"><Nota md={md} corrida /></section>}
-    {md !== undefined && <Topicos c={c} cada={t => { const o = TOPICOS.get(t)!; return <div key={t} className="pilha">{notas?.[t] && <Secao titulo="Teoria"><Nota md={notas[t]} corrida /></Secao>}{o.t.exercicios.length > 0 && <Secao titulo="Exercícios"><Exercicios o={o} /></Secao>}</div> }} />}
+    {md === undefined ? <p className="nota-p">Abrindo o capítulo…</p> : <section className="secao"><Nota md={md} /></section>}
+    {md !== undefined && <Topicos c={c} cada={t => { const o = TOPICOS.get(t)!; return <div key={t} className="pilha">{notas?.[t] && <Secao titulo="Teoria"><Nota md={notas[t]} /></Secao>}{o.t.exercicios.length > 0 && <Secao titulo="Exercícios"><Exercicios o={o} /></Secao>}</div> }} />}
     </div></Grifavel><BotaoDuvida onde={`apostila/${a.id}/${c.id}`} />
     <button type="button" className="botao cheio" onClick={seguir}>{prox ? `Próximo: ${prox.nome}` : 'Terminar a apostila'}</button>
-    <div className="linha-botoes">{i > 0 && <button type="button" className="texto-botao" onClick={() => { trocar(`apostila/${a.id}/${a.capitulos[i - 1].id}`); scrollTo(0, 0) }}>Capítulo anterior</button>}{ok && <button type="button" className="texto-botao" onClick={() => marcar(`apostila:${a.id}/${c.id}`, hoje())}>Marcar como não lido</button>}</div></article>
+    <div className="linha-botoes meio">{i > 0 && <button type="button" className="texto-botao" onClick={() => { trocar(`apostila/${a.id}/${a.capitulos[i - 1].id}`); scrollTo(0, 0) }}>Capítulo anterior</button>}{ok && <button type="button" className="texto-botao" onClick={() => marcar(`apostila:${a.id}/${c.id}`, hoje())}>Marcar como não lido</button>}</div></article>
 }
 /** Tudo corrido: para ler de uma vez, imprimir ou salvar em PDF. */
 function Inteira({ a, sair }: { a: TApostila; sair: () => void }) {

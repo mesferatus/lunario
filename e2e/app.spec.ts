@@ -147,7 +147,7 @@ test('atalhos: desfazer, refazer, trocar de tela e buscar com as setas', async (
 test('a folha fecha arrastando para baixo e a barra aceita outra tela', async ({ page }) => {
   await abrir(page); await page.getByRole('button', { name: 'Mais telas' }).click(); const f = page.getByRole('dialog'); await expect(f).toBeVisible()
   await f.locator('header').evaluate(e => { e.setPointerCapture = () => {}; for (const [t, y] of [['down', 400], ['move', 480], ['move', 560], ['up', 560]] as const) e.dispatchEvent(new PointerEvent(`pointer${t}`, { bubbles: true, pointerType: 'touch', pointerId: 1, clientX: 190, clientY: y })) }); await expect(f).toHaveCount(0)
-  await page.goto('/#/ajustes/tema'); await page.getByLabel('4ª tela').selectOption('cuidados'); await page.locator('.menu').getByRole('button', { name: 'Cuidados' }).click(); await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cuidados')
+  await page.goto('/#/ajustes/tema'); await page.getByRole('heading', { name: 'Barra de baixo' }).click(); await page.getByLabel('4ª tela').selectOption('cuidados'); await page.locator('.menu').getByRole('button', { name: 'Cuidados' }).click(); await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cuidados')
 })
 test('Luma: arrastar solta ela da casa e ela volta voando; toque conversa, segurar é carinho, dois toques é dança', async ({ page }) => {
   await page.goto('/'); await page.getByLabel('Como te chamo').fill('Duda'); await page.getByRole('button', { name: 'Começar' }).click(); await page.getByRole('button', { name: 'Pular', exact: true }).click()
@@ -285,7 +285,7 @@ test('foco sem distração: só o tempo na tela, pausa, volta e guarda', async (
 })
 test('cabe agora: sugere o que cabe no tempo escolhido', async ({ page }) => {
   await abrir(page); await page.getByRole('checkbox', { name: 'ITA', exact: true }).click(); const c = page.locator('.secao', { has: page.getByRole('heading', { name: 'Cabe agora' }) })
-  await expect(c).toBeVisible(); await c.getByRole('button', { name: '5 min', exact: true }).click(); await expect(c.locator('.cabe li')).toHaveCount(2); await c.getByRole('button', { name: /Pausa para alongar/ }).click(); await expect(page).toHaveURL(/treino\/alongar/)
+  await expect(c).toBeVisible(); await c.locator('summary').click(); await c.getByRole('button', { name: '5 min', exact: true }).click(); await expect(c.locator('.cabe li')).toHaveCount(2); await c.getByRole('button', { name: /Pausa para alongar/ }).click(); await expect(page).toHaveURL(/treino\/alongar/)
 })
 test('temas: selo, truques da Luma e torcida na última série', async ({ page }) => {
   await abrir(page, 'ajustes/tema'); const f = page.locator('.ficha-tema'); await expect(f).toContainText('Café com lua'); await expect(f).toContainText('Pausa quente'); await expect(f.locator('.roda-magica svg')).toHaveCount(2)
@@ -300,7 +300,7 @@ test('água, remédio e refeição: marcar, bater a meta e ver em Início', asyn
   await abrir(page, 'cuidados/bem'); await page.getByRole('button', { name: '250 ml', exact: true }).click(); await expect(page.locator('.agua b')).toHaveText('250 ml'); await page.getByRole('button', { name: 'Tirar 250 ml' }).click(); await expect(page.locator('.agua b')).toHaveText('0 ml')
   await page.getByRole('button', { name: 'Adicionar', exact: true }).click(); await page.getByLabel('Nome', { exact: true }).fill('Vitamina D'); await page.getByLabel('Horário 1').fill('19:00'); await page.getByRole('button', { name: 'Salvar' }).click(); await expect(page.getByRole('dialog')).toHaveCount(0)
   await page.getByRole('button', { name: 'Anotar refeição' }).click(); await page.getByText('Somar pela comida').click(); await page.getByRole('button', { name: /^Ovo/ }).click(); await page.getByRole('button', { name: /^Ovo/ }).click(); await page.getByRole('button', { name: 'Salvar' }).click(); await expect(page.locator('.prot b')).toHaveText('12 g')
-  await recarregar(page); await page.goto('/#/hoje'); await page.getByRole('checkbox', { name: 'Vitamina D, 19h' }).click(); await expect(page.getByRole('checkbox', { name: 'Vitamina D, 19h' })).toHaveCount(0); await page.goto('/#/cuidados/bem'); await expect(page.getByRole('checkbox', { name: 'Vitamina D, 19h' })).toBeChecked()
+  await recarregar(page); await page.goto('/#/hoje'); await page.getByRole('button', { name: 'Como estou', exact: true }).click(); await page.getByRole('checkbox', { name: 'Vitamina D, 19h' }).click(); await expect(page.getByRole('checkbox', { name: 'Vitamina D, 19h' })).toHaveCount(0); await page.goto('/#/cuidados/bem'); await expect(page.getByRole('checkbox', { name: 'Vitamina D, 19h' })).toBeChecked()
 })
 test('diário: escrever guarda sozinho, mudar de dia e buscar', async ({ page }) => {
   await abrir(page, 'diario'); await page.getByRole('textbox', { name: /^Página de/ }).fill('Hoje vi a lua cheia'); await page.getByRole('button', { name: 'Dia anterior' }).click(); const p = page.getByRole('textbox', { name: 'Página de 1 de fevereiro' }); await expect(p).toHaveValue(''); await p.fill('Dia de chuva')
@@ -312,6 +312,28 @@ test('relatório do mês: saúde só entra quando a pessoa liga', async ({ page 
 test('novidades: aparecem uma vez depois de atualizar, levam até a tela e dá para rever', async ({ page }) => {
   await abrir(page); await expect(page.getByText('com novidades')).toHaveCount(0)
   await page.waitForTimeout(450); await page.evaluate(() => localStorage.setItem('lunario:aparelho', JSON.stringify({ viu: '0.13.0' }))); await page.reload(); await page.getByRole('button', { name: 'Ver', exact: true }).click()
-  const d = page.getByRole('dialog', { name: 'O que mudou' }); await d.getByRole('button', { name: 'Próxima' }).click(); await d.getByRole('button', { name: 'Próxima' }).click(); await d.getByRole('button', { name: 'Ver a água' }).click(); await expect(page.locator('.agua')).toBeVisible()
+  const d = page.getByRole('dialog', { name: 'O que mudou' }); for (let i = 0; i < 20 && !await d.getByRole('button', { name: 'Ver a água' }).isVisible(); i++) await d.getByRole('button', { name: 'Próxima' }).click(); await d.getByRole('button', { name: 'Ver a água' }).click(); await expect(page.locator('.agua')).toBeVisible()
   await page.reload(); await expect(page.locator('.agua')).toBeVisible(); await expect(page.getByText('com novidades')).toHaveCount(0); await page.goto('/#/ajustes/versao'); await page.getByRole('button', { name: 'O que mudou' }).click(); await expect(d).toBeVisible()
+})
+
+test('ditado: mostra enquanto ouve, junta ao campo, e cada falha ensina o que fazer', async ({ page }) => {
+  await page.addInitScript(() => {
+    interface R { onstart(): void; onresult(x: unknown): void; onerror(x: unknown): void; onend(): void }
+    const g = globalThis as unknown as { rec: R; webkitSpeechRecognition: unknown; SpeechRecognition: unknown }
+    g.SpeechRecognition = g.webkitSpeechRecognition = class { constructor() { g.rec = this as unknown as R } start() { setTimeout(() => g.rec.onstart(), 10) } stop() { /* nada */ } abort() { /* nada */ } }
+  })
+  const diz = (t: string, acaba = false) => page.evaluate(([t, acaba]) => { const r = (globalThis as unknown as { rec: { onresult(x: unknown): void; onend(): void } }).rec; r.onresult({ results: [{ isFinal: acaba, 0: { transcript: t } }] }); if (acaba) r.onend() }, [t, acaba] as const)
+  await abrir(page); await page.getByRole('button', { name: 'Escrever falando' }).click(); const d = page.getByRole('dialog'); await expect(d.getByRole('heading', { name: 'Ouvindo' })).toBeVisible()
+  await diz('ligar para a'); await expect(d.getByText('Ligar para a')).toBeVisible(); await diz('ligar para a clínica às 14 horas', true); await expect(d).toHaveCount(0); await expect(page.getByRole('textbox', { name: 'Nova pendência' })).toHaveValue('Ligar para a clínica às 14h')
+  await page.goto('/#/diario'); await page.getByRole('button', { name: 'Escrever falando' }).click(); await expect(d.getByRole('heading', { name: 'Ouvindo' })).toBeVisible(); await diz('primeira parte', true); await expect(d.getByText('Primeira parte')).toBeVisible(); await page.waitForTimeout(60); await diz('e a segunda'); await d.getByRole('button', { name: 'Pronto' }).click()
+  await expect(d).toHaveCount(0); await expect(page.getByRole('textbox', { name: /^Página de/ })).toHaveValue('Primeira parte e a segunda')
+  await page.getByRole('button', { name: 'Escrever falando' }).click(); await expect(d.getByRole('heading', { name: 'Ouvindo' })).toBeVisible(); await page.evaluate(() => { const r = (globalThis as unknown as { rec: { onerror(x: unknown): void; onend(): void } }).rec; r.onerror({ error: 'not-allowed' }); r.onend() })
+  await expect(d.getByRole('heading', { name: 'O microfone está fechado para o Lunário' })).toBeVisible(); await expect(d.getByRole('button', { name: 'Tentar de novo' })).toBeVisible()
+  const r = await new AxeBuilder({ page: page as never }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze(); expect(r.violations.map(v => v.id)).toEqual([])
+})
+test('no celular: abas que não cabem ficam no Mais, e os links ficam juntos numa seção', async ({ page }) => {
+  await abrir(page, 'ita'); const g = page.getByRole('group', { name: 'Partes do ITA' }); expect(await g.evaluate(x => x.scrollWidth <= x.clientWidth)).toBe(true); await g.getByRole('button', { name: 'Mais' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Tese' }).click(); await expect(page).toHaveURL(/ita\/tese/); await expect(g.getByRole('button', { name: 'Tese' })).toBeVisible()
+  await page.goto('/#/topico/B5.1/anotacoes'); const link = page.getByRole('link', { name: /Capítulo 1/ }); await expect(page.getByRole('heading', { name: 'Links e fontes' })).toBeVisible(); await expect(link).toBeHidden(); await page.getByRole('heading', { name: 'Links e fontes' }).click(); await expect(link).toBeVisible(); await expect(page.getByRole('link', { name: /OSTEP/ })).toBeVisible()
+  const r = await new AxeBuilder({ page: page as never }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze(); expect(r.violations.map(v => v.id)).toEqual([])
 })

@@ -96,6 +96,7 @@ A revisão dos cartões volta em 1, 3, 7, 16 e 35 dias. O fluxo `Vídeos e links
 
 - Sem servidor, sem conta e sem rastreio. Os dados moram no IndexedDB do aparelho.
 - O app só usa a internet para vídeos, links, a agenda que você ligar e para avisar de versão nova.
+- O microfone só liga quando você toca nele para escrever falando. Quem transcreve é o serviço de voz do próprio aparelho, que pode usar a internet; o app não guarda o som e recebe só o texto.
 - Peso, medidas e fotos são digitados no app e nunca passam por este repositório.
 - Celular e computador se igualam direto um com o outro, no mesmo Wi‑Fi. A conversa vai cifrada com AES‑GCM e a chave só existe no código que o computador mostra.
 - Corpo, ciclo, sono, humor, cardio, água, remédios, refeições e diário só entram na sincronização se você ligar nos dois lados.
